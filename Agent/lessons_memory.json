@@ -1,0 +1,40 @@
+{
+  "version": "2026-12-23",
+  "description": "Bộ nhớ bài học thực chiến theo danh mục (rút từ Sổ đối chiếu 663 đơn hoàn/hủy & Backtest KBT; tự động nạp động vào context của Agent và cập nhật thêm sau mỗi đợt test 14 ngày).",
+  "global_lessons": [
+    "Khách TikTok US chốt đơn theo hiệu ứng thị giác trên video nhưng trả hàng rất gắt nếu form ngực/eo chật hơn chuẩn US hoặc vải mỏng/nhăn khác ảnh studio.",
+    "Một mẫu có rủi ro lệch size cao (form ôm, cúp ngực, khóa kéo) VẪN thành Net Winner lớn nếu sức bán mạnh VÀ listing gắn bảng quy đổi inch US + khuyên up 1 size.",
+    "Ngược lại, hoàn do lỗi chất liệu/mô tả (voan mỏng, satin nhăn lộ vết, đường may ẩu) không thể cứu bằng bảng size — bắt buộc SKIP_RISK nếu không có tín hiệu cầu vượt trội."
+  ],
+  "by_category": {
+    "Áo": [
+      "Ngành Áo có tỷ lệ Net Winner nền khá kén: các mẫu áo cơ bản/len dệt kim hoặc không tay (sleeveless) thường chỉ dừng ở 1–2 đơn.",
+      "Áo chỉ bứt phá khi có điểm nhấn thị giác rõ trên video (cổ cao/mock-neck lưới xuyên thấu tinh tế, khóa kéo, corset/bustier hoặc phối ren/satin đúng khung giá $18–$34).",
+      "Khung giá $35–$45 kết hợp vải lưới/xuyên thấu từng rơi vào vùng Veto 0/26 Net Winner — nếu định giá áo lưới cần giữ dưới $34.5."
+    ],
+    "Váy liền": [
+      "Váy liền chiếm lượng mẫu lớn nhất nhưng tỷ lệ hoàn phân hóa cực mạnh: đầm Maxi dài và đầm dự tiệc/cưới trang trọng có tỷ lệ hoàn 43%–51% (quệt đất, kén chiều cao, mặc 1 lần đi tiệc rồi trả).",
+      "Chi tiết Xẻ tà (slit) hoặc Nhún (ruched) + Hở lưng (backless) dễ kéo tỷ lệ hoàn vượt 35%–50%; đặc biệt tổ hợp Sexy + Hở lưng nằm trong vùng Veto 0/25 Net Winner.",
+      "Vùng giá thắng ổn định nhất của Váy liền nằm ở $25–$39 với phom Midi hoặc Mini có cấu trúc giữ dáng rõ."
+    ],
+    "Bộ đồ (set)": [
+      "Bộ nhiều món (2-piece / 3-piece set) có lợi thế cảm nhận giá trị cao trên TikTok US nếu tổng giá giữ trong ngưỡng $25–$44.",
+      "Rủi ro hoàn lớn nhất của Bộ đồ 2 món là lệch tỷ lệ trên-dưới (áo vừa nhưng chân váy mini quá chật hông hoặc quá ngắn đối với khách Mỹ) — bắt buộc tách số đo inch riêng cho Top và Skirt.",
+      "Phong cách Tối giản (Minimalist/Basic) ở khung giá cao $45–$60 từng dính bẫy Veto 0/20 Net Winner vì khách Mỹ không sẵn sàng trả gần $50 cho set trơn không có chi tiết đắt giá."
+    ],
+    "Nội y / đồ ngủ": [
+      "Nhóm Nội y / đồ ngủ phối Ren (lace) hoặc Satin ở khung giá $18–$35 có tỷ lệ hoàn thấp đáng ngạc nhiên (9%–18%) và tỷ lệ Net Winner cao, đặc biệt mạnh trước thềm Valentine (tháng 1–2).",
+      "Tránh định giá quá rẻ dưới $9 (không đủ biên gộp bù phí sàn & vận chuyển US) hoặc cúp ngực cứng không co giãn mà thiếu hướng dẫn cup A/B/C/D."
+    ],
+    "Hóa trang": [
+      "Danh mục có hiệu suất đơn ròng/mẫu cao nhất lịch sử KBT (6.0 đơn ròng/mã, hoàn ~19%), đặc biệt dòng roleplay có khóa kéo/đai lưng bán quanh năm ở ngách party.",
+      "Tuyệt đối phân biệt roleplay quanh năm với đồ thuần Halloween/Giáng sinh bị khóa cứng theo ngày lễ và hạn ship 10 ngày sang Mỹ."
+    ],
+    "Jumpsuit / romper": [
+      "Jumpsuit bán tốt ở ngách đi tiệc tối nhưng rất nhạy cảm chiều dài lưng (torso length) của khách Mỹ — luôn phải ghi chiều dài từ vai tới đáy quần."
+    ],
+    "Bodysuit": [
+      "Bodysuit tay dài cơ bản và Bodysuit ren tầm giá thấp có lịch sử thắng rất thấp (0/18 – 0/19 Net Winner) do cạnh tranh bão hòa trên Amazon/SHEIN US."
+    ]
+  }
+}

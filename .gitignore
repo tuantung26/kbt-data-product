@@ -1,0 +1,48 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Raw/private data and generated runtime data
+data/*
+!data/README.md
+!data/
+KBT_Bao_cao_*.xlsx
+KBT_Diem_shop_*.xlsx
+KBT_Phan_tich_*.xlsx
+infer_sample/*
+!infer_sample/.gitkeep
+Agent/outputs/
+Agent/images/
+prototype_results/*.js
+prototype_results/*.csv
+prototype_results/*.json
+prototype_results/*.md
+dashboard/data.js
+dashboard/san_pham_features.csv
+catboost_info/
+
+# Python/runtime/build artifacts
+__pycache__/
+*.py[cod]
+*.pkl
+*.jsonl
+*.tsv
+.venv/
+venv/
+.pytest_cache/
+
+# Nested Git repositories / unrelated worktrees
+KBT-SKILL/
+dataproduct/
+
+# Local Claude state
+.claude/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

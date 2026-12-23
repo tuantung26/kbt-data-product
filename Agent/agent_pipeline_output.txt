@@ -1,0 +1,54 @@
+﻿{
+  "run_id": "hybrid-agent-v2-20261222-162117",
+  "backend": "llm_blind_subagent_inference (100% blind anonymized dossiers)",
+  "holdout_funnel": {
+    "input_pool": 100,
+    "vetoed_stage1": 16,
+    "passed_stage1": 84,
+    "fuzzy_clones_collapsed": 1,
+    "unique_eligible": 83,
+    "shortlist_sent_to_agent": 25,
+    "final_selected_by_agent": 10,
+    "deferred_or_capped_by_agent": 15,
+    "images_attached": 0
+  },
+  "holdout_ml_top10": {
+    "k": 10,
+    "net_winners": 5,
+    "net_winner_pct": 50.0,
+    "net_winner_lift": 3.85,
+    "hit3_count": 6,
+    "hit3_pct": 60.0,
+    "return_traps": 1,
+    "net_orders_captured": 72,
+    "net_orders_share_pct": 37.5,
+    "net_orders_lift": 3.75,
+    "gross_orders_captured": 92,
+    "distinct_categories": 4
+  },
+  "holdout_hybrid_agent_top10": {
+    "k": 10,
+    "net_winners": 6,
+    "net_winner_pct": 60.0,
+    "net_winner_lift": 4.62,
+    "hit3_count": 6,
+    "hit3_pct": 60.0,
+    "return_traps": 0,
+    "net_orders_captured": 77,
+    "net_orders_share_pct": 40.1,
+    "net_orders_lift": 4.01,
+    "gross_orders_captured": 97,
+    "distinct_categories": 3
+  },
+  "catalog_funnel": {
+    "input_pool": 983,
+    "vetoed_stage1": 154,
+    "passed_stage1": 829,
+    "fuzzy_clones_collapsed": 55,
+    "unique_eligible": 774,
+    "shortlist_sent_to_agent": 25,
+    "final_selected_by_agent": 10,
+    "deferred_or_capped_by_agent": 15,
+    "images_attached": 0
+  }
+}

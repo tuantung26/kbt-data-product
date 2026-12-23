@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KBT · Hệ thống Gợi ý & Dự báo Sản phẩm (3 Module)</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f8f9fa; --surface: #ffffff; --ink: #18181b; --ink-2: #63636a;
+  --grid: #e6e7eb; --axis: #c4c6cc; --ring: rgba(15,15,20,0.10);
+  --s1: #2563eb; --s2: #ea580c;
+  --good: #16a34a; --good-bg: rgba(22,163,74,0.12);
+  --mid: #0284c7; --mid-bg: rgba(2,132,199,0.12);
+  --warn: #d97706; --warn-bg: rgba(217,119,6,0.14);
+  --bad: #dc2626; --bad-bg: rgba(220,38,38,0.12);
+  --chip: #f1f2f5;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0c0c0f; --surface: #18181c; --ink: #f1f1f4; --ink-2: #9ca0aa;
+    --grid: #2d2e35; --axis: #4a4c57; --ring: rgba(255,255,255,0.10);
+    --s1: #3b82f6; --s2: #f97316; --chip: #25262d;
+    --good-bg: rgba(22,163,74,0.22); --mid-bg: rgba(2,132,199,0.22);
+    --warn-bg: rgba(217,119,6,0.24); --bad-bg: rgba(220,38,38,0.22);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0c0c0f; --surface: #18181c; --ink: #f1f1f4; --ink-2: #9ca0aa;
+  --grid: #2d2e35; --axis: #4a4c57; --ring: rgba(255,255,255,0.10);
+  --s1: #3b82f6; --s2: #f97316; --chip: #25262d;
+  --good-bg: rgba(22,163,74,0.22); --mid-bg: rgba(2,132,199,0.22);
+  --warn-bg: rgba(217,119,6,0.24); --bad-bg: rgba(220,38,38,0.22);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { padding: 18px 28px 10px; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+header h1 { font-size: 20px; margin: 0; font-weight: 680; }
+header .meta { color: var(--ink-2); font-size: 13px; }
+header .sp { flex: 1; }
+button, select, input { font: inherit; color: var(--ink); }
+.btn { background: var(--surface); border: 1px solid var(--ring); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.btn:hover { background: var(--chip); }
+.btn:disabled { opacity: .45; cursor: default; }
+.tabs { position: sticky; top: 0; z-index: 10; background: var(--page); padding: 8px 28px;
+  display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(--grid); }
+.tab { border: 1px solid var(--ring); background: var(--surface); border-radius: 999px;
+  padding: 7px 15px; cursor: pointer; font-size: 13.5px; font-weight: 550; color: var(--ink-2); }
+.tab:hover { background: var(--chip); color: var(--ink); }
+.tab[aria-selected="true"] { background: var(--s1); color: #fff; border-color: var(--s1); }
+main { padding: 14px 28px 60px; }
+.panel { display: none; }
+.panel.active { display: block; }
+h2 { font-size: 16px; margin: 22px 0 4px; font-weight: 650; }
+h2:first-child { margin-top: 6px; }
+p.lead { margin: 0 0 12px; color: var(--ink-2); max-width: 960px; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(max(430px, 42%), 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 16px 18px; min-width: 0; }
+.card h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.card .sub { color: var(--ink-2); font-size: 12px; margin: 2px 0 10px; }
+.kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); margin-bottom: 16px; }
+.kpi { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 12px 14px; }
+.kpi .l { color: var(--ink-2); font-size: 12px; }
+.kpi .v { font-size: 22px; font-weight: 680; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.kpi .n { color: var(--ink-2); font-size: 11.5px; }
+.bar-filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.bar-filters select, .bar-filters input { background: var(--surface); border: 1px solid var(--ring); border-radius: 8px; padding: 6px 9px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.chip { border: 1px solid var(--ring); background: var(--surface); border-radius: 999px; padding: 5px 12px; cursor: pointer; font-size: 12.5px; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.pill.good { background: var(--good-bg); color: var(--good); }
+.pill.mid { background: var(--mid-bg); color: var(--mid); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
+.pill.bad { background: var(--bad-bg); color: var(--bad); }
+.pill.neu { background: var(--chip); color: var(--ink-2); }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--ink-2); margin-bottom: 8px; flex-wrap: wrap; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.note { background: var(--surface); border: 1px solid var(--ring); border-left: 3px solid var(--s1); border-radius: 8px; padding: 10px 14px; font-size: 13px; margin-bottom: 14px; }
+svg { display: block; overflow: visible; }
+svg text { fill: var(--ink-2); font-size: 11px; }
+svg .lbl { fill: var(--ink); font-size: 12px; }
+svg .val { fill: var(--ink); font-size: 11px; font-variant-numeric: tabular-nums; }
+svg .gridl { stroke: var(--grid); stroke-width: 1; }
+svg .axis { stroke: var(--axis); stroke-width: 1; }
+svg .hit { fill: transparent; cursor: default; }
+svg g.bar:hover .mk { opacity: .82; }
+table.data { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+table.data th, table.data td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+table.data th { color: var(--ink-2); font-weight: 600; position: sticky; top: 0; background: var(--surface); cursor: pointer; user-select: none; white-space: nowrap; }
+table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.tablewrap { max-height: 520px; overflow: auto; }
+.pager { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 12px; color: var(--ink-2); }
+.muted { color: var(--ink-2); font-size: 11.5px; }
+.form-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-bottom: 12px; }
+.fg { display: flex; flex-direction: column; gap: 4px; }
+.fg label { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.fg input, .fg select, .fg textarea { background: var(--surface); border: 1px solid var(--ring); border-radius: 8px; padding: 7px 10px; width: 100%; }
+.fg textarea { resize: vertical; min-height: 58px; }
+.btn-primary { background: var(--s1); color: #fff; border: 1px solid var(--s1); border-radius: 8px; padding: 9px 18px; font-weight: 600; cursor: pointer; }
+.btn-primary:hover { opacity: .92; }
+.btn-primary:disabled { opacity: .55; cursor: wait; }
+.dropzone { border: 1.5px dashed var(--axis); border-radius: 10px; padding: 10px 12px; display: flex; align-items: center; gap: 12px; background: var(--page); cursor: pointer; }
+.dropzone:hover { border-color: var(--s1); }
+.verdict-hero { border-radius: 12px; padding: 16px 18px; border: 1px solid var(--ring); background: var(--surface); margin-bottom: 16px; border-left: 5px solid var(--s1); }
+.tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+#tip { position: fixed; pointer-events: none; z-index: 20; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--ring); border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.15);
+  max-width: 360px; display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>KBT · Hệ thống Gợi ý &amp; Dự báo Sản phẩm (Bản Cải Tiến V2)</h1>
+  <span class="meta" id="meta"></span>
+  <span class="sp"></span>
+  <button class="btn" id="theme" type="button">Đổi giao diện sáng/tối</button>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" aria-selected="true" data-tab="t1">1. Phễu 2 Chốt V2 · Cold-Start (100 mẫu Test)</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="t2">2. Công thức sản phẩm (Đơn ròng)</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="t3">3. Dự báo thời gian &amp; Hành động mã đang bán</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="t4">4. Rút luật Rule-Base (Net Winner)</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="t5">5. Xu thế theo thời gian</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="t6">6. Phễu Hybrid + Multimodal Agent</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="t7">7. Đánh giá Sản phẩm Mới (Live Infer)</button>
+</div>
+
+<main>
+  <!-- TAB 1: MODULE 2 (FORMULAS) -->
+  <div class="panel" id="t2">
+    <h2>Kiểm chứng Công thức sản phẩm (theo Đơn Ròng &amp; Net Winner) trên 100 mẫu thiết kế Test</h2>
+    <p class="lead">Học từ <b>883 mẫu thiết kế gốc Train</b> (đã gộp trùng tên) và kiểm chứng trên <b>100 mẫu thiết kế Test</b> chưa từng thấy.</p>
+    <div class="kpis" id="fOosKpis"></div>
+    <div class="grid">
+      <div class="card"><h3>Top 12 Công thức Nên săn / Nên bán</h3><div class="sub">Điểm tổng hợp 0–100 (ưu tiên Lift đơn/mã cao &amp; hoàn thấp).</div><div id="fGoodChart"></div></div>
+      <div class="card"><h3>Top 12 Công thức Nên tránh</h3><div class="sub">Đơn/mã thấp hoặc tỷ lệ hoàn Empirical Bayes cao.</div><div id="fBadChart"></div></div>
+    </div>
+    <h2>Bảng đầy đủ các công thức sản phẩm</h2>
+    <div class="bar-filters">
+      <select id="fType"><option value="">Tất cả loại công thức</option><option>Danh mục × Giá</option><option>Danh mục × Thuộc tính</option><option>Thương hiệu listing</option></select>
+      <select id="fVerdict"><option value="">Tất cả khuyến nghị</option><option>Nên săn / Nên bán</option><option>Trung tính</option><option>Nên tránh</option></select>
+      <input id="fSearch" type="search" placeholder="Tìm công thức (vd: Váy, Satin, VOXELA…)">
+    </div>
+    <div class="card" id="fTable"></div>
+  </div>
+
+  <!-- TAB 2: MODULE 3 (TIME-SPLIT & ACTION TABLE) -->
+  <div class="panel" id="t3">
+    <h2>Dự báo theo thời gian thật (Before → After · Time-Split Backtest)</h2>
+    <p class="lead">Học trên <b>7 mốc thời gian đầu</b> (77 dòng) và kiểm chứng trên <b>2 mốc tương lai cuối</b> (33 dòng) của sheet <code>Dữ liệu backtest</code> bằng HistGradientBoosting (LightGBM-style).</p>
+    <div class="kpis" id="btKpis"></div>
+    <div class="grid">
+      <div class="card"><h3>Dự đoán vs Thực tế 60 ngày tới (2 mốc tương lai)</h3><div class="sub">Sắp xếp theo số đơn thực tế giảm dần trên tập kiểm chứng tương lai.</div><div id="btChart"></div></div>
+      <div class="card"><h3>Chi tiết 33 dòng kiểm chứng tương lai</h3><div class="sub">So sánh đơn &amp; tỷ lệ hoàn dự đoán vs thực tế 60 ngày sau mốc.</div><div id="btTable"></div></div>
+    </div>
+
+    <h2>Bảng hành động cho các mã đang bán (4 nhóm rõ ràng)</h2>
+    <p class="lead">Kết hợp đơn bán, tỷ lệ hoàn làm mượt, nguyên nhân lệch size, Cảnh báo sớm, Shop hạng D và Shop thay thế.</p>
+    <div class="chips" id="actChips"></div>
+    <div class="bar-filters">
+      <input id="actSearch" type="search" placeholder="Tìm mã SHEIN hoặc tên sản phẩm…">
+    </div>
+    <div class="card" id="actTable"></div>
+  </div>
+
+  <!-- TAB 3: MODULE 1 (V2 2-STAGE CASCADE COLD-START) -->
+  <div class="panel active" id="t1">
+    <h2>Phễu 2 Chốt V2 (Veto Gate → CatBoost + RuleFit Net Winner) trên 100 mẫu thiết kế Test</h2>
+    <p class="lead">Đã gộp <b>1.169 mã SKU</b> (320 mã trùng tên, 39 cụm mâu thuẫn nhãn) về <b>983 mẫu thiết kế gốc</b> (883 Train / 100 Test, 0% trùng tên), gỡ bỏ hoàn toàn biến thiên lệch <code>has_shop</code> và đổi mục tiêu sang <b>Net Winner</b> (đơn ≥ 3, đơn ròng ≥ 2, hoàn EB &lt; 28%).</p>
+    <div class="note" id="csNote"></div>
+    <div class="kpis" id="csKpis"></div>
+    <div class="card" style="margin-bottom:16px">
+      <h3>So sánh công bằng 3 mô hình trên cùng 100 mẫu thiết kế Test (100% không leak)</h3>
+      <div class="sub">Đối chiếu trực tiếp giữa Baseline, GBDT 1 tầng kiểu cũ (đã gỡ leak <code>has_shop</code>, học <code>don≥3</code> thô) và V2 Phễu 2 Chốt.</div>
+      <div id="csCompTable"></div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Top 15 Recommend trên 100 mẫu Test (Phễu 2 Chốt V2)</h3>
+        <div class="sub" id="csTopSub"></div>
+        <div class="legend">
+          <span><i style="background:var(--good)"></i>Net Winner (Bán tốt · Hoàn ổn)</span>
+          <span><i style="background:var(--warn)"></i>Bẫy hoàn cao (Đơn ≥ 3 · Hoàn cao)</span>
+          <span><i style="background:#94a3b8"></i>Không nên bán (1–2 đơn)</span>
+        </div>
+        <div id="csTopChart"></div>
+      </div>
+      <div class="card">
+        <h3>Top 12 đặc trưng quan trọng nhất của CatBoost (Chốt 2)</h3>
+        <div class="sub">100% đặc trưng tiền bán hàng (văn bản ngữ nghĩa, danh mục × giá, thương hiệu, giá Z-score) — không còn leak <code>has_shop</code>.</div>
+        <div id="csFiChart"></div>
+      </div>
+    </div>
+    <h2>Chi tiết xếp hạng 983 mẫu thiết kế gốc (Cold-Start V2)</h2>
+    <div class="bar-filters">
+      <select id="csSplit"><option value="test">100 mẫu thiết kế Test (chưa từng thấy)</option><option value="train">883 mẫu thiết kế Train (OOF)</option><option value="all">Tất cả 983 mẫu thiết kế</option></select>
+      <select id="csLbl"><option value="">Tất cả nhóm thực tế</option><option>Net Winner (Bán tốt · Hoàn ổn)</option><option>Bẫy hoàn cao (Đơn ≥3 · Hoàn cao)</option><option>Không nên bán (1–2 đơn)</option></select>
+      <select id="csVeto"><option value="">Tất cả trạng thái Chốt 1</option><option value="pass">Qua Chốt 1 (Ứng viên sạch)</option><option value="veto">Bị Chốt 1 Veto chặn sớm</option></select>
+      <input id="csSearch" type="search" placeholder="Tìm mã hoặc tên mẫu thiết kế…">
+    </div>
+    <div class="card" id="csTable"></div>
+  </div>
+
+  <!-- TAB 4: RULE-BASE (CÓ GIÁ BÁN, CHỈ CHE LƯỢT BÁN) -->
+  <div class="panel" id="t4">
+    <h2>Rút luật Rule-Base từ thuộc tính chung + Giá bán (chỉ CHE lượt bán)</h2>
+    <p class="lead">Đầu vào 100% là <b>146 thuộc tính nhị phân có ở mọi sản phẩm trước khi bán</b> (7 khoảng giá + danh mục + thương hiệu + 46 thuộc tính + màu sắc + plus size + số món + độ dài tên; hoàn toàn che lượt bán, hoàn/hủy, giao hàng). Dùng <b>Decision Tree (CART)</b> và <b>Subgroup Rule Mining + RuleFit</b> để rút luật IF–THEN.</p>
+    <div class="note" id="rbNote"></div>
+    <div class="kpis" id="rbKpis"></div>
+    <div class="grid">
+      <div class="card"><h3>Top Luật BÁN CHẠY (+) · Rule Mining</h3><div class="sub">Tổ hợp 1–2 thuộc tính có Lift Empirical Bayes cao nhất trên tập Train, kèm kiểm chứng trên 100 mẫu Test.</div><div id="rbPosTable"></div></div>
+      <div class="card"><h3>Top Luật KHÔNG NÊN BÁN (−) · Rule Mining</h3><div class="sub">Tổ hợp thuộc tính gần như không bán được — rất hiệu quả làm bộ lọc loại trừ sớm.</div><div id="rbNegTable"></div></div>
+    </div>
+    <h2>Tập luật IF–THEN từ Decision Tree (CART max_depth = 4)</h2>
+    <p class="lead">Mỗi dòng là một nhánh lá từ gốc đến ngọn của cây quyết định, kèm tỷ lệ Bán chạy thực tế trên Train và 100 mẫu Test.</p>
+    <div class="card" id="rbTreeTable"></div>
+  </div>
+
+  <!-- TAB 5: XU THẾ THEO THỜI GIAN -->
+  <div class="panel" id="t5">
+    <h2>Xu thế thay đổi lưu lượng mua theo thời gian (tận dụng tạm từ dữ liệu sẵn có)</h2>
+    <div class="note" id="trNote"></div>
+    <div class="bar-filters">
+      <label style="font-size:12px;color:var(--ink-2)">Chế độ hiển thị:
+        <select id="trMode">
+          <option value="pct">Tỷ trọng % trong tuần (khuyên dùng — giảm méo hoàn về muộn)</option>
+          <option value="raw">Số lượng sự kiện thô / tuần</option>
+        </select>
+      </label>
+      <label style="font-size:12px;color:var(--ink-2)">Phóng to 1 danh mục:
+        <select id="trCatFocus"><option value="">Tất cả Top 6 danh mục</option></select>
+      </label>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Xu thế theo Danh mục qua từng tuần</h3>
+        <div class="sub" id="trCatSub"></div>
+        <div class="legend" id="trCatLeg"></div>
+        <div id="trCatChart"></div>
+      </div>
+      <div class="card">
+        <h3>Xu thế theo Dịp sử dụng / Mùa vụ qua từng tuần</h3>
+        <div class="sub">Cho thấy sóng mùa vụ (Halloween → Tiệc đêm / Trang trọng / Giáng sinh).</div>
+        <div class="legend" id="trDipLeg"></div>
+        <div id="trDipChart"></div>
+      </div>
+    </div>
+
+    <h2>Bảng dịch chuyển tỷ trọng từng danh mục (Nửa đầu kỳ vs Nửa cuối kỳ)</h2>
+    <p class="lead">So sánh tỷ trọng % của từng loại sản phẩm giữa 5 tuần đầu và 5 tuần cuối để nhận diện nhóm <b>Đang lên ↑</b> vs <b>Đang giảm ↓</b>.</p>
+    <div class="card" id="trShiftTable"></div>
+
+    <h2>Xu thế đơn thật 60 ngày qua 9 mốc thời gian (Tháng 6 → Tháng 10)</h2>
+    <p class="lead">Nguồn: sheet <code>Dữ liệu backtest</code> (đơn thật <code>don_sau</code> trong 60 ngày sau mỗi mốc, kèm tỷ lệ hoàn trung bình).</p>
+    <div class="grid">
+      <div class="card"><h3>Đơn TB 60 ngày / mã qua 9 mốc</h3><div class="sub">Số đơn thật trung bình mỗi mã bán được trong 60 ngày sau mốc.</div><div id="trBtDonChart"></div></div>
+      <div class="card"><h3>Tỷ lệ hoàn TB 60 ngày qua 9 mốc</h3><div class="sub">Biến động tỷ lệ hoàn thực tế (%) qua các mốc thời gian.</div><div id="trBtRetChart"></div></div>
+    </div>
+  </div>
+
+  <!-- TAB 6: HYBRID FUNNEL + MULTIMODAL AGENT -->
+  <div class="panel" id="t6">
+    <h2>Phễu Hybrid 3 Tầng + Multimodal Agent ở Vòng Chốt Cuối</h2>
+    <p class="lead">Tầng 1 (Cổng Veto + Khử trùng lặp mờ khác Brand) → Tầng 2 (CatBoost + RuleFit chọn <b>Top 25 ứng viên sạch</b> bằng điểm liên tục không cắt trần) → Tầng 3 (<b>Multimodal Agent</b> đọc hồ sơ 360° gồm luật IF–THEN, công thức sản phẩm, mẫu lịch sử KNN, lịch lễ Mỹ &amp; hạn ship, tách rủi ro lệch size vs chất lượng, và ảnh tại <code>Agent/images/</code> để chốt <b>Top 10 đa dạng hóa</b> — 100% mù đáp án).</p>
+    <div class="note" id="agNote"></div>
+    <div class="kpis" id="agKpis"></div>
+
+    <div class="card" style="margin-bottom:16px">
+      <h3>Kiểm chứng Hiệu năng Thực tế trên 100 mẫu thiết kế Test (0% rò rỉ đáp án vào Agent)</h3>
+      <div class="sub">Đối chiếu số đơn bán thực tế trong bộ dữ liệu giữa: Chọn ngẫu nhiên 10 mẫu (mức nền dữ liệu) vs Top 10 V2 ML thuần vs Top 10 sau vòng Multimodal Agent chốt cuối.</div>
+      <div id="agCompTable"></div>
+    </div>
+
+    <div class="grid" style="margin-bottom:16px">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <h3 id="agChartTitle">Top 10 Agent Recommend &amp; Số đơn bán thực tế</h3>
+          <select id="agChartMetric" style="background:var(--surface);border:1px solid var(--ring);border-radius:8px;padding:3px 8px;font-size:12px">
+            <option value="orders">Vẽ độ dài thanh theo: Số đơn thực tế</option>
+            <option value="score">Vẽ độ dài thanh theo: Điểm Hybrid (0–100)</option>
+          </select>
+        </div>
+        <div class="sub" id="agChartSub"></div>
+        <div class="legend">
+          <span><i style="background:var(--good)"></i>Net Winner (Bán tốt · Hoàn ổn)</span>
+          <span><i style="background:var(--warn)"></i>Bẫy hoàn cao (Đơn ≥ 3 · Hoàn cao)</span>
+          <span><i style="background:#94a3b8"></i>Không nên bán (1–2 đơn)</span>
+        </div>
+        <div id="agTopChart"></div>
+      </div>
+      <div class="card">
+        <h3>Đối chiếu 3 ca Hoán đổi của Agent so với Top 10 ML thuần (Tập Test)</h3>
+        <div class="sub">Agent (mù 100% đáp án) đã loại 3 mã rủi ro khỏi Top 10 ML và đôn 3 mã từ hạng 12–18 lên thế chỗ — đối chiếu kết quả đơn thực tế:</div>
+        <div id="agSwapTable"></div>
+      </div>
+    </div>
+
+    <h2>Bảng Đối chiếu Đơn Thực tế &amp; Hồ sơ Bằng chứng 360° của từng sản phẩm</h2>
+    <div class="bar-filters">
+      <select id="agPool">
+        <option value="holdout">Tập kiểm chứng 100 mẫu Test (100% chưa từng thấy)</option>
+        <option value="catalog">Shortlist Toàn danh mục (983 mẫu thiết kế · điểm OOF + Test)</option>
+      </select>
+      <select id="agView">
+        <option value="selected">Top 10 Agent Recommend (Chốt cuối)</option>
+        <option value="deferred">15 mẫu Dự bị / Bị Agent loại ở vòng cuối</option>
+        <option value="all">Toàn bộ Top 25 vào vòng Agent</option>
+      </select>
+      <input id="agSearch" type="search" placeholder="Tìm mã, tên, quyết định hoặc lý luận…">
+    </div>
+    <div class="note" id="agSummaryBar" style="border-left-color:var(--good)"></div>
+    <div class="card" id="agTable"></div>
+  </div>
+
+  <!-- TAB 7: LIVE PRODUCT INFERENCE V3 (2-PASS VLM + POST-MORTEM RAG + PRICE SWEEP) -->
+  <div class="panel" id="t7">
+    <h2>Đánh giá Sản phẩm Mới V3 (2-Pass VLM Điền Feature → ML &amp; Bệnh án Hoàn RAG → Quét Độ Nhạy Giá → Phản biện Bull/Bear)</h2>
+    <p class="lead">Luồng V3 nâng cấp đầy đủ context: <b>Bước 0 (VLM đọc Ảnh + Tên tự điền Chất liệu/Dáng/Cổ-Tay/Màu bị thiếu)</b> → <b>Bước 1 &amp; 2 (Chốt Veto + CatBoost/RuleFit + Quét 5 mốc giá What-If + Bệnh án hoàn thực tế từ <code>Sổ đối chiếu</code> của 15 mẫu KNN + Benchmark Ngành/Màu + Trần Giá vốn Hòa vốn)</b> → <b>Bước 3 (Agent phản biện 2 mặt Bull vs Bear để chốt quyết định)</b>.</p>
+
+    <div class="note" id="lvStatus">Đang kiểm tra kết nối tới <code>live_infer_server.py</code> (V3) và cấu hình LLM/VLM trong <code>.env</code>…</div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <h3>Nhập Thông tin Sản phẩm Mới (hoặc Chấm Batch từ <code>infer_sample/infer_samples.csv</code>)</h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="muted">Mẫu thử nhanh:</span>
+          <button type="button" class="chip lv-preset" data-p="0">1. Satin Babydoll Set ($31.5)</button>
+          <button type="button" class="chip lv-preset" data-p="1">2. Đồ Cosplay Zipper ($34.5)</button>
+          <button type="button" class="chip lv-preset" data-p="2">3. Bẫy Veto: Bodysuit Tay dài ($24.9)</button>
+          <button type="button" class="chip lv-preset" data-p="3">4. Đầm Noel trễ mùa ($38.0)</button>
+        </div>
+      </div>
+
+      <div class="fg" style="margin-bottom:12px">
+        <label for="lvTitle">Tên sản phẩm / Listing Title (tiếng Anh chuẩn SHEIN / TikTok Shop US) *</label>
+        <textarea id="lvTitle" placeholder="Ví dụ: Two-Piece Set Mini Skirt, Minimalist Basic Classy (nếu tên ngắn, VLM Bước 0 sẽ tự đọc ảnh để điền thêm thuộc tính thiếu)"></textarea>
+      </div>
+
+      <div class="form-grid">
+        <div class="fg">
+          <label for="lvPrice">Giá bán dự kiến ($ USD) *</label>
+          <input id="lvPrice" type="number" step="0.01" min="1" max="1000" value="31.5">
+        </div>
+        <div class="fg">
+          <label for="lvCat">Danh mục sản phẩm</label>
+          <select id="lvCat">
+            <option value="auto">✨ Tự động (Tên + VLM Ảnh)</option>
+            <option>Váy liền</option><option>Nội y / đồ ngủ</option><option>Áo</option><option>Bộ đồ (set)</option>
+            <option>Jumpsuit / romper</option><option>Bodysuit</option><option>Hóa trang</option><option>Chân váy</option>
+            <option>Quần</option><option>Đồ bơi</option><option>Định hình (shapewear)</option><option>Phụ kiện</option>
+            <option>Trang trí / quà</option><option>Khác</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label for="lvDate">Ngày mốc mở bán (as_of)</label>
+          <input id="lvDate" type="date" value="2026-12-23">
+        </div>
+        <div class="fg">
+          <label for="lvCode">Mã tham chiếu (tùy chọn)</label>
+          <input id="lvCode" type="text" placeholder="Vd: SAMPLE_01">
+        </div>
+        <div class="fg">
+          <label for="lvModel">Model Agent (.env)</label>
+          <select id="lvModel">
+            <option value="">Theo mặc định trong .env</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-grid" style="margin-bottom:12px">
+        <div class="fg">
+          <label for="lvCost">Giá vốn nhập SHEIN ($ · tùy chọn)</label>
+          <input id="lvCost" type="number" step="0.1" min="0" placeholder="Để trống = tự tính trần giá vốn an toàn">
+        </div>
+        <div class="fg">
+          <label for="lvRating">Điểm sao SHEIN (1–5 · tùy chọn)</label>
+          <input id="lvRating" type="number" step="0.01" min="1" max="5" placeholder="Vd: 4.85 (hiệu chỉnh rủi ro hoàn)">
+        </div>
+        <div class="fg">
+          <label for="lvReviews">Số lượng Review SHEIN (tùy chọn)</label>
+          <input id="lvReviews" type="number" step="1" min="0" placeholder="Vd: 320">
+        </div>
+      </div>
+
+      <div class="grid" style="margin-bottom:12px">
+        <div class="fg">
+          <label>Ảnh sản phẩm đa phương thức (Tải file hoặc nhấn Ctrl+V dán ảnh)</label>
+          <div class="dropzone" id="lvDropzone">
+            <img id="lvImgPreview" alt="preview" style="display:none;width:58px;height:58px;object-fit:cover;border-radius:6px;border:1px solid var(--ring)">
+            <div style="flex:1;min-width:0">
+              <div id="lvImgLabel" style="font-size:12.5px;font-weight:550">📷 Bấm để tải ảnh (.jpg, .png, .webp) hoặc nhấn Ctrl+V dán ảnh chụp màn hình</div>
+              <div class="muted">Bước 0: VLM tự nhìn ảnh điền Chất liệu, Dáng, Cổ/Tay, Màu thiếu trong tên → Bước 3: Kiểm định thị giác TikTok.</div>
+            </div>
+            <button type="button" class="btn" id="lvImgClear" style="display:none;font-size:12px">Xóa ảnh</button>
+          </div>
+          <input id="lvImgInput" type="file" accept="image/*" style="display:none">
+        </div>
+        <div class="fg">
+          <label for="lvNotes">Khoảng giá gốc / Ghi chú thêm cho Agent (vd: <code>$25.77-$36.27</code> để quét độ nhạy trong dải giá)</label>
+          <textarea id="lvNotes" placeholder="Ví dụ: Khoảng giá gốc: $25.77-$36.27, định quay KOC tiệc tối..."></textarea>
+        </div>
+      </div>
+
+      <details style="margin-bottom:14px;border:1px solid var(--ring);border-radius:8px;padding:8px 12px;background:var(--page)">
+        <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ink-2)">🏷️ Tùy chọn nâng cao: Tick bổ sung thủ công các thuộc tính thiết kế (nếu không có ảnh &amp; tên không ghi đủ)</summary>
+        <div id="lvManualAttrs" style="margin-top:10px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"></div>
+      </details>
+
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <button type="button" class="btn-primary" id="lvRunBtn">🚀 Đánh giá Sản phẩm (Luồng V3 2-Pass VLM)</button>
+        <button type="button" class="btn" id="lvBatchBtn" style="font-weight:600">📂 Chấm Batch file <code>infer_sample/infer_samples.csv</code></button>
+        <label style="font-size:12.5px;color:var(--ink-2);display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+          <input type="checkbox" id="lvUseStep0" checked> Bước 0: VLM đọc Ảnh điền Feature thiếu
+        </label>
+        <label style="font-size:12.5px;color:var(--ink-2);display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+          <input type="checkbox" id="lvUseLlm" checked> Bước 3: VLM Phản biện Bull/Bear
+        </label>
+        <span class="muted" id="lvTimer"></span>
+      </div>
+    </div>
+
+    <div id="lvBatchWrap" class="card" style="display:none;margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <h3 id="lvBatchTitle">Kết quả Chấm Batch từ <code>infer_sample/infer_samples.csv</code></h3>
+        <span class="muted">Bấm vào bất kỳ dòng nào để mở xem toàn bộ Hồ sơ 360° &amp; Phản biện chi tiết bên dưới</span>
+      </div>
+      <div class="sub" id="lvBatchSub"></div>
+      <div id="lvBatchTable"></div>
+    </div>
+
+    <div id="lvResultWrap" style="display:none">
+      <div class="verdict-hero" id="lvHero"></div>
+      <div class="kpis" id="lvKpis"></div>
+
+      <div class="grid" style="margin-bottom:16px">
+        <div class="card">
+          <h3>Quét Độ Nhạy Khoảng Giá (What-If Price Sweep) &amp; Kinh tế Hòa vốn</h3>
+          <div class="sub">Điểm ML &amp; rủi ro hoàn thay đổi ra sao khi dịch chuyển mức giá bán (giúp né khe Veto &amp; tối ưu biên gộp):</div>
+          <div id="lvPriceSweepBox"></div>
+        </div>
+        <div class="card">
+          <h3>Hồ sơ Bệnh án Hoàn/Hủy Thực tế (RAG từ <code>Sổ đối chiếu</code> &amp; 15 Mẫu Tương đồng)</h3>
+          <div class="sub">Khách Mỹ thực tế đã phàn nàn &amp; trả hàng vì lý do gì trên các mẫu lịch sử có thiết kế gần giống nhất:</div>
+          <div id="lvPostMortemBox"></div>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-bottom:16px">
+        <div class="card">
+          <h3>Top 5 Mẫu Lịch sử Tương đồng nhất (KNN Twins — Đã làm giàu từ khóa Thị giác)</h3>
+          <div class="sub">Đối chiếu kết quả đơn thực tế, tỷ lệ hoàn &amp; nguyên nhân hoàn của 5 thiết kế gần nhất trong 983 mẫu KBT:</div>
+          <div id="lvTwinsTable"></div>
+        </div>
+        <div class="card">
+          <h3>Luật IF–THEN, Công thức, Benchmark Ngành &amp; Bài học Thực chiến</h3>
+          <div class="sub">Đối chiếu quy luật thống kê, phân phối chuẩn của danh mục/màu sắc và bộ nhớ bài học vận hành:</div>
+          <div id="lvEvidenceBox"></div>
+        </div>
+      </div>
+    </div>
+
+    <h2>Lịch sử các Sản phẩm Mới đã Thẩm định trên Máy này</h2>
+    <p class="lead">Tự động lưu lại vào <code>Agent/outputs/live_infer_history.jsonl</code> để đội ngũ chọn mẫu dễ dàng so sánh giữa nhiều sản phẩm mới nhập.</p>
+    <div class="card" id="lvHistTable"></div>
+  </div>
+</main>
+
+<div id="tip" role="tooltip"></div>
+
+<script src="engine_data.js?v=20261222_v4"></script>
+<script src="rule_data.js?v=20261222_v4"></script>
+<script src="agent_data.js?v=20261222_v4"></script>
+<script>
+(() => {
+const $ = (s, el = document) => el.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const fmt0 = v => v == null || isNaN(v) ? '–' : Math.round(v).toLocaleString('vi-VN');
+const fmt1 = v => v == null || isNaN(v) ? '–' : (Math.round(v * 10) / 10).toLocaleString('vi-VN');
+const fmt2 = v => v == null || isNaN(v) ? '–' : (Math.round(v * 100) / 100).toLocaleString('vi-VN');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+const tip = $('#tip');
+const showTip = (html, ev) => {
+  tip.innerHTML = html; tip.style.display = 'block';
+  const x = ev?.clientX ?? 20, y = ev?.clientY ?? 20;
+  tip.style.left = Math.min(window.innerWidth - tip.offsetWidth - 8, x + 14) + 'px';
+  tip.style.top = Math.max(8, y - tip.offsetHeight - 10) + 'px';
+};
+const hideTip = () => { tip.style.display = 'none'; };
+
+function el(tag, attrs = {}, parent) {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function txt(parent, x, y, s, attrs = {}) { const t = el('text', { x, y, ...attrs }, parent); t.textContent = s; return t; }
+function hbarPath(x0, y, w, h, r = 4) {
+  r = Math.min(r, w, h / 2);
+  return w <= 0 ? '' : `M${x0},${y}H${x0 + w - r}Q${x0 + w},${y} ${x0 + w},${y + r}V${y + h - r}Q${x0 + w},${y + h} ${x0 + w - r},${y + h}H${x0}Z`;
+}
+function hbar(host, rows, o = {}) {
+  host.innerHTML = '';
+  if (!rows.length) { host.innerHTML = '<div class="muted">Không có dữ liệu.</div>'; return; }
+  const W = host.clientWidth || 440, labW = o.labW ?? Math.min(220, W * 0.44), valW = o.valW ?? 56;
+  const bh = 16, gap = 8, top = 4, axisH = 22;
+  const H = top + rows.length * (bh + gap) + axisH;
+  const svg = el('svg', { width: W, height: H }, host);
+  const plotW = Math.max(40, W - labW - valW);
+  const max = o.max ?? Math.max(1, ...rows.map(r => r.value || 0)) * 1.1;
+  const sx = v => labW + (Math.max(0, v) / max) * plotW;
+  const yEnd = top + rows.length * (bh + gap);
+  for (let i = 0; i <= 4; i++) {
+    const t = max * i / 4;
+    el('line', { x1: sx(t), x2: sx(t), y1: top - 2, y2: yEnd, class: 'gridl' }, svg);
+    txt(svg, sx(t), yEnd + 14, (o.tick || fmt1)(t), { 'text-anchor': 'middle' });
+  }
+  el('line', { x1: labW, x2: labW, y1: top - 2, y2: yEnd, class: 'axis' }, svg);
+  rows.forEach((r, i) => {
+    const y = top + i * (bh + gap);
+    const g = el('g', { class: 'bar' }, svg);
+    let lab = String(r.label);
+    const maxCh = Math.floor(labW / 6.6);
+    if (lab.length > maxCh) lab = lab.slice(0, maxCh - 1) + '…';
+    txt(g, labW - 8, y + bh / 2 + 4, lab, { 'text-anchor': 'end', class: 'lbl' });
+    el('path', { d: hbarPath(labW, y, Math.max(0, sx(r.value || 0) - labW), bh), fill: r.color || 'var(--s1)', class: 'mk' }, g);
+    txt(g, sx(r.value || 0) + 6, y + bh / 2 + 4, r.valText ?? (o.fmt || fmt1)(r.value), { class: 'val' });
+    const hit = el('rect', { x: 0, y: y - gap / 2, width: W, height: bh + gap, class: 'hit' }, g);
+    hit.addEventListener('mousemove', e => showTip(r.tip || `<b>${esc(r.label)}</b><br>${(o.fmt || fmt1)(r.value)}`, e));
+    hit.addEventListener('mouseleave', hideTip);
+  });
+}
+function table(host, cols, rows, o = {}) {
+  host.innerHTML = '';
+  const state = { key: o.sort || null, dir: o.dir || -1, page: 0 };
+  const per = o.per || 0;
+  const wrap = document.createElement('div'); wrap.className = 'tablewrap'; host.appendChild(wrap);
+  const pager = document.createElement('div'); pager.className = 'pager'; if (per) host.appendChild(pager);
+  function draw() {
+    let rs = rows.slice();
+    if (state.key) {
+      const c = cols.find(c => c.k === state.key);
+      const g = (c && c.v) || (r => r[state.key]);
+      rs.sort((a, b) => {
+        const x = g(a), y = g(b);
+        if (x == null) return 1; if (y == null) return -1;
+        return (typeof x === 'string' ? x.localeCompare(y) : x - y) * state.dir;
+      });
+    }
+    const total = rs.length;
+    if (per) rs = rs.slice(state.page * per, state.page * per + per);
+    wrap.innerHTML = `<table class="data"><thead><tr>${cols.map(c => `<th data-k="${c.k}" class="${c.num ? 'num' : ''}">${esc(c.t)}${state.key === c.k ? (state.dir < 0 ? ' ↓' : ' ↑') : ''}</th>`).join('')}</tr></thead><tbody>${
+      rs.map(r => `<tr>${cols.map(c => { const v = (c.v || (x => x[c.k]))(r); return `<td class="${c.num ? 'num' : ''}">${c.f ? c.f(v, r) : esc(v ?? '–')}</td>`; }).join('')}</tr>`).join('')}</tbody></table>`;
+    wrap.querySelectorAll('th').forEach(th => th.onclick = () => { const k = th.dataset.k; state.dir = state.key === k ? -state.dir : -1; state.key = k; state.page = 0; draw(); });
+    if (per) {
+      const pages = Math.max(1, Math.ceil(total / per));
+      pager.innerHTML = `<button class="btn" ${state.page ? '' : 'disabled'} data-p="-1">‹ Trước</button> Trang ${state.page + 1}/${pages} · ${total.toLocaleString('vi-VN')} dòng <button class="btn" ${state.page < pages - 1 ? '' : 'disabled'} data-p="1">Sau ›</button>`;
+      pager.querySelectorAll('button').forEach(b => b.onclick = () => { state.page += +b.dataset.p; draw(); });
+    }
+  }
+  draw();
+}
+
+const E = window.ENGINE_DATA;
+if (!E) { document.body.innerHTML = '<div style="padding:28px">Chưa có engine_data.js. Chạy <code>python recommend_engine.py</code> trước.</div>'; return; }
+const S = E.summary;
+$('#meta').textContent = `Nguồn: ${S.source_main} (${fmt0(S.raw_skus || 1169)} SKU → ${fmt0(S.total_clean)} mẫu thiết kế gốc) & ${S.source_bt}`;
+
+/* ---------------- TAB SWITCHING ---------------- */
+let activeTab = 't1';
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  activeTab = b.dataset.tab;
+  document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === b));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === activeTab));
+  renderChartsForActiveTab();
+});
+
+/* ---------------- TAB 1: FORMULAS (MODULE 2) ---------------- */
+$('#fOosKpis').innerHTML = S.module2_formulas.oos_validation.map(r => `<div class="kpi">
+  <div class="l">${esc(r.bucket)} (${r.n_test} mẫu test)</div>
+  <div class="v">${fmt2(r.don_per_ma)} đ.ròng/mẫu</div>
+  <div class="n">${r.hit3_pct}% đạt ≥3đ · <b>${r.hit5_pct}% Net Winner</b></div>
+</div>`).join('');
+
+function renderFormulaCharts() {
+  const good = E.formulas.filter(x => x.verdict === 'Nên săn / Nên bán').slice(0, 12);
+  const bad = E.formulas.filter(x => x.verdict === 'Nên tránh').slice().sort((a, b) => a.score - b.score).slice(0, 12);
+  hbar($('#fGoodChart'), good.map(x => ({
+    label: x.name, value: x.score, color: 'var(--good)',
+    tip: `<b>${esc(x.name)}</b> (${x.type})<br>${x.n_train} mã Train · ${x.don_per_ma} đơn/mã (Lift ${x.lift}×)<br>Mã ≥5 đơn: ${x.hit5_pct}% · Hoàn EB: ${x.ret_eb_pct}% · Giá TB $${x.gia_tb}`
+  })), { max: 100 });
+  hbar($('#fBadChart'), bad.map(x => ({
+    label: x.name, value: x.ret_eb_pct, color: 'var(--bad)',
+    tip: `<b>${esc(x.name)}</b> (${x.type})<br>${x.n_train} mã Train · ${x.don_per_ma} đơn/mã (Lift ${x.lift}×)<br>Hoàn EB: <b>${x.ret_eb_pct}%</b> · Điểm: ${x.score}/100`
+  })), { fmt: v => fmt1(v) + '%', tick: v => fmt0(v) + '%' });
+}
+
+function renderFormulaTable() {
+  const ft = $('#fType').value, fv = $('#fVerdict').value, fq = $('#fSearch').value.trim().toLowerCase();
+  const rows = E.formulas.filter(x => (!ft || x.type === ft) && (!fv || x.verdict === fv) && (!fq || x.name.toLowerCase().includes(fq)));
+  const pillV = v => v === 'Nên săn / Nên bán' ? '<span class="pill good">Nên săn / bán</span>' : (v === 'Nên tránh' ? '<span class="pill bad">Nên tránh</span>' : '<span class="pill neu">Trung tính</span>');
+  table($('#fTable'), [
+    { k: 'name', t: 'Công thức sản phẩm' }, { k: 'type', t: 'Loại' },
+    { k: 'score', t: 'Điểm (0–100)', num: 1, f: v => `<b>${fmt1(v)}</b>` },
+    { k: 'verdict', t: 'Khuyến nghị', f: pillV },
+    { k: 'n_train', t: 'Số mã Train', num: 1, f: fmt0 },
+    { k: 'don_per_ma', t: 'Đơn/mã', num: 1, f: fmt2 },
+    { k: 'lift', t: 'Lift EB', num: 1, f: v => fmt2(v) + '×' },
+    { k: 'hit5_pct', t: '% mã ≥5đ', num: 1, f: v => fmt1(v) + '%' },
+    { k: 'ret_eb_pct', t: 'Hoàn EB %', num: 1, f: v => fmt1(v) + '%' },
+    { k: 'gia_tb', t: 'Giá TB ($)', num: 1, f: fmt1 }
+  ], rows, { sort: 'score', per: 20 });
+}
+['#fType', '#fVerdict'].forEach(s => $(s).addEventListener('change', renderFormulaTable));
+$('#fSearch').addEventListener('input', renderFormulaTable);
+
+/* ---------------- TAB 2: TIME-SPLIT & ACTIONS (MODULE 3) ---------------- */
+const TM = S.module3_timeseries.metrics;
+$('#btKpis').innerHTML = [
+  ['GBDT MAE nhu cầu 60n', fmt2(TM.demand_lgb_mae) + ' đ', `Naive: ${fmt2(TM.demand_naive_mae)} đ (giảm 57% lỗi)`],
+  ['Spearman thứ hạng', TM.demand_lgb_spearman.toFixed(3), `Naive: ${TM.demand_naive_spearman.toFixed(3)}`],
+  ['Top 20% thực tế tương lai', fmt1(TM.demand_top20_lgb) + ' đ', `TB tập test: ${fmt1(TM.demand_avg_test)} đ`],
+  ['GBDT MAE tỷ lệ hoàn', fmt1(TM.return_lgb_mae_pp) + ' đ%', `Naive: ${fmt1(TM.return_naive_mae_pp)} đ%`],
+  ['AUC cảnh báo hoàn ≥20%', TM.return_lgb_auc20 != null ? TM.return_lgb_auc20.toFixed(3) : '–', `Naive: ${TM.return_naive_auc20}`],
+  ['Phạm vi kiểm chứng', `${TM.test_rows} dòng`, `${TM.test_period.slice(0,10)} → ${TM.test_period.slice(-19,-9)}`]
+].map(([l, v, n]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="n">${n}</div></div>`).join('');
+
+function renderBtChart() {
+  const top = E.bt_test.slice().sort((a, b) => b.actual_don_sau - a.actual_don_sau).slice(0, 14);
+  hbar($('#btChart'), top.map(x => ({
+    label: `${x.id} (${x.moc.slice(5)})`, value: x.pred_don_sau, color: 'var(--s1)',
+    tip: `<b>${esc(x.ten)}</b><br>Mốc ${x.moc}<br>Kỳ trước: ${x.don_prev}đ (hoàn ${x.hoan_prev_pct}%)<br>Dự đoán 60n tới: <b>${x.pred_don_sau}đ</b> (hoàn ${x.pred_ret_sau_pct}%)<br>Thực tế 60n tới: <b>${x.actual_don_sau}đ</b> (hoàn ${x.actual_ret_sau_pct}%)`
+  })), { labW: 135 });
+}
+table($('#btTable'), [
+  { k: 'id', t: 'Mã' }, { k: 'moc', t: 'Mốc' },
+  { k: 'don_prev', t: 'Đơn trước', num: 1, f: fmt0 },
+  { k: 'pred_don_sau', t: 'Dự đoán 60n', num: 1, f: fmt1 },
+  { k: 'actual_don_sau', t: 'Thực tế 60n', num: 1, f: fmt0 },
+  { k: 'pred_ret_sau_pct', t: 'Hoàn dự đoán', num: 1, f: v => fmt1(v) + '%' },
+  { k: 'actual_ret_sau_pct', t: 'Hoàn thực tế', num: 1, f: v => fmt1(v) + '%' }
+], E.bt_test, { sort: 'actual_don_sau', per: 12 });
+
+let actFilter = 'Nên đẩy mạnh (Scale)';
+const actOrder = ['Nên đẩy mạnh (Scale)', 'Sửa listing / bảng size', 'Đổi shop thay thế', 'Cắt bỏ / Không nên bán', 'Theo dõi thêm', 'Tất cả'];
+function renderActChips() {
+  const cnt = S.module3_timeseries.action_counts;
+  $('#actChips').innerHTML = actOrder.map(k => {
+    const n = k === 'Tất cả' ? E.actions.length : (cnt[k] || 0);
+    return `<button class="chip" type="button" aria-pressed="${actFilter === k}" data-a="${esc(k)}">${esc(k)} (${n})</button>`;
+  }).join('');
+  $('#actChips').querySelectorAll('.chip').forEach(c => c.onclick = () => { actFilter = c.dataset.a; renderActChips(); renderActTable(); });
+}
+function renderActTable() {
+  const q = $('#actSearch').value.trim().toLowerCase();
+  const rows = E.actions.filter(x => (actFilter === 'Tất cả' || x.action === actFilter) && (!q || x.id.includes(q) || x.name.toLowerCase().includes(q)));
+  const pillA = a => {
+    if (a.startsWith('Nên đẩy')) return `<span class="pill good">${a}</span>`;
+    if (a.startsWith('Đổi shop')) return `<span class="pill mid">${a}</span>`;
+    if (a.startsWith('Sửa listing')) return `<span class="pill warn">${a}</span>`;
+    if (a.startsWith('Cắt bỏ')) return `<span class="pill bad">${a}</span>`;
+    return `<span class="pill neu">${a}</span>`;
+  };
+  table($('#actTable'), [
+    { k: 'id', t: 'Mã SHEIN', f: v => `<a href="https://www.geekbi.com/shein/goods/detail?goodsId=${v}&siteId=2" target="_blank" rel="noopener">${v}</a>` },
+    { k: 'name', t: 'Tên sản phẩm', f: v => `<span title="${esc(v)}">${esc(v.length > 62 ? v.slice(0, 61) + '…' : v)}</span>` },
+    { k: 'category', t: 'Danh mục' },
+    { k: 'gia_ban_tb', t: 'Giá ($)', num: 1, f: fmt1 },
+    { k: 'don', t: 'Đơn', num: 1, f: fmt0 },
+    { k: 'ret_eb_pct', t: 'Hoàn EB %', num: 1, f: v => fmt1(v) + '%' },
+    { k: 'hang_shop', t: 'Shop' },
+    { k: 'action', t: 'Hành động', f: pillA },
+    { k: 'reason', t: 'Lý do / bằng chứng', f: v => `<span class="muted">${esc(v)}</span>` }
+  ], rows, { sort: 'priority', per: 20 });
+}
+$('#actSearch').addEventListener('input', renderActTable);
+
+/* ---------------- TAB 3: V2 2-STAGE CASCADE COLD-START (MODULE 1) ---------------- */
+const C1 = S.module1_coldstart.v2_cascade || S.module1_coldstart.lightgbm;
+const CO = S.module1_coldstart.old_1stage_no_leak || S.module1_coldstart.baseline;
+const CB = S.module1_coldstart.baseline;
+const VG = S.veto_gate || { n_rules: 7, test_vetoed: 16, test_true_non_winner: 14, test_precision_pct: 87.5 };
+
+$('#csNote').innerHTML = `<b>Bước nhảy hiệu năng thực chất (100% không leak):</b> So với mô hình GBDT 1 tầng kiểu cũ khi đã gỡ leak <code>has_shop</code> (ROC-AUC <b>${CO.roc_auc_net_winner}</b>, Top 10 chỉ trúng 2/10 và gom 7,3% đơn ròng), <b>Phễu 2 Chốt V2</b> kéo ROC-AUC lên <b>${C1.roc_auc_net_winner}</b>, Spearman đơn ròng tăng <b>gấp 5,4× (${C1.spearman_net_orders} vs ${CO.spearman_net_orders})</b>, <b>Top 10 trúng 5/10 = 50% Net Winner (Lift ${C1.top10.nw_lift}×)</b> và gom <b>${C1.top10.net_orders_share_pct}% tổng đơn ròng</b> chỉ trong 10 mẫu đầu!`;
+
+$('#csKpis').innerHTML = [
+  ['V2 · ROC-AUC (Net Winner)', C1.roc_auc_net_winner.toFixed(3), `GBDT 1 tầng cũ: ${CO.roc_auc_net_winner.toFixed(3)}`],
+  ['Spearman (Đơn ròng)', C1.spearman_net_orders.toFixed(3), `GBDT 1 tầng cũ: ${CO.spearman_net_orders.toFixed(3)} (×5,4)`],
+  ['Top 10 Recommend', `${C1.top10.nw_count}/10 Net Winner`, `Lift ${C1.top10.nw_lift}× · Gom ${C1.top10.net_orders_share_pct}% đơn ròng`],
+  ['Top 15 Recommend', `${C1.top15.nw_count}/15 Net Winner`, `Lift ${C1.top15.nw_lift}× · Gom ${C1.top15.net_orders_share_pct}% đơn ròng`],
+  ['Top 20 gom đơn ròng', `${C1.top20.net_orders_share_pct}%`, `${C1.top20.net_orders_captured}/${S.split.test_total_net_orders} đ.ròng · Bắt ${C1.top20.nw_count}/${S.split.test_net_winners} Net Winner`],
+  ['Chốt 1 (Veto Gate)', `Chặn ${VG.test_vetoed}/100`, `Đúng ${VG.test_true_non_winner}/${VG.test_vetoed} (${VG.test_precision_pct}%) không phải Winner`]
+].map(([l, v, n]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="n">${n}</div></div>`).join('');
+
+table($('#csCompTable'), [
+  { k: 'm', t: 'Mô hình (trên 100 mẫu thiết kế Test)' },
+  { k: 'auc', t: 'ROC-AUC (Net Winner)', num: 1 },
+  { k: 'sp', t: 'Spearman (Đơn ròng)', num: 1 },
+  { k: 't10', t: 'Top 10 (Trúng NW · % Đơn ròng)', num: 1 },
+  { k: 't15', t: 'Top 15 (Trúng NW · % Đơn ròng)', num: 1 },
+  { k: 't20', t: 'Top 20 (Trúng NW · % Đơn ròng)', num: 1 }
+], [
+  { m: '1. Baseline (Danh mục × Giá)', auc: CB.roc_auc_net_winner.toFixed(3), sp: CB.spearman_net_orders.toFixed(3),
+    t10: `${CB.top10.nw_count}/10 (${CB.top10.net_orders_share_pct}%)`, t15: `${CB.top15.nw_count}/15 (${CB.top15.net_orders_share_pct}%)`, t20: `${CB.top20.nw_count}/20 (${CB.top20.net_orders_share_pct}%)` },
+  { m: '2. GBDT 1 tầng kiểu cũ (không Veto, học don≥3 thô)', auc: CO.roc_auc_net_winner.toFixed(3), sp: CO.spearman_net_orders.toFixed(3),
+    t10: `${CO.top10.nw_count}/10 (${CO.top10.net_orders_share_pct}%)`, t15: `${CO.top15.nw_count}/15 (${CO.top15.net_orders_share_pct}%)`, t20: `${CO.top20.nw_count}/20 (${CO.top20.net_orders_share_pct}%)` },
+  { m: '3. Phễu 2 Chốt V2 (Veto Gate + CatBoost/RuleFit Net Winner)', auc: C1.roc_auc_net_winner.toFixed(3), sp: C1.spearman_net_orders.toFixed(3),
+    t10: `${C1.top10.nw_count}/10 (${C1.top10.net_orders_share_pct}%)`, t15: `${C1.top15.nw_count}/15 (${C1.top15.net_orders_share_pct}%)`, t20: `${C1.top20.nw_count}/20 (${C1.top20.net_orders_share_pct}%)` }
+]);
+
+function renderCsCharts() {
+  const te = E.coldstart.filter(x => x.is_test).sort((a, b) => b.lgb_score - a.lgb_score).slice(0, 15);
+  $('#csTopSub').textContent = `Gom ${C1.top15.net_orders_captured}/${S.split.test_total_net_orders} tổng đơn ròng (${C1.top15.net_orders_share_pct}%, Lift ${C1.top15.net_orders_lift}×) · Trúng ${C1.top15.nw_count}/15 Net Winner (Lift ${C1.top15.nw_lift}×) · Top 10 trúng ${C1.top10.nw_count}/10 (50%)!`;
+  hbar($('#csTopChart'), te.map(x => ({
+    label: x.id, value: x.lgb_score,
+    color: x.y_net_winner === 1 ? 'var(--good)' : (x.y_return_trap === 1 ? 'var(--warn)' : '#94a3b8'),
+    tip: `<b>${esc(x.name)}</b>${x.sku_count > 1 ? ` <span class="muted">(gộp ${x.sku_count} SKU)</span>` : ''}<br>${esc(x.category)} · Giá $${fmt1(x.gia_ban_tb)}<br>Điểm V2: <b>${x.lgb_score}/100</b> (Hoàn dự báo ${x.pred_ret_pct}%)<br>Thực tế: <b>${x.actual_orders} đơn · ${x.actual_net_orders} đơn ròng</b> (Hoàn EB ${x.actual_ret_eb_pct}%)<br>Nhóm: <b>${x.actual_label}</b>`
+  })), { max: 100, labW: 95 });
+  hbar($('#csFiChart'), S.module1_coldstart.top_features.map(x => ({
+    label: x.feature, value: x.importance, color: 'var(--s1)',
+    tip: `<b>${esc(x.feature)}</b><br>CatBoost Feature Importance: ${x.importance}%`
+  })), { labW: 165 });
+}
+
+function renderCsTable() {
+  const sp = $('#csSplit').value, lb = $('#csLbl').value, vt = $('#csVeto').value, q = $('#csSearch').value.trim().toLowerCase();
+  const rows = E.coldstart.filter(x =>
+    (sp === 'all' || (sp === 'test' ? x.is_test : !x.is_test)) &&
+    (!lb || x.actual_label === lb) &&
+    (!vt || (vt === 'veto' ? x.vetoed : !x.vetoed)) &&
+    (!q || x.id.includes(q) || x.name.toLowerCase().includes(q))
+  );
+  const pillL = l => l.startsWith('Net Winner') ? `<span class="pill good">Net Winner</span>` : (l.startsWith('Bẫy') ? `<span class="pill warn">Bẫy hoàn cao</span>` : `<span class="pill neu">1–2 đơn</span>`);
+  table($('#csTable'), [
+    { k: 'id', t: 'Mã đại diện', f: (v, r) => `<a href="https://www.geekbi.com/shein/goods/detail?goodsId=${v}&siteId=2" target="_blank" rel="noopener">${v}</a>${r.sku_count > 1 ? ` <span class="muted">(${r.sku_count} SKU)</span>` : ''}` },
+    { k: 'name', t: 'Tên mẫu thiết kế', f: (v, r) => `<span title="${esc(v)}">${esc(v.length > 58 ? v.slice(0, 57) + '…' : v)}</span>${r.vetoed ? `<br><span class="pill bad">${esc(r.veto_reason)}</span>` : ''}` },
+    { k: 'category', t: 'Danh mục' }, { k: 'gia_ban_tb', t: 'Giá ($)', num: 1, f: fmt1 },
+    { k: 'lgb_score', t: 'Điểm V2', num: 1, f: v => `<b>${fmt1(v)}</b>` },
+    { k: 'old_1stage_score', t: 'Điểm cũ', num: 1, f: fmt1 },
+    { k: 'pred_ret_pct', t: 'Hoàn dự báo', num: 1, f: v => fmt1(v) + '%' },
+    { k: 'actual_net_orders', t: 'Đơn ròng', num: 1, f: (v, r) => `<b>${fmt0(v)}</b> <span class="muted">/${r.actual_orders}đ</span>` },
+    { k: 'actual_ret_eb_pct', t: 'Hoàn EB %', num: 1, f: v => fmt1(v) + '%' },
+    { k: 'actual_label', t: 'Thực tế', f: pillL },
+    { k: 'knn_top2', t: 'Mẫu tương tự (Train)', f: v => `<span class="muted">${(v || []).map(n => `${n.id} (${n.don} đ.ròng)`).join(', ') || '–'}</span>` }
+  ], rows, { sort: 'lgb_score', per: 20 });
+}
+['#csSplit', '#csLbl', '#csVeto'].forEach(s => $(s).addEventListener('change', renderCsTable));
+$('#csSearch').addEventListener('input', renderCsTable);
+
+let renderAgChart = () => {};
+function renderChartsForActiveTab() {
+  if (activeTab === 't2') renderFormulaCharts();
+  else if (activeTab === 't3') renderBtChart();
+  else if (activeTab === 't1') renderCsCharts();
+  else if (activeTab === 't5') renderTrendCharts();
+  else if (activeTab === 't6') renderAgChart();
+}
+
+$('#theme').onclick = () => {
+  const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.dataset.theme = dark ? 'light' : 'dark';
+};
+
+try { renderCsCharts(); renderCsTable(); } catch (e) { console.error('Tab 1 init error:', e); }
+try { renderFormulaTable(); } catch (e) { console.error('Tab 2 init error:', e); }
+try { renderActChips(); renderActTable(); } catch (e) { console.error('Tab 3 init error:', e); }
+
+/* ---------------- TAB 4: RULE-BASE (NET WINNER TRÊN 983 MẪU THIẾT KẾ) ---------------- */
+const RD = window.RULE_DATA;
+if (RD) {
+  const rm = RD.summary.metrics;
+  const gMet = rm.gbdt_with_price || rm.gbdt_no_price;
+  $('#rbNote').innerHTML = `<b>Sau khi gộp trùng tên (983 mẫu thiết kế) &amp; đổi sang nhãn Net Winner:</b> Mô hình <b>Rule Mining + RuleFit</b> tăng vọt ROC-AUC từ 0,593 lên <b>${rm.rulefit.roc_auc.toFixed(3)}</b> (Accuracy <b>${Math.round(rm.rulefit.accuracy*100)}%</b>, Top 15 gom <b>${rm.rulefit.top15.orders_share_pct}%</b> tổng đơn ròng, Lift <b>${rm.rulefit.top15.orders_lift}×</b>); Decision Tree đạt ROC-AUC <b>${rm.decision_tree.roc_auc.toFixed(3)}</b>.`;
+  $('#rbKpis').innerHTML = [
+    ['Số thuộc tính đầu vào', RD.summary.n_features, 'Thuộc tính chung + Giá (che lượt bán)'],
+    ['Luật Bán chạy (+)', RD.summary.n_pos_rules, 'Lift EB ≥ 1,25× trên Train'],
+    ['Luật Không nên bán (−)', RD.summary.n_neg_rules, 'Lift EB ≤ 0,78× trên Train'],
+    ['Decision Tree · AUC', rm.decision_tree.roc_auc.toFixed(3), `Top 15: ${rm.decision_tree.top15.hit_count}/15 trúng (${rm.decision_tree.top15.orders_share_pct}% đơn)`],
+    ['RuleFit · AUC', rm.rulefit.roc_auc.toFixed(3), `Accuracy ${Math.round(rm.rulefit.accuracy*100)}%`],
+    ['GBDT (thuộc tính + giá)', gMet.roc_auc.toFixed(3), `Accuracy ${Math.round(gMet.accuracy*100)}%`]
+  ].map(([l, v, n]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="n">${n}</div></div>`).join('');
+
+  const ruleCols = [
+    { k: 'rule_if', t: 'Luật (IF …)' },
+    { k: 'n_train', t: 'Train', num: 1, f: (v, r) => `${r.hit_train}/${v} (${r.hit_rate_train_pct}%)` },
+    { k: 'lift_eb', t: 'Lift EB', num: 1, f: v => `<b>${fmt2(v)}×</b>` },
+    { k: 'don_per_ma_train', t: 'Đơn/mã', num: 1, f: fmt2 },
+    { k: 'n_test', t: 'Test', num: 1, f: (v, r) => v ? `${r.hit_test}/${v}` : '–' }
+  ];
+  table($('#rbPosTable'), ruleCols, RD.pos_rules, { sort: 'lift_eb', per: 10 });
+  table($('#rbNegTable'), ruleCols, RD.neg_rules, { per: 10 });
+
+  const pillT = v => v === 'Bán chạy' ? '<span class="pill good">Bán chạy</span>' : (v === 'Không nên bán' ? '<span class="pill bad">Không nên bán</span>' : '<span class="pill neu">Trung tính</span>');
+  table($('#rbTreeTable'), [
+    { k: 'verdict', t: 'Nhánh', f: pillT },
+    { k: 'rule_if', t: 'Điều kiện IF (từ gốc đến lá)' },
+    { k: 'n_train', t: 'Train (trúng/tổng)', num: 1, f: (v, r) => `${r.hit_train}/${v} (${r.hit_rate_train_pct}%)` },
+    { k: 'lift_train', t: 'Lift', num: 1, f: v => `<b>${fmt2(v)}×</b>` },
+    { k: 'don_per_ma_train', t: 'Đơn/mã', num: 1, f: fmt2 },
+    { k: 'n_test', t: 'Test (trúng/tổng)', num: 1, f: (v, r) => v ? `${r.hit_test}/${v} (${r.hit_rate_test_pct}%)` : '–' }
+  ], RD.tree_rules, { sort: 'lift_train' });
+}
+
+/* ---------------- TAB 5: XU THẾ THEO THỜI GIAN ---------------- */
+const PALETTE = ['#2563eb', '#ea580c', '#16a34a', '#9333ea', '#dc2626', '#0891b2'];
+function lineChart(host, series, labels, o = {}) {
+  host.innerHTML = '';
+  if (!labels.length || !series.length) { host.innerHTML = '<div class="muted">Không có dữ liệu.</div>'; return; }
+  const W = host.clientWidth || 440, H = o.height || 240, padL = 44, padR = 16, padB = 30, padT = 12;
+  const svg = el('svg', { width: W, height: H }, host);
+  const plotW = Math.max(60, W - padL - padR), plotH = H - padT - padB;
+  const vals = series.flatMap(s => s.pts.map(p => p.y));
+  const max = Math.max(1, ...vals) * 1.12;
+  const n = labels.length;
+  const sx = i => padL + (n <= 1 ? plotW / 2 : (i / (n - 1)) * plotW);
+  const sy = v => padT + plotH - (v / max) * plotH;
+  for (let i = 0; i <= 4; i++) {
+    const t = max * i / 4;
+    el('line', { x1: padL, x2: padL + plotW, y1: sy(t), y2: sy(t), class: 'gridl' }, svg);
+    txt(svg, padL - 6, sy(t) + 4, (o.tick || fmt1)(t), { 'text-anchor': 'end' });
+  }
+  el('line', { x1: padL, x2: padL + plotW, y1: sy(0), y2: sy(0), class: 'axis' }, svg);
+  const step = Math.max(1, Math.ceil(n / 6));
+  labels.forEach((l, i) => { if (i % step === 0 || i === n - 1) txt(svg, sx(i), H - padB + 16, l, { 'text-anchor': 'middle' }); });
+  series.forEach(s => {
+    const d = s.pts.map((p, i) => `${i ? 'L' : 'M'}${sx(p.x)},${sy(p.y)}`).join('');
+    el('path', { d, fill: 'none', stroke: s.color, 'stroke-width': 2.2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+    s.pts.forEach(p => el('circle', { cx: sx(p.x), cy: sy(p.y), r: 3, fill: s.color }, svg));
+  });
+  const cross = el('line', { y1: padT, y2: padT + plotH, class: 'axis', visibility: 'hidden' }, svg);
+  const hit = el('rect', { x: padL, y: padT, width: plotW, height: plotH, class: 'hit' }, svg);
+  hit.addEventListener('mousemove', ev => {
+    const r = svg.getBoundingClientRect();
+    const i = Math.max(0, Math.min(n - 1, Math.round(((ev.clientX - r.left - padL) / plotW) * (n - 1))));
+    cross.setAttribute('x1', sx(i)); cross.setAttribute('x2', sx(i)); cross.setAttribute('visibility', 'visible');
+    let html = `<b>${esc(o.tipTitle ? o.tipTitle(i) : labels[i])}</b>`;
+    series.forEach(s => {
+      const p = s.pts[i];
+      if (p) html += `<br><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${s.color};margin-right:5px"></span>${esc(s.name)}: <b>${(o.fmt || fmt1)(p.y)}</b>`;
+    });
+    showTip(html, ev);
+  });
+  hit.addEventListener('mouseleave', () => { hideTip(); cross.setAttribute('visibility', 'hidden'); });
+}
+
+const TR = E.trends;
+if (TR) {
+  $('#trNote').innerHTML = `<b>Lưu ý dữ liệu tạm:</b> Workbook hiện chưa có log đơn thành công theo ngày. Biểu đồ theo tuần (${TR.date_range_so}, ${TR.n_weeks} tuần, ${TR.total_events} sự kiện) tận dụng <code>Sổ đối chiếu</code> (đơn hoàn/hủy có ngày đặt) làm <b>tín hiệu đại diện lưu lượng</b>. Nên xem ở chế độ <b>Tỷ trọng % trong tuần</b> để giảm méo do các tuần cuối chưa đủ 35 ngày hoàn về.`;
+  TR.top_cats.forEach(c => { const op = document.createElement('option'); op.value = c; op.textContent = c; $('#trCatFocus').appendChild(op); });
+  const pillSt = s => s.includes('lên') ? `<span class="pill good">${s}</span>` : (s.includes('giảm') ? `<span class="pill bad">${s}</span>` : `<span class="pill neu">${s}</span>`);
+  table($('#trShiftTable'), [
+    { k: 'category', t: 'Danh mục' },
+    { k: 'status', t: 'Xu thế', f: pillSt },
+    { k: 'early_share_pct', t: `Tỷ trọng 5 tuần đầu`, num: 1, f: v => fmt1(v) + '%' },
+    { k: 'late_share_pct', t: `Tỷ trọng 5 tuần sau`, num: 1, f: v => fmt1(v) + '%' },
+    { k: 'diff_pp', t: 'Chênh lệch (điểm %)', num: 1, f: v => `<b>${v > 0 ? '+' : ''}${fmt1(v)} đ%</b>` },
+    { k: 'early_events', t: 'Sự kiện nửa đầu', num: 1, f: fmt0 },
+    { k: 'late_events', t: 'Sự kiện nửa sau', num: 1, f: fmt0 },
+    { k: 'total_events', t: 'Tổng sự kiện', num: 1, f: fmt0 }
+  ], TR.cat_shift, { sort: 'diff_pp' });
+}
+function renderTrendCharts() {
+  if (!TR) return;
+  const isPct = $('#trMode').value === 'pct';
+  const focus = $('#trCatFocus').value;
+  const suf = isPct ? '_pct' : '';
+  const fmt = isPct ? (v => fmt1(v) + '%') : fmt0;
+  const tick = isPct ? (v => fmt0(v) + '%') : fmt0;
+  const wLabs = TR.cat_weekly.map(r => r.tuan.slice(5).split('-').reverse().join('/'));
+  const cats = focus ? [focus] : TR.top_cats;
+  $('#trCatSub').textContent = isPct ? 'Tỷ trọng % từng danh mục trong mỗi tuần (tổng các danh mục = 100%).' : 'Số sự kiện hoàn/hủy theo tuần (các tuần cuối thấp hơn do chưa đủ hạn hoàn 35 ngày).';
+  $('#trCatLeg').innerHTML = cats.map((c, i) => `<span><i style="background:${PALETTE[i % PALETTE.length]}"></i>${esc(c)}</span>`).join('');
+  lineChart($('#trCatChart'), cats.map((c, i) => ({
+    name: c, color: PALETTE[i % PALETTE.length],
+    pts: TR.cat_weekly.map((r, x) => ({ x, y: r[c + suf] || 0 }))
+  })), wLabs, { fmt, tick, tipTitle: i => `Tuần ${TR.cat_weekly[i].tuan} (tổng ${TR.cat_weekly[i].total} sk)` });
+
+  $('#trDipLeg').innerHTML = TR.dip_names.map((d, i) => `<span><i style="background:${PALETTE[i % PALETTE.length]}"></i>${esc(d)}</span>`).join('');
+  lineChart($('#trDipChart'), TR.dip_names.map((d, i) => ({
+    name: d, color: PALETTE[i % PALETTE.length],
+    pts: TR.dip_weekly.map((r, x) => ({ x, y: r[d + suf] || 0 }))
+  })), wLabs, { fmt, tick, tipTitle: i => `Tuần ${TR.dip_weekly[i].tuan}` });
+
+  const bLabs = TR.bt_moc_trend.map(r => r.moc.slice(5).split('-').reverse().join('/'));
+  lineChart($('#trBtDonChart'), [{
+    name: 'Đơn TB / mã (60 ngày)', color: 'var(--s1)',
+    pts: TR.bt_moc_trend.map((r, x) => ({ x, y: r.don_sau_avg }))
+  }], bLabs, { fmt: v => fmt1(v) + ' đ', tick: fmt0, tipTitle: i => `Mốc ${TR.bt_moc_trend[i].moc} (${TR.bt_moc_trend[i].n_ma} mã)` });
+  lineChart($('#trBtRetChart'), [{
+    name: 'Tỷ lệ hoàn TB (%)', color: 'var(--bad)',
+    pts: TR.bt_moc_trend.map((r, x) => ({ x, y: r.ret_sau_avg_pct }))
+  }], bLabs, { fmt: v => fmt1(v) + '%', tick: v => fmt0(v) + '%', tipTitle: i => `Mốc ${TR.bt_moc_trend[i].moc} (${TR.bt_moc_trend[i].n_ma} mã)` });
+}
+$('#trMode').addEventListener('change', renderTrendCharts);
+$('#trCatFocus').addEventListener('change', renderTrendCharts);
+
+/* ---------------- TAB 6: HYBRID FUNNEL + MULTIMODAL AGENT ---------------- */
+const AG = window.AGENT_DATA;
+if (AG) {
+  const hb = AG.holdout_benchmark;
+  const op = AG.operational_catalog_run;
+  const cmp = hb.comparison;
+  const mlK = cmp.pure_v2_ml_top_k;
+  const agK = cmp.hybrid_agent_top_k;
+  const fsTe = hb.funnel_stats;
+  const fsOp = op.funnel_stats;
+  const totGross = cmp.test_total_gross_orders || 246;
+  const totNet = cmp.test_total_net_orders || 192;
+  const agGrossShare = (agK.gross_orders_captured / totGross * 100);
+  const mlGrossShare = (mlK.gross_orders_captured / totGross * 100);
+  const agGrossLift = (agK.gross_orders_captured / agK.k) / (totGross / cmp.test_pool_size);
+  const mlGrossLift = (mlK.gross_orders_captured / mlK.k) / (totGross / cmp.test_pool_size);
+
+  $('#agNote').innerHTML = `<b>Kết luận đối chiếu thực tế trên 100 mẫu Test (100% mù đáp án):</b> <b>10 sản phẩm Agent Recommend</b> thực tế bán được tổng cộng <b>${agK.gross_orders_captured} đơn tổng</b> (chiếm <b>${fmt1(agGrossShare)}%</b> tổng ${totGross} đơn của cả 100 mẫu, trung bình <b>${fmt2(agK.gross_orders_captured / agK.k)} đơn/mã</b> so với TB dữ liệu <b>${fmt2(totGross / cmp.test_pool_size)} đơn/mã</b> → <b>cao gấp ${fmt2(agGrossLift)}×</b>) và thu về <b>${agK.net_orders_captured} đơn ròng</b> (chiếm <b>${agK.net_orders_share_pct}%</b> toàn tập Test, <b>gấp ${agK.net_orders_lift}×</b>); trúng <b>${agK.net_winners}/10 (${agK.net_winner_pct}%, Lift ${agK.net_winner_lift}×)</b> mã Net Winner và <b>0 Bẫy hoàn cao</b>. Backend: <code>${esc(AG.backend_used)}</code>.`;
+
+  $('#agKpis').innerHTML = [
+    ['Tổng đơn thực tế (Top 10 Test)', `${agK.gross_orders_captured} đơn`, `Chiếm ${fmt1(agGrossShare)}% của 100 mẫu · TB ${fmt1(agK.gross_orders_captured / agK.k)}đ/mã (gấp ${fmt2(agGrossLift)}×)`],
+    ['Tổng đơn ròng (đã trừ hoàn)', `${agK.net_orders_captured} đ.ròng`, `Chiếm ${agK.net_orders_share_pct}% tổng ${totNet} đ.ròng · Lift ${agK.net_orders_lift}×`],
+    ['Trúng Net Winner (Top 10)', `${agK.net_winners}/${agK.k} (${agK.net_winner_pct}%)`, `Lift ${agK.net_winner_lift}× so với tỷ lệ gốc 13% (ML thuần: ${mlK.net_winners}/10)`],
+    ['Dính Bẫy hoàn cao', `${agK.return_traps}/10 mẫu`, `Agent chặn sạch bẫy hoàn (ML thuần dính ${mlK.return_traps} mẫu)`],
+    ['Hiệu quả 3 ca Agent hoán đổi', `+${agK.gross_orders_captured - mlK.gross_orders_captured} đơn (+${agK.net_orders_captured - mlK.net_orders_captured} ròng)`, `Loại 3 mã bán 5đ (3 ròng) → Đôn 3 mã bán 10đ (8 ròng)`],
+    ['Luồng Phễu (Test / Toàn tập)', `${fsTe.input_pool}→${fsTe.unique_eligible}→${fsTe.shortlist_sent_to_agent}→${fsTe.final_selected_by_agent}`, `Toàn tập: ${fsOp.input_pool}→${fsOp.unique_eligible}→${fsOp.shortlist_sent_to_agent}→${fsOp.final_selected_by_agent}`]
+  ].map(([l, v, n]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="n">${n}</div></div>`).join('');
+
+  table($('#agCompTable'), [
+    { k: 'mode', t: 'Phương thức chọn 10 sản phẩm (trên 100 mẫu Test)' },
+    { k: 'gross', t: 'Tổng đơn bán thực tế (% toàn tập Test)', num: 1 },
+    { k: 'net', t: 'Tổng đơn ròng thực tế (% toàn tập Test)', num: 1 },
+    { k: 'nw', t: 'Trúng Net Winner', num: 1 },
+    { k: 'hit3', t: 'Đạt ≥ 3 đơn tổng', num: 1 },
+    { k: 'trap', t: 'Dính Bẫy hoàn cao', num: 1 }
+  ], [
+    { mode: '0. Chọn ngẫu nhiên 10 mẫu (Mức nền trung bình của dữ liệu)',
+      gross: `${fmt1(totGross * 0.1)} / ${totGross} đơn (10,0% · TB ${fmt2(totGross / 100)} đ/mã · Lift 1,00×)`,
+      net: `${fmt1(totNet * 0.1)} / ${totNet} đ.ròng (10,0% · TB ${fmt2(totNet / 100)} đ/mã · Lift 1,00×)`,
+      nw: `1,3/10 (13,0% · Lift 1,00×)`, hit3: `2,0/10 (20,0%)`, trap: `0,7 mẫu` },
+    { mode: '1. Thuần V2 ML Top 10 (chưa có vòng Agent chốt cuối)',
+      gross: `${mlK.gross_orders_captured} / ${totGross} đơn (${fmt1(mlGrossShare)}% · TB ${fmt1(mlK.gross_orders_captured / 10)} đ/mã · Lift ${fmt2(mlGrossLift)}×)`,
+      net: `${mlK.net_orders_captured} / ${totNet} đ.ròng (${mlK.net_orders_share_pct}% · TB ${fmt1(mlK.net_orders_captured / 10)} đ/mã · Lift ${mlK.net_orders_lift}×)`,
+      nw: `${mlK.net_winners}/${mlK.k} (${mlK.net_winner_pct}% · Lift ${mlK.net_winner_lift}×)`,
+      hit3: `${mlK.hit3_count}/${mlK.k} (${mlK.hit3_pct}%)`, trap: `${mlK.return_traps} mẫu (#59714051)` },
+    { mode: '2. Phễu Hybrid + Multimodal Agent Chốt Cuối (Top 25 → Top 10)',
+      gross: `${agK.gross_orders_captured} / ${totGross} đơn (${fmt1(agGrossShare)}% · TB ${fmt1(agK.gross_orders_captured / 10)} đ/mã · Lift ${fmt2(agGrossLift)}×)`,
+      net: `${agK.net_orders_captured} / ${totNet} đ.ròng (${agK.net_orders_share_pct}% · TB ${fmt1(agK.net_orders_captured / 10)} đ/mã · Lift ${agK.net_orders_lift}×)`,
+      nw: `${agK.net_winners}/${agK.k} (${agK.net_winner_pct}% · Lift ${agK.net_winner_lift}×)`,
+      hit3: `${agK.hit3_count}/${agK.k} (${agK.hit3_pct}%)`, trap: `${agK.return_traps} mẫu` }
+  ]);
+
+  // Build dynamic swap audit table (items dropped from Pure ML Top 10 vs promoted into Agent Top 10 on Holdout)
+  const allHoldout25 = [...hb.selected_top_k, ...hb.deferred_from_shortlist].sort((a, b) => a.ml_shortlist_rank - b.ml_shortlist_rank);
+  const selIds = new Set(hb.selected_top_k.map(x => x.id));
+  const dropped = allHoldout25.filter(x => x.ml_shortlist_rank <= 10 && !selIds.has(x.id));
+  const promoted = hb.selected_top_k.filter(x => x.ml_shortlist_rank > 10).sort((a, b) => a.final_portfolio_rank - b.final_portfolio_rank);
+  const pillCls = c => c && c.startsWith('Net Winner') ? '<span class="pill good">Net Winner</span>' : (c && c.startsWith('Bẫy') ? '<span class="pill warn">Bẫy hoàn cao</span>' : '<span class="pill neu">1–2 đơn</span>');
+
+  const swapRows = [
+    ...dropped.map(r => ({
+      act: '<span class="pill bad">Agent LOẠI khỏi Top 10</span>',
+      id: `#${r.id} (ML #${r.ml_shortlist_rank})`,
+      cat: `${r.category} · $${fmt1(r.price_usd)}`,
+      gross: r.post_hoc_audit_only?.actual_orders ?? 0,
+      net: r.post_hoc_audit_only?.actual_net_orders ?? 0,
+      cls: r.post_hoc_audit_only?.actual_class || '–',
+      why: r.agent_verdict?.decision || ''
+    })),
+    ...promoted.map(r => ({
+      act: `<span class="pill good">Agent ĐÔN LÊN #${r.final_portfolio_rank}</span>`,
+      id: `#${r.id} (từ ML #${r.ml_shortlist_rank})`,
+      cat: `${r.category} · $${fmt1(r.price_usd)}`,
+      gross: r.post_hoc_audit_only?.actual_orders ?? 0,
+      net: r.post_hoc_audit_only?.actual_net_orders ?? 0,
+      cls: r.post_hoc_audit_only?.actual_class || '–',
+      why: r.agent_verdict?.decision || ''
+    }))
+  ];
+  table($('#agSwapTable'), [
+    { k: 'act', t: 'Tác động của Agent', f: v => v },
+    { k: 'id', t: 'Mã (Hạng ML)' },
+    { k: 'cat', t: 'Danh mục · Giá' },
+    { k: 'gross', t: 'Đơn thực tế', num: 1, f: v => `<b>${fmt0(v)} đơn</b>` },
+    { k: 'net', t: 'Đơn ròng', num: 1, f: v => `<b>${fmt0(v)}</b>` },
+    { k: 'cls', t: 'Thực tế', f: pillCls }
+  ], swapRows);
+
+  renderAgChart = function() {
+    const isHold = $('#agPool').value === 'holdout';
+    const poolObj = isHold ? hb : op;
+    const top10 = poolObj.selected_top_k;
+    const byOrders = $('#agChartMetric').value === 'orders';
+    const sumGross = top10.reduce((s, r) => s + (r.post_hoc_audit_only?.actual_orders || 0), 0);
+    const sumNet = top10.reduce((s, r) => s + (r.post_hoc_audit_only?.actual_net_orders || 0), 0);
+    const cntNw = top10.filter(r => (r.post_hoc_audit_only?.actual_class || '').startsWith('Net Winner')).length;
+    $('#agChartTitle').textContent = isHold ? 'Top 10 Agent Recommend (100 mẫu Test) & Số đơn thực tế' : 'Top 10 Agent Recommend (Toàn danh mục 983 mẫu) & Số đơn thực tế';
+    $('#agChartSub').textContent = `Tổng 10 sản phẩm: ${sumGross} đơn bán thực tế · ${sumNet} đơn ròng (TB ${fmt1(sumGross / Math.max(1, top10.length))} đơn/mã) · Trúng ${cntNw}/${top10.length} Net Winner · 0 Bẫy hoàn cao.`;
+    hbar($('#agTopChart'), top10.map(r => {
+      const au = r.post_hoc_audit_only || {};
+      const cls = au.actual_class || '';
+      const col = cls.startsWith('Net Winner') ? 'var(--good)' : (cls.startsWith('Bẫy') ? 'var(--warn)' : '#94a3b8');
+      const sc = r.agent_verdict?.final_hybrid_score || 0;
+      const gr = au.actual_orders ?? 0;
+      const nt = au.actual_net_orders ?? 0;
+      return {
+        label: `#${r.final_portfolio_rank} · ${r.id}`,
+        value: byOrders ? gr : sc,
+        valText: byOrders ? `${gr} đơn (${nt} ròng) · Đ:${fmt1(sc)}` : `${fmt1(sc)}đ · ${gr} đơn (${nt} ròng)`,
+        color: col,
+        tip: `<b>#${r.final_portfolio_rank} · Mã ${esc(r.id)}</b> (ML #${r.ml_shortlist_rank})<br>${esc(r.name)}<br>${esc(r.category)} · Giá $${fmt1(r.price_usd)}<br>Điểm Hybrid: <b>${fmt1(sc)}</b> (Quyết định: <b>${esc(r.agent_verdict?.decision)}</b>)<br>Thực tế bán: <b>${gr} đơn tổng · ${nt} đơn ròng</b> (Hoàn EB ${fmt1(au.actual_ret_eb_pct)}%)<br>Nhãn thực tế: <b>${esc(cls)}</b>`
+      };
+    }), { max: byOrders ? undefined : 100, labW: 112, valW: 155, tick: byOrders ? fmt0 : fmt1 });
+  };
+
+  function renderAgTable() {
+    const isHold = $('#agPool').value === 'holdout';
+    const poolObj = isHold ? hb : op;
+    const vw = $('#agView').value;
+    const q = $('#agSearch').value.trim().toLowerCase();
+    let src = vw === 'selected' ? poolObj.selected_top_k : (vw === 'deferred' ? poolObj.deferred_from_shortlist : [...poolObj.selected_top_k, ...poolObj.deferred_from_shortlist]);
+    if (q) {
+      src = src.filter(x =>
+        String(x.id).includes(q) ||
+        String(x.name || '').toLowerCase().includes(q) ||
+        String(x.agent_verdict?.decision || '').toLowerCase().includes(q) ||
+        String(x.agent_verdict?.reasoning_vi || '').toLowerCase().includes(q)
+      );
+    }
+    const nRows = src.length;
+    const sumG = src.reduce((s, r) => s + (r.post_hoc_audit_only?.actual_orders || 0), 0);
+    const sumN = src.reduce((s, r) => s + (r.post_hoc_audit_only?.actual_net_orders || 0), 0);
+    const nNw = src.filter(r => (r.post_hoc_audit_only?.actual_class || '').startsWith('Net Winner')).length;
+    const nTr = src.filter(r => (r.post_hoc_audit_only?.actual_class || '').startsWith('Bẫy')).length;
+    const baseAvgG = isHold ? (totGross / cmp.test_pool_size) : 2.56;
+    const baseAvgN = isHold ? (totNet / cmp.test_pool_size) : 1.89;
+    $('#agSummaryBar').innerHTML = nRows ? `<b>Tổng kết thực tế ${nRows} sản phẩm đang hiển thị:</b> Bán được tổng cộng <b>${fmt0(sumG)} đơn thực tế</b> · <b>${fmt0(sumN)} đơn ròng</b> (trung bình <b>${fmt2(sumG / nRows)} đơn/mã</b> vs mức nền <b>${fmt2(baseAvgG)} đơn/mã</b> — <b>gấp ${fmt2((sumG / nRows) / baseAvgG)}×</b>; đơn ròng <b>${fmt2(sumN / nRows)} đ.ròng/mã</b> — <b>gấp ${fmt2((sumN / nRows) / baseAvgN)}×</b>) · Trúng <b>${nNw}/${nRows} (${fmt1(nNw / nRows * 100)}%) Net Winner</b> · Dính <b>${nTr} Bẫy hoàn cao</b>.` : 'Không có sản phẩm khớp bộ lọc.';
+
+    const pillDec = d => {
+      if (d === 'PRIORITY_TEST') return '<span class="pill good">PRIORITY_TEST</span>';
+      if (d === 'TEST_WITH_SIZE_GUARD') return '<span class="pill mid">TEST + SIZE GUARD</span>';
+      if (d === 'TEST_SMALL') return '<span class="pill neu">TEST_SMALL</span>';
+      if (d === 'HOLD_OFF_SEASON') return '<span class="pill warn">HOLD_OFF_SEASON</span>';
+      return `<span class="pill bad">${esc(d)}</span>`;
+    };
+
+    table($('#agTable'), [
+      { k: 'rank', t: 'Hạng', num: 1, v: r => r.final_portfolio_rank || (100 + r.ml_shortlist_rank),
+        f: (_, r) => r.final_portfolio_rank ? `<b>#${r.final_portfolio_rank}</b><br><span class="muted">ML #${r.ml_shortlist_rank}</span>` : `<span class="muted">Loại/Dự bị<br>(ML #${r.ml_shortlist_rank})</span>` },
+      { k: 'id', t: 'Mã SHEIN', f: (v, r) => {
+        const cl = (r.fuzzy_clones_merged || []).length;
+        return `<a href="${esc(r.multimodal_visual?.geekbi_reference_url || '#')}" target="_blank" rel="noopener"><b>${esc(v)}</b></a>` +
+          (cl ? `<br><span class="muted">+${cl} clone</span>` : '') +
+          `<br><span class="muted">${r.post_hoc_audit_only?.is_unseen_test ? '🧪 Mẫu Test' : '📚 Mẫu Train (OOF)'}</span>`;
+      }},
+      { k: 'name', t: 'Tên mẫu · Danh mục · Giá', f: (v, r) => {
+        const htag = r.seasonality_and_timing?.holiday_tag || 'EVERGREEN';
+        const hBadge = htag !== 'EVERGREEN' ? ` <span class="pill ${htag.includes('EXPIRED') || htag.includes('OFF') ? 'warn' : 'mid'}">${esc(htag)}</span>` : '';
+        return `<span title="${esc(v)}">${esc(v.length > 52 ? v.slice(0, 51) + '…' : v)}</span><br><span class="muted">${esc(r.category)} · <b>$${fmt1(r.price_usd)}</b></span>${hBadge}`;
+      }},
+      { k: 'gross_ord', t: 'Đơn thực tế', num: 1, v: r => r.post_hoc_audit_only?.actual_orders ?? -1, f: v => v < 0 ? '–' : `<b style="font-size:14px">${fmt0(v)} đơn</b>` },
+      { k: 'net_ord', t: 'Đơn ròng · Hoàn', num: 1, v: r => r.post_hoc_audit_only?.actual_net_orders ?? -1, f: (v, r) => {
+        const au = r.post_hoc_audit_only;
+        if (!au) return '–';
+        return `<b>${fmt0(v)} đ.ròng</b><br><span class="muted">Hoàn EB ${fmt1(au.actual_ret_eb_pct)}%</span>`;
+      }},
+      { k: 'cls', t: 'Kết quả thực tế', v: r => r.post_hoc_audit_only?.actual_class || '', f: v => v ? pillCls(v) : '–' },
+      { k: 'score', t: 'Điểm Hybrid', num: 1, v: r => r.agent_verdict?.final_hybrid_score || 0, f: (v, r) => {
+        const dl = r.agent_verdict?.agent_delta || 0;
+        return `<b>${fmt1(v)}</b><br><span class="muted">ML ${fmt1(r.quantitative_signals?.v2_cascade_score_100)} (${dl >= 0 ? '+' : ''}${fmt1(dl)})</span>`;
+      }},
+      { k: 'dec', t: 'Quyết định Agent', v: r => r.agent_verdict?.decision || '', f: (v, r) => `${pillDec(v)}<br><span class="muted">${esc(r.portfolio_note || '')}</span>` },
+      { k: 'reason', t: 'Lý luận bằng chứng (100% mù đáp án)', v: r => r.agent_verdict?.reasoning_vi || '', f: (v, r) => {
+        const sg = r.agent_verdict?.size_guard_note;
+        return `<div>${esc(v)}</div>` + (sg ? `<div class="muted" style="color:var(--warn);margin-top:3px">⚠️ ${esc(sg)}</div>` : '');
+      }}
+    ], src, { per: 15 });
+  }
+  $('#agPool').addEventListener('change', () => { renderAgChart(); renderAgTable(); });
+  $('#agView').addEventListener('change', renderAgTable);
+  $('#agChartMetric').addEventListener('change', renderAgChart);
+  $('#agSearch').addEventListener('input', renderAgTable);
+  renderAgChart();
+  renderAgTable();
+} else {
+  $('#agNote').innerHTML = '<b>Chưa nạp được <code>agent_data.js</code>:</b> Hãy nhấn <b>Ctrl + F5</b> để tải lại trang hoặc chạy <code>python Agent/agent_pipeline.py --backend llm_blind_cache</code>.';
+}
+
+/* ---------------- TAB 7: LIVE PRODUCT INFERENCE V3 (2-PASS VLM + POST-MORTEM RAG + PRICE SWEEP) ---------------- */
+(() => {
+  const API_BASE = (location.protocol.startsWith('http') && location.port === '8765') ? '' : 'http://127.0.0.1:8765';
+  const PRESETS = [
+    { title: 'LUVLETTE Women Romantic Burgundy Satin Lace Trim Babydoll Nightgown Lingerie Set', price: 31.5, code: 'NEW_LING_01', notes: 'Khoảng giá gốc: $26.90-$34.90 · Mẫu bộ đồ ngủ babydoll satin đỏ rượu chuẩn bị cho cửa sổ Valentine US.' },
+    { title: 'ROLEPLAY Sexy Officer Costume Zipper Bodysuit Cosplay Party Outfit Set With Belt', price: 34.5, code: 'NEW_ROLE_02', notes: 'Khoảng giá gốc: $29.50-$38.50 · Bộ cosplay khóa kéo kèm thắt lưng, định test ngách party quanh năm.' },
+    { title: 'CASUAL Women Ribbed Knit Long Sleeve Bodysuit Snap Crotch Slim Basic Top', price: 24.9, code: 'NEW_VETO_03', notes: 'Kiểm tra mẫu bodysuit tay dài cơ bản (test cảnh báo Chốt 1 Veto Gate).' },
+    { title: 'FESTIVE Women Santa Claus Snowflake Print Velvet Christmas Holiday Party Midi Dress', price: 38.0, code: 'NEW_XMAS_04', notes: 'Kiểm tra cảnh báo lead-time ship Mỹ khi đã sát lễ Giáng sinh.' }
+  ];
+
+  let uploadedDataUrl = null;
+  const manualSelected = new Set();
+
+  const pillDec = d => {
+    if (d === 'PRIORITY_TEST') return '<span class="pill good" style="font-size:13px;padding:4px 11px">✅ PRIORITY_TEST · ƯU TIÊN TEST NGAY</span>';
+    if (d === 'TEST_WITH_SIZE_GUARD') return '<span class="pill mid" style="font-size:13px;padding:4px 11px">🛡️ TEST_WITH_SIZE_GUARD · TEST KÈM BẢNG SIZE US</span>';
+    if (d === 'TEST_SMALL') return '<span class="pill neu" style="font-size:13px;padding:4px 11px">🧪 TEST_SMALL · TEST THĂM DÒ NHỎ</span>';
+    if (d === 'HOLD_OFF_SEASON') return '<span class="pill warn" style="font-size:13px;padding:4px 11px">⏸️ HOLD_OFF_SEASON · TẠM HOÃN MÙA VỤ</span>';
+    return `<span class="pill bad" style="font-size:13px;padding:4px 11px">⛔ ${esc(d || 'SKIP_RISK')} · KHÔNG NÊN BÁN</span>`;
+  };
+  const smPill = d => {
+    if (d === 'PRIORITY_TEST') return '<span class="pill good">PRIORITY_TEST</span>';
+    if (d === 'TEST_WITH_SIZE_GUARD') return '<span class="pill mid">TEST + SIZE GUARD</span>';
+    if (d === 'TEST_SMALL') return '<span class="pill neu">TEST_SMALL</span>';
+    if (d === 'HOLD_OFF_SEASON') return '<span class="pill warn">HOLD_OFF_SEASON</span>';
+    return `<span class="pill bad">${esc(d)}</span>`;
+  };
+  const pillCls = c => c && c.startsWith('Net Winner') ? '<span class="pill good">Net Winner</span>' : (c && c.startsWith('Bẫy') ? '<span class="pill warn">Bẫy hoàn cao</span>' : '<span class="pill neu">1–2 đơn</span>');
+
+  $('#lvTitle').value = PRESETS[0].title;
+  $('#lvPrice').value = PRESETS[0].price;
+  $('#lvCode').value = PRESETS[0].code;
+  $('#lvNotes').value = PRESETS[0].notes;
+
+  document.querySelectorAll('.lv-preset').forEach(b => b.onclick = () => {
+    const p = PRESETS[+b.dataset.p];
+    if (!p) return;
+    $('#lvTitle').value = p.title;
+    $('#lvPrice').value = p.price;
+    $('#lvCode').value = p.code;
+    $('#lvNotes').value = p.notes;
+    $('#lvCat').value = 'auto';
+  });
+
+  function renderManualAttrPicker(attrGroups) {
+    const host = $('#lvManualAttrs');
+    if (!host || !attrGroups) return;
+    host.innerHTML = Object.entries(attrGroups).map(([grp, labs]) => `
+      <div>
+        <div style="font-size:12px;font-weight:600;margin-bottom:4px">${esc(grp)}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px">
+          ${labs.map(l => {
+            const key = `${grp}::${l}`;
+            return `<button type="button" class="chip lv-mattr" data-k="${esc(key)}" aria-pressed="false" style="font-size:11.5px;padding:3px 9px">${esc(l)}</button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('');
+    host.querySelectorAll('.lv-mattr').forEach(btn => btn.onclick = () => {
+      const k = btn.dataset.k;
+      if (manualSelected.has(k)) { manualSelected.delete(k); btn.setAttribute('aria-pressed', 'false'); }
+      else { manualSelected.add(k); btn.setAttribute('aria-pressed', 'true'); }
+    });
+  }
+
+  function loadImgFile(file) {
+    if (!file || !file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const maxSide = 1024;
+        let w = img.width, h = img.height;
+        if (w > maxSide || h > maxSide) {
+          if (w >= h) { h = Math.round(h * maxSide / w); w = maxSide; }
+          else { w = Math.round(w * maxSide / h); h = maxSide; }
+        }
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        cv.getContext('2d').drawImage(img, 0, 0, w, h);
+        uploadedDataUrl = cv.toDataURL('image/jpeg', 0.86);
+        const kb = Math.round(uploadedDataUrl.length * 0.75 / 1024);
+        $('#lvImgPreview').src = uploadedDataUrl;
+        $('#lvImgPreview').style.display = 'block';
+        $('#lvImgClear').style.display = 'inline-block';
+        $('#lvImgLabel').textContent = `✅ Đã nạp ảnh: ${file.name || 'clipboard.jpg'} (${w}×${h}px · ~${kb} KB) — sẵn sàng cho VLM Bước 0 & Bước 3`;
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  $('#lvDropzone').onclick = ev => { if (ev.target.id !== 'lvImgClear') $('#lvImgInput').click(); };
+  $('#lvImgInput').onchange = ev => { if (ev.target.files?.[0]) loadImgFile(ev.target.files[0]); };
+  $('#lvImgClear').onclick = ev => {
+    ev.stopPropagation();
+    uploadedDataUrl = null;
+    $('#lvImgInput').value = '';
+    $('#lvImgPreview').style.display = 'none';
+    $('#lvImgClear').style.display = 'none';
+    $('#lvImgLabel').textContent = '📷 Bấm để tải ảnh (.jpg, .png, .webp) hoặc nhấn Ctrl+V dán ảnh chụp màn hình';
+  };
+  document.addEventListener('paste', ev => {
+    if (activeTab !== 't7') return;
+    const items = ev.clipboardData?.items || [];
+    for (const it of items) {
+      if (it.type.startsWith('image/')) { loadImgFile(it.getAsFile()); break; }
+    }
+  });
+
+  function renderBatchPanel(batch) {
+    if (!batch || !batch.items || !batch.items.length) {
+      $('#lvBatchWrap').style.display = 'none';
+      return;
+    }
+    $('#lvBatchWrap').style.display = 'block';
+    $('#lvBatchSub').textContent = `Đã thẩm định ${batch.total_items} sản phẩm lúc ${batch.evaluated_at} từ ${batch.source_csv}. Sắp xếp theo Điểm Hybrid giảm dần:`;
+    table($('#lvBatchTable'), [
+      { k: 'batch_rank', t: 'Hạng', num: 1, f: v => `<b>#${v}</b>` },
+      { k: 'thumb', t: 'Ảnh', f: (_, r) => r.thumbnail_data_url ? `<img src="${r.thumbnail_data_url}" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:6px;border:1px solid var(--ring)">` : '–' },
+      { k: 'id', t: 'Mã', f: v => `<b>${esc(v)}</b>` },
+      { k: 'name', t: 'Sản phẩm · Màu VLM', f: (v, r) => `<a href="#lvResultWrap" class="lv-open-item" data-id="${esc(r.id)}" style="font-weight:600">${esc(v.length > 54 ? v.slice(0, 53) + '…' : v)}</a><br><span class="muted">${esc(r.category)} · Màu: <b>${esc(r.color)}</b></span>` },
+      { k: 'price_usd', t: 'Giá ($)', num: 1, f: (v, r) => {
+        const optP = r.price_sensitivity_sweep?.optimal_price_point?.price_usd;
+        return `<b>$${fmt2(v)}</b>` + (optP && Math.abs(optP - v) >= 0.5 ? `<br><span class="muted" style="color:var(--good)">Tối ưu: $${fmt2(optP)}</span>` : '');
+      }},
+      { k: 'ml_jump', t: 'ML (Tên → +Ảnh)', num: 1, v: r => r.quantitative_signals?.v2_cascade_score_100 || 0,
+        f: (v, r) => `${fmt1(r.v2_score_before_vlm_step0)} → <b>${fmt1(v)}</b>` },
+      { k: 'hyb', t: 'Điểm Hybrid', num: 1, v: r => r.agent_verdict?.final_hybrid_score || 0, f: v => `<b style="font-size:14px">${fmt1(v)}</b>` },
+      { k: 'ret', t: 'Hoàn dự báo', num: 1, v: r => r.quantitative_signals?.predicted_return_risk_pct || 0, f: v => fmt1(v) + '%' },
+      { k: 'dec', t: 'Quyết định', v: r => r.agent_verdict?.decision || '', f: smPill },
+      { k: 'act', t: 'Chi tiết', f: (_, r) => `<button type="button" class="btn lv-open-btn" data-id="${esc(r.id)}" style="font-size:11.5px;padding:3px 8px">Xem 360°</button>` }
+    ], batch.items);
+
+    const byId = Object.fromEntries(batch.items.map(x => [String(x.id), x]));
+    $('#lvBatchTable').querySelectorAll('.lv-open-btn, .lv-open-item').forEach(el => {
+      el.onclick = ev => {
+        ev.preventDefault();
+        const item = byId[el.dataset.id];
+        if (item) {
+          renderLiveResult(item);
+          $('#lvHero').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
+    });
+  }
+
+  function renderHistoryTable(items) {
+    if (!items || !items.length) {
+      $('#lvHistTable').innerHTML = '<div class="muted">Chưa có sản phẩm mới nào được chấm.</div>';
+      return;
+    }
+    table($('#lvHistTable'), [
+      { k: 'evaluated_at', t: 'Thời điểm' },
+      { k: 'id', t: 'Mã', f: v => `<b>${esc(v)}</b>` },
+      { k: 'name', t: 'Tên sản phẩm mới', f: (v, r) => `<span title="${esc(v)}">${esc(v.length > 52 ? v.slice(0, 51) + '…' : v)}</span><br><span class="muted">${esc(r.category)} · Màu ${esc(r.color || '–')}${(r.vlm_added_attrs?.length) ? ` · +${r.vlm_added_attrs.length} attr từ ảnh` : ''}</span>` },
+      { k: 'price_usd', t: 'Giá ($)', num: 1, f: fmt2 },
+      { k: 'final_hybrid_score', t: 'Điểm Hybrid', num: 1, f: (v, r) => `<b>${fmt1(v)}</b><br><span class="muted">ML ${fmt1(r.v2_score)} (${(r.agent_delta || 0) >= 0 ? '+' : ''}${fmt1(r.agent_delta)})</span>` },
+      { k: 'equiv_rank', t: 'Hạng / 983', num: 1, f: v => `#${fmt0(v)}/983` },
+      { k: 'pred_ret_pct', t: 'Hoàn dự báo', num: 1, f: v => fmt1(v) + '%' },
+      { k: 'decision', t: 'Quyết định', f: smPill },
+      { k: 'reasoning_vi', t: 'Tóm tắt lý luận Agent', f: (v, r) => `<div>${esc(v)}</div><div class="muted">${esc(r.judge_backend || '')}</div>` }
+    ], items, { per: 10 });
+  }
+
+  async function checkServerHealth() {
+    try {
+      const r = await fetch(API_BASE + '/api/health');
+      const h = await r.json();
+      if (!h.ok) throw new Error('Health check not ok');
+      const sel = $('#lvModel');
+      sel.innerHTML = `<option value="${esc(h.resolved_model)}">Mặc định .env → ${esc(h.resolved_model)}</option>`;
+      (h.available_models || []).forEach(m => {
+        if (m.id !== h.resolved_model) {
+          const op = document.createElement('option');
+          op.value = m.id;
+          op.textContent = `${m.id} (${m.modality})`;
+          sel.appendChild(op);
+        }
+      });
+      if (h.attribute_groups) renderManualAttrPicker(h.attribute_groups);
+      $('#lvStatus').style.borderLeftColor = 'var(--good)';
+      $('#lvStatus').innerHTML = `🟢 <b>Đã kết nối Live Infer Engine V3 (${h.catalog_designs} mẫu lịch sử + Sổ đối chiếu RAG + Price Sweep)</b> · Provider: <b>${esc(h.provider)}</b> · Model: <b><code>${esc(h.resolved_model)}</code></b>.`;
+      const [hr, br] = await Promise.all([fetch(API_BASE + '/api/history'), fetch(API_BASE + '/api/batch_results')]);
+      const hd = await hr.json();
+      if (hd.ok) renderHistoryTable(hd.items);
+      const bd = await br.json();
+      if (bd.ok && bd.batch) {
+        renderBatchPanel(bd.batch);
+        if (bd.batch.items?.length) renderLiveResult(bd.batch.items[0]);
+      }
+    } catch (e) {
+      $('#lvStatus').style.borderLeftColor = 'var(--bad)';
+      $('#lvStatus').innerHTML = `🔴 <b>Chưa kết nối được <code>live_infer_server.py</code> tại cổng 8765:</b> Hãy chạy <code>python live_infer_server.py</code>.`;
+    }
+  }
+
+  function renderLiveResult(res) {
+    $('#lvResultWrap').style.display = 'block';
+    const av = res.agent_verdict || {};
+    const q = res.quantitative_signals || {};
+    const ev = res.statistical_evidence || {};
+    const sea = res.seasonality_and_timing || {};
+    const vt = res.stage1_veto || {};
+    const cl = res.historical_clone_check;
+    const prov = res.attribute_provenance || {};
+    const pm = res.neighborhood_return_post_mortem || {};
+    const ps = res.price_sensitivity_sweep || {};
+    const ue = res.unit_economics || {};
+    const cb = (res.category_and_color_benchmark || {}).category_benchmark || {};
+    const colB = (res.category_and_color_benchmark || {}).color_return_benchmark;
+    const nov = res.novelty_assessment || {};
+    const lessons = res.episodic_category_lessons || [];
+
+    const borderCol = av.decision === 'PRIORITY_TEST' ? 'var(--good)' : (av.decision === 'TEST_WITH_SIZE_GUARD' ? 'var(--mid)' : (av.decision === 'HOLD_OFF_SEASON' ? 'var(--warn)' : (av.decision === 'SKIP_RISK' ? 'var(--bad)' : 'var(--axis)')));
+    const hero = $('#lvHero');
+    hero.style.borderLeftColor = borderCol;
+    const v2Before = res.v2_score_before_vlm_step0;
+    const mlDiffBadge = (v2Before != null && Math.abs(v2Before - q.v2_cascade_score_100) >= 0.2)
+      ? `<span class="pill mid">Bước 0 VLM Ảnh: ML ${fmt1(v2Before)} → ${fmt1(q.v2_cascade_score_100)}</span>` : '';
+    const novPill = nov.level === 'NOVEL_NICHE_LOW_PRECEDENT'
+      ? `<span class="pill warn">⚠️ Ngách mới ít tiền lệ (KNN max ${Math.round((nov.top_knn_similarity || 0)*100)}%)</span>`
+      : `<span class="pill neu">Tiền lệ KNN: ${Math.round((nov.top_knn_similarity || 0)*100)}%</span>`;
+
+    const bulls = av.bull_case_vi || [];
+    const bears = av.bear_case_vi || [];
+
+    hero.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap">
+        <div style="display:flex;gap:14px;flex:1;min-width:280px;align-items:flex-start">
+          ${res.thumbnail_data_url ? `<img src="${res.thumbnail_data_url}" alt="" style="width:84px;height:106px;object-fit:cover;border-radius:8px;border:1px solid var(--ring)">` : ''}
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+              ${pillDec(av.decision)}
+              ${vt.vetoed ? `<span class="pill bad">⛔ Dính Chốt 1 Veto</span>` : `<span class="pill good">✅ Vượt qua Chốt 1 Veto</span>`}
+              ${mlDiffBadge}
+              ${novPill}
+              <span class="muted"><code>${esc(av.judge_backend)}</code> · ${av.latency_ms} ms</span>
+            </div>
+            <div style="font-size:15.5px;font-weight:650;margin-bottom:4px">${esc(res.name)}</div>
+            <div class="muted" style="margin-bottom:8px">Mã: <b>${esc(res.id)}</b> · Danh mục: <b>${esc(res.category)}</b> · Màu: <b>${esc(res.color)}</b> (${esc(res.color_source || '')}) · Giá: <b>$${fmt2(res.price_usd)}</b> (khung <code>${esc(res.price_band)}</code>) · Ngày: <code>${esc(sea.as_of)}</code></div>
+
+            ${prov.vlm_step0_note ? `<div class="note" style="border-left-color:var(--mid);margin:8px 0;padding:8px 12px">👁️ <b>Bước 0 — VLM đọc Ảnh điền Feature:</b> ${esc(prov.vlm_step0_note)}${prov.visual_search_keywords ? `<br><span class="muted">Từ khóa tìm kiếm thị giác KNN: <code>${esc(prov.visual_search_keywords)}</code></span>` : ''}</div>` : ''}
+            ${cl ? `<div class="note" style="border-left-color:var(--warn);margin:8px 0">⚠️ <b>Trùng mẫu lịch sử (${esc(cl.match_type)}):</b> Mã <a href="https://www.geekbi.com/shein/goods/detail?goodsId=${esc(cl.matched_id)}&siteId=2" target="_blank" rel="noopener"><b>#${esc(cl.matched_id)}</b></a> ($${fmt1(cl.matched_price_usd)}) — từng bán <b>${cl.historical_gross_orders} đơn / ${cl.historical_net_orders} đơn ròng</b> (${esc(cl.historical_class)}).</div>` : ''}
+            ${vt.vetoed ? `<div class="note" style="border-left-color:var(--bad);margin:8px 0">⛔ <b>Cảnh báo Chốt 1 Veto Gate:</b> ${vt.reasons.map(esc).join(' · ')}</div>` : ''}
+
+            <div class="grid" style="margin:10px 0;gap:10px">
+              <div style="padding:9px 12px;border-radius:8px;background:var(--good-bg);border:1px solid var(--ring)">
+                <div style="font-weight:650;font-size:12.5px;color:var(--good);margin-bottom:4px">🟢 Luận điểm Ủng hộ (Bull Case)</div>
+                <ul style="margin:0;padding-left:17px;font-size:12.5px">${bulls.map(b => `<li>${esc(b)}</li>`).join('') || '<li>–</li>'}</ul>
+              </div>
+              <div style="padding:9px 12px;border-radius:8px;background:var(--bad-bg);border:1px solid var(--ring)">
+                <div style="font-weight:650;font-size:12.5px;color:var(--bad);margin-bottom:4px">🔴 Rủi ro Phản biện (Bear Case)</div>
+                <ul style="margin:0;padding-left:17px;font-size:12.5px">${bears.map(b => `<li>${esc(b)}</li>`).join('') || '<li>–</li>'}</ul>
+              </div>
+            </div>
+
+            <div style="margin-top:6px"><b>🧠 Tổng hợp Phán quyết:</b> ${esc(av.reasoning_vi)}</div>
+            ${av.optimal_price_note_vi ? `<div style="margin-top:6px"><b>💲 Tư vấn Khung Giá &amp; Giá vốn:</b> <span style="color:var(--good);font-weight:600">${esc(av.optimal_price_note_vi)}</span></div>` : ''}
+            ${av.recommended_action_vi ? `<div style="margin-top:6px"><b>📌 Hành động vận hành:</b> <span style="color:var(--s1);font-weight:600">${esc(av.recommended_action_vi)}</span></div>` : ''}
+            ${av.size_guard_note ? `<div style="margin-top:6px;color:var(--warn)"><b>📏 Hướng dẫn Bảng Size / Listing:</b> ${esc(av.size_guard_note)}</div>` : ''}
+            <div style="margin-top:6px" class="muted"><b>👁️ Kiểm định thị giác (${esc(av.visual_verdict)}):</b> ${esc(av.visual_notes || '')}</div>
+          </div>
+        </div>
+        <div style="text-align:right;min-width:150px;padding:10px 14px;border-radius:10px;background:var(--page);border:1px solid var(--ring)">
+          <div class="muted">Điểm Hybrid Chốt Cuối</div>
+          <div style="font-size:32px;font-weight:750;line-height:1.1;color:${borderCol}">${fmt1(av.final_hybrid_score)}<span style="font-size:15px;color:var(--ink-2)">/100</span></div>
+          <div class="muted" style="margin-top:4px">Điểm V2 ML: <b>${fmt1(q.v2_cascade_score_100)}</b> (${av.agent_delta >= 0 ? '+' : ''}${fmt1(av.agent_delta)})</div>
+          <div class="muted">Hạng tương đương: <b>#${q.equivalent_catalog_rank}/${q.catalog_total_designs}</b></div>
+        </div>
+      </div>
+    `;
+
+    const econVal = ue.mode === 'exact_with_source_cost'
+      ? `Lãi kỳ vọng $${fmt2(ue.expected_net_profit_per_order_usd)}/đ`
+      : `Giá nhập ≤ $${fmt2(ue.max_safe_shein_cost_usd_for_5usd_profit)}`;
+    const econSub = ue.mode === 'exact_with_source_cost'
+      ? `Hòa vốn hoàn tại ${fmt1(ue.breakeven_return_rate_pct)}% (vốn $${fmt2(ue.source_cost_usd)})`
+      : `Trần giá vốn SHEIN để lãi ròng ≥ $5/đơn`;
+
+    $('#lvKpis').innerHTML = [
+      ['Xếp hạng / 983 mẫu cũ', `#${q.equivalent_catalog_rank} / ${q.catalog_total_designs}`, `Top ${fmt1(q.catalog_top_percentile_pct)}% toàn bộ lịch sử`],
+      ['Xác suất Net Winner (ML)', `${fmt1(q.catboost_net_winner_prob_pct)}%`, `RuleFit: ${fmt1(q.rulefit_net_winner_prob_pct)}% · KNN: ${fmt1(q.knn_net_winner_prob_pct)}%`],
+      ['Rủi ro Hoàn dự báo', `${fmt1(q.predicted_return_risk_pct)}%`, `TB ngành ${esc(res.category)}: ${fmt1(cb.category_avg_return_eb_pct)}%`],
+      ['Tỷ trọng Lỗi Lệch Size', `${fmt1(q.predicted_size_issue_share_pct)}% do size`, q.is_tight_or_cup_fit ? 'Form ôm / cup / khóa kéo' : 'Form thường'],
+      ['Kinh tế Đơn vị & Hòa vốn', econVal, econSub],
+      ['Mùa vụ & Lịch lễ Mỹ', sea.holiday_tag || 'EVERGREEN', `Ngành 5 tuần: ${sea.category_trend_status || '–'} (${sea.category_trend_diff_pp >= 0 ? '+' : ''}${fmt1(sea.category_trend_diff_pp)} đ%)`]
+    ].map(([l, v, n]) => `<div class="kpi"><div class="l">${l}</div><div class="v" style="font-size:17.5px">${esc(v)}</div><div class="n">${esc(n)}</div></div>`).join('');
+
+    // Price sensitivity sweep table
+    const pts = ps.points || [];
+    const optUsd = ps.optimal_price_point?.price_usd;
+    $('#lvPriceSweepBox').innerHTML = `
+      <div style="margin-bottom:8px;font-size:12.5px">${esc(ue.note_vi || (ue.mode === 'exact_with_source_cost' ? `Với giá vốn $${fmt2(ue.source_cost_usd)}, điểm hòa vốn hoàn là ${fmt1(ue.breakeven_return_rate_pct)}% — lãi ròng kỳ vọng $${fmt2(ue.expected_net_profit_per_order_usd)}/đơn.` : ''))}</div>
+      <div id="lvSweepTblHost"></div>
+    `;
+    table($('#lvSweepTblHost'), [
+      { k: 'price_usd', t: 'Mốc giá thử ($)', num: 1, f: (v, r) => `<b>$${fmt2(v)}</b>` + (r.is_entered_price ? ' <span class="pill neu">Đang chọn</span>' : '') + (optUsd === v ? ' <span class="pill good">⭐ Tối ưu</span>' : '') },
+      { k: 'price_band', t: 'Khung giá' },
+      { k: 'vetoed', t: 'Chốt 1 Veto', f: v => v ? '<span class="pill bad">⛔ Dính Veto</span>' : '<span class="pill good">Sạch</span>' },
+      { k: 'v2_score_100', t: 'Điểm V2 ML', num: 1, f: v => `<b>${fmt1(v)}</b>` },
+      { k: 'pred_ret_pct', t: 'Hoàn dự báo', num: 1, f: v => fmt1(v) + '%' }
+    ], pts);
+
+    // Return Post-Mortem RAG box
+    const causes = pm.top_return_causes || [];
+    const quotes = pm.verbatim_us_customer_complaints || [];
+    const hotspots = pm.size_hotspots_in_similar_items || [];
+    $('#lvPostMortemBox').innerHTML = `
+      <div style="margin-bottom:8px">
+        <div style="font-weight:600;font-size:12.5px;margin-bottom:4px">📊 Nguyên nhân hoàn thực tế trong 15 mẫu lịch sử giống nhất (${pm.total_historical_return_events_in_k15 || 0} ca hoàn/hủy):</div>
+        <div class="tag-list">
+          ${causes.length ? causes.map(c => `<span class="pill ${c.reason.includes('Chất liệu') || c.reason.includes('Lỗi') ? 'bad' : 'warn'}">${esc(c.reason)}: ${c.count} ca (${fmt1(c.share_pct)}%)</span>`).join('') : '<span class="muted">Các mẫu tương tự có rất ít đơn hoàn.</span>'}
+        </div>
+      </div>
+      ${hotspots.length ? `<div style="margin-bottom:8px;font-size:12.5px"><b>🔥 Điểm nóng lệch Size ở mẫu tương tự (Sheet 6b):</b> ${hotspots.map(h => `<code>${esc(h)}</code>`).join(' · ')}</div>` : ''}
+      <div>
+        <div style="font-weight:600;font-size:12.5px;margin-bottom:4px">💬 Trích nguyên văn phàn nàn của khách Mỹ từ <code>Sổ đối chiếu</code>:</div>
+        ${quotes.length ? `<ul style="margin:0;padding-left:18px;font-size:12px;color:var(--ink-2)">${quotes.map(qStr => `<li>${esc(qStr)}</li>`).join('')}</ul>` : '<div class="muted">Chưa có log phàn nàn chi tiết trên các mã láng giềng này.</div>'}
+      </div>
+    `;
+
+    // KNN Top 5 twins table with historical return reasons
+    const twins = q.knn_historical_twins || [];
+    table($('#lvTwinsTable'), [
+      { k: 'id', t: 'Mã cũ', f: v => `<a href="https://www.geekbi.com/shein/goods/detail?goodsId=${esc(v)}&siteId=2" target="_blank" rel="noopener"><b>#${esc(v)}</b></a>` },
+      { k: 'name', t: 'Mẫu lịch sử tương đồng', f: (v, r) => `<span title="${esc(v)}">${esc(v.length > 40 ? v.slice(0, 39) + '…' : v)}</span><br><span class="muted">${esc(r.category)} · $${fmt1(r.price_usd)}</span>` },
+      { k: 'sim', t: 'Độ giống', num: 1, f: v => `<b>${Math.round(v * 100)}%</b>` },
+      { k: 'don_gross', t: 'Đơn thật', num: 1, f: (v, r) => `<b>${fmt0(v)}đ</b> <span class="muted">(${fmt0(r.don)} ròng)</span>` },
+      { k: 'actual_class', t: 'Nhãn thật', f: pillCls },
+      { k: 'historical_return_reasons', t: 'Bệnh án hoàn thực tế', f: v => `<span class="muted">${esc(v)}</span>` }
+    ], twins);
+
+    // Rules, Formulas, Category/Color Benchmark & Episodic Lessons
+    const posR = ev.positive_rules_matched || [];
+    const negR = ev.negative_rules_matched || [];
+    const fms = ev.product_formulas_matched || [];
+    const fromTitle = prov.from_title || [];
+    const fromVlm = prov.added_by_vlm_image || [];
+    const fromMan = prov.added_by_manual_input || [];
+    const bestBand = cb.best_historical_price_band;
+
+    $('#lvEvidenceBox').innerHTML = `
+      <div style="margin-bottom:10px;padding:8px 10px;border-radius:8px;background:var(--page);border:1px solid var(--ring);font-size:12px">
+        <b>📈 Mốc chuẩn Ngành <code>${esc(res.category)}</code> (${cb.n_historical_designs || 0} mẫu cũ):</b> Tỷ lệ Net Winner nền <b>${fmt1(cb.category_net_winner_rate_pct)}%</b> · Trung vị giá <b>$${fmt1(cb.price_median_usd)}</b> (P25–P75: $${fmt1(cb.price_p25_usd)}–$${fmt1(cb.price_p75_usd)})
+        ${bestBand ? ` · Khung giá thắng tốt nhất: <b>${esc(bestBand.price_band)}</b> (${bestBand.net_winner_pct}% Winner)` : ''}
+        ${colB ? `<br><b>🎨 Thống kê Màu <code>${esc(colB.color_label)}</code> (Sheet 6c):</b> ${colB.orders} đơn lịch sử · Tỷ lệ hoàn thực tế <b>${fmt1(colB.return_pct)}%</b>` : ''}
+      </div>
+      <div style="margin-bottom:8px">
+        <div style="font-weight:600;font-size:12.5px;margin-bottom:4px">🏷️ Nguồn gốc các Feature đưa vào Model ML:</div>
+        <div class="tag-list">
+          ${fromTitle.map(a => `<span class="pill neu" title="Tách từ tên">📝 ${esc(a)}</span>`).join('')}
+          ${fromVlm.map(a => `<span class="pill mid" title="VLM Bước 0 bổ sung từ ảnh">👁️ ${esc(a)}</span>`).join('')}
+          ${fromMan.map(a => `<span class="pill good" title="Người dùng chọn thêm">✋ ${esc(a)}</span>`).join('')}
+          ${(!fromTitle.length && !fromVlm.length && !fromMan.length) ? '<span class="muted">Chưa có cờ thuộc tính đặc biệt.</span>' : ''}
+          ${res.plus_size ? '<span class="pill mid">Plus Size</span>' : ''}
+          ${res.piece_count > 1 ? `<span class="pill mid">Bộ ${res.piece_count} món</span>` : ''}
+        </div>
+      </div>
+      <div style="margin-bottom:8px">
+        <div style="font-weight:600;font-size:12.5px;margin-bottom:3px">🟢 Luật BÁN CHẠY (+) (${posR.length}) &amp; 🔴 Luật KHÔNG NÊN BÁN (−) (${negR.length}):</div>
+        ${posR.map(r => `<div style="margin-bottom:3px"><span class="pill good">+ Lift ${fmt2(r.lift_eb)}×</span> <code>${esc(r.rule_if)}</code> <span class="muted">(${r.hit_rate_train_pct}% trên ${r.n_train} mẫu)</span></div>`).join('')}
+        ${negR.map(r => `<div style="margin-bottom:3px"><span class="pill bad">− Lift ${fmt2(r.lift_eb)}×</span> <code>${esc(r.rule_if)}</code> <span class="muted">(${r.hit_rate_train_pct}% trên ${r.n_train} mẫu)</span></div>`).join('')}
+        ${(!posR.length && !negR.length) ? '<div class="muted">Không chạm luật đơn lẻ cực đoan nào.</div>' : ''}
+      </div>
+      <div style="margin-bottom:8px">
+        <div style="font-weight:600;font-size:12.5px;margin-bottom:3px">🧪 Công thức Sản phẩm khớp (${fms.length}):</div>
+        ${fms.length ? fms.map(f => {
+          const pc = f.verdict === 'Nên săn / Nên bán' ? 'good' : (f.verdict === 'Nên tránh' ? 'bad' : 'neu');
+          return `<div style="margin-bottom:3px"><span class="pill ${pc}">${esc(f.verdict)} · ${fmt1(f.score)}đ</span> <b>${esc(f.name)}</b> <span class="muted">(${fmt2(f.net_per_ma)} đ.ròng/mã · hoàn ${fmt1(f.ret_eb_pct)}%)</span></div>`;
+        }).join('') : '<div class="muted">Chưa khớp cụm công thức lớn.</div>'}
+      </div>
+      ${lessons.length ? `<div><div style="font-weight:600;font-size:12.5px;margin-bottom:3px">📚 Bộ nhớ Bài học Thực chiến ngành <code>${esc(res.category)}</code>:</div><ul style="margin:0;padding-left:18px;font-size:12px;color:var(--ink-2)">${lessons.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>` : ''}
+    `;
+  }
+
+  $('#lvRunBtn').onclick = async () => {
+    const title = $('#lvTitle').value.trim();
+    const price = parseFloat($('#lvPrice').value);
+    if (!title || title.length < 3) { alert('Vui lòng nhập Tên sản phẩm (tối thiểu 3 ký tự).'); return; }
+    if (!price || price <= 0) { alert('Vui lòng nhập Giá bán dự kiến ($ USD) lớn hơn 0.'); return; }
+
+    const btn = $('#lvRunBtn');
+    const timer = $('#lvTimer');
+    btn.disabled = true;
+    const t0 = Date.now();
+    const tick = setInterval(() => {
+      timer.textContent = `⏳ Đang chạy V3 (Bước 0 VLM Ảnh → ML + RAG + Price Sweep → Bước 3 Bull/Bear: ${((Date.now() - t0) / 1000).toFixed(1)}s)…`;
+    }, 150);
+
+    try {
+      const resp = await fetch(API_BASE + '/api/infer', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title,
+          price_usd: price,
+          category: $('#lvCat').value,
+          as_of: $('#lvDate').value || '2026-12-23',
+          product_code: $('#lvCode').value.trim(),
+          user_notes: $('#lvNotes').value.trim(),
+          cost_usd: $('#lvCost').value ? parseFloat($('#lvCost').value) : null,
+          shein_rating: $('#lvRating').value ? parseFloat($('#lvRating').value) : null,
+          shein_reviews: $('#lvReviews').value ? parseInt($('#lvReviews').value, 10) : null,
+          manual_attributes: [...manualSelected],
+          model: $('#lvModel').value,
+          use_vlm_step0: $('#lvUseStep0').checked,
+          use_llm: $('#lvUseLlm').checked,
+          image_data_url: uploadedDataUrl
+        })
+      });
+      const data = await resp.json();
+      if (!data.ok) throw new Error(data.error || 'Lỗi từ server');
+      if (uploadedDataUrl) data.result.thumbnail_data_url = uploadedDataUrl;
+      renderLiveResult(data.result);
+      if (data.history) renderHistoryTable(data.history);
+      timer.textContent = `✅ Hoàn tất trong ${((Date.now() - t0) / 1000).toFixed(2)}s`;
+    } catch (err) {
+      timer.textContent = '';
+      alert('Không thể chấm điểm: ' + err.message + '\n\nHãy đảm bảo đã bật: python live_infer_server.py');
+    } finally {
+      clearInterval(tick);
+      btn.disabled = false;
+    }
+  };
+
+  $('#lvBatchBtn').onclick = async () => {
+    const btn = $('#lvBatchBtn');
+    const timer = $('#lvTimer');
+    btn.disabled = true;
+    const t0 = Date.now();
+    const tick = setInterval(() => {
+      timer.textContent = `⏳ Đang chấm Batch file infer_sample/infer_samples.csv (${((Date.now() - t0) / 1000).toFixed(1)}s)…`;
+    }, 200);
+    try {
+      const resp = await fetch(API_BASE + '/api/batch_csv', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: $('#lvModel').value, use_llm: $('#lvUseLlm').checked })
+      });
+      const data = await resp.json();
+      if (!data.ok) throw new Error(data.error || 'Lỗi chạy batch CSV');
+      renderBatchPanel(data.batch);
+      if (data.batch?.items?.length) renderLiveResult(data.batch.items[0]);
+      timer.textContent = `✅ Đã chấm xong ${data.batch?.total_items || 0} mẫu trong ${((Date.now() - t0) / 1000).toFixed(1)}s`;
+    } catch (err) {
+      timer.textContent = '';
+      alert('Lỗi chạy batch CSV: ' + err.message);
+    } finally {
+      clearInterval(tick);
+      btn.disabled = false;
+    }
+  };
+
+  checkServerHealth();
+})();
+
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderChartsForActiveTab, 150); });
+})();
+</script>
+</body>
+</html>

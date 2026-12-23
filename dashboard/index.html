@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KBT · Phân tích sản phẩm bán chạy</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11,11,11,0.10);
+  --s1: #257de0; --s2: #f47230; --s1-soft: #b6d5f8;
+  --good: #0aac23; --warning: #fbb315; --serious: #f18a59; --critical: #dc3c3d;
+  --chip: #f0f0f0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+    --s1: #338ced; --s2: #e76624; --s1-soft: #1757ac; --chip: #262626;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+  --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+  --s1: #338ced; --s2: #e76624; --s1-soft: #1757ac; --chip: #262626;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { padding: 20px 28px 8px; display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+header h1 { font-size: 20px; margin: 0; font-weight: 650; }
+header .meta { color: var(--ink-2); font-size: 13px; }
+header .sp { flex: 1; }
+button, select, input { font: inherit; color: var(--ink); }
+.btn { background: var(--surface); border: 1px solid var(--ring); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.btn:hover { background: var(--chip); }
+.filters { position: sticky; top: 0; z-index: 5; background: var(--page); padding: 10px 28px;
+  display: flex; gap: 12px; flex-wrap: wrap; align-items: center; border-bottom: 1px solid var(--grid); }
+.filters label { display: flex; flex-direction: column; font-size: 12px; color: var(--ink-2); gap: 2px; }
+.filters select, .filters input { background: var(--surface); border: 1px solid var(--ring); border-radius: 8px; padding: 6px 8px; min-width: 150px; }
+.filters .count { margin-left: auto; color: var(--ink-2); font-size: 13px; }
+.filters .count b { color: var(--ink); }
+nav { display: flex; gap: 4px; padding: 10px 28px 0; flex-wrap: wrap; }
+nav a { text-decoration: none; color: var(--ink-2); padding: 6px 12px; border-radius: 999px; font-size: 13px; }
+nav a:hover { background: var(--chip); color: var(--ink); }
+main { padding: 8px 28px 60px; }
+section { margin-top: 28px; }
+section > h2 { font-size: 16px; margin: 0 0 4px; font-weight: 650; }
+section > p.lead { margin: 0 0 12px; color: var(--ink-2); max-width: 900px; }
+.tag { display: inline-block; font-size: 11px; color: var(--ink-2); border: 1px solid var(--ring); border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; font-weight: 400; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(max(480px, 34%), 1fr)); }
+.grid.wide { grid-template-columns: 1fr; }
+.card { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 16px 18px; min-width: 0; }
+.card h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.card .sub { color: var(--ink-2); font-size: 12px; margin: 2px 0 10px; }
+.card .head { display: flex; gap: 8px; align-items: flex-start; }
+.card .head > div { flex: 1; }
+.card .toggle { font-size: 12px; padding: 3px 8px; }
+.kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.kpi { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 14px 16px; }
+.kpi .l { color: var(--ink-2); font-size: 12px; }
+.kpi .v { font-size: 26px; font-weight: 650; margin-top: 2px; }
+.kpi .n { color: var(--ink-2); font-size: 12px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.chip { border: 1px solid var(--ring); background: var(--surface); border-radius: 999px; padding: 4px 12px; cursor: pointer; font-size: 13px; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+svg { display: block; overflow: visible; }
+svg text { fill: var(--ink-2); font-size: 11px; }
+svg .lbl { fill: var(--ink); font-size: 12px; }
+svg .val { fill: var(--ink); font-size: 11px; font-variant-numeric: tabular-nums; }
+svg .gridl { stroke: var(--grid); stroke-width: 1; }
+svg .axis { stroke: var(--axis); stroke-width: 1; }
+svg .base { stroke: var(--ink-2); stroke-width: 1.5; }
+svg .hit { fill: transparent; cursor: default; }
+svg .hit:focus { outline: none; }
+svg g.bar:hover .mk, svg g.bar:focus-within .mk { opacity: .8; }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--ink-2); font-weight: 600; position: sticky; top: 0; background: var(--surface); cursor: pointer; user-select: none; white-space: nowrap; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.tablewrap { max-height: 520px; overflow: auto; }
+.pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; white-space: nowrap; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.muted { color: var(--ink-2); }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--ink-2); margin-bottom: 6px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+#tip { position: fixed; pointer-events: none; z-index: 20; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--ring); border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.12);
+  max-width: 320px; display: none; }
+#tip b { font-weight: 600; }
+.pager { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 12px; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Phân tích sản phẩm bán chạy</h1>
+  <span class="meta" id="meta"></span>
+  <span class="sp"></span>
+  <button class="btn" id="theme" type="button">Đổi giao diện sáng/tối</button>
+</header>
+
+<div class="filters" role="search">
+  <label>Danh mục<select id="fDm"></select></label>
+  <label>Khoảng giá<select id="fKg"></select></label>
+  <label>Số đơn tối thiểu / mã<select id="fMin">
+    <option value="1">≥ 1 (tất cả)</option><option value="2">≥ 2</option><option value="3">≥ 3</option>
+    <option value="5">≥ 5</option><option value="10">≥ 10</option></select></label>
+  <label>Thương hiệu listing<select id="fTh"></select></label>
+  <label>Tìm trong tên<input id="fQ" type="search" placeholder="vd: satin, police…"></label>
+  <button class="btn" id="reset" type="button">Bỏ lọc</button>
+  <span class="count" id="count"></span>
+</div>
+
+<nav>
+  <a href="#tongquan">Tổng quan</a><a href="#thuoctinh">Thuộc tính bán chạy</a><a href="#gia">Giá</a>
+  <a href="#thuonghieu">Thương hiệu</a><a href="#sanpham">Sản phẩm</a><a href="#sizemau">Size &amp; màu</a>
+  <a href="#hoanhuy">Hoàn / hủy</a><a href="#shop">Shop SHEIN</a><a href="#feature">Danh mục feature</a><a href="#chatluong">Chất lượng dữ liệu</a>
+</nav>
+
+<main>
+<section id="tongquan">
+  <h2>Tổng quan</h2>
+  <p class="lead">Số liệu theo bộ lọc đang chọn. "Doanh thu ước tính" = số đơn × giá bán trung bình của mã (chưa trừ hoàn/hủy, đơn vị theo file gốc). Tỷ lệ hoàn chỉ tính trên đơn đã đủ hạn hoàn.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid" style="margin-top:16px">
+    <div class="card" data-chart="dist"></div>
+    <div class="card" data-chart="pareto"></div>
+    <div class="card" data-chart="catOrders"></div>
+    <div class="card" data-chart="catRate"></div>
+  </div>
+</section>
+
+<section id="thuoctinh">
+  <h2>Thuộc tính của sản phẩm bán chạy</h2>
+  <p class="lead">Thuộc tính tách từ tên sản phẩm bằng từ khóa; một mã có thể mang nhiều thuộc tính. Thanh mờ là nhóm có dưới 10 mã, chưa đủ tin cậy. Đường dọc là mức trung bình của tập đang lọc.</p>
+  <div class="chips" id="grpChips"></div>
+  <div class="chips" id="metChips"></div>
+  <div class="grid">
+    <div class="card" data-chart="attr"></div>
+    <div class="card" data-chart="lift"></div>
+  </div>
+</section>
+
+<section id="gia">
+  <h2>Giá bán</h2>
+  <p class="lead">Khoảng giá dựa trên giá bán trung bình của mỗi mã.</p>
+  <div class="grid">
+    <div class="card" data-chart="priceRate"></div>
+    <div class="card" data-chart="priceReturn"></div>
+    <div class="card" data-chart="scatter" style="grid-column:1/-1"></div>
+  </div>
+</section>
+
+<section id="thuonghieu">
+  <h2>Thương hiệu listing</h2>
+  <p class="lead">Lấy từ từ viết hoa đầu tên sản phẩm (vd. VOXELA, LUXYN). Đây là tên thương hiệu trên listing, không phải shop SHEIN.</p>
+  <div class="grid">
+    <div class="card" data-chart="brandOrders"></div>
+    <div class="card" data-chart="brandRate"></div>
+  </div>
+</section>
+
+<section id="sanpham">
+  <h2>Danh sách sản phẩm</h2>
+  <p class="lead">Bấm tiêu đề cột để sắp xếp. Danh sách theo bộ lọc phía trên.</p>
+  <div class="card" id="prodCard"></div>
+</section>
+
+<section id="sizemau">
+  <h2>Size &amp; màu <span class="tag">Không theo bộ lọc</span></h2>
+  <p class="lead">Lấy từ sheet tổng hợp "6. Theo size" và "6c. Theo màu" của báo cáo; chỉ phủ khoảng một nửa số đơn.</p>
+  <div class="grid">
+    <div class="card" data-chart="sizeOrders"></div>
+    <div class="card" data-chart="sizeReturn"></div>
+    <div class="card" data-chart="colorOrders"></div>
+    <div class="card" data-chart="colorReturn"></div>
+  </div>
+</section>
+
+<section id="hoanhuy">
+  <h2>Hoàn / hủy</h2>
+  <p class="lead">Biểu đồ lý do và thời gian giao không theo bộ lọc (lấy từ sheet tổng hợp). Lý do theo danh mục thì theo bộ lọc.</p>
+  <div class="grid">
+    <div class="card" data-chart="reasonsHoan"></div>
+    <div class="card" data-chart="reasonsHuy"></div>
+    <div class="card" data-chart="weekly"></div>
+    <div class="card" data-chart="delivery"></div>
+    <div class="card" data-chart="reasonByCat" style="grid-column:1/-1"></div>
+  </div>
+</section>
+
+<section id="shop">
+  <h2>Shop SHEIN <span class="tag">Không theo bộ lọc</span></h2>
+  <p class="lead">Điểm và hạng shop do báo cáo chấm. Chỉ khoảng 120 mã ghép được với shop, nên chưa dùng làm feature chính.</p>
+  <div class="grid">
+    <div class="card" data-chart="shopRank"></div>
+    <div class="card" data-chart="shopTop"></div>
+  </div>
+</section>
+
+<section id="feature">
+  <h2>Danh mục feature trích được</h2>
+  <p class="lead">Toàn bộ feature có thể dùng cho phân tích/mô hình, kèm nguồn và Ä‘ộ phủ trên 1.169 mã sạch. File phẳng: <code>dashboard/san_pham_features.csv</code>.</p>
+  <div class="card" id="featCard"></div>
+</section>
+
+<section id="chatluong">
+  <h2>Chất lượng dữ liệu &amp; giới hạn</h2>
+  <div class="card" id="qualCard"></div>
+</section>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script src="data.js"></script>
+<script>
+(() => {
+const D = window.DATA;
+const $ = (s, el = document) => el.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const fmt0 = v => v == null || isNaN(v) ? '–' : Math.round(v).toLocaleString('vi-VN');
+const fmt1 = v => v == null || isNaN(v) ? '–' : (Math.round(v * 10) / 10).toLocaleString('vi-VN');
+const fmt2 = v => v == null || isNaN(v) ? '–' : (Math.round(v * 100) / 100).toLocaleString('vi-VN');
+const pct = v => v == null || isNaN(v) ? '–' : fmt1(v) + '%';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+/* ---------------- tooltip ---------------- */
+const tip = $('#tip');
+function showTip(html, ev) {
+  tip.innerHTML = html; tip.style.display = 'block';
+  let x, y;
+  if (ev && ev.clientX != null) { x = ev.clientX; y = ev.clientY; }
+  else { const r = ev.target.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top; }
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(window.innerWidth - w - 8, x + 14) + 'px';
+  tip.style.top = Math.max(8, y - h - 10) + 'px';
+}
+const hideTip = () => { tip.style.display = 'none'; };
+function bindTip(node, html) {
+  node.setAttribute('tabindex', '0');
+  node.addEventListener('mousemove', e => showTip(html, e));
+  node.addEventListener('mouseleave', hideTip);
+  node.addEventListener('focus', e => showTip(html, e));
+  node.addEventListener('blur', hideTip);
+}
+function el(tag, attrs = {}, parent) {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function txt(parent, x, y, s, attrs = {}) { const t = el('text', { x, y, ...attrs }, parent); t.textContent = s; return t; }
+function niceMax(v) {
+  if (v <= 0) return 1;
+  const p = Math.pow(10, Math.floor(Math.log10(v))), f = v / p;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+}
+function ticks(max, n) {
+  if (n == null) { const lead = Math.round(max / Math.pow(10, Math.floor(Math.log10(max))) * 10) / 10; n = lead === 2 ? 4 : 5; }
+  const out = []; for (let i = 0; i <= n; i++) out.push(max * i / n); return out;
+}
+// path for a bar with 4px rounded data-end only
+function hbarPath(x0, y, w, h, r = 4) {
+  r = Math.min(r, w, h / 2);
+  if (w <= 0) return '';
+  return `M${x0},${y}H${x0 + w - r}Q${x0 + w},${y} ${x0 + w},${y + r}V${y + h - r}Q${x0 + w},${y + h} ${x0 + w - r},${y + h}H${x0}Z`;
+}
+function vbarPath(x, y0, w, h, r = 4) {
+  r = Math.min(r, h, w / 2);
+  if (h <= 0) return '';
+  return `M${x},${y0}V${y0 - h + r}Q${x},${y0 - h} ${x + r},${y0 - h}H${x + w - r}Q${x + w},${y0 - h} ${x + w},${y0 - h + r}V${y0}Z`;
+}
+
+/* ---------------- chart primitives ---------------- */
+// rows: {label, value, tip, faded}
+function hbar(host, rows, o = {}) {
+  const W = host.clientWidth || 400, labW = o.labW ?? Math.min(190, W * 0.38), valW = 56;
+  const bh = 16, gap = 8, top = o.baseline != null ? 22 : 4, axisH = 22;
+  const H = top + rows.length * (bh + gap) + axisH;
+  const svg = el('svg', { width: W, height: H, role: 'img', 'aria-label': o.aria || '' }, host);
+  const plotW = Math.max(40, W - labW - valW);
+  const max = niceMax(Math.max(o.baseline || 0, ...rows.map(r => r.value || 0)));
+  const sx = v => labW + (v / max) * plotW;
+  const yEnd = top + rows.length * (bh + gap);
+  ticks(max).forEach(t => {
+    el('line', { x1: sx(t), x2: sx(t), y1: top - 2, y2: yEnd, class: 'gridl' }, svg);
+    txt(svg, sx(t), yEnd + 14, (o.tick || fmt0)(t), { 'text-anchor': 'middle' });
+  });
+  el('line', { x1: labW, x2: labW, y1: top - 2, y2: yEnd, class: 'axis' }, svg);
+  rows.forEach((r, i) => {
+    const y = top + i * (bh + gap);
+    const g = el('g', { class: 'bar' }, svg);
+    let lab = r.label; const maxCh = Math.floor(labW / 6.6);
+    if (lab.length > maxCh) lab = lab.slice(0, maxCh - 1) + '…';
+    txt(g, labW - 8, y + bh / 2 + 4, lab, { 'text-anchor': 'end', class: 'lbl' });
+    el('path', { d: hbarPath(labW, y, Math.max(0, sx(r.value || 0) - labW), bh), fill: r.color || 'var(--s1)',
+      class: 'mk', 'fill-opacity': r.faded ? 0.35 : 1 }, g);
+    txt(g, sx(r.value || 0) + 6, y + bh / 2 + 4, (o.fmt || fmt0)(r.value), { class: 'val' });
+    const hit = el('rect', { x: 0, y: y - gap / 2, width: W, height: bh + gap, class: 'hit' }, g);
+    bindTip(hit, r.tip || `<b>${esc(r.label)}</b><br>${(o.fmt || fmt0)(r.value)}`);
+  });
+  if (o.baseline != null) {
+    const x = sx(o.baseline);
+    el('line', { x1: x, x2: x, y1: top - 8, y2: yEnd, class: 'base' }, svg);
+    txt(svg, x, top - 12, o.baseLabel || ('Trung bình ' + (o.fmt || fmt0)(o.baseline)), { class: 'val', 'text-anchor': 'middle' });
+  }
+}
+// vertical bars (ordinal x)
+function vbar(host, rows, o = {}) {
+  const W = host.clientWidth || 400, H = o.height || 220, padL = 44, padB = 34, padT = 16, padR = o.baseline != null ? 80 : 8;
+  const svg = el('svg', { width: W, height: H, role: 'img', 'aria-label': o.aria || '' }, host);
+  const plotW = W - padL - padR, plotH = H - padT - padB, xR = padL + plotW;
+  const max = niceMax(Math.max(o.baseline || 0, ...rows.map(r => r.value || 0)));
+  const sy = v => padT + plotH - (v / max) * plotH;
+  ticks(max).forEach(t => {
+    el('line', { x1: padL, x2: xR, y1: sy(t), y2: sy(t), class: 'gridl' }, svg);
+    txt(svg, padL - 6, sy(t) + 4, (o.tick || fmt0)(t), { 'text-anchor': 'end' });
+  });
+  el('line', { x1: padL, x2: xR, y1: sy(0), y2: sy(0), class: 'axis' }, svg);
+  const step = plotW / rows.length, bw = Math.min(48, step - 2);
+  rows.forEach((r, i) => {
+    const x = padL + i * step + (step - bw) / 2;
+    const g = el('g', { class: 'bar' }, svg);
+    el('path', { d: vbarPath(x, sy(0), bw, sy(0) - sy(r.value || 0)), fill: r.color || 'var(--s1)', class: 'mk',
+      'fill-opacity': r.faded ? 0.35 : 1 }, g);
+    txt(g, x + bw / 2, H - padB + 16, r.label, { 'text-anchor': 'middle', class: 'lbl' });
+    if (o.labels !== false) txt(g, x + bw / 2, sy(r.value || 0) - 5, (o.fmt || fmt0)(r.value), { 'text-anchor': 'middle', class: 'val' });
+    const hit = el('rect', { x: padL + i * step, y: padT, width: step, height: plotH, class: 'hit' }, g);
+    bindTip(hit, r.tip || `<b>${esc(r.label)}</b><br>${(o.fmt || fmt0)(r.value)}`);
+  });
+  if (o.baseline != null) {
+    el('line', { x1: padL, x2: xR + 4, y1: sy(o.baseline), y2: sy(o.baseline), class: 'base' }, svg);
+    txt(svg, xR + 8, sy(o.baseline) + 4, 'Trung bình ' + (o.fmt || fmt0)(o.baseline), { class: 'val' });
+  }
+  if (o.xTitle) txt(svg, padL + plotW / 2, H - 2, o.xTitle, { 'text-anchor': 'middle' });
+}
+// line chart, series: [{name, color, pts:[{x(label index), y}]}], labels: x labels
+function line(host, series, labels, o = {}) {
+  const W = host.clientWidth || 400, H = o.height || 220, padL = 44, padR = o.padR ?? 56, padB = 30, padT = 12;
+  const svg = el('svg', { width: W, height: H, role: 'img', 'aria-label': o.aria || '' }, host);
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const max = o.max ?? niceMax(Math.max(...series.flatMap(s => s.pts.map(p => p.y))));
+  const n = labels.length;
+  const sx = i => padL + (n <= 1 ? plotW / 2 : (i / (n - 1)) * plotW);
+  const sy = v => padT + plotH - (v / max) * plotH;
+  ticks(max).forEach(t => {
+    el('line', { x1: padL, x2: padL + plotW, y1: sy(t), y2: sy(t), class: 'gridl' }, svg);
+    txt(svg, padL - 6, sy(t) + 4, (o.tick || fmt0)(t), { 'text-anchor': 'end' });
+  });
+  el('line', { x1: padL, x2: padL + plotW, y1: sy(0), y2: sy(0), class: 'axis' }, svg);
+  const every = Math.ceil(n / Math.max(2, Math.floor(plotW / 70)));
+  labels.forEach((l, i) => { if (i % every === 0 || i === n - 1) txt(svg, sx(i), H - padB + 16, l, { 'text-anchor': 'middle' }); });
+  series.forEach(s => {
+    el('path', { d: s.pts.map((p, i) => `${i ? 'L' : 'M'}${sx(p.x)},${sy(p.y)}`).join(''), fill: 'none',
+      stroke: s.color, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+    const last = s.pts[s.pts.length - 1];
+    if (o.endLabels !== false && last) txt(svg, sx(last.x) + 6, sy(last.y) + 4, s.name, { class: 'lbl' });
+  });
+  const cross = el('line', { y1: padT, y2: padT + plotH, class: 'axis', visibility: 'hidden' }, svg);
+  const dots = series.map(s => el('circle', { r: 4, fill: s.color, stroke: 'var(--surface)', 'stroke-width': 2, visibility: 'hidden' }, svg));
+  const hit = el('rect', { x: padL, y: padT, width: plotW, height: plotH, class: 'hit' }, svg);
+  const at = ev => {
+    const r = svg.getBoundingClientRect();
+    const i = Math.max(0, Math.min(n - 1, Math.round(((ev.clientX - r.left - padL) / plotW) * (n - 1))));
+    cross.setAttribute('x1', sx(i)); cross.setAttribute('x2', sx(i)); cross.setAttribute('visibility', 'visible');
+    let html = `<b>${esc(o.tipTitle ? o.tipTitle(i) : labels[i])}</b>`;
+    series.forEach((s, k) => {
+      const p = s.pts.find(q => q.x === i);
+      if (p) { dots[k].setAttribute('cx', sx(i)); dots[k].setAttribute('cy', sy(p.y)); dots[k].setAttribute('visibility', 'visible');
+        html += `<br><span class="dot" style="background:${s.color}"></span> ${esc(s.name)}: ${(o.fmt || fmt0)(p.y)}`; }
+    });
+    showTip(html, ev);
+  };
+  hit.addEventListener('mousemove', at);
+  hit.addEventListener('mouseleave', () => { hideTip(); cross.setAttribute('visibility', 'hidden'); dots.forEach(d => d.setAttribute('visibility', 'hidden')); });
+}
+// scatter, nearest-point hover
+function scatter(host, pts, o = {}) {
+  const W = host.clientWidth || 600, H = o.height || 300, padL = 48, padB = 36, padT = 10, padR = 12;
+  const svg = el('svg', { width: W, height: H, role: 'img', 'aria-label': o.aria || '' }, host);
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const xmax = Math.max(20, Math.ceil(Math.max(...pts.map(p => p.x)) / 20) * 20);
+  const ymaxL = Math.log10(niceMax(Math.max(...pts.map(p => p.y))));
+  const sx = v => padL + (v / xmax) * plotW;
+  const sy = v => padT + plotH - (Math.log10(v) / ymaxL) * plotH;
+  ticks(xmax, xmax / 20).forEach(t => {
+    el('line', { x1: sx(t), x2: sx(t), y1: padT, y2: padT + plotH, class: 'gridl' }, svg);
+    txt(svg, sx(t), H - padB + 16, fmt0(t), { 'text-anchor': 'middle' });
+  });
+  [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].filter(v => Math.log10(v) <= ymaxL).forEach(t => {
+    el('line', { x1: padL, x2: padL + plotW, y1: sy(t), y2: sy(t), class: 'gridl' }, svg);
+    txt(svg, padL - 6, sy(t) + 4, t, { 'text-anchor': 'end' });
+  });
+  el('line', { x1: padL, x2: padL + plotW, y1: padT + plotH, y2: padT + plotH, class: 'axis' }, svg);
+  txt(svg, padL + plotW / 2, H - 4, o.xTitle || '', { 'text-anchor': 'middle' });
+  txt(svg, 12, padT + plotH / 2, o.yTitle || '', { 'text-anchor': 'middle', transform: `rotate(-90 12 ${padT + plotH / 2})` });
+  // jitter y slightly for integer stacking
+  const P = pts.map((p, i) => ({ ...p, cx: sx(p.x), cy: sy(p.y) + ((i * 7919) % 9 - 4) * 0.9 }));
+  P.forEach(p => el('circle', { cx: p.cx, cy: p.cy, r: 4, fill: 'var(--s1)', 'fill-opacity': 0.55, stroke: 'var(--surface)', 'stroke-width': 1 }, svg));
+  const ring = el('circle', { r: 7, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.5, visibility: 'hidden' }, svg);
+  const hit = el('rect', { x: padL, y: padT, width: plotW, height: plotH, class: 'hit' }, svg);
+  hit.addEventListener('mousemove', ev => {
+    const r = svg.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top;
+    let best = null, bd = 900;
+    for (const p of P) { const d = (p.cx - mx) ** 2 + (p.cy - my) ** 2; if (d < bd) { bd = d; best = p; } }
+    if (!best) { hideTip(); ring.setAttribute('visibility', 'hidden'); return; }
+    ring.setAttribute('cx', best.cx); ring.setAttribute('cy', best.cy); ring.setAttribute('visibility', 'visible');
+    showTip(o.tip(best), ev);
+  });
+  hit.addEventListener('mouseleave', () => { hideTip(); ring.setAttribute('visibility', 'hidden'); });
+}
+// sortable table
+function table(host, cols, rows, o = {}) {
+  const state = { key: o.sort || null, dir: -1, page: 0 };
+  const per = o.per || 0;
+  const wrap = document.createElement('div'); wrap.className = 'tablewrap'; host.appendChild(wrap);
+  const pager = document.createElement('div'); pager.className = 'pager'; if (per) host.appendChild(pager);
+  function draw() {
+    let rs = rows.slice();
+    if (state.key) { const c = cols.find(c => c.k === state.key); const g = c.v || (r => r[c.k]);
+      rs.sort((a, b) => { const x = g(a), y = g(b); if (x == null) return 1; if (y == null) return -1;
+        return (typeof x === 'string' ? x.localeCompare(y) : x - y) * state.dir; }); }
+    const total = rs.length; if (per) rs = rs.slice(state.page * per, state.page * per + per);
+    wrap.innerHTML = `<table><thead><tr>${cols.map(c => `<th data-k="${c.k}" class="${c.num ? 'num' : ''}" scope="col">${esc(c.t)}${state.key === c.k ? (state.dir < 0 ? ' ↓' : ' ↑') : ''}</th>`).join('')}</tr></thead><tbody>${
+      rs.map(r => `<tr>${cols.map(c => { const v = (c.v || (x => x[c.k]))(r); return `<td class="${c.num ? 'num' : ''}">${c.f ? c.f(v, r) : esc(v ?? '–')}</td>`; }).join('')}</tr>`).join('')}</tbody></table>`;
+    wrap.querySelectorAll('th').forEach(th => th.onclick = () => { const k = th.dataset.k; state.dir = state.key === k ? -state.dir : -1; state.key = k; state.page = 0; draw(); });
+    if (per) {
+      const pages = Math.max(1, Math.ceil(total / per));
+      pager.innerHTML = `<button class="btn" ${state.page ? '' : 'disabled'} data-p="-1">‹ Trước</button> Trang ${state.page + 1}/${pages} · ${total.toLocaleString('vi-VN')} dòng <button class="btn" ${state.page < pages - 1 ? '' : 'disabled'} data-p="1">Sau ›</button>`;
+      pager.querySelectorAll('button').forEach(b => b.onclick = () => { state.page += +b.dataset.p; draw(); });
+    }
+  }
+  draw();
+}
+
+/* ---------------- card framework (chart <-> table toggle) ---------------- */
+const cards = {};
+function card(name, { title, sub, draw, tableCols, tableRows, legend }) {
+  const host = document.querySelector(`[data-chart="${name}"]`);
+  if (!host) return;
+  const showTable = host.dataset.view === 'table';
+  host.innerHTML = `<div class="head"><div><h3>${esc(title)}</h3><div class="sub">${sub || ''}</div></div>
+    ${tableCols ? `<button class="btn toggle" type="button">${showTable ? 'Xem biểu đồ' : 'Xem bảng'}</button>` : ''}</div>
+    ${legend ? `<div class="legend">${legend}</div>` : ''}<div class="body"></div>`;
+  const body = $('.body', host);
+  if (showTable && tableCols) table(body, tableCols, tableRows);
+  else draw(body);
+  const b = $('.toggle', host);
+  if (b) b.onclick = () => { host.dataset.view = showTable ? 'chart' : 'table'; cards[name](); };
+}
+
+/* ---------------- data & aggregation ---------------- */
+const P = D.products;
+const F = { dm: '', kg: '', min: 1, th: '', q: '' };
+let cur = P;
+function agg(list) {
+  const n = list.length, don = list.reduce((s, p) => s + p.don, 0);
+  const dt = list.reduce((s, p) => s + p.dt, 0);
+  const ddh = list.reduce((s, p) => s + p.ddh, 0), hdh = list.reduce((s, p) => s + p.hdh, 0);
+  const huy = list.reduce((s, p) => s + p.huy, 0), hoan = list.reduce((s, p) => s + p.hoan, 0);
+  const hit = list.filter(p => p.don >= 5).length;
+  return { n, don, dt, hoan, huy, ddh, hdh, perMa: n ? don / n : NaN, hitRate: n ? hit / n * 100 : NaN, hit,
+    gia: don ? dt / don : NaN, hoanRate: ddh ? hdh / ddh * 100 : NaN, huyRate: don ? huy / don * 100 : NaN };
+}
+function aggTip(label, a) {
+  return `<b>${esc(label)}</b><br>${fmt0(a.n)} mã · ${fmt0(a.don)} đơn<br>Đơn/mã: ${fmt2(a.perMa)}<br>Mã ≥ 5 đơn: ${pct(a.hitRate)}<br>Giá TB: ${fmt2(a.gia)}<br>Tỷ lệ hoàn (đủ hạn): ${pct(a.hoanRate)} <span class="muted">(${fmt0(a.ddh)} đơn đủ hạn)</span>`;
+}
+const AGG_COLS = [
+  { k: 'label', t: 'Nhóm' }, { k: 'n', t: 'Số mã', num: 1, f: fmt0 }, { k: 'don', t: 'Đơn', num: 1, f: fmt0 },
+  { k: 'perMa', t: 'Đơn/mã', num: 1, f: fmt2 }, { k: 'hitRate', t: '% mã ≥5 đơn', num: 1, f: pct },
+  { k: 'gia', t: 'Giá TB', num: 1, f: fmt2 }, { k: 'dt', t: 'Doanh thu ước', num: 1, f: fmt0 },
+  { k: 'hoanRate', t: 'Hoàn % (đủ hạn)', num: 1, f: pct }, { k: 'huyRate', t: 'Hủy %', num: 1, f: pct },
+];
+function groupBy(list, keyFn, order) {
+  const m = new Map();
+  list.forEach(p => { const ks = [].concat(keyFn(p)); ks.forEach(k => { if (k == null) return; if (!m.has(k)) m.set(k, []); m.get(k).push(p); }); });
+  let keys = order ? order.filter(k => m.has(k)) : [...m.keys()];
+  return keys.map(k => ({ label: k, ...agg(m.get(k)) }));
+}
+const METRICS = {
+  perMa: { t: 'Đơn / mã', f: fmt2, tick: fmt1 },
+  hitRate: { t: '% mã đạt ≥ 5 đơn', f: pct, tick: v => fmt0(v) + '%' },
+  don: { t: 'Tổng đơn', f: fmt0 },
+  dt: { t: 'Doanh thu ước tính', f: fmt0 },
+  gia: { t: 'Giá bán TB', f: fmt2, tick: fmt0 },
+  hoanRate: { t: 'Tỷ lệ hoàn (đủ hạn)', f: pct, tick: v => fmt0(v) + '%' },
+};
+
+/* ---------------- filters ---------------- */
+function opt(sel, items, all) { sel.innerHTML = `<option value="">${all}</option>` + items.map(i => `<option>${esc(i)}</option>`).join(''); }
+opt($('#fDm'), D.categories.filter(c => P.some(p => p.dm === c)), 'Tất cả danh mục');
+opt($('#fKg'), D.priceBands, 'Má»íi mức giá');
+const brands = groupBy(P, p => p.th).sort((a, b) => b.don - a.don).map(b => b.label);
+opt($('#fTh'), brands, 'Tất cả thương hiệu');
+function applyFilters() {
+  F.dm = $('#fDm').value; F.kg = $('#fKg').value; F.min = +$('#fMin').value; F.th = $('#fTh').value; F.q = $('#fQ').value.trim().toLowerCase();
+  cur = P.filter(p => (!F.dm || p.dm === F.dm) && (!F.kg || p.kg === F.kg) && p.don >= F.min && (!F.th || p.th === F.th) && (!F.q || p.ten.toLowerCase().includes(F.q)));
+  renderAll();
+}
+['#fDm', '#fKg', '#fMin', '#fTh'].forEach(s => $(s).addEventListener('change', applyFilters));
+$('#fQ').addEventListener('input', () => { clearTimeout(window.__q); window.__q = setTimeout(applyFilters, 200); });
+$('#reset').onclick = () => { $('#fDm').value = ''; $('#fKg').value = ''; $('#fMin').value = '1'; $('#fTh').value = ''; $('#fQ').value = ''; applyFilters(); };
+
+/* ---------------- sections ---------------- */
+function renderKpis() {
+  const a = agg(cur);
+  const p50s = cur.filter(p => p.p50 != null).map(p => p.p50).sort((x, y) => x - y);
+  const med = p50s.length ? p50s[Math.floor(p50s.length / 2)] : NaN;
+  const k = [
+    ['Số mã', fmt0(a.n), `trên ${fmt0(P.length)} mã sạch`],
+    ['Số đơn', fmt0(a.don), `${fmt2(a.perMa)} đơn/mã`],
+    ['Doanh thu ước tính', fmt0(a.dt), 'đơn × giá TB, chưa trừ hoàn'],
+    ['Giá bán TB / đơn', fmt2(a.gia), 'bình quân theo đơn'],
+    ['Mã đạt ≥ 5 đơn', fmt0(a.hit), pct(a.hitRate) + ' số mã'],
+    ['Tỷ lệ hoàn (đủ hạn)', pct(a.hoanRate), `${fmt0(a.hdh)}/${fmt0(a.ddh)} đơn đủ hạn`],
+    ['Tỷ lệ hủy', pct(a.huyRate), `${fmt0(a.huy)} đơn hủy`],
+    ['Giao hàng P50 (trung vị)', isNaN(med) ? '–' : fmt1(med) + ' ngày', `${fmt0(p50s.length)} mã có dữ liệu`],
+  ];
+  $('#kpis').innerHTML = k.map(([l, v, n]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="n">${n}</div></div>`).join('');
+  $('#count').innerHTML = `Äđang xem <b>${fmt0(a.n)}</b> mã · <b>${fmt0(a.don)}</b> đơn`;
+}
+
+cards.dist = () => {
+  const bins = [['1', 1, 1], ['2', 2, 2], ['3–4', 3, 4], ['5–9', 5, 9], ['10–19', 10, 19], ['20+', 20, 1e9]];
+  const rows = bins.map(([l, lo, hi]) => { const s = cur.filter(p => p.don >= lo && p.don <= hi); const a = agg(s);
+    return { label: l, value: s.length, don: a.don, tip: `<b>${l} đơn/mã</b><br>${fmt0(s.length)} mã · ${fmt0(a.don)} đơn` }; });
+  card('dist', { title: 'Phân bố số đơn trên mỗi mã', sub: 'Số mã theo nhóm số đơn: phần lớin mã chỉ bán 1–2 đơn (đuôi dài).',
+    draw: b => vbar(b, rows, { xTitle: 'Số đơn / mã', aria: 'Phân bố số đơn mỗi mã' }),
+    tableCols: [{ k: 'label', t: 'Đơn/mã' }, { k: 'value', t: 'Số mã', num: 1, f: fmt0 }, { k: 'don', t: 'Tổng đơn', num: 1, f: fmt0 }], tableRows: rows });
+};
+cards.pareto = () => {
+  const s = cur.map(p => p.don).sort((a, b) => b - a); const tot = s.reduce((a, b) => a + b, 0) || 1;
+  const N = 20, pts = [{ x: 0, y: 0 }], labels = ['0%'], rows = [];
+  let acc = 0, j = 0;
+  for (let i = 1; i <= N; i++) {
+    const upto = Math.round(s.length * i / N); while (j < upto) acc += s[j++];
+    pts.push({ x: i, y: acc / tot * 100 }); labels.push(i * 100 / N + '%');
+    rows.push({ label: `Top ${i * 100 / N}% mã`, value: acc / tot * 100 });
+  }
+  const at20 = pts[4]?.y;
+  card('pareto', { title: 'Mức tập trung doanh số', sub: `Top 20% mã chiếm ${pct(at20)} số đơn. Đường càng cong lên sớim, doanh số càng dồn vào ít mã.`,
+    draw: b => line(b, [{ name: '% đơn', color: 'var(--s1)', pts }], labels, { max: 100, fmt: pct, tick: v => fmt0(v) + '%', endLabels: false, padR: 16,
+      tipTitle: i => `Top ${labels[i]} số mã`, aria: 'Đường tích lũy tỷ trá»íng đơn' }),
+    tableCols: [{ k: 'label', t: 'Nhóm mã' }, { k: 'value', t: '% đơn tích lũy', num: 1, f: pct }], tableRows: rows });
+};
+function catRows() { return groupBy(cur, p => p.dm).sort((a, b) => b.don - a.don); }
+cards.catOrders = () => {
+  const rows = catRows();
+  card('catOrders', { title: 'Số đơn theo danh mục', sub: 'Danh mục suy ra từ tên sản phẩm.',
+    draw: b => hbar(b, rows.map(r => ({ label: r.label, value: r.don, tip: aggTip(r.label, r) }))), tableCols: AGG_COLS, tableRows: rows });
+};
+cards.catRate = () => {
+  const rows = catRows().sort((a, b) => b.perMa - a.perMa), base = agg(cur).perMa;
+  card('catRate', { title: 'Sức bán theo danh mục (đơn / mã)', sub: 'So với trung bình; thanh má»ệ = dưới 10 mã.',
+    draw: b => hbar(b, rows.map(r => ({ label: `${r.label} (${r.n})`, value: r.perMa, faded: r.n < 10, tip: aggTip(r.label, r) })), { fmt: fmt2, tick: fmt1, baseline: base }),
+    tableCols: AGG_COLS, tableRows: rows });
+};
+
+let grp = D.groups[0], met = 'perMa';
+function renderChips() {
+  $('#grpChips').innerHTML = D.groups.map(g => `<button class="chip" type="button" aria-pressed="${g === grp}" data-g="${esc(g)}">${esc(g)}</button>`).join('');
+  $('#metChips').innerHTML = '<span class="muted" style="align-self:center;font-size:12px">Chỉ số:</span>' + Object.entries(METRICS).map(([k, m]) => `<button class="chip" type="button" aria-pressed="${k === met}" data-m="${k}">${m.t}</button>`).join('');
+  $('#grpChips').querySelectorAll('.chip').forEach(c => c.onclick = () => { grp = c.dataset.g; renderChips(); cards.attr(); });
+  $('#metChips').querySelectorAll('.chip').forEach(c => c.onclick = () => { met = c.dataset.m; renderChips(); cards.attr(); });
+}
+cards.attr = () => {
+  const labels = D.groupLabels[grp];
+  const rows = groupBy(cur, p => p.f.filter(f => f.startsWith(grp + '::')).map(f => f.split('::')[1]), labels);
+  const none = cur.filter(p => !p.f.some(f => f.startsWith(grp + '::')));
+  if (none.length) rows.push({ label: '(không nhắc tớii)', ...agg(none) });
+  rows.sort((a, b) => (b[met] || 0) - (a[met] || 0));
+  const M = METRICS[met], base = ['perMa', 'hitRate', 'gia', 'hoanRate'].includes(met) ? agg(cur)[met] : null;
+  card('attr', { title: `${grp}: ${M.t}`, sub: 'Bấm nhóm thuộc tính / chỉ số phía trên để đổi.',
+    draw: b => hbar(b, rows.map(r => ({ label: `${r.label} (${r.n})`, value: r[met], faded: r.n < 10, tip: aggTip(r.label, r) })), { fmt: M.f, tick: M.tick, baseline: base }),
+    tableCols: AGG_COLS, tableRows: rows });
+};
+cards.lift = () => {
+  const base = agg(cur);
+  const all = [];
+  D.groups.forEach(g => D.groupLabels[g].forEach(l => { const s = cur.filter(p => p.f.includes(g + '::' + l)); if (s.length >= 10) all.push({ g, label: l, ...agg(s) }); }));
+  groupBy(cur, p => p.dm).forEach(r => { if (r.n >= 10) all.push({ g: 'Danh mục', ...r }); });
+  groupBy(cur, p => p.kg).forEach(r => { if (r.n >= 10) all.push({ g: 'Khoảng giá', ...r }); });
+  all.forEach(r => { r.lift = r.perMa / base.perMa; r.name = `${r.g}: ${r.label}`; });
+  all.sort((a, b) => b.lift - a.lift);
+  const top = all.slice(0, 14);
+  card('lift', { title: 'Äđặc điểm gắn với bán chạy nhất', sub: `Xếp theo hệ số đơn/mã so với trung bình (${fmt2(base.perMa)}); chỉ nhóm ≥ 10 mã. 1,0 = ngang trung bình.`,
+    draw: b => hbar(b, top.map(r => ({ label: r.name, value: r.lift, tip: aggTip(r.name, r) + `<br>Hệ số: ×${fmt2(r.lift)}` })), { fmt: v => '×' + fmt2(v), tick: fmt1, baseline: 1, baseLabel: 'TB = 1', labW: 230 }),
+    tableCols: [{ k: 'g', t: 'Nhóm' }, { k: 'label', t: 'Thuộc tính' }, { k: 'lift', t: 'Hệ số', num: 1, f: v => '×' + fmt2(v) }, ...AGG_COLS.slice(1)], tableRows: all });
+};
+
+function priceRows() { return groupBy(cur, p => p.kg, D.priceBands); }
+cards.priceRate = () => {
+  const rows = priceRows(), base = agg(cur).perMa;
+  card('priceRate', { title: 'Sức bán theo khoảng giá (đơn / mã)', sub: 'Thanh mờ = dưới 10 mã.',
+    draw: b => vbar(b, rows.map(r => ({ label: r.label, value: r.perMa, faded: r.n < 10, tip: aggTip(r.label, r) })), { fmt: fmt2, tick: fmt1, baseline: base, baseLabel: 'TB', xTitle: 'Giá bán TB của mã' }),
+    tableCols: AGG_COLS, tableRows: rows });
+};
+cards.priceReturn = () => {
+  const rows = priceRows(), base = agg(cur).hoanRate;
+  card('priceReturn', { title: 'Tỷ lệ hoàn theo khoảng giá', sub: 'Trên đơn đủ hạn hoàn.',
+    draw: b => vbar(b, rows.map(r => ({ label: r.label, value: r.hoanRate, faded: r.ddh < 30, tip: aggTip(r.label, r) })), { fmt: pct, tick: v => fmt0(v) + '%', baseline: base, baseLabel: 'TB', xTitle: 'Giá bán TB của mã' }),
+    tableCols: AGG_COLS, tableRows: rows });
+};
+cards.scatter = () => {
+  const pts = cur.map(p => ({ x: p.gia, y: p.don, p }));
+  card('scatter', { title: 'Giá bán và số đơn của từng mã', sub: 'Mỗi chấm là một mã. Trục đơn theo thang log. Rê chuột để xem mã gần nhất.',
+    draw: b => scatter(b, pts, { xTitle: 'Giá bán TB', yTitle: 'Số đơn (log)', height: 320,
+      tip: q => `<b>${esc(q.p.ten)}</b><br>Mã ${q.p.id} · ${esc(q.p.dm)}<br>Giá ${fmt2(q.p.gia)} · ${q.p.don} đơn · hoàn ${q.p.hoan} · hủy ${q.p.huy}` }),
+    tableCols: [{ k: 'id', t: 'Mã' }, { k: 'ten', t: 'Tên' }, { k: 'gia', t: 'Giá', num: 1, f: fmt2 }, { k: 'don', t: 'Đơn', num: 1, f: fmt0 }],
+    tableRows: cur.slice().sort((a, b) => b.don - a.don) });
+};
+
+function brandRows() { return groupBy(cur, p => p.th).sort((a, b) => b.don - a.don); }
+cards.brandOrders = () => {
+  const rows = brandRows();
+  card('brandOrders', { title: 'Top 15 thương hiệu listing theo số đơn', sub: `${fmt0(rows.length)} thương hiệu trong tập đang lọc.`,
+    draw: b => hbar(b, rows.slice(0, 15).map(r => ({ label: r.label, value: r.don, tip: aggTip(r.label, r) }))), tableCols: AGG_COLS, tableRows: rows });
+};
+cards.brandRate = () => {
+  const rows = brandRows().filter(r => r.n >= 10).sort((a, b) => b.perMa - a.perMa), base = agg(cur).perMa;
+  card('brandRate', { title: 'Sức bán theo thương hiệu (≥ 10 mã)', sub: 'Đơn / mã, so với trung bình.',
+    draw: b => hbar(b, rows.slice(0, 15).map(r => ({ label: `${r.label} (${r.n})`, value: r.perMa, tip: aggTip(r.label, r) })), { fmt: fmt2, tick: fmt1, baseline: base }),
+    tableCols: AGG_COLS, tableRows: rows });
+};
+
+function renderProducts() {
+  const host = $('#prodCard'); host.innerHTML = '';
+  const short = f => f.map(x => x.split('::')[1]).join(', ');
+  table(host, [
+    { k: 'id', t: 'Mã SHEIN', f: (v, r) => `<a href="https://www.geekbi.com/shein/goods/detail?goodsId=${v}&siteId=2" target="_blank" rel="noopener">${v}</a>` },
+    { k: 'ten', t: 'Tên', f: v => `<span title="${esc(v)}">${esc(v.length > 70 ? v.slice(0, 69) + '…' : v)}</span>` },
+    { k: 'dm', t: 'Danh mục' }, { k: 'th', t: 'Thương hiệu' },
+    { k: 'don', t: 'Đơn', num: 1, f: fmt0 }, { k: 'gia', t: 'Giá', num: 1, f: fmt2 }, { k: 'dt', t: 'DT ước', num: 1, f: fmt0 },
+    { k: 'hoan', t: 'Hoàn', num: 1, f: fmt0 }, { k: 'huy', t: 'Hủy', num: 1, f: fmt0 },
+    { k: 'hr', t: 'Hoàn % đủ hạn', num: 1, v: r => r.ddh ? r.hdh / r.ddh * 100 : null, f: pct },
+    { k: 'p50', t: 'Giao P50', num: 1, f: fmt1 }, { k: 'cung', t: 'Số mã cùng tên', num: 1, f: fmt0 },
+    { k: 'f', t: 'Thuộc tính', v: r => short(r.f), f: v => `<span class="muted">${esc(v)}</span>` },
+    { k: 'muc', t: 'Cảnh báo', f: v => v ? `<span class="pill"><span class="dot" style="background:${v.startsWith('Äđá»ó') ? 'var(--critical)' : 'var(--serious)'}"></span>${esc(v)}</span>` : '' },
+  ], cur, { sort: 'don', per: 50 });
+}
+
+cards.sizeOrders = () => {
+  const rows = D.size.map(r => ({ label: r.size, value: r.don, r }));
+  card('sizeOrders', { title: 'Số đơn theo size', sub: 'Size bán nhiều nhất.',
+    draw: b => vbar(b, rows.map(x => ({ ...x, tip: `<b>${x.label}</b><br>${fmt0(x.r.don)} đơn · hoàn ${fmt0(x.r.hoan)} (${pct(x.r['hoan_%'])})` }))),
+    tableCols: [{ k: 'size', t: 'Size' }, { k: 'don', t: 'Đơn', num: 1 }, { k: 'hoan', t: 'Hoàn', num: 1 }, { k: 'Size nhỏ', t: 'Chê nhá»ó', num: 1 }, { k: 'Size to', t: 'Chê to', num: 1 }, { k: 'hoan_%', t: 'Hoàn %', num: 1, f: pct }, { k: 'goi_y', t: 'Gợi ý' }], tableRows: D.size });
+};
+cards.sizeReturn = () => {
+  const rows = D.size.map(r => ({ label: r.size, value: r['hoan_%'], faded: r.don < 30, tip: `<b>${r.size}</b><br>Hoàn ${pct(r['hoan_%'])} (${r.hoan}/${r.don})<br>Chê nhá»ó ${r['Size nhỏ']} · chê to ${r['Size to']}${r.goi_y ? '<br>' + esc(r.goi_y) : ''}` }));
+  card('sizeReturn', { title: 'Tỷ lệ hoàn theo size', sub: 'Thanh mờ = dưới 30 đơn.',
+    draw: b => vbar(b, rows, { fmt: pct, tick: v => fmt0(v) + '%' }),
+    tableCols: [{ k: 'size', t: 'Size' }, { k: 'don', t: 'Đơn', num: 1 }, { k: 'hoan_%', t: 'Hoàn %', num: 1, f: pct }, { k: 'goi_y', t: 'Gợi ý' }], tableRows: D.size });
+};
+cards.colorOrders = () => {
+  const rows = D.color.slice().sort((a, b) => b.don - a.don);
+  card('colorOrders', { title: 'Số đơn theo màu', sub: '20 màu có trong sheet tổng hợp.',
+    draw: b => hbar(b, rows.map(r => ({ label: r.mau, value: r.don, tip: `<b>${esc(r.mau)}</b><br>${r.don} đơn · hoàn ${pct(r['hoan_%'])}` }))),
+    tableCols: [{ k: 'mau', t: 'Màu' }, { k: 'don', t: 'Đơn', num: 1 }, { k: 'hoan', t: 'Hoàn', num: 1 }, { k: 'hoan_%', t: 'Hoàn %', num: 1, f: pct }], tableRows: rows });
+};
+cards.colorReturn = () => {
+  const rows = D.color.slice().sort((a, b) => b['hoan_%'] - a['hoan_%']);
+  card('colorReturn', { title: 'Tỷ lệ hoàn theo màu', sub: 'Thanh mờ = dưới 30 đơn.',
+    draw: b => hbar(b, rows.map(r => ({ label: r.mau, value: r['hoan_%'], faded: r.don < 30, tip: `<b>${esc(r.mau)}</b><br>Hoàn ${pct(r['hoan_%'])} (${r.hoan}/${r.don})` })), { fmt: pct, tick: v => fmt0(v) + '%' }),
+    tableCols: [{ k: 'mau', t: 'Màu' }, { k: 'don', t: 'Đơn', num: 1 }, { k: 'hoan_%', t: 'Hoàn %', num: 1, f: pct }], tableRows: rows });
+};
+
+function reasonCard(name, loai, title) {
+  const rows = D.reasons.filter(r => r.loai === loai).sort((a, b) => b.so_don - a.so_don);
+  card(name, { title, sub: 'Theo nhóm lý do khách chọn, kèm bên chá»‹u trách nhiệm (rê chuột).',
+    draw: b => hbar(b, rows.map(r => ({ label: r.nhom_ly_do, value: r['%_trong_loai'], tip: `<b>${esc(r.nhom_ly_do)}</b><br>${r.so_don} đơn · ${pct(r['%_trong_loai'])}<br>Trách nhiệm: ${esc(r.trach_nhiem)}` })), { fmt: pct, tick: v => fmt0(v) + '%', labW: 200 }),
+    tableCols: [{ k: 'nhom_ly_do', t: 'Lý do' }, { k: 'trach_nhiem', t: 'Trách nhiệm' }, { k: 'so_don', t: 'Số đơn', num: 1 }, { k: '%_trong_loai', t: '%', num: 1, f: pct }], tableRows: rows });
+}
+cards.reasonsHoan = () => reasonCard('reasonsHoan', 'Hoàn', 'Lý do hoàn hàng');
+cards.reasonsHuy = () => reasonCard('reasonsHuy', 'Hủy trước giao', 'Lý do hủy trước khi giao');
+cards.weekly = () => {
+  const w = D.weekly, labels = w.map(r => r.tuan.slice(5).split('-').reverse().join('/'));
+  const s = [{ name: 'Hoàn', color: 'var(--s1)', pts: w.map((r, i) => ({ x: i, y: r['Hoàn'] || 0 })) },
+             { name: 'Hủy', color: 'var(--s2)', pts: w.map((r, i) => ({ x: i, y: r['Hủy'] || 0 })) }];
+  card('weekly', { title: 'Số đơn hoàn / hủy theo tuần đặt hàng', sub: 'Chỉ gồm đơn có hoàn/hủy (sổ đối chiếu); tuần gần đây chưa đủ hạn nên thấp.',
+    legend: `<span><i style="background:var(--s1)"></i>Hoàn</span><span><i style="background:var(--s2)"></i>Hủy</span>`,
+    draw: b => line(b, s, labels, { tipTitle: i => 'Tuần từ ' + w[i].tuan }),
+    tableCols: [{ k: 'tuan', t: 'Tuần bắt đầu' }, { k: 'Hoàn', t: 'Hoàn', num: 1 }, { k: 'Hủy', t: 'Hủy', num: 1 }], tableRows: w });
+};
+cards.delivery = () => {
+  const rows = D.delivery.map(r => ({ label: r.khoang, value: r['hoan_%'], tip: `<b>${r.khoang}</b><br>${r.don} đơn · hoàn ${pct(r['hoan_%'])}<br>Hoàn vì giao chậm: ${r.hoan_vi_giao_cham}` }));
+  card('delivery', { title: 'Tỷ lệ hoàn theo thời gian giao', sub: 'Thá»ệi gian giao không làm tỷ lệ hoàn thay đổi rõ rệt.',
+    draw: b => vbar(b, rows, { fmt: pct, tick: v => fmt0(v) + '%', xTitle: 'Số ngày giao' }),
+    tableCols: [{ k: 'khoang', t: 'Khoảng' }, { k: 'don', t: 'Đơn', num: 1 }, { k: 'hoan', t: 'Hoàn', num: 1 }, { k: 'hoan_%', t: 'Hoàn %', num: 1, f: pct }, { k: 'hoan_vi_giao_cham', t: 'Hoàn vì giao chậm', num: 1 }], tableRows: D.delivery });
+};
+cards.reasonByCat = () => {
+  const R = ['Size nhỏ', 'Size to', 'Chất liệu / không như mô tả', 'Giao chậm', 'Khách đổi ý', 'Sai / thiếu hàng', 'Không ghi lý do'];
+  const cats = groupBy(cur, p => p.dm).filter(r => r.n >= 10).map(r => r.label);
+  const rows = cats.map(c => { const s = cur.filter(p => p.dm === c); const tot = s.reduce((a, p) => a + p.don, 0); const o = { label: c, don: tot };
+    R.forEach(k => o[k] = s.reduce((a, p) => a + (p.ly[k] || 0), 0) / tot * 100); return o; });
+  const host = document.querySelector('[data-chart="reasonByCat"]');
+  host.innerHTML = `<h3>Lý do hoàn/hủy theo danh mục (% trên tổng đơn của danh mục)</h3><div class="sub">Theo bộ lọc; chỉ danh mục ≥ 10 mã. Ô đậm hơn = tỷ lệ cao hơn trong cột.</div><div class="body"></div>`;
+  const max = Object.fromEntries(R.map(k => [k, Math.max(...rows.map(r => r[k]), 0.01)]));
+  const cell = (v, k) => `<td class="num" style="background:color-mix(in srgb, var(--s1) ${Math.round(v / max[k] * 45)}%, transparent)">${pct(v)}</td>`;
+  $('.body', host).innerHTML = `<div class="tablewrap"><table><thead><tr><th>Danh mục</th><th class="num">Đơn</th>${R.map(k => `<th class="num">${esc(k)}</th>`).join('')}</tr></thead><tbody>${
+    rows.map(r => `<tr><td>${esc(r.label)}</td><td class="num">${fmt0(r.don)}</td>${R.map(k => cell(r[k], k)).join('')}</tr>`).join('')}</tbody></table></div>`;
+};
+
+const RANK = { 'B - Dùng được': 'var(--good)', 'C - Hạn chế': 'var(--warning)', 'D - Tránh': 'var(--critical)' };
+cards.shopRank = () => {
+  const rows = D.shopRank.slice().sort((a, b) => a.hang.localeCompare(b.hang));
+  card('shopRank', { title: 'Hạng shop SHEIN', sub: `${D.shops.length} shop đã chấm điểm. Màu theo trạng thái, kèm nhãn.`,
+    draw: b => vbar(b, rows.map(r => ({ label: r.hang, value: r.so_shop, color: RANK[r.hang] }))),
+    tableCols: [{ k: 'hang', t: 'Hạng' }, { k: 'so_shop', t: 'Số shop', num: 1 }], tableRows: rows });
+};
+cards.shopTop = () => {
+  const host = document.querySelector('[data-chart="shopTop"]');
+  host.innerHTML = `<h3>Shop SHEIN theo số đơn KBT</h3><div class="sub">Bấm tiêu đề cột để sắp xếp.</div><div class="body"></div>`;
+  table($('.body', host), [
+    { k: 'mall_id', t: 'Shop' }, { k: 'hang', t: 'Hạng', f: v => v ? `<span class="pill"><span class="dot" style="background:${RANK[v]}"></span>${esc(v)}</span>` : '–' },
+    { k: 'diem', t: 'Điểm', num: 1, f: fmt1 }, { k: 'don_KBT', t: 'Đơn KBT', num: 1, f: fmt0 }, { k: 'hoan_%_giam_dan', t: 'Hoàn %', num: 1, f: pct },
+    { k: 'giao_p90', t: 'Giao P90', num: 1, f: fmt1 }, { k: 'tick_xau', t: 'Tick xấu', f: v => `<span class="muted">${esc(v || '')}</span>` },
+  ], D.shops, { sort: 'don_KBT', per: 15 });
+};
+
+function renderFeatures() {
+  const cov = fn => P.filter(fn).length;
+  const rows = [
+    ['Äđá»‹nh danh', 'ma_shein', 'Mã sản phẩm SHEIN', 'Sheet 5c', 'mã', P.length],
+    ['Äđá»‹nh danh', 'ten', 'Tên sản phẩm (tiếng Anh)', 'Sheet 5c', 'vÄƒn bản', P.length],
+    ['Bán hàng', 'don', 'Tổng số đơn', 'Sheet 5c', 'số', P.length],
+    ['Bán hàng', 'gia_ban_tb', 'Giá bán trung bình', 'Sheet 5c', 'số', P.length],
+    ['Bán hàng', 'doanh_thu', 'Doanh thu ước = đơn × giá', 'Tính thêm', 'số', P.length],
+    ['Bán hàng', 'don_rong', 'Đơn ròng = đơn âˆ’ hoàn âˆ’ hủy', 'Tính thêm', 'số', P.length],
+    ['Bán hàng', 'hit_5', 'Mã đạt ≥ 5 đơn (nhãn "bán chạy")', 'Tính thêm', 'có/không', P.length],
+    ['Bán hàng', 'so_ma_cung_ten', 'Số mã SHEIN cùng tên (Ä‘Äƒng trùng)', 'Tính thêm', 'số', P.length],
+    ['Hoàn / hủy', 'hoan, huy', 'Số đơn hoàn, hủy', 'Sheet 5c', 'số', P.length],
+    ['Hoàn / hủy', 'hoan_du_han / don_du_han', 'Tỷ lệ hoàn trên đơn đủ hạn', 'Sheet 5c', 'tỷ lệ', cov(p => p.ddh > 0)],
+    ['Hoàn / hủy', 'ty_le_huy', 'Tỷ lệ hủy', 'Tính thêm', 'tỷ lệ', P.length],
+    ['Hoàn / hủy', '12 cột lý do', 'Số đơn theo từng nhóm lý do (size nhá»ó/to, chất liệu, giao chậm…)', 'Sheet 5c', 'số', P.length],
+    ['Hoàn / hủy', 'ty_le_size_lech', '(Size nhỏ + Size to) / đơn', 'Tính thêm', 'tỷ lệ', P.length],
+    ['Hoàn / hủy', 'tick_tu_don', 'Tick xấu từ đơn (Size lệch, Ship chậm…)', 'Sheet 5c', 'nhãn', cov(p => p.tick)],
+    ['Giao hàng', 'giao_p50, giao_p90', 'Thá»ệi gian giao trung vị / P90', 'Sheet 5c', 'ngày', cov(p => p.p50 != null)],
+    ['Từ tên', 'danh_muc', 'Danh mục (13 nhóm)', 'Tách từ khóa', 'nhãn', P.length],
+    ['Từ tên', 'thuong_hieu', 'Thương hiệu listing (từ viết hoa đầu tên)', 'Tách từ khóa', 'nhãn', cov(p => p.th !== '(không có)')],
+    ...D.groups.map(g => ['Từ tên', g, D.groupLabels[g].join(', '), 'Tách từ khóa', 'nhiều nhãn', cov(p => p.f.some(f => f.startsWith(g + '::')))]),
+    ['Từ tên', 'mau_trong_ten', 'Màu nhắc trong tên', 'Tách từ khóa', 'nhãn', cov(p => p.mau)],
+    ['Từ tên', 'plus_size', 'Có phải plus size', 'Tách từ khóa', 'có/không', cov(p => p.plus)],
+    ['Từ tên', 'so_mon', 'Số món trong bộ (2-piece, 7pcs…)', 'Tách từ khóa', 'số', cov(p => p.mon != null)],
+    ['Từ tên', 'so_tu_ten', 'độ dài tên (số từ)', 'Tính thêm', 'số', P.length],
+    ['Giá', 'khoang_gia', 'Khoảng giá (7 mức)', 'Tính thêm', 'nhãn', P.length],
+    ['Shop SHEIN', 'mall_id', 'Shop SHEIN cung cấp', 'Ghép nhiều sheet', 'mã', cov(p => p.shop != null)],
+    ['Shop SHEIN', 'diem_shop, hang_shop, mallSold, shop_tuoi_nam', 'Điểm/hạng shop, lượng bán, tuổi shop', 'Điểm shop SHEIN', 'số/nhãn', cov(p => p.hang)],
+    ['SHEIN', 'goodsScore, reviewNum, nhom', 'Điểm sao, số review, nhóm lệch SHEIN vs khách', '3. Lệch SHEIN vs khách', 'số/nhãn', cov(p => p.gs != null)],
+    ['SHEIN', 'muc, dang_ban', 'Mức cảnh báo sớim, còn bán hay đã ngừng', '2. Cảnh báo sớim', 'nhãn', cov(p => p.muc)],
+    ['Tổng hợp', 'size', 'Đơn / hoàn / chê nhá»ó-to theo size (không theo từng mã)', '6. Theo size', 'bảng tổng hợp', null],
+    ['Tổng hợp', 'màu', 'Đơn / hoàn theo màu (không theo từng mã)', '6c. Theo màu', 'bảng tổng hợp', null],
+    ['Tổng hợp', 'ngay_dat', 'Ngày đặt — chỉ có á»Ÿ đơn hoàn/hủy', 'Sổ đối chiếu', 'ngày', null],
+  ].map(([nhom, ten, mo_ta, nguon, kieu, phu]) => ({ nhom, ten, mo_ta, nguon, kieu, phu, phuPct: phu == null ? null : phu / P.length * 100 }));
+  const host = $('#featCard'); host.innerHTML = '';
+  table(host, [{ k: 'nhom', t: 'Nhóm' }, { k: 'ten', t: 'Feature' }, { k: 'mo_ta', t: 'Mô tả / giá trá»‹' }, { k: 'nguon', t: 'Nguồn' }, { k: 'kieu', t: 'Kiểu' },
+    { k: 'phu', t: 'Số mã có', num: 1, f: fmt0 }, { k: 'phuPct', t: 'độ phủ', num: 1, f: v => v == null ? '<span class="muted">tổng hợp</span>' : pct(v) }], rows);
+}
+function renderQuality() {
+  $('#qualCard').innerHTML = `
+  <ul style="margin:0;padding-left:18px;line-height:1.7">
+    <li><b>Tập sạch:</b> ${fmt0(P.length)} mã / ${fmt0(P.reduce((s, p) => s + p.don, 0))} đơn, từ ${fmt0(D.raw.ma)} mã / ${fmt0(D.raw.don)} đơn gốc (bá»ó mã có giá bán = 0).</li>
+    <li><b>Äđuôi dài:</b> phần lớin mã chỉ 1–2 đơn; so sánh từng mã chỉ đáng tin với mã ≥ 5 đơn. Ưu tiên Ä‘á»íc theo nhóm thuộc tính.</li>
+    <li><b>Thuộc tính từ tên:</b> tách bằng từ khóa tiếng Anh nên có sai sót; "(không nhắc tớii)" không có nghĩa là sản phẩm không có thuộc tính đó.</li>
+    <li><b>Không có ngày bán</b> theo từng mã → chưa tách được mùa vụ (Halloween, Giáng sinh).</li>
+    <li><b>Không có giá vốn</b> (chỉ vài mã) → chưa tính được lợi nhuận; "doanh thu ước" là doanh thu gộp.</li>
+    <li><b>Số đơn khác giữa các sheet</b> (vd. mã 529222900: 1.112 đơn á»Ÿ "Bảng theo mã" nhưng 23 á»Ÿ 5c) → dashboard dùng thống nhất sheet 5c.</li>
+    <li><b>Size/màu</b> chỉ có dạng tổng hợp, không gắn được vào từng mã.</li>
+    <li><b>Dữ liệu SHEIN/shop</b> chỉ ghép được cho khoảng 10% số mã.</li>
+  </ul>
+  <p class="muted" style="margin:10px 0 0">Cập nhật: chạy <code>python build.py</code> trong thư mục dashboard (tự lấy file KBT_Bao_cao_*.xlsx mớii nhất), rồi tải lại trang.</p>`;
+}
+
+function renderAll() {
+  renderKpis();
+  Object.values(cards).forEach(f => f());
+  renderProducts();
+}
+
+/* ---------------- theme & boot ---------------- */
+$('#theme').onclick = () => {
+  const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.dataset.theme = dark ? 'light' : 'dark';
+};
+$('#meta').textContent = `Nguồn: ${D.nguon} · ngày ${D.ngay.slice(0, 10)} · ${P.length.toLocaleString('vi-VN')} mã sạch`;
+renderChips(); renderFeatures(); renderQuality(); renderAll();
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderAll, 150); });
+})();
+</script>
+</body>
+</html>
+
