@@ -1277,7 +1277,7 @@ if (AG) {
       el.innerHTML = `🌐 <b>KBT-TrendPulse:</b> Chưa có gói trend thời điểm (<code>Agent/seasonal_trend_packs.json</code>). Hãy bấm <b>🌐 Cập nhật Trend &amp; Pain-Point Thời Điểm</b> để kéo Google Trends 52w + Reddit + Knowledge Base.`;
       return;
     }
-    el.innerHTML = `🌐 <b>KBT-TrendPulse sẵn sàng</b> · Cửa sổ mặc US: <b>${esc(tpMeta.window_label || '–')}</b> (${esc(tpMeta.theme || '')}) · Google Trends: <b>${tpMeta.gt_live_count}/${tpMeta.gt_total}</b> live (<code>${esc(tpMeta.gt_backend || 'auto')}</code>) · Nguồn bài viết: <b>${tpMeta.kb_docs || 0} KB + ${tpMeta.reddit_posts || 0} Reddit</b> · Compiler: <code>${esc(tpMeta.compiler_backend || '–')}</code> · Cập nhật: <code>${esc(tpMeta.updated_at || '–')}</code>`;
+    el.innerHTML = `🌐 <b>KBT-TrendPulse 4 nguồn sẵn sàng</b> · Cửa sổ mặc US: <b>${esc(tpMeta.window_label || '–')}</b> · Google Trends: <b>${tpMeta.gt_live_count}/${tpMeta.gt_total}</b> live · Web/KB: <b>${tpMeta.web_articles || 0} web + ${tpMeta.kb_docs || 0} KB</b> · Nguồn 4 MCP: <code>${esc(tpMeta.kbt_mcp_source4 || '–')}</code> · Cập nhật: <code>${esc(tpMeta.updated_at || '–')}</code>`;
   }
 
   async function checkServerHealth() {
@@ -1427,9 +1427,22 @@ if (AG) {
       <div style="font-size:12.5px;margin-bottom:8px"><b>🗓️ Cửa sổ mặc hàng US (+16d ship):</b> ${esc(twStr)}${tp.matched_trend_keyword ? ` · Từ khóa khớp: <code>${esc(tp.matched_trend_keyword)}</code>` : ''}</div>
       ${tpHot.length ? `<div style="margin-bottom:8px;font-size:12px"><b>🔥 Micro-trends đang lên trong ngành:</b> ${tpHot.map(h => `<span class="pill good" style="margin-right:4px">${esc(h)}</span>`).join('')}</div>` : ''}
       <div>
-        <div style="font-weight:600;font-size:12px;margin-bottom:4px">💢 Pain Points khách Mỹ thực tế trong ngành <code>${esc(res.category)}</code> (KB + Reddit):</div>
+        <div style="font-weight:600;font-size:12px;margin-bottom:4px">💢 Pain Points khách Mỹ thực tế trong ngành <code>${esc(res.category)}</code> (KB + Reddit + TikCRM):</div>
         ${tpPain.length ? `<ul style="margin:0;padding-left:18px;font-size:12px;color:var(--ink-2)">${tpPain.map(p => `<li><b>${esc(p.aspect || p.issue || '')}</b>: ${esc(p.pain_point_vi || p.evidence || '')} → <span style="color:var(--good)">${esc(p.visual_check_and_hook_vi || p.fix || '')}</span></li>`).join('')}</ul>` : '<div class="muted">Chưa có pain-point đặc thù cho ngành này.</div>'}
       </div>
+      ${(() => {
+        const m4 = tp.kbt_mcp_live_signals;
+        if (!m4) return '';
+        const k7 = m4.matched_kbt_7d_keywords || [];
+        const sTop = m4.matched_shein_us_trending || [];
+        const aud = m4.kbt_shop_audit_hit;
+        return `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--ring);font-size:12px">
+          <b>🔌 Nguồn 4 — KBT Live MCP (${esc(m4.du_bao_tuan || '')} · ${fmt0(m4.tikcrm_so_don)} đơn TikCRM):</b>
+          ${k7.length ? `<div style="margin-top:4px">Từ khóa KBT khớp: ${k7.map(x => `<span class="pill neu">${esc(x.tu_khoa)} (7d: ${x.da_ban_7d}đ · DB $${fmt0(x.du_bao_dt_7d_usd)})</span>`).join(' ')}</div>` : ''}
+          ${sTop.length ? `<div style="margin-top:4px">Mẫu SHEIN US đang chạy: ${sTop.map(x => `<a href="${esc(x.link || '#')}" target="_blank" rel="noopener"><span class="pill good">#${esc(x.ma_shein)} ($${fmt2(x.gia_usd)} · 30d: ${fmt0(x.ban_30d)}đ)</span></a>`).join(' ')}</div>` : ''}
+          ${aud && aud.early_warning ? `<div style="margin-top:4px;color:var(--bad)">⚠️ <b>Cảnh báo hoàn sớm MCP (#${esc(aud.ma_shein)}):</b> ${esc(aud.early_warning.muc)} (${aud.early_warning.hoan_60n}/${aud.early_warning.don_60n} đơn 60n)</div>` : ''}
+        </div>`;
+      })()}
     ` : `<div class="muted">Chưa nạp <code>Agent/seasonal_trend_packs.json</code>. Hãy bấm nút <b>🌐 Cập nhật Trend &amp; Pain-Point Thời Điểm</b> phía trên để kích hoạt KBT-TrendPulse.</div>`;
 
     // 3-Way Keyword Strategy Box

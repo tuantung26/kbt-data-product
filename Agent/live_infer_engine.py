@@ -1214,6 +1214,7 @@ class LiveProductInferEngine:
             extracted_flags=extracted_tags,
             title=title_clean,
             as_of=as_of,
+            product_code=product_code,
         )
         adaptive_niche_search = None
         if enable_adaptive_search and novelty_level == "NOVEL_NICHE_LOW_PRECEDENT":

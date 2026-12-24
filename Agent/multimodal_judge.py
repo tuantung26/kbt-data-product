@@ -61,8 +61,8 @@ NGUYÊN TẮC CỨNG (BẮT BUỘC TUÂN THỦ):
    - `bear_case_vi`: bắt buộc đóng vai người phản biện chỉ ra 2 rủi ro lớn nhất (đặc biệt đối chiếu `neighborhood_return_post_mortem` — các lý do khách Mỹ từng trả hàng ở 15 mẫu tương tự, `negative_rules_matched`, `stage1_veto`, `novelty_assessment` và `episodic_category_lessons`).
 4. TỐI ƯU KHUNG GIÁ (`price_sensitivity_sweep` & `unit_economics`):
    - Đối chiếu các mốc giá trong `price_sensitivity_sweep`: nếu mức giá hiện tại dính Veto hoặc điểm thấp hơn hẳn mốc `optimal_price_point`, phải chỉ rõ mức giá tối ưu nên đặt trong `optimal_price_note_vi`, kèm trần giá nhập an toàn từ `unit_economics`.
-5. PHÂN TÍCH TREND THỜI ĐIỂM & PAIN POINTS KHÁCH MỸ (`external_trend_pulse`):
-   - Đối chiếu `external_trend_pulse` (Google Trends 52 tuần tại Mỹ: `gt_yoy_ratio`, `gt_multiscale_burst` kiểu Snapchat, `relative_burst_vs_category` kiểu MuQAR `[A+X]`, `trend_lifecycle`), `hot_micro_trends_now`, và **Pain Points thật của khách Mỹ** (`us_customer_pain_points`).
+5. PHÂN TÍCH TREND THỜI ĐIỂM, NGUỒN 4 KBT MCP & PAIN POINTS KHÁCH MỸ (`external_trend_pulse`):
+   - Đối chiếu `external_trend_pulse` (Google Trends 52 tuần tại Mỹ: `gt_yoy_ratio`, `gt_multiscale_burst` kiểu Snapchat, `relative_burst_vs_category` kiểu MuQAR `[A+X]`, `trend_lifecycle`), **Nguồn 4 KBT MCP (`kbt_mcp_live_signals`: số bán 1/7/15 ngày & dự báo doanh thu 7 ngày của từ khóa KBT, mẫu SHEIN US tương tự đang bán mạnh 7d/30d, và `kbt_shop_audit_hit` nếu mã dính cảnh báo hoàn sớm)**, `hot_micro_trends_now`, và **Pain Points thật của khách Mỹ** (`us_customer_pain_points`).
    - Nếu sản phẩm thuộc `FADING_STALE` hoặc `OFF_SEASON` hoặc ảnh sản phẩm để lộ đúng pain-point khách Mỹ hay phàn nàn (vd: xuyên thấu/thiếu lót, dễ tuột dây, form chật eo), bắt buộc đưa vào `bear_case_vi`.
 6. XUẤT BỘ KEYWORD HÀNH ĐỘNG 3 CHIỀU (`keyword_strategy`):
    - `tiktok_us_seo_keywords`: 5–6 cụm từ khóa tiếng Anh tự nhiên chuẩn SEO TikTok Shop US khớp sản phẩm & đúng cửa sổ mặc hàng (`target_wear_window`).

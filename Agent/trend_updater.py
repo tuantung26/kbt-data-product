@@ -51,6 +51,7 @@ AGENT_DIR = ROOT / "Agent"
 KB_DIR = ROOT / "knowledge_base"
 PROTO_DIR = ROOT / "prototype_results"
 OUT_DIR = AGENT_DIR / "outputs"
+MCP_EXPORT_DIR = ROOT / "data" / "kbt_mcp_export"
 REGISTRY_PATH = AGENT_DIR / "trend_keyword_registry.json"
 PACK_PATH = AGENT_DIR / "seasonal_trend_packs.json"
 
@@ -425,6 +426,128 @@ def fetch_web_search_articles(queries: list[str], env: dict[str, str]) -> list[d
     return results
 
 
+# ---------------------------------------------------------------- 4b. Source 4: KBT Live MCP Intelligence (`kbt-du-doan` + `kbt-danh-gia-shop`)
+def load_kbt_mcp_source4() -> dict[str, Any]:
+    """Load Source 4 from exported KBT MCP datasets (`data/kbt_mcp_export/`)."""
+    if not MCP_EXPORT_DIR.exists():
+        return {"available": False}
+
+    def _r(fn: str) -> dict[str, Any]:
+        p = MCP_EXPORT_DIR / fn
+        if p.exists():
+            try:
+                return json.loads(p.read_text(encoding="utf-8"))
+            except Exception:
+                return {}
+        return {}
+
+    gy = _r("trend_goi_y_kbt_all.json")
+    sp = _r("trend_san_pham_nen_nhap_all.json")
+    dip = _r("trend_du_bao_theo_dip_overview.json")
+    ldh = _r("shop_ly_do_hoan.json")
+    cbs = _r("shop_canh_bao_som.json")
+    tm = _r("shop_tra_ma_all.json")
+    stt = _r("shop_thay_the.json")
+
+    kbt_kws = [
+        {
+            "tu_khoa": x.get("tu_khoa"),
+            "nhom_hang": x.get("nhom_hang"),
+            "trang_thai": x.get("trang_thai"),
+            "xac_suat_7d": x.get("xac_suat_co_ban_7_ngay"),
+            "du_bao_ban_7d": x.get("du_bao_ban_7_ngay"),
+            "du_bao_dt_7d_usd": x.get("du_bao_doanh_thu_7_ngay_usd"),
+            "da_ban_1d": x.get("da_ban_1_ngay"),
+            "da_ban_7d": x.get("da_ban_7_ngay"),
+            "da_ban_15d": x.get("da_ban_15_ngay"),
+            "gia_de_tiep_can": x.get("gia_khach_kbt_de_tiep_can"),
+        }
+        for x in (gy.get("tu_khoa") or [])
+    ]
+
+    shein_top = [
+        {
+            "ma_shein": str(x.get("ma_shein") or ""),
+            "ten": x.get("ten"),
+            "gia_usd": x.get("gia_usd"),
+            "ban_7d": x.get("ban_7_ngay"),
+            "ban_30d": x.get("ban_30_ngay"),
+            "diem_goi_y": x.get("diem_goi_y"),
+            "nhom_hang": x.get("nhom_hang"),
+            "dip": x.get("dip"),
+            "kho": x.get("kho"),
+            "link": x.get("link"),
+        }
+        for x in (sp.get("san_pham") or [])
+    ]
+
+    holidays = [
+        {
+            "ma_dip": d.get("ma_dip"),
+            "ten": d.get("ten"),
+            "ngay": d.get("ngay"),
+            "han_dat_hang": d.get("han_dat_hang"),
+            "con_ngay_toi_han": d.get("con_ngay_toi_han"),
+            "nhom_dan_dau": d.get("nhom_dan_dau") or [],
+        }
+        for d in (dip.get("dip") or [])
+    ]
+
+    top_return_reasons = (ldh.get("ly_do_goc") or [])[:10]
+    trach_nhiem = (ldh.get("trach_nhiem") or [])[:6]
+    early_warnings = {
+        str(x.get("ma_shein")): {
+            "muc": x.get("muc"),
+            "dang_ban": x.get("dang_ban"),
+            "don_60n": x.get("don_60n"),
+            "hoan_60n": x.get("hoan_60n"),
+            "don_14n": x.get("don_14n"),
+        }
+        for x in (cbs.get("ma") or []) if x.get("ma_shein")
+    }
+    sku_scores = {
+        str(x.get("ma_shein")): {
+            "diem": x.get("diem"),
+            "hang": x.get("hang"),
+            "tick_xau": x.get("tick_xau"),
+            "hoan_lam_muot_pct": x.get("hoan_lam_muot_%"),
+            "lai_gop_ky_vong": x.get("lai_gop_ky_vong"),
+            "viec_can_lam": x.get("viec_can_lam"),
+        }
+        for x in (tm.get("ma") or tm.get("san_pham") or tm.get("danh_sach") or []) if x.get("ma_shein")
+    }
+    alt_shops = {
+        str(x.get("ma_goc")): {
+            "hien_tai": x.get("hien_tai"),
+            "thay_the_tot_nhat": (x.get("thay_the") or [None])[0],
+        }
+        for x in (stt.get("ma") or []) if x.get("ma_goc")
+    }
+
+    if not kbt_kws and not shein_top and not top_return_reasons:
+        return {"available": False}
+
+    return {
+        "available": True,
+        "kbt_chot_den": gy.get("kbt_chot_den") or sp.get("kbt_chot_den"),
+        "du_bao_tuan": f"{gy.get('du_bao_tu', '')} → {gy.get('du_bao_den', '')}".strip(" →"),
+        "tikcrm_so_don": ldh.get("so_don_tikcrm") or tm.get("so_don_tikcrm"),
+        "tikcrm_den": ldh.get("don_tikcrm_den") or tm.get("don_tikcrm_den"),
+        "kbt_keywords_count": len(kbt_kws),
+        "shein_products_count": len(shein_top),
+        "holidays_count": len(holidays),
+        "early_warnings_count": len(early_warnings),
+        "top_kbt_keywords": kbt_kws,
+        "top_shein_us_products": shein_top,
+        "upcoming_holidays": holidays,
+        "tikcrm_top_return_reasons": top_return_reasons,
+        "tikcrm_responsibility": trach_nhiem,
+        "early_warning_by_id": early_warnings,
+        "sku_score_by_id": sku_scores,
+        "alt_shop_by_id": alt_shops,
+    }
+
+
 # ---------------------------------------------------------------- 5. LLM Trend & Pain-Point Compiler Agent (Zero-Noise Compression)
 COMPILER_RUBRIC_VI = """Bạn là Trend & Pain-Point Compiler Agent của KBT (thời trang nữ SHEIN US bán trên TikTok Shop US).
 Nhiệm vụ: Nén dữ liệu từ (1) Lịch bán lẻ Mỹ có trừ hao ship, (2) Điểm Google Trends 52 tuần, (3) Tài liệu knowledge_base & thảo luận Reddit/Web Mỹ thành gói tri thức SIÊU GỌN cho từng danh mục để các Agent chấm mẫu sử dụng (tuyệt đối không viết dài lan man).
@@ -457,6 +580,7 @@ def compile_category_packs_with_llm(
     reddit_posts: list[dict[str, str]],
     web_articles: list[dict[str, str]],
     env: dict[str, str],
+    mcp_source4: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], str]:
     api_key = env.get("FPT_API_KEY") or env.get("OPENAI_API_KEY")
     if not api_key:
@@ -483,6 +607,15 @@ def compile_category_packs_with_llm(
         "knowledge_base_excerpts": kb_docs,
         "reddit_us_fashion_discussions": reddit_posts[:12],
         "web_trend_articles": web_articles[:10],
+        "kbt_mcp_source4_digest": (
+            None if not (mcp_source4 and mcp_source4.get("available")) else {
+                "du_bao_tuan": mcp_source4.get("du_bao_tuan"),
+                "top_15_kbt_keywords_7d": (mcp_source4.get("top_kbt_keywords") or [])[:15],
+                "upcoming_holidays": [h for h in (mcp_source4.get("upcoming_holidays") or []) if (h.get("con_ngay_toi_han") or -99) >= -3][:5],
+                "tikcrm_top_return_reasons": (mcp_source4.get("tikcrm_top_return_reasons") or [])[:8],
+                "tikcrm_responsibility": mcp_source4.get("tikcrm_responsibility") or [],
+            }
+        ),
     }
 
     payload: dict[str, Any] = {
@@ -659,10 +792,13 @@ def update_trend_packs(as_of: str = "2026-12-24", skip_live_gt: bool = False, us
         for c in eng_data.get("trends", {}).get("cat_shift", []):
             internal_cat_shift[str(c["category"])] = c
 
+    # Source 4: KBT Live MCP Intelligence (`kbt-du-doan` + `kbt-danh-gia-shop`)
+    mcp_source4 = load_kbt_mcp_source4()
+
     # Compile zero-noise Category Packs via LLM Compiler Agent
     if use_llm_compiler:
         by_category, compiler_used = compile_category_packs_with_llm(
-            window_info, kw_metrics_list, kb_docs, reddit_posts, web_articles, env
+            window_info, kw_metrics_list, kb_docs, reddit_posts, web_articles, env, mcp_source4=mcp_source4
         )
     else:
         by_category, compiler_used = build_deterministic_category_packs(window_info, kw_metrics_list), "deterministic_compiler"
@@ -694,10 +830,15 @@ def update_trend_packs(as_of: str = "2026-12-24", skip_live_gt: bool = False, us
             "knowledge_base_files": [d["source"] for d in kb_docs],
             "reddit_discussions_fetched": len(reddit_posts),
             "web_articles_fetched": len(web_articles),
+            "kbt_mcp_source4": (
+                f"kbt_mcp_live ({mcp_source4.get('kbt_keywords_count', 0)} KBT kw · {mcp_source4.get('shein_products_count', 0)} SHEIN US · {mcp_source4.get('tikcrm_so_don', 0)} TikCRM)"
+                if mcp_source4.get("available") else "unavailable"
+            ),
             "compiler_backend": compiler_used,
         },
         "keyword_signals": kw_metrics_list,
         "by_category": by_category,
+        "kbt_mcp_intelligence": mcp_source4,
     }
 
     PACK_PATH.write_text(json.dumps(result_pack, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -725,6 +866,7 @@ def match_trend_pulse_for_item(
     title: str,
     as_of: str,
     trend_pack: dict[str, Any] | None = None,
+    product_code: str | None = None,
 ) -> dict[str, Any]:
     """Compute MuQAR-style QAR [A + X] trend alignment & retrieve matching US pain points (<1ms)."""
     pack = trend_pack or load_trend_pack()
@@ -790,6 +932,48 @@ def match_trend_pulse_for_item(
     # Pivot sourcing keywords from highest-burst keywords in the same category
     pivot_candidates = [k["keyword"] for k in (cat_pack.get("top_gt_keywords") or []) if k.get("lifecycle") in ("BREAKOUT_TRENDING", "RISING_SEASONAL", "CLASSIC_EVERGREEN")][:3]
 
+    # Source 4: KBT Live MCP Intelligence matching (`goi_y_kbt`, `san_pham_nen_nhap`, `du_bao_theo_dip`, `kbt-danh-gia-shop`)
+    mcp4 = pack.get("kbt_mcp_intelligence") or {}
+    mcp_signals = None
+    if mcp4.get("available"):
+        t_toks = {w for w in re.findall(r"[a-z]{3,}", low_t) if w not in {"women", "womens", "with", "for", "and", "the", "new", "hot"}}
+        matched_kbt_kws = []
+        for kw_obj in (mcp4.get("top_kbt_keywords") or []):
+            kw_s = str(kw_obj.get("tu_khoa") or "").lower()
+            kw_toks = {w for w in re.findall(r"[a-z]{3,}", kw_s)}
+            ov = len(t_toks & kw_toks)
+            if ov > 0 or (kw_s and kw_s in low_t):
+                matched_kbt_kws.append((ov + (2 if kw_s in low_t else 0), kw_obj))
+        matched_kbt_kws.sort(key=lambda x: (-x[0], -(x[1].get("du_bao_dt_7d_usd") or 0)))
+
+        matched_shein_us = []
+        for sp_obj in (mcp4.get("top_shein_us_products") or []):
+            sp_toks = {w for w in re.findall(r"[a-z]{3,}", str(sp_obj.get("ten") or "").lower()) if len(w) >= 3}
+            ov = len(t_toks & sp_toks)
+            if ov >= 2:
+                matched_shein_us.append((ov, sp_obj))
+        matched_shein_us.sort(key=lambda x: (-x[0], -(x[1].get("diem_goi_y") or 0)))
+
+        pid = str(product_code or "").strip()
+        shop_audit = None
+        if pid and pid.isdigit():
+            sc_hit = (mcp4.get("sku_score_by_id") or {}).get(pid)
+            ew_hit = (mcp4.get("early_warning_by_id") or {}).get(pid)
+            alt_hit = (mcp4.get("alt_shop_by_id") or {}).get(pid)
+            if sc_hit or ew_hit or alt_hit:
+                shop_audit = {"ma_shein": pid, "sku_score": sc_hit, "early_warning": ew_hit, "alt_shop": alt_hit}
+
+        upcoming_ok = [h for h in (mcp4.get("upcoming_holidays") or []) if (h.get("con_ngay_toi_han") or -99) >= 0][:3]
+        mcp_signals = {
+            "du_bao_tuan": mcp4.get("du_bao_tuan"),
+            "tikcrm_so_don": mcp4.get("tikcrm_so_don"),
+            "matched_kbt_7d_keywords": [x[1] for x in matched_kbt_kws[:3]],
+            "matched_shein_us_trending": [x[1] for x in matched_shein_us[:3]],
+            "upcoming_us_holidays": upcoming_ok,
+            "tikcrm_top_return_reasons": (mcp4.get("tikcrm_top_return_reasons") or [])[:5],
+            "kbt_shop_audit_hit": shop_audit,
+        }
+
     return {
         "available": True,
         "pack_updated_at": pack.get("updated_at"),
@@ -812,6 +996,7 @@ def match_trend_pulse_for_item(
         "us_customer_pain_points": (cat_pack.get("pain_point_triplets") or [])[:3],
         "seasonal_seo_seeds": cat_pack.get("seasonal_seo_seeds") or [],
         "top_category_pivot_keywords": pivot_candidates,
+        "kbt_mcp_live_signals": mcp_signals,
     }
 
 

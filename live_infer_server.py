@@ -94,6 +94,8 @@ def build_health_status() -> dict[str, Any]:
             "gt_backend": src.get("google_trends"),
             "reddit_posts": int(src.get("reddit_discussions_fetched") or 0),
             "kb_docs": len(src.get("knowledge_base_files") or []),
+            "web_articles": int(src.get("web_articles_fetched") or 0),
+            "kbt_mcp_source4": src.get("kbt_mcp_source4") or "unavailable",
             "compiler_backend": src.get("compiler_backend"),
         }
 
