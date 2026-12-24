@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-24 08:58:33",
+  "updated_at": "2026-12-24 11:11:14",
   "as_of": "2026-12-24",
-  "duration_sec": 63.96,
+  "duration_sec": 70.0,
   "target_wear_window": {
     "as_of": "2026-12-24",
     "lead_time_days": 16,
@@ -20,12 +20,12 @@
     ]
   },
   "sources_summary": {
-    "google_trends": "seasonal_prior_fallback",
+    "google_trends": "serpapi_google_trends_us_batch5 (26/26 live)",
     "knowledge_base_files": [
       "knowledge_base/us_womens_fashion_painpoints.md"
     ],
     "reddit_discussions_fetched": 0,
-    "web_articles_fetched": 0,
+    "web_articles_fetched": 8,
     "compiler_backend": "llm_compiler (DeepSeek-V4.1-Flash)"
   },
   "keyword_signals": [
@@ -38,14 +38,14 @@
         "Tay / cổ áo::Hai dây"
       ],
       "season_type": "evergreen_valentine",
-      "data_origin": "us_retail_seasonal_prior_52w",
+      "data_origin": "live_google_trends_us_52w",
       "metrics": {
-        "gt_recent_4w": 90.0,
-        "gt_yoy_lead": 79.4,
-        "gt_yoy_ratio": 1.0,
-        "gt_wow_growth_pct": 0.0,
-        "gt_multiscale_burst": 1.01,
-        "gt_entropy": 0.946,
+        "gt_recent_4w": 4.6,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.92,
+        "gt_wow_growth_pct": -19.9,
+        "gt_multiscale_burst": 0.783,
+        "gt_entropy": 0.616,
         "lifecycle": "RISING_SEASONAL"
       }
     },
@@ -57,15 +57,15 @@
         "Tay / cổ áo::Cổ cao"
       ],
       "season_type": "winter_spring",
-      "data_origin": "us_retail_seasonal_prior_52w",
+      "data_origin": "live_google_trends_us_52w",
       "metrics": {
-        "gt_recent_4w": 90.0,
-        "gt_yoy_lead": 90.0,
-        "gt_yoy_ratio": 1.0,
-        "gt_wow_growth_pct": 0.0,
-        "gt_multiscale_burst": 1.01,
-        "gt_entropy": 0.952,
-        "lifecycle": "RISING_SEASONAL"
+        "gt_recent_4w": 25.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 6.0,
+        "gt_wow_growth_pct": -100.0,
+        "gt_multiscale_burst": 4.884,
+        "gt_entropy": -0.0,
+        "lifecycle": "BREAKOUT_TRENDING"
       }
     },
     {
@@ -76,15 +76,15 @@
         "Tay / cổ áo::Trễ vai"
       ],
       "season_type": "evergreen_party",
-      "data_origin": "us_retail_seasonal_prior_52w",
+      "data_origin": "live_google_trends_us_52w",
       "metrics": {
-        "gt_recent_4w": 90.0,
-        "gt_yoy_lead": 79.4,
-        "gt_yoy_ratio": 1.0,
+        "gt_recent_4w": 5.2,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 2.04,
         "gt_wow_growth_pct": 0.0,
-        "gt_multiscale_burst": 1.0,
-        "gt_entropy": 0.992,
-        "lifecycle": "RISING_SEASONAL"
+        "gt_multiscale_burst": 1.903,
+        "gt_entropy": 0.35,
+        "lifecycle": "BREAKOUT_TRENDING"
       }
     },
     {
@@ -95,15 +95,15 @@
         "Dịp sử dụng::Tiệc / đi chơi đêm"
       ],
       "season_type": "evergreen_party",
-      "data_origin": "us_retail_seasonal_prior_52w",
+      "data_origin": "live_google_trends_us_52w",
       "metrics": {
-        "gt_recent_4w": 90.0,
-        "gt_yoy_lead": 79.4,
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
         "gt_yoy_ratio": 1.0,
         "gt_wow_growth_pct": 0.0,
         "gt_multiscale_burst": 1.0,
-        "gt_entropy": 0.992,
-        "lifecycle": "RISING_SEASONAL"
+        "gt_entropy": -0.0,
+        "lifecycle": "CLASSIC_EVERGREEN"
       }
     },
     {
@@ -114,15 +114,15 @@
         "Tay / cổ áo::Tay dài"
       ],
       "season_type": "fall_winter",
-      "data_origin": "us_retail_seasonal_prior_52w",
+      "data_origin": "live_google_trends_us_52w",
       "metrics": {
-        "gt_recent_4w": 90.0,
-        "gt_yoy_lead": 53.9,
-        "gt_yoy_ratio": 1.23,
-        "gt_wow_growth_pct": 0.0,
-        "gt_multiscale_burst": 1.0,
-        "gt_entropy": 0.967,
-        "lifecycle": "CLASSIC_EVERGREEN"
+        "gt_recent_4w": 13.2,
+        "gt_yoy_lead": 9.2,
+        "gt_yoy_ratio": 1.03,
+        "gt_wow_growth_pct": 8.3,
+        "gt_multiscale_burst": 0.616,
+        "gt_entropy": 0.84,
+        "lifecycle": "OFF_SEASON"
       }
     },
     {
@@ -134,15 +134,15 @@
         "Độ dài::Mini / ngắn"
       ],
       "season_type": "evergreen_party",
-      "data_origin": "us_retail_seasonal_prior_52w",
+      "data_origin": "live_google_trends_us_52w",
       "metrics": {
-        "gt_recent_4w": 90.0,
-        "gt_yoy_lead": 79.4,
-        "gt_yoy_ratio": 1.0,
-        "gt_wow_growth_pct": 0.0,
-        "gt_multiscale_burst": 1.0,
-        "gt_entropy": 0.992,
-        "lifecycle": "RISING_SEASONAL"
+        "gt_recent_4w": 1.2,
+        "gt_yoy_lead": 0.7,
+        "gt_yoy_ratio": 1.23,
+        "gt_wow_growth_pct": -23.4,
+        "gt_multiscale_burst": 0.429,
+        "gt_entropy": 0.669,
+        "lifecycle": "OFF_SEASON"
       }
     },
     {
@@ -154,15 +154,15 @@
         "Độ dài::Mini / ngắn"
       ],
       "season_type": "holiday_party",
-      "data_origin": "us_retail_seasonal_prior_52w",
+      "data_origin": "live_google_trends_us_52w",
       "metrics": {
-        "gt_recent_4w": 90.0,
-        "gt_yoy_lead": 53.9,
-        "gt_yoy_ratio": 1.23,
+        "gt_recent_4w": 11.5,
+        "gt_yoy_lead": 2.5,
+        "gt_yoy_ratio": 3.29,
         "gt_wow_growth_pct": 0.0,
-        "gt_multiscale_burst": 1.01,
-        "gt_entropy": 0.941,
-        "lifecycle": "CLASSIC_EVERGREEN"
+        "gt_multiscale_burst": 0.566,
+        "gt_entropy": 0.831,
+        "lifecycle": "RISING_SEASONAL"
       }
     },
     {
@@ -173,15 +173,15 @@
         "Độ dài::Midi"
       ],
       "season_type": "valentine_spring",
-      "data_origin": "us_retail_seasonal_prior_52w",
+      "data_origin": "live_google_trends_us_52w",
       "metrics": {
-        "gt_recent_4w": 72.4,
-        "gt_yoy_lead": 90.0,
-        "gt_yoy_ratio": 0.81,
+        "gt_recent_4w": 2.0,
+        "gt_yoy_lead": 2.4,
+        "gt_yoy_ratio": 1.22,
         "gt_wow_growth_pct": 0.0,
-        "gt_multiscale_burst": 1.201,
-        "gt_entropy": 0.922,
-        "lifecycle": "BREAKOUT_TRENDING"
+        "gt_multiscale_burst": 0.418,
+        "gt_entropy": 0.692,
+        "lifecycle": "OFF_SEASON"
       }
     },
     {
@@ -192,14 +192,14 @@
         "Độ dài::Mini / ngắn"
       ],
       "season_type": "valentine_winter",
-      "data_origin": "us_retail_seasonal_prior_52w",
+      "data_origin": "live_google_trends_us_52w",
       "metrics": {
-        "gt_recent_4w": 90.0,
-        "gt_yoy_lead": 79.4,
-        "gt_yoy_ratio": 1.0,
-        "gt_wow_growth_pct": 0.0,
-        "gt_multiscale_burst": 1.01,
-        "gt_entropy": 0.946,
+        "gt_recent_4w": 29.2,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 6.83,
+        "gt_wow_growth_pct": -50.0,
+        "gt_multiscale_burst": 0.529,
+        "gt_entropy": 0.788,
         "lifecycle": "RISING_SEASONAL"
       }
     },
@@ -212,15 +212,15 @@
         "Độ dài::Mini / ngắn"
       ],
       "season_type": "summer_spring",
-      "data_origin": "us_retail_seasonal_prior_52w",
+      "data_origin": "live_google_trends_us_52w",
       "metrics": {
-        "gt_recent_4w": 23.8,
-        "gt_yoy_lead": 60.0,
-        "gt_yoy_ratio": 0.62,
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.0,
         "gt_wow_growth_pct": 0.0,
-        "gt_multiscale_burst": 0.669,
-        "gt_entropy": 0.944,
-        "lifecycle": "RISING_SEASONAL"
+        "gt_multiscale_burst": 0.493,
+        "gt_entropy": 0.454,
+        "lifecycle": "OFF_SEASON"
       }
     },
     {
@@ -232,15 +232,15 @@
         "Dịp sử dụng::Trang trọng / cưới"
       ],
       "season_type": "formal_prom",
-      "data_origin": "us_retail_seasonal_prior_52w",
+      "data_origin": "live_google_trends_us_52w",
       "metrics": {
-        "gt_recent_4w": 41.5,
-        "gt_yoy_lead": 83.0,
-        "gt_yoy_ratio": 0.6,
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.0,
         "gt_wow_growth_pct": 0.0,
-        "gt_multiscale_burst": 1.059,
-        "gt_entropy": 0.922,
-        "lifecycle": "RISING_SEASONAL"
+        "gt_multiscale_burst": 0.585,
+        "gt_entropy": 0.462,
+        "lifecycle": "OFF_SEASON"
       }
     },
     {
@@ -250,15 +250,15 @@
         "Độ dài::Mini / ngắn"
       ],
       "season_type": "spring_summer",
-      "data_origin": "us_retail_seasonal_prior_52w",
+      "data_origin": "live_google_trends_us_52w",
       "metrics": {
-        "gt_recent_4w": 41.5,
-        "gt_yoy_lead": 83.0,
-        "gt_yoy_ratio": 0.6,
+        "gt_recent_4w": 4.8,
+        "gt_yoy_lead": 10.2,
+        "gt_yoy_ratio": 1.22,
         "gt_wow_growth_pct": 0.0,
-        "gt_multiscale_burst": 0.989,
-        "gt_entropy": 0.939,
-        "lifecycle": "RISING_SEASONAL"
+        "gt_multiscale_burst": 0.609,
+        "gt_entropy": 0.816,
+        "lifecycle": "OFF_SEASON"
       }
     },
     {
@@ -268,14 +268,14 @@
         "Chất liệu::Len / dệt kim"
       ],
       "season_type": "fall_winter",
-      "data_origin": "us_retail_seasonal_prior_52w",
+      "data_origin": "live_google_trends_us_52w",
       "metrics": {
-        "gt_recent_4w": 90.0,
-        "gt_yoy_lead": 53.9,
-        "gt_yoy_ratio": 1.23,
-        "gt_wow_growth_pct": 0.0,
-        "gt_multiscale_burst": 1.0,
-        "gt_entropy": 0.967,
+        "gt_recent_4w": 1.9,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.38,
+        "gt_wow_growth_pct": -100.0,
+        "gt_multiscale_burst": 1.062,
+        "gt_entropy": 0.333,
         "lifecycle": "CLASSIC_EVERGREEN"
       }
     },
@@ -287,15 +287,15 @@
         "Phong cách::Sexy"
       ],
       "season_type": "evergreen_party",
-      "data_origin": "us_retail_seasonal_prior_52w",
+      "data_origin": "live_google_trends_us_52w",
       "metrics": {
-        "gt_recent_4w": 90.0,
-        "gt_yoy_lead": 79.4,
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
         "gt_yoy_ratio": 1.0,
         "gt_wow_growth_pct": 0.0,
         "gt_multiscale_burst": 1.0,
-        "gt_entropy": 0.992,
-        "lifecycle": "RISING_SEASONAL"
+        "gt_entropy": 1.0,
+        "lifecycle": "CLASSIC_EVERGREEN"
       }
     },
     {
@@ -307,15 +307,15 @@
         "Dịp sử dụng::Hẹn hò"
       ],
       "season_type": "valentine_peak",
-      "data_origin": "us_retail_seasonal_prior_52w",
+      "data_origin": "live_google_trends_us_52w",
       "metrics": {
-        "gt_recent_4w": 90.0,
-        "gt_yoy_lead": 79.4,
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
         "gt_yoy_ratio": 1.0,
         "gt_wow_growth_pct": 0.0,
-        "gt_multiscale_burst": 1.143,
-        "gt_entropy": 0.921,
-        "lifecycle": "RISING_SEASONAL"
+        "gt_multiscale_burst": 0.493,
+        "gt_entropy": -0.0,
+        "lifecycle": "OFF_SEASON"
       }
     },
     {
@@ -326,15 +326,15 @@
         "Phong cách::Sexy"
       ],
       "season_type": "valentine_peak",
-      "data_origin": "us_retail_seasonal_prior_52w",
+      "data_origin": "live_google_trends_us_52w",
       "metrics": {
-        "gt_recent_4w": 90.0,
-        "gt_yoy_lead": 79.4,
-        "gt_yoy_ratio": 1.0,
-        "gt_wow_growth_pct": 0.0,
-        "gt_multiscale_burst": 1.143,
-        "gt_entropy": 0.921,
-        "lifecycle": "RISING_SEASONAL"
+        "gt_recent_4w": 3.8,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.75,
+        "gt_wow_growth_pct": -28.6,
+        "gt_multiscale_burst": 1.742,
+        "gt_entropy": 0.551,
+        "lifecycle": "BREAKOUT_TRENDING"
       }
     },
     {
@@ -344,15 +344,15 @@
         "Chất liệu::Satin"
       ],
       "season_type": "evergreen_gift",
-      "data_origin": "us_retail_seasonal_prior_52w",
+      "data_origin": "live_google_trends_us_52w",
       "metrics": {
-        "gt_recent_4w": 90.0,
-        "gt_yoy_lead": 79.4,
-        "gt_yoy_ratio": 1.0,
-        "gt_wow_growth_pct": 0.0,
-        "gt_multiscale_burst": 1.01,
-        "gt_entropy": 0.946,
-        "lifecycle": "RISING_SEASONAL"
+        "gt_recent_4w": 8.9,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 2.77,
+        "gt_wow_growth_pct": 25.0,
+        "gt_multiscale_burst": 3.495,
+        "gt_entropy": 0.337,
+        "lifecycle": "BREAKOUT_TRENDING"
       }
     },
     {
@@ -363,15 +363,15 @@
         "Dịp sử dụng::Hóa trang / role play"
       ],
       "season_type": "evergreen_roleplay",
-      "data_origin": "us_retail_seasonal_prior_52w",
+      "data_origin": "live_google_trends_us_52w",
       "metrics": {
-        "gt_recent_4w": 61.4,
-        "gt_yoy_lead": 64.8,
-        "gt_yoy_ratio": 0.98,
-        "gt_wow_growth_pct": 1.3,
-        "gt_multiscale_burst": 1.033,
-        "gt_entropy": 0.994,
-        "lifecycle": "RISING_SEASONAL"
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.0,
+        "gt_entropy": 1.0,
+        "lifecycle": "CLASSIC_EVERGREEN"
       }
     },
     {
@@ -382,15 +382,15 @@
         "Dịp sử dụng::Hóa trang / role play"
       ],
       "season_type": "evergreen_roleplay",
-      "data_origin": "us_retail_seasonal_prior_52w",
+      "data_origin": "live_google_trends_us_52w",
       "metrics": {
-        "gt_recent_4w": 61.4,
-        "gt_yoy_lead": 64.8,
-        "gt_yoy_ratio": 0.98,
-        "gt_wow_growth_pct": 1.3,
-        "gt_multiscale_burst": 1.033,
-        "gt_entropy": 0.994,
-        "lifecycle": "RISING_SEASONAL"
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.0,
+        "gt_entropy": 1.0,
+        "lifecycle": "CLASSIC_EVERGREEN"
       }
     },
     {
@@ -400,14 +400,14 @@
         "Dịp sử dụng::Halloween"
       ],
       "season_type": "halloween_only",
-      "data_origin": "us_retail_seasonal_prior_52w",
+      "data_origin": "live_google_trends_us_52w",
       "metrics": {
-        "gt_recent_4w": 4.2,
-        "gt_yoy_lead": 4.0,
-        "gt_yoy_ratio": 1.02,
-        "gt_wow_growth_pct": 0.0,
-        "gt_multiscale_burst": 0.231,
-        "gt_entropy": 0.776,
+        "gt_recent_4w": 0.6,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.12,
+        "gt_wow_growth_pct": -46.6,
+        "gt_multiscale_burst": 0.175,
+        "gt_entropy": 0.438,
         "lifecycle": "OFF_SEASON"
       }
     },
@@ -419,14 +419,14 @@
         "Dịp sử dụng::Tiệc / đi chơi đêm"
       ],
       "season_type": "holiday_party",
-      "data_origin": "us_retail_seasonal_prior_52w",
+      "data_origin": "live_google_trends_us_52w",
       "metrics": {
-        "gt_recent_4w": 90.0,
-        "gt_yoy_lead": 53.9,
-        "gt_yoy_ratio": 1.23,
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.0,
         "gt_wow_growth_pct": 0.0,
-        "gt_multiscale_burst": 1.01,
-        "gt_entropy": 0.941,
+        "gt_multiscale_burst": 1.0,
+        "gt_entropy": 1.0,
         "lifecycle": "CLASSIC_EVERGREEN"
       }
     },
@@ -438,15 +438,15 @@
         "Dáng / chi tiết::Ôm (bodycon / fitted)"
       ],
       "season_type": "evergreen_party",
-      "data_origin": "us_retail_seasonal_prior_52w",
+      "data_origin": "live_google_trends_us_52w",
       "metrics": {
-        "gt_recent_4w": 90.0,
-        "gt_yoy_lead": 79.4,
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
         "gt_yoy_ratio": 1.0,
         "gt_wow_growth_pct": 0.0,
         "gt_multiscale_burst": 1.0,
-        "gt_entropy": 0.992,
-        "lifecycle": "RISING_SEASONAL"
+        "gt_entropy": 1.0,
+        "lifecycle": "CLASSIC_EVERGREEN"
       }
     },
     {
@@ -456,15 +456,15 @@
         "Chất liệu::Ren (lace)"
       ],
       "season_type": "evergreen",
-      "data_origin": "us_retail_seasonal_prior_52w",
+      "data_origin": "live_google_trends_us_52w",
       "metrics": {
-        "gt_recent_4w": 61.4,
-        "gt_yoy_lead": 64.8,
-        "gt_yoy_ratio": 0.98,
-        "gt_wow_growth_pct": 1.3,
-        "gt_multiscale_burst": 1.033,
-        "gt_entropy": 0.994,
-        "lifecycle": "RISING_SEASONAL"
+        "gt_recent_4w": 9.0,
+        "gt_yoy_lead": 13.2,
+        "gt_yoy_ratio": 0.95,
+        "gt_wow_growth_pct": 11.1,
+        "gt_multiscale_burst": 0.602,
+        "gt_entropy": 0.862,
+        "lifecycle": "OFF_SEASON"
       }
     },
     {
@@ -475,15 +475,15 @@
         "Tay / cổ áo::Tay dài"
       ],
       "season_type": "fall_winter",
-      "data_origin": "us_retail_seasonal_prior_52w",
+      "data_origin": "live_google_trends_us_52w",
       "metrics": {
-        "gt_recent_4w": 90.0,
-        "gt_yoy_lead": 53.9,
-        "gt_yoy_ratio": 1.23,
-        "gt_wow_growth_pct": 0.0,
-        "gt_multiscale_burst": 1.0,
-        "gt_entropy": 0.967,
-        "lifecycle": "CLASSIC_EVERGREEN"
+        "gt_recent_4w": 4.8,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.97,
+        "gt_wow_growth_pct": -33.4,
+        "gt_multiscale_burst": 1.836,
+        "gt_entropy": 0.598,
+        "lifecycle": "BREAKOUT_TRENDING"
       }
     },
     {
@@ -494,15 +494,15 @@
         "Độ dài::Mini / ngắn"
       ],
       "season_type": "evergreen",
-      "data_origin": "us_retail_seasonal_prior_52w",
+      "data_origin": "live_google_trends_us_52w",
       "metrics": {
-        "gt_recent_4w": 61.4,
-        "gt_yoy_lead": 64.8,
-        "gt_yoy_ratio": 0.98,
-        "gt_wow_growth_pct": 1.3,
-        "gt_multiscale_burst": 1.033,
-        "gt_entropy": 0.994,
-        "lifecycle": "RISING_SEASONAL"
+        "gt_recent_4w": 0.8,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.16,
+        "gt_wow_growth_pct": -64.6,
+        "gt_multiscale_burst": 0.576,
+        "gt_entropy": 0.488,
+        "lifecycle": "OFF_SEASON"
       }
     },
     {
@@ -512,87 +512,87 @@
         "Dáng / chi tiết::Ôm (bodycon / fitted)"
       ],
       "season_type": "evergreen",
-      "data_origin": "us_retail_seasonal_prior_52w",
+      "data_origin": "live_google_trends_us_52w",
       "metrics": {
-        "gt_recent_4w": 61.4,
-        "gt_yoy_lead": 64.8,
-        "gt_yoy_ratio": 0.98,
-        "gt_wow_growth_pct": 1.3,
-        "gt_multiscale_burst": 1.033,
-        "gt_entropy": 0.994,
-        "lifecycle": "RISING_SEASONAL"
+        "gt_recent_4w": 2.2,
+        "gt_yoy_lead": 3.0,
+        "gt_yoy_ratio": 1.07,
+        "gt_wow_growth_pct": -20.0,
+        "gt_multiscale_burst": 0.36,
+        "gt_entropy": 0.69,
+        "lifecycle": "OFF_SEASON"
       }
     }
   ],
   "by_category": {
     "Áo": {
       "hot_micro_trends_now": [
-        "Satin lace-trim cami top cho date night / Galentine",
-        "Floral mesh mock-neck base layer mặc trong blazer",
-        "Corset bustier going-out top tông burgundy/black",
-        "Asymmetrical satin blouse chụp ảnh Valentine"
+        "Floral/jacquard mesh mock-neck top mặc layer trong blazer/cardigan (breakout, recent 4w cao)",
+        "Sheer mesh long-sleeve top layer trên cami hoặc dưới slip dress cho winter layering",
+        "Satin lace-trim cami / date-night top màu burgundy, đỏ rượu, blush cho Valentine & Galentine",
+        "Corset bustier going-out top cho date night, ưu tiên form ôm có smock sau"
       ],
       "fading_or_saturated": [
-        "Basic cotton tank top trơn",
-        "Off-shoulder summer blouse",
-        "Graphic Christmas tee / áo in chữ Noel"
+        "Satin cami trơn không ren, không lớp lót: bão hòa, khó chốt giá",
+        "Áo thun in chữ/họa tiết Giáng sinh, lễ hội: trễ mùa ship",
+        "Áo lưới trơn không họa tiết, không lining: nguội và dễ bị chê xuyên thấu"
       ],
       "pain_point_triplets": [
         {
-          "aspect": "Satin cami / lace trim",
-          "pain_point_vi": "Satin rẻ bị tĩnh điện dính người, nhăn khi mở túi, ngực mỏng lộ nội y và dây không tăng đơ nên dễ tuột.",
-          "visual_check_and_hook_vi": "Soi ảnh có double-lined bust và adjustable straps không; hook: \"bra-friendly lace trim satin cami\"."
+          "aspect": "Satin/lace cami top",
+          "pain_point_vi": "Vải satin rẻ tích điện dính người, nhăn khi mở túi, ngực mỏng lộ nội y, dây không tăng đơ dễ tuột và không bra-friendly.",
+          "visual_check_and_hook_vi": "Soi ảnh có double-lined bust, adjustable straps, ren viền ngực rõ; hook: 'bra-friendly lace trim', 'silky draped date night top'."
         },
         {
-          "aspect": "Floral mesh mock neck",
-          "pain_point_vi": "Cổ lưới đứng cứng/ngứa cổ, nách chật form châu Á, lưới trơn quá xuyên thấu không mặc đi làm được.",
-          "visual_check_and_hook_vi": "Ưu tiên hoa jacquard dày hoặc có lớp lót ngực; hook: \"soft stretchy non-itchy mesh layering top\"."
+          "aspect": "Floral mesh mock-neck layering top",
+          "pain_point_vi": "Cổ lưới đứng cứng/ngứa cổ, nách và bắp tay chật theo form châu Á, lưới quá xuyên thấu nếu thiếu lớp lót thân.",
+          "visual_check_and_hook_vi": "Soi họa tiết jacquard dày, cổ co giãn mềm, có lining hoặc bèo ngực che; hook: 'soft stretchy non-itchy mesh', 'layering base top under blazer'."
         },
         {
           "aspect": "Corset bustier going-out top",
-          "pain_point_vi": "Boning cấn xương sườn, hở khe ngực khi cúi, khóa/kim loại cọ da.",
-          "visual_check_and_hook_vi": "Kiểm tra boning bọc vải và độ ôm ngực; hook: \"comfortable bustier top that stays put\"."
+          "pain_point_vi": "Xương corset cấn ngực/eo, cúp bị hở, khóa sau cứng khó kéo và không mặc được áo ngực thường.",
+          "visual_check_and_hook_vi": "Soi boning mềm, smock co giãn sau lưng, độ che cúp; hook: 'comfortable bustier top', 'no-poke boning'."
         }
       ],
       "seasonal_seo_seeds": [
-        "satin lace cami top",
         "floral mesh mock neck top",
-        "corset bustier going out top",
         "sheer mesh long sleeve top",
-        "valentine date night top"
+        "satin lace cami top",
+        "corset bustier going out top",
+        "valentine date night top women"
       ],
       "top_gt_keywords": [
         {
           "keyword": "floral mesh mock neck top",
-          "burst": 1.01,
-          "yoy_lead": 90.0,
-          "recent_4w": 90.0,
-          "lifecycle": "RISING_SEASONAL",
-          "origin": "us_retail_seasonal_prior_52w"
-        },
-        {
-          "keyword": "satin lace cami top",
-          "burst": 1.01,
-          "yoy_lead": 79.4,
-          "recent_4w": 90.0,
-          "lifecycle": "RISING_SEASONAL",
-          "origin": "us_retail_seasonal_prior_52w"
+          "burst": 4.884,
+          "yoy_lead": 0.0,
+          "recent_4w": 25.0,
+          "lifecycle": "BREAKOUT_TRENDING",
+          "origin": "live_google_trends_us_52w"
         },
         {
           "keyword": "asymmetrical satin blouse",
-          "burst": 1.0,
-          "yoy_lead": 79.4,
-          "recent_4w": 90.0,
-          "lifecycle": "RISING_SEASONAL",
-          "origin": "us_retail_seasonal_prior_52w"
+          "burst": 1.903,
+          "yoy_lead": 0.0,
+          "recent_4w": 5.2,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
         },
         {
           "keyword": "corset bustier going out top",
           "burst": 1.0,
-          "yoy_lead": 79.4,
-          "recent_4w": 90.0,
-          "lifecycle": "RISING_SEASONAL",
-          "origin": "us_retail_seasonal_prior_52w"
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "satin lace cami top",
+          "burst": 0.783,
+          "yoy_lead": 0.0,
+          "recent_4w": 4.6,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
         }
       ],
       "internal_kbt_momentum": {
@@ -608,72 +608,72 @@
     },
     "Váy liền": {
       "hot_micro_trends_now": [
-        "Satin slip midi dress tông burgundy/blush",
-        "Burgundy lace mini dress cho Valentine",
-        "Ruched bodycon mini dress đi tiệc tối",
-        "Sequin party mini dress / slit satin evening gown"
+        "Satin slip midi dress màu burgundy/đỏ/blush cho Valentine date night",
+        "Sequin party mini dress cho Galentine & tiệc đêm",
+        "Ruched bodycon mini dress có nhún eo giúp che bụng",
+        "Slit satin evening gown / halter date-night dress cho dịp formal"
       ],
       "fading_or_saturated": [
-        "Sleeveless basic mini dress trơn",
-        "Summer floral sundress",
-        "Christmas sweater dress"
+        "Burgundy lace mini dress: recent cao nhưng đã FADING_STALE, dễ bão hòa",
+        "Sleeveless basic mini dress trơn: thiếu điểm nhấn TikTok, dễ bị chê rẻ",
+        "Maxi/formal trơn không chi tiết: tỷ lệ hoàn cao, khó bán trên TikTok Shop"
       ],
       "pain_point_triplets": [
         {
-          "aspect": "Ruched bodycon mini",
-          "pain_point_vi": "Mini quá ngắn khi ngồi lộ vòng 3, vải mỏng lộ bụng dưới, khóa kim loại cấn/rỉ sau giặt.",
-          "visual_check_and_hook_vi": "Bắt buộc ghi length inch + số đo model; hook: \"tummy-flattering ruched mini that's not too short\"."
+          "aspect": "Ruched bodycon mini dress",
+          "pain_point_vi": "Khách Mỹ sợ váy mini quá ngắn khi ngồi lộ vòng 3, vải mỏng lộ bụng dưới, khóa kim loại cấn da hoặc rỉ sau giặt.",
+          "visual_check_and_hook_vi": "Soi chiều dài váy theo inch, chiều cao người mẫu, nhún eo co giãn và khóa được bọc; hook: 'tummy-flattering ruched fit', 'mini dress length 33 inches'."
         },
         {
-          "aspect": "Satin slip midi",
-          "pain_point_vi": "Satin dính tĩnh điện, lộ dây áo, nhăn nhàu khi ship quốc tế.",
-          "visual_check_and_hook_vi": "Soi có lining và dây tăng đơ; hook: \"lined satin slip dress, bra-friendly\"."
+          "aspect": "Satin slip midi dress",
+          "pain_point_vi": "Satin tích điện, vải mỏng lộ nội y, dây trượt vai và không bra-friendly khiến khách hoàn hàng.",
+          "visual_check_and_hook_vi": "Soi double lining, adjustable straps, đường cắt bias ôm đẹp; hook: 'double-lined satin slip dress', 'bra-friendly date night midi'."
         },
         {
-          "aspect": "Lace / sequin party dress",
-          "pain_point_vi": "Ren thô ngứa da, sequin rụng/cọ nách, váy dài quệt đất với khách Petite dưới 5'4\".",
-          "visual_check_and_hook_vi": "Kiểm tra ren mềm, sequin may chắc, ghi chiều dài theo Petite; hook: \"soft lace, no-shed sequin party dress\"."
+          "aspect": "Sequin party mini dress",
+          "pain_point_vi": "Sequin cứng cào da, rụng lấp lánh, lining ngứa và váy nặng khiến khách không mặc lâu.",
+          "visual_check_and_hook_vi": "Soi full lining, sequin mềm không rụng, đường may kín; hook: 'soft sequin party dress', 'fully lined no-itch'."
         }
       ],
       "seasonal_seo_seeds": [
         "satin slip midi dress",
-        "burgundy lace mini dress",
-        "ruched bodycon mini dress",
         "sequin party mini dress",
-        "valentine date night dress"
+        "ruched bodycon mini dress",
+        "valentine red dress women",
+        "slit satin evening gown"
       ],
       "top_gt_keywords": [
         {
-          "keyword": "satin slip midi dress",
-          "burst": 1.201,
-          "yoy_lead": 90.0,
-          "recent_4w": 72.4,
-          "lifecycle": "BREAKOUT_TRENDING",
-          "origin": "us_retail_seasonal_prior_52w"
-        },
-        {
           "keyword": "slit satin evening gown",
-          "burst": 1.059,
-          "yoy_lead": 83.0,
-          "recent_4w": 41.5,
-          "lifecycle": "RISING_SEASONAL",
-          "origin": "us_retail_seasonal_prior_52w"
-        },
-        {
-          "keyword": "burgundy lace mini dress",
-          "burst": 1.01,
-          "yoy_lead": 79.4,
-          "recent_4w": 90.0,
-          "lifecycle": "RISING_SEASONAL",
-          "origin": "us_retail_seasonal_prior_52w"
+          "burst": 0.585,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
         },
         {
           "keyword": "sequin party mini dress",
-          "burst": 1.01,
-          "yoy_lead": 53.9,
-          "recent_4w": 90.0,
-          "lifecycle": "CLASSIC_EVERGREEN",
-          "origin": "us_retail_seasonal_prior_52w"
+          "burst": 0.566,
+          "yoy_lead": 2.5,
+          "recent_4w": 11.5,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "burgundy lace mini dress",
+          "burst": 0.529,
+          "yoy_lead": 0.0,
+          "recent_4w": 29.2,
+          "lifecycle": "FADING_STALE",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "sleeveless basic mini dress",
+          "burst": 0.493,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
         }
       ],
       "internal_kbt_momentum": {
@@ -689,64 +689,64 @@
     },
     "Bộ đồ (set)": {
       "hot_micro_trends_now": [
-        "Two-piece mini skirt set cho Galentine/date night",
-        "Knit two-piece lounge set mặc layering mùa đông",
-        "Matching clubwear two-piece set tông đen/burgundy",
-        "Satin lace-trim two-piece set chụp ảnh Valentine"
+        "Two-piece mini skirt set cho Galentine/date night, ưu tiên co giãn",
+        "Knit two-piece lounge set cho winter layering & resort travel",
+        "Matching clubwear two-piece set cho going-out đêm",
+        "Co-ord satin/lace-trim set màu đỏ rượu/blush cho Valentine"
       ],
       "fading_or_saturated": [
-        "Summer linen matching set",
-        "Plain cotton short set",
-        "Christmas pajama set"
+        "Set trơn tối giản giá $45–$60: thiếu điểm nhấn thị giác, khó chốt",
+        "Set in họa tiết Giáng sinh/lễ hội: trễ mùa ship",
+        "Set clubwear sequin rẻ, bóng quá mức: dễ rụng và bị chê rẻ"
       ],
       "pain_point_triplets": [
         {
           "aspect": "Two-piece mini skirt set",
-          "pain_point_vi": "Lệch tỷ lệ top vừa size M nhưng skirt chật hông hoặc quá ngắn; set trơn giá $45–$60 khó chốt vì thiếu điểm nhấn.",
-          "visual_check_and_hook_vi": "Tách bảng size inch riêng Top/Skirt, ưu tiên cạp chun sau; hook: \"true-to-size two piece set with separate top & skirt measurements\"."
+          "pain_point_vi": "Nỗi sợ lớn nhất là lệch tỷ lệ: áo vừa size M nhưng chân váy chật hông hoặc quá ngắn khi ngồi.",
+          "visual_check_and_hook_vi": "Bắt buộc có bảng số đo inch riêng cho Top và Skirt, cạp chun sau/co giãn; hook: 'true-to-size two piece set', 'separate top & skirt measurements'."
         },
         {
-          "aspect": "Knit lounge set",
-          "pain_point_vi": "Len bị xù lông, cạp chun lỏng, mặc lên trông quá ở nhà không đi chơi được.",
-          "visual_check_and_hook_vi": "Soi độ dày knit và cạp co giãn; hook: \"cozy knit lounge set you can actually wear out\"."
+          "aspect": "Knit two-piece lounge set",
+          "pain_point_vi": "Knit dễ xù lông, giãn sag, mỏng lộ và tay áo ngắn so với khách cao trên 5'6\".",
+          "visual_check_and_hook_vi": "Soi độ dày knit, độ co giãn, chiều dài tay và ống quần; hook: 'cozy non-pilling knit set', 'travel lounge set'."
         },
         {
-          "aspect": "Clubwear / satin set",
-          "pain_point_vi": "Vải mỏng xuyên thấu, satin tĩnh điện, quần/váy ngắn khi ngồi.",
-          "visual_check_and_hook_vi": "Kiểm tra lining và chiều dài skirt; hook: \"lined going-out set that stays in place\"."
+          "aspect": "Matching clubwear two-piece set",
+          "pain_point_vi": "Vải mỏng, khóa kéo cứng, áo và quần lệch màu/lệch form khiến khách trả hàng.",
+          "visual_check_and_hook_vi": "Soi lining, độ co giãn, khóa kéo trơn và màu giữa 2 món; hook: 'stretchy clubwear two piece set', 'matching color co-ord'."
         }
       ],
       "seasonal_seo_seeds": [
         "two piece mini skirt set",
         "knit two piece lounge set",
         "matching clubwear two piece set",
-        "valentine two piece set",
-        "satin skirt set women"
+        "valentine two piece set women",
+        "galentine party outfit set"
       ],
       "top_gt_keywords": [
         {
-          "keyword": "matching clubwear two piece set",
-          "burst": 1.0,
-          "yoy_lead": 79.4,
-          "recent_4w": 90.0,
-          "lifecycle": "RISING_SEASONAL",
-          "origin": "us_retail_seasonal_prior_52w"
+          "keyword": "knit two piece lounge set",
+          "burst": 1.062,
+          "yoy_lead": 0.0,
+          "recent_4w": 1.9,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
         },
         {
-          "keyword": "knit two piece lounge set",
+          "keyword": "matching clubwear two piece set",
           "burst": 1.0,
-          "yoy_lead": 53.9,
-          "recent_4w": 90.0,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
           "lifecycle": "CLASSIC_EVERGREEN",
-          "origin": "us_retail_seasonal_prior_52w"
+          "origin": "live_google_trends_us_52w"
         },
         {
           "keyword": "two piece mini skirt set",
-          "burst": 0.989,
-          "yoy_lead": 83.0,
-          "recent_4w": 41.5,
-          "lifecycle": "RISING_SEASONAL",
-          "origin": "us_retail_seasonal_prior_52w"
+          "burst": 0.609,
+          "yoy_lead": 10.2,
+          "recent_4w": 4.8,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
         }
       ],
       "internal_kbt_momentum": {
@@ -762,64 +762,64 @@
     },
     "Nội y / đồ ngủ": {
       "hot_micro_trends_now": [
-        "Satin lace babydoll lingerie tông burgundy/blush",
-        "Sexy lace lingerie set cho Valentine",
-        "Silk satin pajama set women mặc Galentine/ở nhà",
-        "Satin robe + babydoll set chụp ảnh date night"
+        "Silk satin pajama set women cho Valentine gift, pajama party & resort",
+        "Sexy lace lingerie set cho Valentine date night",
+        "Satin lace babydoll lingerie cho Galentine/Valentine",
+        "Satin pajama set có ren viền, tông đỏ rượu/blush/đen"
       ],
       "fading_or_saturated": [
-        "Christmas pajama set",
-        "Halloween lingerie",
-        "Basic cotton pajama set trơn"
+        "Ren thô, cúp lệch: bão hòa và hoàn cao",
+        "Đồ ngủ in họa tiết Giáng sinh: trễ mùa ship",
+        "Babydoll ren đen trơn không chi tiết: nguội, khó dừng lướt"
       ],
       "pain_point_triplets": [
         {
-          "aspect": "Lace / satin babydoll",
-          "pain_point_vi": "Lệch cúp ngực A/B vs C/D, ren thô ngứa, thân babydoll ngắn với người cao.",
-          "visual_check_and_hook_vi": "Ghi rõ cup size US + dây lưng co giãn; hook: \"true cup-size lace babydoll, soft non-itchy lace\"."
+          "aspect": "Lace/satin babydoll lingerie",
+          "pain_point_vi": "Lệch cúp ngực A/B vs C/D, ren thô gây ngứa, dây lưng không co giãn đủ.",
+          "visual_check_and_hook_vi": "Soi bảng size cúp ngực US, dây lưng co giãn, ren mềm; hook: 'true cup size lingerie', 'soft non-itchy lace'."
         },
         {
-          "aspect": "Silk satin pajama set",
-          "pain_point_vi": "Satin dính tĩnh điện, nhăn, quần lỏng/rộng quá khi mặc đi chơi.",
-          "visual_check_and_hook_vi": "Soi đường may và độ rủ; hook: \"silky satin pajama set, static-resistant feel\"."
+          "aspect": "Silk satin pajama set women",
+          "pain_point_vi": "Satin tích điện, vải mỏng lộ, nút bị hở và quần ngắn với khách cao.",
+          "visual_check_and_hook_vi": "Soi độ dày vải, nút placket kín, inseam quần; hook: 'non-static satin pajama set', 'true-to-size pajama set'."
         },
         {
-          "aspect": "Lingerie set size",
-          "pain_point_vi": "Khách Mỹ sợ mua sai size vòng ngực/lưng, tỷ lệ hoàn cao nếu không có hướng dẫn.",
-          "visual_check_and_hook_vi": "Đưa bảng size US theo bust/waist; hook: \"US bra-size guide included\"."
+          "aspect": "Sexy lace lingerie set",
+          "pain_point_vi": "Dây siết vai, thiếu phụ kiện garter, size châu Á nhỏ khiến khách hoàn hàng.",
+          "visual_check_and_hook_vi": "Soi adjustable straps, độ co giãn và size chart US; hook: 'adjustable lace lingerie set', 'US size lingerie set'."
         }
       ],
       "seasonal_seo_seeds": [
-        "satin lace babydoll lingerie",
-        "sexy lace lingerie set",
         "silk satin pajama set women",
-        "valentine lingerie set",
-        "bridal satin robe"
+        "sexy lace lingerie set",
+        "satin lace babydoll lingerie",
+        "valentine lingerie set women",
+        "galentine pajama party set"
       ],
       "top_gt_keywords": [
         {
-          "keyword": "satin lace babydoll lingerie",
-          "burst": 1.143,
-          "yoy_lead": 79.4,
-          "recent_4w": 90.0,
-          "lifecycle": "RISING_SEASONAL",
-          "origin": "us_retail_seasonal_prior_52w"
+          "keyword": "silk satin pajama set women",
+          "burst": 3.495,
+          "yoy_lead": 0.0,
+          "recent_4w": 8.9,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
         },
         {
           "keyword": "sexy lace lingerie set",
-          "burst": 1.143,
-          "yoy_lead": 79.4,
-          "recent_4w": 90.0,
-          "lifecycle": "RISING_SEASONAL",
-          "origin": "us_retail_seasonal_prior_52w"
+          "burst": 1.742,
+          "yoy_lead": 0.0,
+          "recent_4w": 3.8,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
         },
         {
-          "keyword": "silk satin pajama set women",
-          "burst": 1.01,
-          "yoy_lead": 79.4,
-          "recent_4w": 90.0,
-          "lifecycle": "RISING_SEASONAL",
-          "origin": "us_retail_seasonal_prior_52w"
+          "keyword": "satin lace babydoll lingerie",
+          "burst": 0.493,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
         }
       ],
       "internal_kbt_momentum": {
@@ -835,64 +835,64 @@
     },
     "Hóa trang": {
       "hot_micro_trends_now": [
-        "Zipper cosplay bodysuit costume cho date night/roleplay",
-        "Sexy roleplay outfit women tông đen/burgundy",
-        "Valentine roleplay costume / corset cosplay set",
-        "Cat/corset costume phục vụ Galentine party"
+        "Sexy roleplay outfit women cho Valentine date night",
+        "Zipper cosplay bodysuit costume cho party/cosplay",
+        "Valentine angel/devil roleplay set tông đỏ-đen",
+        "Galentine party costume accessories: tai thỏ, cánh, găng tay"
       ],
       "fading_or_saturated": [
-        "Halloween witch costume women",
-        "Santa / Christmas costume",
-        "Halloween pumpkin print outfit"
+        "Halloween witch costume women: off-season, tránh nhập",
+        "Costume Santa/Xmas: trễ mùa ship",
+        "Costume in họa tiết Halloween/ghost: nguội hoàn toàn"
       ],
       "pain_point_triplets": [
         {
-          "aspect": "Zipper cosplay bodysuit",
-          "pain_point_vi": "Khóa kéo kẹt ở ngực/eo, thân torso ngắn với khách cao trên 5'6\".",
-          "visual_check_and_hook_vi": "Ghi torso length inch và test zipper; hook: \"smooth zipper, torso-length listed in inches\"."
+          "aspect": "Zipper cosplay bodysuit costume",
+          "pain_point_vi": "Khóa kéo kẹt ở ngực/eo, thân torso ngắn với khách cao trên 5'6\", vải không co giãn.",
+          "visual_check_and_hook_vi": "Soi torso length theo inch, khóa kéo trơn, độ co giãn; hook: 'torso length 28 inches', 'smooth zipper cosplay bodysuit'."
         },
         {
-          "aspect": "Roleplay outfit",
-          "pain_point_vi": "Thiếu phụ kiện đai/tai/glove như ảnh, vải rẻ ngứa, form không ôm.",
-          "visual_check_and_hook_vi": "Soi rõ phụ kiện kèm theo; hook: \"complete roleplay set with accessories included\"."
+          "aspect": "Sexy roleplay outfit women",
+          "pain_point_vi": "Vải rẻ, thiếu phụ kiện đi kèm, size chạy nhỏ và dễ lộ đường may.",
+          "visual_check_and_hook_vi": "Soi danh sách phụ kiện, size chart, độ co giãn; hook: 'complete roleplay outfit', 'true-to-size costume'."
         },
         {
-          "aspect": "Corset cosplay set",
-          "pain_point_vi": "Boning cấn, dây đai tuột, khó mặc một mình.",
-          "visual_check_and_hook_vi": "Kiểm tra boning bọc vải và khóa cài; hook: \"comfortable corset cosplay, easy on/off\"."
+          "aspect": "Lace/strappy roleplay set",
+          "pain_point_vi": "Ren ngứa, cúp hở, dây trượt khiến khách không tự tin mặc.",
+          "visual_check_and_hook_vi": "Soi ren mềm, dây tăng đơ, lớp lót cúp; hook: 'comfortable roleplay lingerie', 'adjustable strappy costume'."
         }
       ],
       "seasonal_seo_seeds": [
-        "zipper cosplay bodysuit costume",
         "sexy roleplay outfit women",
-        "valentine roleplay costume",
-        "corset cosplay outfit",
-        "cat costume women sexy"
+        "zipper cosplay bodysuit costume",
+        "valentine roleplay outfit",
+        "galentine party costume",
+        "cosplay bodysuit women"
       ],
       "top_gt_keywords": [
         {
           "keyword": "zipper cosplay bodysuit costume",
-          "burst": 1.033,
-          "yoy_lead": 64.8,
-          "recent_4w": 61.4,
-          "lifecycle": "RISING_SEASONAL",
-          "origin": "us_retail_seasonal_prior_52w"
+          "burst": 1.0,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
+          "lifecycle": "CLASSIC_EVERGREEN",
+          "origin": "live_google_trends_us_52w"
         },
         {
           "keyword": "sexy roleplay outfit women",
-          "burst": 1.033,
-          "yoy_lead": 64.8,
-          "recent_4w": 61.4,
-          "lifecycle": "RISING_SEASONAL",
-          "origin": "us_retail_seasonal_prior_52w"
+          "burst": 1.0,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
+          "lifecycle": "CLASSIC_EVERGREEN",
+          "origin": "live_google_trends_us_52w"
         },
         {
           "keyword": "halloween witch costume women",
-          "burst": 0.231,
-          "yoy_lead": 4.0,
-          "recent_4w": 4.2,
+          "burst": 0.175,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.6,
           "lifecycle": "OFF_SEASON",
-          "origin": "us_retail_seasonal_prior_52w"
+          "origin": "live_google_trends_us_52w"
         }
       ],
       "internal_kbt_momentum": {
@@ -908,56 +908,56 @@
     },
     "Jumpsuit / romper": {
       "hot_micro_trends_now": [
-        "Party sequin jumpsuit women cho tiệc Valentine",
-        "Zipper bodycon catsuit jumpsuit tông đen",
-        "Satin wide-leg jumpsuit đi date night",
-        "Going-out romper / jumpsuit cho Galentine"
+        "Party sequin jumpsuit women cho Valentine/Galentine party",
+        "Zipper bodycon catsuit jumpsuit cho date night/going-out",
+        "Satin halter jumpsuit màu đỏ rượu/đen cho Valentine",
+        "Knit lounge romper cho winter resort/cruise escape"
       ],
       "fading_or_saturated": [
-        "Summer floral romper",
-        "Basic cotton romper",
-        "Halloween-themed jumpsuit"
+        "Jumpsuit/costume in họa tiết Halloween: off-season",
+        "Romper trơn basic: bão hòa, thiếu điểm nhấn video",
+        "Jumpsuit in họa tiết Giáng sinh: trễ mùa ship"
       ],
       "pain_point_triplets": [
         {
-          "aspect": "Zipper bodycon catsuit",
-          "pain_point_vi": "Torso ngắn, khóa kéo kẹt, bí/ngứa khi mặc lâu.",
-          "visual_check_and_hook_vi": "Ghi torso length inch và chất liệu co giãn; hook: \"stretchy catsuit with torso length in inches\"."
+          "aspect": "Zipper bodycon catsuit jumpsuit",
+          "pain_point_vi": "Torso ngắn với khách cao, khóa kéo kẹt, tay áo chật và bước đi bị kéo.",
+          "visual_check_and_hook_vi": "Soi torso length inch, độ co giãn 4 chiều, khóa kéo trơn; hook: 'long torso friendly catsuit', 'smooth zipper bodycon jumpsuit'."
         },
         {
-          "aspect": "Sequin party jumpsuit",
-          "pain_point_vi": "Sequin rụng/cọ nách, nặng, khó đi vệ sinh.",
-          "visual_check_and_hook_vi": "Soi sequin may chắc và khóa kéo tiện; hook: \"no-shed sequin jumpsuit, easy bathroom zip\"."
+          "aspect": "Party sequin jumpsuit women",
+          "pain_point_vi": "Sequin cào da, rụng, jumpsuit nặng và lining ngứa.",
+          "visual_check_and_hook_vi": "Soi full lining, sequin mềm không rụng, đường may kín; hook: 'fully lined sequin jumpsuit', 'no-shed sequin party jumpsuit'."
         },
         {
-          "aspect": "Romper / wide-leg jumpsuit",
-          "pain_point_vi": "Romper quá ngắn khi ngồi, ống rộng quá dài với Petite.",
-          "visual_check_and_hook_vi": "Ghi inseam/length và chiều cao model; hook: \"petite-friendly romper length\"."
+          "aspect": "Romper",
+          "pain_point_vi": "Quá ngắn khi ngồi, đáy chật, ống quần trễ và dễ hở khi vận động.",
+          "visual_check_and_hook_vi": "Soi inseam, chiều dài romper inch, độ co giãn đáy; hook: 'romper length 32 inches', 'stretchy no-gap romper'."
         }
       ],
       "seasonal_seo_seeds": [
         "party sequin jumpsuit women",
         "zipper bodycon catsuit jumpsuit",
-        "satin wide leg jumpsuit",
         "valentine jumpsuit women",
-        "going out romper women"
+        "galentine party jumpsuit",
+        "date night romper"
       ],
       "top_gt_keywords": [
         {
           "keyword": "party sequin jumpsuit women",
-          "burst": 1.01,
-          "yoy_lead": 53.9,
-          "recent_4w": 90.0,
+          "burst": 1.0,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
           "lifecycle": "CLASSIC_EVERGREEN",
-          "origin": "us_retail_seasonal_prior_52w"
+          "origin": "live_google_trends_us_52w"
         },
         {
           "keyword": "zipper bodycon catsuit jumpsuit",
           "burst": 1.0,
-          "yoy_lead": 79.4,
-          "recent_4w": 90.0,
-          "lifecycle": "RISING_SEASONAL",
-          "origin": "us_retail_seasonal_prior_52w"
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
+          "lifecycle": "CLASSIC_EVERGREEN",
+          "origin": "live_google_trends_us_52w"
         }
       ],
       "internal_kbt_momentum": {
@@ -973,56 +973,56 @@
     },
     "Bodysuit": {
       "hot_micro_trends_now": [
-        "Lace bodysuit women cho date night",
-        "Long sleeve ribbed bodysuit mặc layering mùa đông",
-        "Shapewear tummy control bodysuit",
-        "Satin corset bodysuit tông burgundy/black"
+        "Long sleeve ribbed bodysuit cho winter layering dưới blazer",
+        "Lace bodysuit women cho Valentine date night",
+        "Shapewear tummy control bodysuit để mặc dưới váy ôm",
+        "Mock-neck/satin lace-trim bodysuit tông đỏ rượu/đen"
       ],
       "fading_or_saturated": [
-        "Basic cotton bodysuit trơn",
-        "Summer sleeveless bodysuit",
-        "Christmas print bodysuit"
+        "Bodysuit cotton basic trơn: bão hòa, khó dừng lướt",
+        "Bodysuit costume/Halloween: off-season",
+        "Bodysuit in họa tiết Giáng sinh: trễ mùa ship"
       ],
       "pain_point_triplets": [
         {
-          "aspect": "Lace / satin bodysuit",
-          "pain_point_vi": "Ren ngứa, satin tĩnh điện, snap đáy cấn khó chịu.",
-          "visual_check_and_hook_vi": "Soi snap đáy bọc vải và ren mềm; hook: \"soft lace bodysuit with comfortable snap closure\"."
+          "aspect": "Long sleeve ribbed bodysuit",
+          "pain_point_vi": "Nút bấm đáy yếu, tay ngắn, thân bị kéo lên khi mặc và dễ hằn đường.",
+          "visual_check_and_hook_vi": "Soi snap closure đáy, torso length, độ co giãn rib; hook: 'snap closure bodysuit', 'long torso friendly bodysuit'."
         },
         {
-          "aspect": "Long sleeve ribbed bodysuit",
-          "pain_point_vi": "Torso ngắn kéo căng snap, tay dài quá với Petite.",
-          "visual_check_and_hook_vi": "Ghi torso length và sleeve length; hook: \"torso-length listed ribbed bodysuit\"."
+          "aspect": "Lace bodysuit women",
+          "pain_point_vi": "Ren ngứa, cúp hở, dây trượt và không bra-friendly.",
+          "visual_check_and_hook_vi": "Soi ren mềm, adjustable straps, lining cúp; hook: 'soft lace bodysuit', 'bra-friendly lace bodysuit'."
         },
         {
           "aspect": "Shapewear tummy control bodysuit",
-          "pain_point_vi": "Cuộn xuống bụng, siết hông, khó đi vệ sinh.",
-          "visual_check_and_hook_vi": "Kiểm tra gusset mở và độ co giãn; hook: \"tummy control bodysuit that doesn't roll down\"."
+          "pain_point_vi": "Bị cuộn xuống bụng, siết quá chặt, lộ đường viền dưới đồ.",
+          "visual_check_and_hook_vi": "Soi waistband chống cuộn, độ nén vừa, size chart US; hook: 'no-roll shapewear bodysuit', 'smooth tummy control bodysuit'."
         }
       ],
       "seasonal_seo_seeds": [
-        "lace bodysuit women",
         "long sleeve ribbed bodysuit",
+        "lace bodysuit women",
         "shapewear tummy control bodysuit",
-        "corset bodysuit women",
-        "satin bodysuit date night"
+        "valentine bodysuit women",
+        "mock neck bodysuit layering"
       ],
       "top_gt_keywords": [
         {
-          "keyword": "lace bodysuit women",
-          "burst": 1.033,
-          "yoy_lead": 64.8,
-          "recent_4w": 61.4,
-          "lifecycle": "RISING_SEASONAL",
-          "origin": "us_retail_seasonal_prior_52w"
+          "keyword": "long sleeve ribbed bodysuit",
+          "burst": 1.836,
+          "yoy_lead": 0.0,
+          "recent_4w": 4.8,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
         },
         {
-          "keyword": "long sleeve ribbed bodysuit",
-          "burst": 1.0,
-          "yoy_lead": 53.9,
-          "recent_4w": 90.0,
-          "lifecycle": "CLASSIC_EVERGREEN",
-          "origin": "us_retail_seasonal_prior_52w"
+          "keyword": "lace bodysuit women",
+          "burst": 0.602,
+          "yoy_lead": 13.2,
+          "recent_4w": 9.0,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
         }
       ],
       "internal_kbt_momentum": {

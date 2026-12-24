@@ -179,17 +179,17 @@ def compute_6_trend_metrics(weekly_series: list[float], lead_weeks: int = 2, lam
     else:
         ent = 1.0
 
-    # Fashion-Forward Style Lifecycle Classification
-    if burst_score >= 1.18 and recent_4w >= 25.0:
+    # Fashion-Forward Style Lifecycle Classification (robust to single-week Black Friday/Xmas spikes)
+    if (burst_score >= 1.25 and (recent_4w >= 6.0 or yoy_ratio >= 1.45)) or (burst_score >= 1.18 and recent_4w >= 20.0):
         lifecycle = "BREAKOUT_TRENDING"
-    elif (burst_score >= 1.04 or yoy_lead >= 55.0) and recent_4w >= 20.0:
+    elif (burst_score >= 1.04 or yoy_ratio >= 1.25 or yoy_lead >= 50.0) and recent_4w >= 3.5:
         lifecycle = "RISING_SEASONAL"
-    elif ent >= 0.88 and recent_4w >= 25.0:
-        lifecycle = "CLASSIC_EVERGREEN"
-    elif recent_4w < 15.0 and yoy_lead < 20.0:
+    elif recent_4w < 15.0 and yoy_lead < 20.0 and burst_score < 0.85:
         lifecycle = "OFF_SEASON"
     elif burst_score < 0.85 and wow_pct < 0.0:
         lifecycle = "FADING_STALE"
+    elif ent >= 0.85 and recent_4w >= 10.0:
+        lifecycle = "CLASSIC_EVERGREEN"
     else:
         lifecycle = "CLASSIC_EVERGREEN"
 
@@ -205,6 +205,42 @@ def compute_6_trend_metrics(weekly_series: list[float], lead_weeks: int = 2, lam
 
 
 # ---------------------------------------------------------------- 3. Source 1 Fetcher: Google Trends 52w (SerpApi / PyTrends / Fallback)
+def fetch_gt_batch_serpapi(keywords: list[str], api_key: str, geo: str = "US") -> dict[str, list[float]]:
+    """Fetch 52w Google Trends via SerpApi in batches of 5 keywords (only ~6 calls for 26 keywords)."""
+    out: dict[str, list[float]] = {}
+    for i in range(0, len(keywords), 5):
+        chunk = keywords[i : i + 5]
+        params = urllib.parse.urlencode({
+            "engine": "google_trends",
+            "q": ",".join(chunk),
+            "geo": geo,
+            "date": "today 12-m",
+            "data_type": "TIMESERIES",
+            "api_key": api_key,
+        })
+        url = f"https://serpapi.com/search.json?{params}"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        try:
+            with urllib.request.urlopen(req, context=get_ssl_context(), timeout=20) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            pts = data.get("interest_over_time", {}).get("timeline_data", [])
+            per_kw: dict[str, list[float]] = {k: [] for k in chunk}
+            for p in pts:
+                for v in p.get("values", []):
+                    q_name = str(v.get("query") or "").strip()
+                    val = float(v.get("extracted_value") or 0.0)
+                    if q_name in per_kw:
+                        per_kw[q_name].append(val)
+            for k, vals in per_kw.items():
+                if len(vals) >= 12:
+                    mx = max(vals)
+                    # Re-normalize each keyword's own 52w series to 0..100 so Burst/YoY/Entropy are scale-invariant
+                    out[k] = [round(x / mx * 100.0, 2) for x in vals] if mx > 0 else vals
+        except Exception:
+            continue
+    return out
+
+
 def fetch_gt_via_serpapi(keyword: str, api_key: str, geo: str = "US") -> list[float] | None:
     params = urllib.parse.urlencode({
         "engine": "google_trends",
@@ -577,12 +613,9 @@ def update_trend_packs(as_of: str = "2026-12-24", skip_live_gt: bool = False, us
 
     if not skip_live_gt:
         if serpapi_key:
-            for kw in kw_list:
-                s = fetch_gt_via_serpapi(kw, serpapi_key, geo="US")
-                if s:
-                    gt_raw_map[kw] = s
+            gt_raw_map = fetch_gt_batch_serpapi(kw_list, serpapi_key, geo="US")
             if gt_raw_map:
-                gt_source_used = f"serpapi_google_trends_us ({len(gt_raw_map)}/{len(kw_list)} live)"
+                gt_source_used = f"serpapi_google_trends_us_batch5 ({len(gt_raw_map)}/{len(kw_list)} live)"
         else:
             gt_raw_map = fetch_gt_batch_pytrends(kw_list, geo="US", samples=1)
             if gt_raw_map:
