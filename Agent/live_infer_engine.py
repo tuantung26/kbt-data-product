@@ -31,6 +31,7 @@ from catboost import CatBoostClassifier, CatBoostRegressor
 from scipy.sparse import hstack as sp_hstack
 from sklearn.decomposition import TruncatedSVD
 from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.isotonic import IsotonicRegression
 from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.model_selection import StratifiedKFold
 
@@ -53,6 +54,7 @@ from dossier_builder import (
     match_rules_for_row,
     strip_brand_tokens,
 )
+from trend_updater import match_trend_pulse_for_item, run_adaptive_micro_search
 
 CATEGORY = [
     ("Trang trí / quà", r"ornament|figurine|nativity|decoration|\bdecor\b|hanging sign|wreath|pendant|tabletop|mantel"),
@@ -249,6 +251,7 @@ class LiveProductInferEngine:
         self.context_rag: dict[str, Any] = {}
         self.engine_js: dict[str, Any] = {}
         self.extracted_rules: list[dict[str, Any]] = []
+        self.iso_calibrator: IsotonicRegression | None = None
         self._load_or_fit()
 
     def _load_or_fit(self) -> None:
@@ -291,7 +294,46 @@ class LiveProductInferEngine:
             OUT_DIR.mkdir(parents=True, exist_ok=True)
             CONTEXT_CACHE_PATH.write_bytes(pickle.dumps(self.context_rag))
 
-        print(f"[LiveInferEngine] Ready in {time.time() - t0:.2f}s (983 canonical designs + Post-Mortem RAG + Price Sweep).")
+        # Fit lightweight Isotonic Regression Probability Calibrator (StreetStyle) on out-of-sample test scores (< 10ms)
+        self.iso_calibrator = self._fit_isotonic_calibrator()
+
+        print(f"[LiveInferEngine] Ready in {time.time() - t0:.2f}s (983 canonical designs + Post-Mortem RAG + Price Sweep + TrendPulse + Isotonic).")
+
+    def _fit_isotonic_calibrator(self) -> IsotonicRegression | None:
+        """Fit monotonic Isotonic Regression mapping V2 Cascade Score (0..100) -> Calibrated P(Net Winner)."""
+        try:
+            cs = self.engine_js.get("coldstart") or {}
+            items = cs.get("test_rows") or cs.get("test_items") or cs.get("top_test") or []
+            xs, ys = [], []
+            for r in items:
+                sc = r.get("score_v2") if r.get("score_v2") is not None else r.get("score")
+                if sc is None:
+                    continue
+                y_val = r.get("y_nw")
+                if y_val is None:
+                    cls_s = str(r.get("actual_class") or r.get("cls") or "")
+                    y_val = 1 if ("Net Winner" in cls_s or "Bán chạy" in cls_s) else 0
+                xs.append(float(sc))
+                ys.append(float(y_val))
+            if len(xs) >= 20 and len(set(ys)) >= 2:
+                iso = IsotonicRegression(y_min=0.02, y_max=0.92, out_of_bounds="clip")
+                iso.fit(np.array(xs, dtype=float), np.array(ys, dtype=float))
+                return iso
+        except Exception:
+            pass
+        return None
+
+    def calibrate_net_winner_prob(self, v2_score_100: float, raw_cb_prob: float, raw_rf_prob: float) -> float:
+        """Return calibrated P(Net Winner) in % combining StreetStyle Isotonic Regression + smooth empirical prior."""
+        base_blend = 0.50 * raw_cb_prob + 0.50 * raw_rf_prob
+        if self.iso_calibrator is not None:
+            iso_p = float(self.iso_calibrator.predict([float(v2_score_100)])[0])
+            cal_p = 0.72 * iso_p + 0.28 * float(np.clip(base_blend, 0.02, 0.90))
+        else:
+            # Smooth sigmoid fallback centered at V2=60
+            cal_p = 1.0 / (1.0 + np.exp(-0.075 * (float(v2_score_100) - 62.0)))
+            cal_p = 0.65 * cal_p + 0.35 * float(np.clip(base_blend, 0.02, 0.90))
+        return round(float(np.clip(cal_p, 0.02, 0.92)) * 100.0, 1)
 
     def _build_context_rag(self, src_main: Path, signature: str) -> dict[str, Any]:
         """Index return post-mortems from Sheet 5c, Sổ đối chiếu, Sheet 6/6b/6c, and Category Benchmarks."""
@@ -895,6 +937,7 @@ class LiveProductInferEngine:
         cost_usd: float | None = None,
         shein_rating: float | None = None,
         shein_reviews: int | None = None,
+        enable_adaptive_search: bool = False,
     ) -> dict[str, Any]:
         """Build complete V3 360° Pre-Sale Evidence Dossier combining VLM Step-0 features + Post-Mortem RAG + Price Sweep."""
         b = self.bundle
@@ -1165,6 +1208,27 @@ class LiveProductInferEngine:
         lessons_mem = load_lessons_memory()
         cat_lessons = lessons_mem.get("by_category", {}).get(danh_muc, [])[:3]
 
+        # 9. KBT-TrendPulse: QAR [A + X] Exogenous Trend & US Customer Pain-Point Matcher + Adaptive Micro-Search
+        external_trend_pulse = match_trend_pulse_for_item(
+            category=danh_muc,
+            extracted_flags=extracted_tags,
+            title=title_clean,
+            as_of=as_of,
+        )
+        adaptive_niche_search = None
+        if enable_adaptive_search and novelty_level == "NOVEL_NICHE_LOW_PRECEDENT":
+            adaptive_niche_search = run_adaptive_micro_search(
+                title=title_clean,
+                visual_keywords=vis_kw,
+                category=danh_muc,
+            )
+
+        calibrated_nw_prob_pct = self.calibrate_net_winner_prob(
+            v2_score_100=main_sc["v2_score_100"],
+            raw_cb_prob=main_sc["p_cb_cls"],
+            raw_rf_prob=main_sc["p_rf_cls"],
+        )
+
         # Parse image data URL
         has_image, mime_type, b64_data, img_kb = False, None, None, 0.0
         if image_data_url and image_data_url.startswith("data:image/"):
@@ -1232,6 +1296,7 @@ class LiveProductInferEngine:
                 "catalog_top_percentile_pct": top_pct,
                 "catboost_net_winner_prob_pct": round(main_sc["p_cb_cls"] * 100.0, 1),
                 "rulefit_net_winner_prob_pct": round(main_sc["p_rf_cls"] * 100.0, 1),
+                "calibrated_net_winner_prob_pct": calibrated_nw_prob_pct,
                 "knn_net_winner_prob_pct": round(main_sc["knn_nw_prob"] * 100.0, 1),
                 "predicted_return_risk_pct": main_sc["pred_ret_pct"],
                 "predicted_size_issue_share_pct": round(size_share, 1),
@@ -1266,6 +1331,8 @@ class LiveProductInferEngine:
                 "product_formulas_matched": matched_formulas,
             },
             "seasonality_and_timing": season,
+            "external_trend_pulse": external_trend_pulse,
+            "adaptive_niche_search": adaptive_niche_search,
             "multimodal_visual": {
                 "has_image": has_image,
                 "visual_status": "image_uploaded" if has_image else "no_image_uploaded",

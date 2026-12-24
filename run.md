@@ -83,4 +83,17 @@ Sau khi chạy xong chỉ cần refresh trình duyệt.
 - **Tab 7 — Đánh giá Sản phẩm Mới V3 (Live Infer & Batch CSV)**:
   - **Bước 0 (VLM Multimodal Feature Extractor)**: khi có ảnh sản phẩm, VLM (`FPT_MODEL` từ `.env`) đọc `Ảnh + Tên` để tự điền các thuộc tính thiết kế bị thiếu (`Chất liệu`, `Dáng/chi tiết`, `Độ dài`, `Tay/cổ áo`, `Màu sắc`) theo đúng từ điển cố định 50 cờ của Model ML + sinh từ khóa thị giác cho KNN trước khi chạy ML.
   - **Bước 1 & 2 (Context 360° mở rộng)**: Chốt 1 Veto + CatBoost/RuleFit + **Quét Độ Nhạy Khoảng Giá 5 mốc (What-If Price Sweep)** + **Bệnh án hoàn/hủy thực tế từ `Sổ đối chiếu` & `Sheet 6b` của 15 mẫu KNN tương đồng** + **Benchmark Ngành/Màu (`Sheet 6c`)** + **Cảnh báo Ngách mới OOD** + **Điểm Hòa vốn Hoàn hàng / Trần Giá vốn SHEIN (`Unit Economics`)** + **Bộ nhớ Bài học (`Agent/lessons_memory.json`)**.
-  - **Bước 3 (Phản biện 2 mặt Bull vs Bear)**: Agent đối chiếu luận điểm ủng hộ vs rủi ro phản biện để chốt quyết định. Hỗ trợ chấm từng mẫu trực tiếp hoặc bấm **Chấm Batch file `infer_sample\infer_samples.csv`** (hoặc chạy CLI `python -I -W ignore .\Agent\batch_infer_csv.py`).
+  - **Bước 3 (Phản biện 2 mặt Bull vs Bear + Bộ Keyword 3 Chiều)**: Agent đối chiếu luận điểm ủng hộ vs rủi ro phản biện, tín hiệu **KBT-TrendPulse** (Google Trends 52w Mỹ + Snapchat Multi-Scale Burst + MuQAR `[A+X]` + Pain Points khách Mỹ từ `knowledge_base/` & Reddit), xác suất Net Winner hiệu chuẩn **Isotonic Regression**, rồi xuất **Bộ Keyword Hành Động 3 Chiều** (`SEO TikTok US` · `Pain-Point Video Hooks` · `Pivot Sourcing Keywords`). Hỗ trợ chấm từng mẫu trực tiếp, bấm **🌐 Cập nhật Trend & Pain-Point Thời Điểm**, hoặc **Chấm Batch file `infer_sample\infer_samples.csv`** (hoặc chạy CLI `python -I -W ignore .\Agent\batch_infer_csv.py`).
+
+## 5. Cập nhật Trend Thời Điểm (`KBT-TrendPulse`)
+
+Chạy hàng tuần hoặc bấm nút **🌐 Cập nhật Trend & Pain-Point Thời Điểm** ngay trên Tab 7 (không cần sửa code):
+
+```powershell
+cd C:\dataproduct
+python -I -W ignore .\Agent\trend_updater.py --as-of 2026-12-24
+```
+
+- Tự động tính `Target_Wear_Window = as_of + 16 ngày` (bù lead-time ship sang Mỹ).
+- Kéo dữ liệu từ **3 nguồn tách biệt**: (1) **Google Trends 52 tuần Mỹ** (`SerpApi` nếu có `SERPAPI_API_KEY` trong `.env`, hoặc `pytrends` miễn phí có fallback mùa vụ), (2) **Pain Points & bài viết khách Mỹ** (file drop-in trong `knowledge_base\` + public Reddit JSON `r/femalefashionadvice`, `r/MidsizeFashion` + optional `TAVILY_API_KEY`/`SERPER_API_KEY`), và (3) **Động lượng nội bộ KBT** từ `prototype_results\engine_data.js`.
+- Nén toàn bộ thành 1 gói sạch `Agent\seasonal_trend_packs.json` để `live_infer_engine.py` và `multimodal_judge.py` tiêu thụ ở thời gian chạy (không tăng số ô người dùng phải nhập).

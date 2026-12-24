@@ -1,0 +1,1040 @@
+{
+  "updated_at": "2026-12-24 08:58:33",
+  "as_of": "2026-12-24",
+  "duration_sec": 63.96,
+  "target_wear_window": {
+    "as_of": "2026-12-24",
+    "lead_time_days": 16,
+    "target_wear_start": "2027-01-09",
+    "target_wear_end": "2027-02-08",
+    "window_code": "VALENTINE_PREP_AND_WINTER_LAYERING",
+    "active_themes": [
+      "Valentine's Day / Date Night (Feb 14)",
+      "Galentine's Party",
+      "Winter Layering (Mesh/Knit)",
+      "Winter Resort / Cruise Escape"
+    ],
+    "avoid_themes": [
+      "Christmas / Santa / Xmas prints (trễ hạn ship)",
+      "Halloween costumes"
+    ]
+  },
+  "sources_summary": {
+    "google_trends": "seasonal_prior_fallback",
+    "knowledge_base_files": [
+      "knowledge_base/us_womens_fashion_painpoints.md"
+    ],
+    "reddit_discussions_fetched": 0,
+    "web_articles_fetched": 0,
+    "compiler_backend": "llm_compiler (DeepSeek-V4.1-Flash)"
+  },
+  "keyword_signals": [
+    {
+      "keyword": "satin lace cami top",
+      "category": "Áo",
+      "attributes": [
+        "Chất liệu::Satin",
+        "Chất liệu::Ren (lace)",
+        "Tay / cổ áo::Hai dây"
+      ],
+      "season_type": "evergreen_valentine",
+      "data_origin": "us_retail_seasonal_prior_52w",
+      "metrics": {
+        "gt_recent_4w": 90.0,
+        "gt_yoy_lead": 79.4,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.01,
+        "gt_entropy": 0.946,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    },
+    {
+      "keyword": "floral mesh mock neck top",
+      "category": "Áo",
+      "attributes": [
+        "Chất liệu::Lưới / xuyên thấu",
+        "Tay / cổ áo::Cổ cao"
+      ],
+      "season_type": "winter_spring",
+      "data_origin": "us_retail_seasonal_prior_52w",
+      "metrics": {
+        "gt_recent_4w": 90.0,
+        "gt_yoy_lead": 90.0,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.01,
+        "gt_entropy": 0.952,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    },
+    {
+      "keyword": "asymmetrical satin blouse",
+      "category": "Áo",
+      "attributes": [
+        "Chất liệu::Satin",
+        "Tay / cổ áo::Trễ vai"
+      ],
+      "season_type": "evergreen_party",
+      "data_origin": "us_retail_seasonal_prior_52w",
+      "metrics": {
+        "gt_recent_4w": 90.0,
+        "gt_yoy_lead": 79.4,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.0,
+        "gt_entropy": 0.992,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    },
+    {
+      "keyword": "corset bustier going out top",
+      "category": "Áo",
+      "attributes": [
+        "Phong cách::Sexy",
+        "Dịp sử dụng::Tiệc / đi chơi đêm"
+      ],
+      "season_type": "evergreen_party",
+      "data_origin": "us_retail_seasonal_prior_52w",
+      "metrics": {
+        "gt_recent_4w": 90.0,
+        "gt_yoy_lead": 79.4,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.0,
+        "gt_entropy": 0.992,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    },
+    {
+      "keyword": "sheer mesh long sleeve top",
+      "category": "Áo",
+      "attributes": [
+        "Chất liệu::Lưới / xuyên thấu",
+        "Tay / cổ áo::Tay dài"
+      ],
+      "season_type": "fall_winter",
+      "data_origin": "us_retail_seasonal_prior_52w",
+      "metrics": {
+        "gt_recent_4w": 90.0,
+        "gt_yoy_lead": 53.9,
+        "gt_yoy_ratio": 1.23,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.0,
+        "gt_entropy": 0.967,
+        "lifecycle": "CLASSIC_EVERGREEN"
+      }
+    },
+    {
+      "keyword": "ruched bodycon mini dress",
+      "category": "Váy liền",
+      "attributes": [
+        "Dáng / chi tiết::Nhún / ruched",
+        "Dáng / chi tiết::Ôm (bodycon / fitted)",
+        "Độ dài::Mini / ngắn"
+      ],
+      "season_type": "evergreen_party",
+      "data_origin": "us_retail_seasonal_prior_52w",
+      "metrics": {
+        "gt_recent_4w": 90.0,
+        "gt_yoy_lead": 79.4,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.0,
+        "gt_entropy": 0.992,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    },
+    {
+      "keyword": "sequin party mini dress",
+      "category": "Váy liền",
+      "attributes": [
+        "Chất liệu::Kim sa / sequin",
+        "Dịp sử dụng::Tiệc / đi chơi đêm",
+        "Độ dài::Mini / ngắn"
+      ],
+      "season_type": "holiday_party",
+      "data_origin": "us_retail_seasonal_prior_52w",
+      "metrics": {
+        "gt_recent_4w": 90.0,
+        "gt_yoy_lead": 53.9,
+        "gt_yoy_ratio": 1.23,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.01,
+        "gt_entropy": 0.941,
+        "lifecycle": "CLASSIC_EVERGREEN"
+      }
+    },
+    {
+      "keyword": "satin slip midi dress",
+      "category": "Váy liền",
+      "attributes": [
+        "Chất liệu::Satin",
+        "Độ dài::Midi"
+      ],
+      "season_type": "valentine_spring",
+      "data_origin": "us_retail_seasonal_prior_52w",
+      "metrics": {
+        "gt_recent_4w": 72.4,
+        "gt_yoy_lead": 90.0,
+        "gt_yoy_ratio": 0.81,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.201,
+        "gt_entropy": 0.922,
+        "lifecycle": "BREAKOUT_TRENDING"
+      }
+    },
+    {
+      "keyword": "burgundy lace mini dress",
+      "category": "Váy liền",
+      "attributes": [
+        "Chất liệu::Ren (lace)",
+        "Độ dài::Mini / ngắn"
+      ],
+      "season_type": "valentine_winter",
+      "data_origin": "us_retail_seasonal_prior_52w",
+      "metrics": {
+        "gt_recent_4w": 90.0,
+        "gt_yoy_lead": 79.4,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.01,
+        "gt_entropy": 0.946,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    },
+    {
+      "keyword": "sleeveless basic mini dress",
+      "category": "Váy liền",
+      "attributes": [
+        "Tay / cổ áo::Không tay",
+        "Phong cách::Tối giản",
+        "Độ dài::Mini / ngắn"
+      ],
+      "season_type": "summer_spring",
+      "data_origin": "us_retail_seasonal_prior_52w",
+      "metrics": {
+        "gt_recent_4w": 23.8,
+        "gt_yoy_lead": 60.0,
+        "gt_yoy_ratio": 0.62,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 0.669,
+        "gt_entropy": 0.944,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    },
+    {
+      "keyword": "slit satin evening gown",
+      "category": "Váy liền",
+      "attributes": [
+        "Chất liệu::Satin",
+        "Dáng / chi tiết::Xẻ tà",
+        "Dịp sử dụng::Trang trọng / cưới"
+      ],
+      "season_type": "formal_prom",
+      "data_origin": "us_retail_seasonal_prior_52w",
+      "metrics": {
+        "gt_recent_4w": 41.5,
+        "gt_yoy_lead": 83.0,
+        "gt_yoy_ratio": 0.6,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.059,
+        "gt_entropy": 0.922,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    },
+    {
+      "keyword": "two piece mini skirt set",
+      "category": "Bộ đồ (set)",
+      "attributes": [
+        "Độ dài::Mini / ngắn"
+      ],
+      "season_type": "spring_summer",
+      "data_origin": "us_retail_seasonal_prior_52w",
+      "metrics": {
+        "gt_recent_4w": 41.5,
+        "gt_yoy_lead": 83.0,
+        "gt_yoy_ratio": 0.6,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 0.989,
+        "gt_entropy": 0.939,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    },
+    {
+      "keyword": "knit two piece lounge set",
+      "category": "Bộ đồ (set)",
+      "attributes": [
+        "Chất liệu::Len / dệt kim"
+      ],
+      "season_type": "fall_winter",
+      "data_origin": "us_retail_seasonal_prior_52w",
+      "metrics": {
+        "gt_recent_4w": 90.0,
+        "gt_yoy_lead": 53.9,
+        "gt_yoy_ratio": 1.23,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.0,
+        "gt_entropy": 0.967,
+        "lifecycle": "CLASSIC_EVERGREEN"
+      }
+    },
+    {
+      "keyword": "matching clubwear two piece set",
+      "category": "Bộ đồ (set)",
+      "attributes": [
+        "Dịp sử dụng::Tiệc / đi chơi đêm",
+        "Phong cách::Sexy"
+      ],
+      "season_type": "evergreen_party",
+      "data_origin": "us_retail_seasonal_prior_52w",
+      "metrics": {
+        "gt_recent_4w": 90.0,
+        "gt_yoy_lead": 79.4,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.0,
+        "gt_entropy": 0.992,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    },
+    {
+      "keyword": "satin lace babydoll lingerie",
+      "category": "Nội y / đồ ngủ",
+      "attributes": [
+        "Chất liệu::Satin",
+        "Chất liệu::Ren (lace)",
+        "Dịp sử dụng::Hẹn hò"
+      ],
+      "season_type": "valentine_peak",
+      "data_origin": "us_retail_seasonal_prior_52w",
+      "metrics": {
+        "gt_recent_4w": 90.0,
+        "gt_yoy_lead": 79.4,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.143,
+        "gt_entropy": 0.921,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    },
+    {
+      "keyword": "sexy lace lingerie set",
+      "category": "Nội y / đồ ngủ",
+      "attributes": [
+        "Chất liệu::Ren (lace)",
+        "Phong cách::Sexy"
+      ],
+      "season_type": "valentine_peak",
+      "data_origin": "us_retail_seasonal_prior_52w",
+      "metrics": {
+        "gt_recent_4w": 90.0,
+        "gt_yoy_lead": 79.4,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.143,
+        "gt_entropy": 0.921,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    },
+    {
+      "keyword": "silk satin pajama set women",
+      "category": "Nội y / đồ ngủ",
+      "attributes": [
+        "Chất liệu::Satin"
+      ],
+      "season_type": "evergreen_gift",
+      "data_origin": "us_retail_seasonal_prior_52w",
+      "metrics": {
+        "gt_recent_4w": 90.0,
+        "gt_yoy_lead": 79.4,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.01,
+        "gt_entropy": 0.946,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    },
+    {
+      "keyword": "zipper cosplay bodysuit costume",
+      "category": "Hóa trang",
+      "attributes": [
+        "Dáng / chi tiết::Khóa kéo",
+        "Dịp sử dụng::Hóa trang / role play"
+      ],
+      "season_type": "evergreen_roleplay",
+      "data_origin": "us_retail_seasonal_prior_52w",
+      "metrics": {
+        "gt_recent_4w": 61.4,
+        "gt_yoy_lead": 64.8,
+        "gt_yoy_ratio": 0.98,
+        "gt_wow_growth_pct": 1.3,
+        "gt_multiscale_burst": 1.033,
+        "gt_entropy": 0.994,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    },
+    {
+      "keyword": "sexy roleplay outfit women",
+      "category": "Hóa trang",
+      "attributes": [
+        "Phong cách::Sexy",
+        "Dịp sử dụng::Hóa trang / role play"
+      ],
+      "season_type": "evergreen_roleplay",
+      "data_origin": "us_retail_seasonal_prior_52w",
+      "metrics": {
+        "gt_recent_4w": 61.4,
+        "gt_yoy_lead": 64.8,
+        "gt_yoy_ratio": 0.98,
+        "gt_wow_growth_pct": 1.3,
+        "gt_multiscale_burst": 1.033,
+        "gt_entropy": 0.994,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    },
+    {
+      "keyword": "halloween witch costume women",
+      "category": "Hóa trang",
+      "attributes": [
+        "Dịp sử dụng::Halloween"
+      ],
+      "season_type": "halloween_only",
+      "data_origin": "us_retail_seasonal_prior_52w",
+      "metrics": {
+        "gt_recent_4w": 4.2,
+        "gt_yoy_lead": 4.0,
+        "gt_yoy_ratio": 1.02,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 0.231,
+        "gt_entropy": 0.776,
+        "lifecycle": "OFF_SEASON"
+      }
+    },
+    {
+      "keyword": "party sequin jumpsuit women",
+      "category": "Jumpsuit / romper",
+      "attributes": [
+        "Chất liệu::Kim sa / sequin",
+        "Dịp sử dụng::Tiệc / đi chơi đêm"
+      ],
+      "season_type": "holiday_party",
+      "data_origin": "us_retail_seasonal_prior_52w",
+      "metrics": {
+        "gt_recent_4w": 90.0,
+        "gt_yoy_lead": 53.9,
+        "gt_yoy_ratio": 1.23,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.01,
+        "gt_entropy": 0.941,
+        "lifecycle": "CLASSIC_EVERGREEN"
+      }
+    },
+    {
+      "keyword": "zipper bodycon catsuit jumpsuit",
+      "category": "Jumpsuit / romper",
+      "attributes": [
+        "Dáng / chi tiết::Khóa kéo",
+        "Dáng / chi tiết::Ôm (bodycon / fitted)"
+      ],
+      "season_type": "evergreen_party",
+      "data_origin": "us_retail_seasonal_prior_52w",
+      "metrics": {
+        "gt_recent_4w": 90.0,
+        "gt_yoy_lead": 79.4,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.0,
+        "gt_entropy": 0.992,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    },
+    {
+      "keyword": "lace bodysuit women",
+      "category": "Bodysuit",
+      "attributes": [
+        "Chất liệu::Ren (lace)"
+      ],
+      "season_type": "evergreen",
+      "data_origin": "us_retail_seasonal_prior_52w",
+      "metrics": {
+        "gt_recent_4w": 61.4,
+        "gt_yoy_lead": 64.8,
+        "gt_yoy_ratio": 0.98,
+        "gt_wow_growth_pct": 1.3,
+        "gt_multiscale_burst": 1.033,
+        "gt_entropy": 0.994,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    },
+    {
+      "keyword": "long sleeve ribbed bodysuit",
+      "category": "Bodysuit",
+      "attributes": [
+        "Chất liệu::Len / dệt kim",
+        "Tay / cổ áo::Tay dài"
+      ],
+      "season_type": "fall_winter",
+      "data_origin": "us_retail_seasonal_prior_52w",
+      "metrics": {
+        "gt_recent_4w": 90.0,
+        "gt_yoy_lead": 53.9,
+        "gt_yoy_ratio": 1.23,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.0,
+        "gt_entropy": 0.967,
+        "lifecycle": "CLASSIC_EVERGREEN"
+      }
+    },
+    {
+      "keyword": "pleated mini skirt y2k",
+      "category": "Chân váy",
+      "attributes": [
+        "Phong cách::Y2K",
+        "Độ dài::Mini / ngắn"
+      ],
+      "season_type": "evergreen",
+      "data_origin": "us_retail_seasonal_prior_52w",
+      "metrics": {
+        "gt_recent_4w": 61.4,
+        "gt_yoy_lead": 64.8,
+        "gt_yoy_ratio": 0.98,
+        "gt_wow_growth_pct": 1.3,
+        "gt_multiscale_burst": 1.033,
+        "gt_entropy": 0.994,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    },
+    {
+      "keyword": "shapewear tummy control bodysuit",
+      "category": "Định hình (shapewear)",
+      "attributes": [
+        "Dáng / chi tiết::Ôm (bodycon / fitted)"
+      ],
+      "season_type": "evergreen",
+      "data_origin": "us_retail_seasonal_prior_52w",
+      "metrics": {
+        "gt_recent_4w": 61.4,
+        "gt_yoy_lead": 64.8,
+        "gt_yoy_ratio": 0.98,
+        "gt_wow_growth_pct": 1.3,
+        "gt_multiscale_burst": 1.033,
+        "gt_entropy": 0.994,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    }
+  ],
+  "by_category": {
+    "Áo": {
+      "hot_micro_trends_now": [
+        "Satin lace-trim cami top cho date night / Galentine",
+        "Floral mesh mock-neck base layer mặc trong blazer",
+        "Corset bustier going-out top tông burgundy/black",
+        "Asymmetrical satin blouse chụp ảnh Valentine"
+      ],
+      "fading_or_saturated": [
+        "Basic cotton tank top trơn",
+        "Off-shoulder summer blouse",
+        "Graphic Christmas tee / áo in chữ Noel"
+      ],
+      "pain_point_triplets": [
+        {
+          "aspect": "Satin cami / lace trim",
+          "pain_point_vi": "Satin rẻ bị tĩnh điện dính người, nhăn khi mở túi, ngực mỏng lộ nội y và dây không tăng đơ nên dễ tuột.",
+          "visual_check_and_hook_vi": "Soi ảnh có double-lined bust và adjustable straps không; hook: \"bra-friendly lace trim satin cami\"."
+        },
+        {
+          "aspect": "Floral mesh mock neck",
+          "pain_point_vi": "Cổ lưới đứng cứng/ngứa cổ, nách chật form châu Á, lưới trơn quá xuyên thấu không mặc đi làm được.",
+          "visual_check_and_hook_vi": "Ưu tiên hoa jacquard dày hoặc có lớp lót ngực; hook: \"soft stretchy non-itchy mesh layering top\"."
+        },
+        {
+          "aspect": "Corset bustier going-out top",
+          "pain_point_vi": "Boning cấn xương sườn, hở khe ngực khi cúi, khóa/kim loại cọ da.",
+          "visual_check_and_hook_vi": "Kiểm tra boning bọc vải và độ ôm ngực; hook: \"comfortable bustier top that stays put\"."
+        }
+      ],
+      "seasonal_seo_seeds": [
+        "satin lace cami top",
+        "floral mesh mock neck top",
+        "corset bustier going out top",
+        "sheer mesh long sleeve top",
+        "valentine date night top"
+      ],
+      "top_gt_keywords": [
+        {
+          "keyword": "floral mesh mock neck top",
+          "burst": 1.01,
+          "yoy_lead": 90.0,
+          "recent_4w": 90.0,
+          "lifecycle": "RISING_SEASONAL",
+          "origin": "us_retail_seasonal_prior_52w"
+        },
+        {
+          "keyword": "satin lace cami top",
+          "burst": 1.01,
+          "yoy_lead": 79.4,
+          "recent_4w": 90.0,
+          "lifecycle": "RISING_SEASONAL",
+          "origin": "us_retail_seasonal_prior_52w"
+        },
+        {
+          "keyword": "asymmetrical satin blouse",
+          "burst": 1.0,
+          "yoy_lead": 79.4,
+          "recent_4w": 90.0,
+          "lifecycle": "RISING_SEASONAL",
+          "origin": "us_retail_seasonal_prior_52w"
+        },
+        {
+          "keyword": "corset bustier going out top",
+          "burst": 1.0,
+          "yoy_lead": 79.4,
+          "recent_4w": 90.0,
+          "lifecycle": "RISING_SEASONAL",
+          "origin": "us_retail_seasonal_prior_52w"
+        }
+      ],
+      "internal_kbt_momentum": {
+        "category": "Áo",
+        "total_events": 65,
+        "early_events": 26,
+        "late_events": 39,
+        "early_share_pct": 6.4,
+        "late_share_pct": 15.1,
+        "diff_pp": 8.7,
+        "status": "Đang lên ↑"
+      }
+    },
+    "Váy liền": {
+      "hot_micro_trends_now": [
+        "Satin slip midi dress tông burgundy/blush",
+        "Burgundy lace mini dress cho Valentine",
+        "Ruched bodycon mini dress đi tiệc tối",
+        "Sequin party mini dress / slit satin evening gown"
+      ],
+      "fading_or_saturated": [
+        "Sleeveless basic mini dress trơn",
+        "Summer floral sundress",
+        "Christmas sweater dress"
+      ],
+      "pain_point_triplets": [
+        {
+          "aspect": "Ruched bodycon mini",
+          "pain_point_vi": "Mini quá ngắn khi ngồi lộ vòng 3, vải mỏng lộ bụng dưới, khóa kim loại cấn/rỉ sau giặt.",
+          "visual_check_and_hook_vi": "Bắt buộc ghi length inch + số đo model; hook: \"tummy-flattering ruched mini that's not too short\"."
+        },
+        {
+          "aspect": "Satin slip midi",
+          "pain_point_vi": "Satin dính tĩnh điện, lộ dây áo, nhăn nhàu khi ship quốc tế.",
+          "visual_check_and_hook_vi": "Soi có lining và dây tăng đơ; hook: \"lined satin slip dress, bra-friendly\"."
+        },
+        {
+          "aspect": "Lace / sequin party dress",
+          "pain_point_vi": "Ren thô ngứa da, sequin rụng/cọ nách, váy dài quệt đất với khách Petite dưới 5'4\".",
+          "visual_check_and_hook_vi": "Kiểm tra ren mềm, sequin may chắc, ghi chiều dài theo Petite; hook: \"soft lace, no-shed sequin party dress\"."
+        }
+      ],
+      "seasonal_seo_seeds": [
+        "satin slip midi dress",
+        "burgundy lace mini dress",
+        "ruched bodycon mini dress",
+        "sequin party mini dress",
+        "valentine date night dress"
+      ],
+      "top_gt_keywords": [
+        {
+          "keyword": "satin slip midi dress",
+          "burst": 1.201,
+          "yoy_lead": 90.0,
+          "recent_4w": 72.4,
+          "lifecycle": "BREAKOUT_TRENDING",
+          "origin": "us_retail_seasonal_prior_52w"
+        },
+        {
+          "keyword": "slit satin evening gown",
+          "burst": 1.059,
+          "yoy_lead": 83.0,
+          "recent_4w": 41.5,
+          "lifecycle": "RISING_SEASONAL",
+          "origin": "us_retail_seasonal_prior_52w"
+        },
+        {
+          "keyword": "burgundy lace mini dress",
+          "burst": 1.01,
+          "yoy_lead": 79.4,
+          "recent_4w": 90.0,
+          "lifecycle": "RISING_SEASONAL",
+          "origin": "us_retail_seasonal_prior_52w"
+        },
+        {
+          "keyword": "sequin party mini dress",
+          "burst": 1.01,
+          "yoy_lead": 53.9,
+          "recent_4w": 90.0,
+          "lifecycle": "CLASSIC_EVERGREEN",
+          "origin": "us_retail_seasonal_prior_52w"
+        }
+      ],
+      "internal_kbt_momentum": {
+        "category": "Váy liền",
+        "total_events": 337,
+        "early_events": 181,
+        "late_events": 156,
+        "early_share_pct": 44.7,
+        "late_share_pct": 60.5,
+        "diff_pp": 15.8,
+        "status": "Đang lên ↑"
+      }
+    },
+    "Bộ đồ (set)": {
+      "hot_micro_trends_now": [
+        "Two-piece mini skirt set cho Galentine/date night",
+        "Knit two-piece lounge set mặc layering mùa đông",
+        "Matching clubwear two-piece set tông đen/burgundy",
+        "Satin lace-trim two-piece set chụp ảnh Valentine"
+      ],
+      "fading_or_saturated": [
+        "Summer linen matching set",
+        "Plain cotton short set",
+        "Christmas pajama set"
+      ],
+      "pain_point_triplets": [
+        {
+          "aspect": "Two-piece mini skirt set",
+          "pain_point_vi": "Lệch tỷ lệ top vừa size M nhưng skirt chật hông hoặc quá ngắn; set trơn giá $45–$60 khó chốt vì thiếu điểm nhấn.",
+          "visual_check_and_hook_vi": "Tách bảng size inch riêng Top/Skirt, ưu tiên cạp chun sau; hook: \"true-to-size two piece set with separate top & skirt measurements\"."
+        },
+        {
+          "aspect": "Knit lounge set",
+          "pain_point_vi": "Len bị xù lông, cạp chun lỏng, mặc lên trông quá ở nhà không đi chơi được.",
+          "visual_check_and_hook_vi": "Soi độ dày knit và cạp co giãn; hook: \"cozy knit lounge set you can actually wear out\"."
+        },
+        {
+          "aspect": "Clubwear / satin set",
+          "pain_point_vi": "Vải mỏng xuyên thấu, satin tĩnh điện, quần/váy ngắn khi ngồi.",
+          "visual_check_and_hook_vi": "Kiểm tra lining và chiều dài skirt; hook: \"lined going-out set that stays in place\"."
+        }
+      ],
+      "seasonal_seo_seeds": [
+        "two piece mini skirt set",
+        "knit two piece lounge set",
+        "matching clubwear two piece set",
+        "valentine two piece set",
+        "satin skirt set women"
+      ],
+      "top_gt_keywords": [
+        {
+          "keyword": "matching clubwear two piece set",
+          "burst": 1.0,
+          "yoy_lead": 79.4,
+          "recent_4w": 90.0,
+          "lifecycle": "RISING_SEASONAL",
+          "origin": "us_retail_seasonal_prior_52w"
+        },
+        {
+          "keyword": "knit two piece lounge set",
+          "burst": 1.0,
+          "yoy_lead": 53.9,
+          "recent_4w": 90.0,
+          "lifecycle": "CLASSIC_EVERGREEN",
+          "origin": "us_retail_seasonal_prior_52w"
+        },
+        {
+          "keyword": "two piece mini skirt set",
+          "burst": 0.989,
+          "yoy_lead": 83.0,
+          "recent_4w": 41.5,
+          "lifecycle": "RISING_SEASONAL",
+          "origin": "us_retail_seasonal_prior_52w"
+        }
+      ],
+      "internal_kbt_momentum": {
+        "category": "Bộ đồ (set)",
+        "total_events": 16,
+        "early_events": 10,
+        "late_events": 6,
+        "early_share_pct": 2.5,
+        "late_share_pct": 2.3,
+        "diff_pp": -0.1,
+        "status": "Ổn định →"
+      }
+    },
+    "Nội y / đồ ngủ": {
+      "hot_micro_trends_now": [
+        "Satin lace babydoll lingerie tông burgundy/blush",
+        "Sexy lace lingerie set cho Valentine",
+        "Silk satin pajama set women mặc Galentine/ở nhà",
+        "Satin robe + babydoll set chụp ảnh date night"
+      ],
+      "fading_or_saturated": [
+        "Christmas pajama set",
+        "Halloween lingerie",
+        "Basic cotton pajama set trơn"
+      ],
+      "pain_point_triplets": [
+        {
+          "aspect": "Lace / satin babydoll",
+          "pain_point_vi": "Lệch cúp ngực A/B vs C/D, ren thô ngứa, thân babydoll ngắn với người cao.",
+          "visual_check_and_hook_vi": "Ghi rõ cup size US + dây lưng co giãn; hook: \"true cup-size lace babydoll, soft non-itchy lace\"."
+        },
+        {
+          "aspect": "Silk satin pajama set",
+          "pain_point_vi": "Satin dính tĩnh điện, nhăn, quần lỏng/rộng quá khi mặc đi chơi.",
+          "visual_check_and_hook_vi": "Soi đường may và độ rủ; hook: \"silky satin pajama set, static-resistant feel\"."
+        },
+        {
+          "aspect": "Lingerie set size",
+          "pain_point_vi": "Khách Mỹ sợ mua sai size vòng ngực/lưng, tỷ lệ hoàn cao nếu không có hướng dẫn.",
+          "visual_check_and_hook_vi": "Đưa bảng size US theo bust/waist; hook: \"US bra-size guide included\"."
+        }
+      ],
+      "seasonal_seo_seeds": [
+        "satin lace babydoll lingerie",
+        "sexy lace lingerie set",
+        "silk satin pajama set women",
+        "valentine lingerie set",
+        "bridal satin robe"
+      ],
+      "top_gt_keywords": [
+        {
+          "keyword": "satin lace babydoll lingerie",
+          "burst": 1.143,
+          "yoy_lead": 79.4,
+          "recent_4w": 90.0,
+          "lifecycle": "RISING_SEASONAL",
+          "origin": "us_retail_seasonal_prior_52w"
+        },
+        {
+          "keyword": "sexy lace lingerie set",
+          "burst": 1.143,
+          "yoy_lead": 79.4,
+          "recent_4w": 90.0,
+          "lifecycle": "RISING_SEASONAL",
+          "origin": "us_retail_seasonal_prior_52w"
+        },
+        {
+          "keyword": "silk satin pajama set women",
+          "burst": 1.01,
+          "yoy_lead": 79.4,
+          "recent_4w": 90.0,
+          "lifecycle": "RISING_SEASONAL",
+          "origin": "us_retail_seasonal_prior_52w"
+        }
+      ],
+      "internal_kbt_momentum": {
+        "category": "Nội y / đồ ngủ",
+        "total_events": 46,
+        "early_events": 27,
+        "late_events": 19,
+        "early_share_pct": 6.7,
+        "late_share_pct": 7.4,
+        "diff_pp": 0.7,
+        "status": "Ổn định →"
+      }
+    },
+    "Hóa trang": {
+      "hot_micro_trends_now": [
+        "Zipper cosplay bodysuit costume cho date night/roleplay",
+        "Sexy roleplay outfit women tông đen/burgundy",
+        "Valentine roleplay costume / corset cosplay set",
+        "Cat/corset costume phục vụ Galentine party"
+      ],
+      "fading_or_saturated": [
+        "Halloween witch costume women",
+        "Santa / Christmas costume",
+        "Halloween pumpkin print outfit"
+      ],
+      "pain_point_triplets": [
+        {
+          "aspect": "Zipper cosplay bodysuit",
+          "pain_point_vi": "Khóa kéo kẹt ở ngực/eo, thân torso ngắn với khách cao trên 5'6\".",
+          "visual_check_and_hook_vi": "Ghi torso length inch và test zipper; hook: \"smooth zipper, torso-length listed in inches\"."
+        },
+        {
+          "aspect": "Roleplay outfit",
+          "pain_point_vi": "Thiếu phụ kiện đai/tai/glove như ảnh, vải rẻ ngứa, form không ôm.",
+          "visual_check_and_hook_vi": "Soi rõ phụ kiện kèm theo; hook: \"complete roleplay set with accessories included\"."
+        },
+        {
+          "aspect": "Corset cosplay set",
+          "pain_point_vi": "Boning cấn, dây đai tuột, khó mặc một mình.",
+          "visual_check_and_hook_vi": "Kiểm tra boning bọc vải và khóa cài; hook: \"comfortable corset cosplay, easy on/off\"."
+        }
+      ],
+      "seasonal_seo_seeds": [
+        "zipper cosplay bodysuit costume",
+        "sexy roleplay outfit women",
+        "valentine roleplay costume",
+        "corset cosplay outfit",
+        "cat costume women sexy"
+      ],
+      "top_gt_keywords": [
+        {
+          "keyword": "zipper cosplay bodysuit costume",
+          "burst": 1.033,
+          "yoy_lead": 64.8,
+          "recent_4w": 61.4,
+          "lifecycle": "RISING_SEASONAL",
+          "origin": "us_retail_seasonal_prior_52w"
+        },
+        {
+          "keyword": "sexy roleplay outfit women",
+          "burst": 1.033,
+          "yoy_lead": 64.8,
+          "recent_4w": 61.4,
+          "lifecycle": "RISING_SEASONAL",
+          "origin": "us_retail_seasonal_prior_52w"
+        },
+        {
+          "keyword": "halloween witch costume women",
+          "burst": 0.231,
+          "yoy_lead": 4.0,
+          "recent_4w": 4.2,
+          "lifecycle": "OFF_SEASON",
+          "origin": "us_retail_seasonal_prior_52w"
+        }
+      ],
+      "internal_kbt_momentum": {
+        "category": "Hóa trang",
+        "total_events": 51,
+        "early_events": 51,
+        "late_events": 0,
+        "early_share_pct": 12.6,
+        "late_share_pct": 0.0,
+        "diff_pp": -12.6,
+        "status": "Đang giảm ↓"
+      }
+    },
+    "Jumpsuit / romper": {
+      "hot_micro_trends_now": [
+        "Party sequin jumpsuit women cho tiệc Valentine",
+        "Zipper bodycon catsuit jumpsuit tông đen",
+        "Satin wide-leg jumpsuit đi date night",
+        "Going-out romper / jumpsuit cho Galentine"
+      ],
+      "fading_or_saturated": [
+        "Summer floral romper",
+        "Basic cotton romper",
+        "Halloween-themed jumpsuit"
+      ],
+      "pain_point_triplets": [
+        {
+          "aspect": "Zipper bodycon catsuit",
+          "pain_point_vi": "Torso ngắn, khóa kéo kẹt, bí/ngứa khi mặc lâu.",
+          "visual_check_and_hook_vi": "Ghi torso length inch và chất liệu co giãn; hook: \"stretchy catsuit with torso length in inches\"."
+        },
+        {
+          "aspect": "Sequin party jumpsuit",
+          "pain_point_vi": "Sequin rụng/cọ nách, nặng, khó đi vệ sinh.",
+          "visual_check_and_hook_vi": "Soi sequin may chắc và khóa kéo tiện; hook: \"no-shed sequin jumpsuit, easy bathroom zip\"."
+        },
+        {
+          "aspect": "Romper / wide-leg jumpsuit",
+          "pain_point_vi": "Romper quá ngắn khi ngồi, ống rộng quá dài với Petite.",
+          "visual_check_and_hook_vi": "Ghi inseam/length và chiều cao model; hook: \"petite-friendly romper length\"."
+        }
+      ],
+      "seasonal_seo_seeds": [
+        "party sequin jumpsuit women",
+        "zipper bodycon catsuit jumpsuit",
+        "satin wide leg jumpsuit",
+        "valentine jumpsuit women",
+        "going out romper women"
+      ],
+      "top_gt_keywords": [
+        {
+          "keyword": "party sequin jumpsuit women",
+          "burst": 1.01,
+          "yoy_lead": 53.9,
+          "recent_4w": 90.0,
+          "lifecycle": "CLASSIC_EVERGREEN",
+          "origin": "us_retail_seasonal_prior_52w"
+        },
+        {
+          "keyword": "zipper bodycon catsuit jumpsuit",
+          "burst": 1.0,
+          "yoy_lead": 79.4,
+          "recent_4w": 90.0,
+          "lifecycle": "RISING_SEASONAL",
+          "origin": "us_retail_seasonal_prior_52w"
+        }
+      ],
+      "internal_kbt_momentum": {
+        "category": "Jumpsuit / romper",
+        "total_events": 42,
+        "early_events": 21,
+        "late_events": 21,
+        "early_share_pct": 5.2,
+        "late_share_pct": 8.1,
+        "diff_pp": 3.0,
+        "status": "Đang lên ↑"
+      }
+    },
+    "Bodysuit": {
+      "hot_micro_trends_now": [
+        "Lace bodysuit women cho date night",
+        "Long sleeve ribbed bodysuit mặc layering mùa đông",
+        "Shapewear tummy control bodysuit",
+        "Satin corset bodysuit tông burgundy/black"
+      ],
+      "fading_or_saturated": [
+        "Basic cotton bodysuit trơn",
+        "Summer sleeveless bodysuit",
+        "Christmas print bodysuit"
+      ],
+      "pain_point_triplets": [
+        {
+          "aspect": "Lace / satin bodysuit",
+          "pain_point_vi": "Ren ngứa, satin tĩnh điện, snap đáy cấn khó chịu.",
+          "visual_check_and_hook_vi": "Soi snap đáy bọc vải và ren mềm; hook: \"soft lace bodysuit with comfortable snap closure\"."
+        },
+        {
+          "aspect": "Long sleeve ribbed bodysuit",
+          "pain_point_vi": "Torso ngắn kéo căng snap, tay dài quá với Petite.",
+          "visual_check_and_hook_vi": "Ghi torso length và sleeve length; hook: \"torso-length listed ribbed bodysuit\"."
+        },
+        {
+          "aspect": "Shapewear tummy control bodysuit",
+          "pain_point_vi": "Cuộn xuống bụng, siết hông, khó đi vệ sinh.",
+          "visual_check_and_hook_vi": "Kiểm tra gusset mở và độ co giãn; hook: \"tummy control bodysuit that doesn't roll down\"."
+        }
+      ],
+      "seasonal_seo_seeds": [
+        "lace bodysuit women",
+        "long sleeve ribbed bodysuit",
+        "shapewear tummy control bodysuit",
+        "corset bodysuit women",
+        "satin bodysuit date night"
+      ],
+      "top_gt_keywords": [
+        {
+          "keyword": "lace bodysuit women",
+          "burst": 1.033,
+          "yoy_lead": 64.8,
+          "recent_4w": 61.4,
+          "lifecycle": "RISING_SEASONAL",
+          "origin": "us_retail_seasonal_prior_52w"
+        },
+        {
+          "keyword": "long sleeve ribbed bodysuit",
+          "burst": 1.0,
+          "yoy_lead": 53.9,
+          "recent_4w": 90.0,
+          "lifecycle": "CLASSIC_EVERGREEN",
+          "origin": "us_retail_seasonal_prior_52w"
+        }
+      ],
+      "internal_kbt_momentum": {
+        "category": "Bodysuit",
+        "total_events": 28,
+        "early_events": 19,
+        "late_events": 9,
+        "early_share_pct": 4.7,
+        "late_share_pct": 3.5,
+        "diff_pp": -1.2,
+        "status": "Ổn định →"
+      }
+    }
+  }
+}

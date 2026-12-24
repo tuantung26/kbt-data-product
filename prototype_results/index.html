@@ -359,7 +359,7 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
         </div>
         <div class="fg">
           <label for="lvDate">Ngày mốc mở bán (as_of)</label>
-          <input id="lvDate" type="date" value="2026-12-23">
+          <input id="lvDate" type="date" value="2026-12-24">
         </div>
         <div class="fg">
           <label for="lvCode">Mã tham chiếu (tùy chọn)</label>
@@ -412,9 +412,10 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
         <div id="lvManualAttrs" style="margin-top:10px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"></div>
       </details>
 
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-        <button type="button" class="btn-primary" id="lvRunBtn">🚀 Đánh giá Sản phẩm (Luồng V3 2-Pass VLM)</button>
-        <button type="button" class="btn" id="lvBatchBtn" style="font-weight:600">📂 Chấm Batch file <code>infer_sample/infer_samples.csv</code></button>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn-primary" id="lvRunBtn">🚀 Đánh giá Sản phẩm (Luồng V3 + TrendPulse)</button>
+        <button type="button" class="btn" id="lvBatchBtn" style="font-weight:600">📂 Chấm Batch <code>infer_samples.csv</code></button>
+        <button type="button" class="btn" id="lvUpdateTrendsBtn" style="font-weight:600">🌐 Cập nhật Trend &amp; Pain-Point Thời Điểm</button>
         <label style="font-size:12.5px;color:var(--ink-2);display:inline-flex;align-items:center;gap:5px;cursor:pointer">
           <input type="checkbox" id="lvUseStep0" checked> Bước 0: VLM đọc Ảnh điền Feature thiếu
         </label>
@@ -422,6 +423,9 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
           <input type="checkbox" id="lvUseLlm" checked> Bước 3: VLM Phản biện Bull/Bear
         </label>
         <span class="muted" id="lvTimer"></span>
+      </div>
+      <div id="lvTrendStatus" class="muted" style="margin-top:10px;padding:7px 11px;border-radius:8px;background:var(--page);border:1px solid var(--ring);font-size:12px">
+        🌐 <b>KBT-TrendPulse:</b> Đang kiểm tra gói tín hiệu Google Trends 52w Mỹ &amp; Pain-Point thời điểm…
       </div>
     </div>
 
@@ -437,6 +441,19 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
     <div id="lvResultWrap" style="display:none">
       <div class="verdict-hero" id="lvHero"></div>
       <div class="kpis" id="lvKpis"></div>
+
+      <div class="grid" style="margin-bottom:16px">
+        <div class="card">
+          <h3>📈 KBT-TrendPulse 52w Mỹ &amp; Pain Points Khách Hàng</h3>
+          <div class="sub">Tín hiệu Google Trends 52 tuần (Snapchat Burst + GTM YoY + MuQAR [A+X]) &amp; Pain Points khách Mỹ theo đúng cửa sổ mặc hàng (+16 ngày ship):</div>
+          <div id="lvTrendPulseBox"></div>
+        </div>
+        <div class="card">
+          <h3>🔑 Bộ Keyword Hành Động 3 Chiều (SEO · Video Hooks · Pivot Sourcing)</h3>
+          <div class="sub">Từ khóa chuẩn TikTok Shop US, câu hook đánh thẳng pain-point khách Mỹ và từ khóa xoay trục tìm mẫu nếu sản phẩm rủi ro:</div>
+          <div id="lvKeywordBox"></div>
+        </div>
+      </div>
 
       <div class="grid" style="margin-bottom:16px">
         <div class="card">
@@ -1253,6 +1270,16 @@ if (AG) {
     ], items, { per: 10 });
   }
 
+  function renderTrendStatusBanner(tpMeta) {
+    const el = $('#lvTrendStatus');
+    if (!el) return;
+    if (!tpMeta) {
+      el.innerHTML = `🌐 <b>KBT-TrendPulse:</b> Chưa có gói trend thời điểm (<code>Agent/seasonal_trend_packs.json</code>). Hãy bấm <b>🌐 Cập nhật Trend &amp; Pain-Point Thời Điểm</b> để kéo Google Trends 52w + Reddit + Knowledge Base.`;
+      return;
+    }
+    el.innerHTML = `🌐 <b>KBT-TrendPulse sẵn sàng</b> · Cửa sổ mặc US: <b>${esc(tpMeta.window_label || '–')}</b> (${esc(tpMeta.theme || '')}) · Google Trends: <b>${tpMeta.gt_live_count}/${tpMeta.gt_total}</b> live (<code>${esc(tpMeta.gt_backend || 'auto')}</code>) · Nguồn bài viết: <b>${tpMeta.kb_docs || 0} KB + ${tpMeta.reddit_posts || 0} Reddit</b> · Compiler: <code>${esc(tpMeta.compiler_backend || '–')}</code> · Cập nhật: <code>${esc(tpMeta.updated_at || '–')}</code>`;
+  }
+
   async function checkServerHealth() {
     try {
       const r = await fetch(API_BASE + '/api/health');
@@ -1269,8 +1296,9 @@ if (AG) {
         }
       });
       if (h.attribute_groups) renderManualAttrPicker(h.attribute_groups);
+      renderTrendStatusBanner(h.trend_pack_summary);
       $('#lvStatus').style.borderLeftColor = 'var(--good)';
-      $('#lvStatus').innerHTML = `🟢 <b>Đã kết nối Live Infer Engine V3 (${h.catalog_designs} mẫu lịch sử + Sổ đối chiếu RAG + Price Sweep)</b> · Provider: <b>${esc(h.provider)}</b> · Model: <b><code>${esc(h.resolved_model)}</code></b>.`;
+      $('#lvStatus').innerHTML = `🟢 <b>Đã kết nối Live Infer Engine V3 + KBT-TrendPulse (${h.catalog_designs} mẫu lịch sử + Post-Mortem RAG + Price Sweep + Isotonic)</b> · Provider: <b>${esc(h.provider)}</b> · Model: <b><code>${esc(h.resolved_model)}</code></b>.`;
       const [hr, br] = await Promise.all([fetch(API_BASE + '/api/history'), fetch(API_BASE + '/api/batch_results')]);
       const hd = await hr.json();
       if (hd.ok) renderHistoryTable(hd.items);
@@ -1368,14 +1396,65 @@ if (AG) {
       ? `Hòa vốn hoàn tại ${fmt1(ue.breakeven_return_rate_pct)}% (vốn $${fmt2(ue.source_cost_usd)})`
       : `Trần giá vốn SHEIN để lãi ròng ≥ $5/đơn`;
 
+    const calProb = q.calibrated_net_winner_prob_pct != null ? q.calibrated_net_winner_prob_pct : q.catboost_net_winner_prob_pct;
     $('#lvKpis').innerHTML = [
       ['Xếp hạng / 983 mẫu cũ', `#${q.equivalent_catalog_rank} / ${q.catalog_total_designs}`, `Top ${fmt1(q.catalog_top_percentile_pct)}% toàn bộ lịch sử`],
-      ['Xác suất Net Winner (ML)', `${fmt1(q.catboost_net_winner_prob_pct)}%`, `RuleFit: ${fmt1(q.rulefit_net_winner_prob_pct)}% · KNN: ${fmt1(q.knn_net_winner_prob_pct)}%`],
+      ['Xác suất Net Winner (Hiệu chuẩn)', `${fmt1(calProb)}%`, `Isotonic · CB ${fmt1(q.catboost_net_winner_prob_pct)}% · RF ${fmt1(q.rulefit_net_winner_prob_pct)}%`],
       ['Rủi ro Hoàn dự báo', `${fmt1(q.predicted_return_risk_pct)}%`, `TB ngành ${esc(res.category)}: ${fmt1(cb.category_avg_return_eb_pct)}%`],
       ['Tỷ trọng Lỗi Lệch Size', `${fmt1(q.predicted_size_issue_share_pct)}% do size`, q.is_tight_or_cup_fit ? 'Form ôm / cup / khóa kéo' : 'Form thường'],
       ['Kinh tế Đơn vị & Hòa vốn', econVal, econSub],
       ['Mùa vụ & Lịch lễ Mỹ', sea.holiday_tag || 'EVERGREEN', `Ngành 5 tuần: ${sea.category_trend_status || '–'} (${sea.category_trend_diff_pp >= 0 ? '+' : ''}${fmt1(sea.category_trend_diff_pp)} đ%)`]
     ].map(([l, v, n]) => `<div class="kpi"><div class="l">${l}</div><div class="v" style="font-size:17.5px">${esc(v)}</div><div class="n">${esc(n)}</div></div>`).join('');
+
+    // KBT-TrendPulse Box
+    const tp = res.external_trend_pulse || {};
+    const qm = tp.qar_metrics || {};
+    const lc = qm.trend_lifecycle || 'NO_TREND_PACK';
+    const lcCls = (lc === 'BREAKOUT_TRENDING' || lc === 'RISING_SEASONAL') ? 'good' : ((lc === 'FADING_STALE' || lc === 'OFF_SEASON') ? 'bad' : 'neu');
+    const tpPain = tp.us_customer_pain_points || [];
+    const tpHot = tp.hot_micro_trends_now || [];
+    const tpBonus = qm.trend_alignment_bonus || 0;
+    const twObj = tp.target_wear_window || {};
+    const twStr = twObj.target_wear_start ? `${twObj.target_wear_start} → ${twObj.target_wear_end} (${twObj.window_code || ''})` : '–';
+    $('#lvTrendPulseBox').innerHTML = tp.available ? `
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+        <span class="pill ${lcCls}">${esc(lc)}</span>
+        <span class="pill mid">Snapchat Burst: <b>${qm.item_gt_burst_score != null ? fmt2(qm.item_gt_burst_score) : '–'}</b></span>
+        <span class="pill neu">YoY 52w: <b>${qm.item_gt_yoy_ratio != null ? fmt2(qm.item_gt_yoy_ratio) + '×' : '–'}</b></span>
+        <span class="pill neu">So với ngành [A+X]: <b>${qm.relative_burst_vs_category != null ? (qm.relative_burst_vs_category >= 0 ? '+' : '') + fmt2(qm.relative_burst_vs_category) : '–'}</b></span>
+        <span class="pill ${tpBonus > 0 ? 'good' : (tpBonus < 0 ? 'bad' : 'neu')}">Trend Bonus: <b>${tpBonus >= 0 ? '+' : ''}${fmt1(tpBonus)}</b></span>
+      </div>
+      <div style="font-size:12.5px;margin-bottom:8px"><b>🗓️ Cửa sổ mặc hàng US (+16d ship):</b> ${esc(twStr)}${tp.matched_trend_keyword ? ` · Từ khóa khớp: <code>${esc(tp.matched_trend_keyword)}</code>` : ''}</div>
+      ${tpHot.length ? `<div style="margin-bottom:8px;font-size:12px"><b>🔥 Micro-trends đang lên trong ngành:</b> ${tpHot.map(h => `<span class="pill good" style="margin-right:4px">${esc(h)}</span>`).join('')}</div>` : ''}
+      <div>
+        <div style="font-weight:600;font-size:12px;margin-bottom:4px">💢 Pain Points khách Mỹ thực tế trong ngành <code>${esc(res.category)}</code> (KB + Reddit):</div>
+        ${tpPain.length ? `<ul style="margin:0;padding-left:18px;font-size:12px;color:var(--ink-2)">${tpPain.map(p => `<li><b>${esc(p.aspect || p.issue || '')}</b>: ${esc(p.pain_point_vi || p.evidence || '')} → <span style="color:var(--good)">${esc(p.visual_check_and_hook_vi || p.fix || '')}</span></li>`).join('')}</ul>` : '<div class="muted">Chưa có pain-point đặc thù cho ngành này.</div>'}
+      </div>
+    ` : `<div class="muted">Chưa nạp <code>Agent/seasonal_trend_packs.json</code>. Hãy bấm nút <b>🌐 Cập nhật Trend &amp; Pain-Point Thời Điểm</b> phía trên để kích hoạt KBT-TrendPulse.</div>`;
+
+    // 3-Way Keyword Strategy Box
+    const ks = av.keyword_strategy || {};
+    const seoKws = ks.tiktok_us_seo_keywords || [];
+    const hooks = ks.pain_point_video_hooks || [];
+    const pivots = ks.pivot_sourcing_keywords || [];
+    const reqs = ks.research_queries || [];
+    const adp = res.adaptive_niche_search;
+    $('#lvKeywordBox').innerHTML = `
+      <div style="margin-bottom:10px">
+        <div style="font-weight:600;font-size:12.5px;margin-bottom:5px">1️⃣ Từ khóa SEO TikTok Shop US (Listing &amp; Hashtag đúng mùa):</div>
+        <div class="tag-list">${seoKws.length ? seoKws.map(k => `<span class="pill mid">🏷️ ${esc(k)}</span>`).join('') : '<span class="muted">–</span>'}</div>
+      </div>
+      <div style="margin-bottom:10px">
+        <div style="font-weight:600;font-size:12.5px;margin-bottom:5px">2️⃣ Câu Hook Video / Bullet giải quyết Pain-Point khách Mỹ:</div>
+        ${hooks.length ? `<ul style="margin:0;padding-left:18px;font-size:12.5px">${hooks.map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : '<div class="muted">–</div>'}
+      </div>
+      <div style="margin-bottom:8px">
+        <div style="font-weight:600;font-size:12.5px;margin-bottom:5px">3️⃣ Từ khóa Xoay trục Tìm mẫu Thay thế (Pivot Sourcing):</div>
+        <div class="tag-list">${pivots.length ? pivots.map(k => `<span class="pill warn">🔄 ${esc(k)}</span>`).join('') : '<span class="muted">Sản phẩm đang khả quan — không bắt buộc xoay trục.</span>'}</div>
+      </div>
+      ${reqs.length ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--ring)"><div style="font-weight:600;font-size:12px;margin-bottom:4px">🔍 Truy vấn kiểm chứng Ngách mới (OOD Research Queries):</div><div class="tag-list">${reqs.map(qStr => `<span class="pill neu">${esc(qStr)}</span>`).join('')}</div></div>` : ''}
+      ${adp && adp.hits?.length ? `<div style="margin-top:8px;font-size:12px;color:var(--ink-2)"><b>🌐 Adaptive Micro-Search (${esc(adp.source)}):</b> ${adp.hits.slice(0, 2).map(h => esc(h.title || '')).join(' · ')}</div>` : ''}
+    `;
 
     // Price sensitivity sweep table
     const pts = ps.points || [];
@@ -1486,7 +1565,7 @@ if (AG) {
           title,
           price_usd: price,
           category: $('#lvCat').value,
-          as_of: $('#lvDate').value || '2026-12-23',
+          as_of: $('#lvDate').value || '2026-12-24',
           product_code: $('#lvCode').value.trim(),
           user_notes: $('#lvNotes').value.trim(),
           cost_usd: $('#lvCost').value ? parseFloat($('#lvCost').value) : null,
@@ -1536,6 +1615,33 @@ if (AG) {
     } catch (err) {
       timer.textContent = '';
       alert('Lỗi chạy batch CSV: ' + err.message);
+    } finally {
+      clearInterval(tick);
+      btn.disabled = false;
+    }
+  };
+
+  $('#lvUpdateTrendsBtn').onclick = async () => {
+    const btn = $('#lvUpdateTrendsBtn');
+    const timer = $('#lvTimer');
+    btn.disabled = true;
+    const t0 = Date.now();
+    const tick = setInterval(() => {
+      timer.textContent = `⏳ Đang cập nhật KBT-TrendPulse (Google Trends 52w + Reddit + KB + Compiler: ${((Date.now() - t0) / 1000).toFixed(1)}s)…`;
+    }, 200);
+    try {
+      const resp = await fetch(API_BASE + '/api/update_trends', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ as_of: $('#lvDate').value || '2026-12-24', use_llm_compiler: $('#lvUseLlm').checked })
+      });
+      const data = await resp.json();
+      if (!data.ok) throw new Error(data.error || 'Lỗi cập nhật TrendPulse');
+      if (data.health?.trend_pack_summary) renderTrendStatusBanner(data.health.trend_pack_summary);
+      timer.textContent = `✅ Đã cập nhật gói KBT-TrendPulse trong ${((Date.now() - t0) / 1000).toFixed(1)}s`;
+    } catch (err) {
+      timer.textContent = '';
+      alert('Lỗi cập nhật TrendPulse: ' + err.message);
     } finally {
       clearInterval(tick);
       btn.disabled = false;
