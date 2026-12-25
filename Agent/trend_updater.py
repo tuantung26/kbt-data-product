@@ -65,6 +65,7 @@ from multimodal_judge import (
     normalize_chat_endpoint,
     resolve_model_id,
 )
+from run_logger import track_run
 
 
 # ---------------------------------------------------------------- 1. US Retail & Weather Lead-Time Calendar (12 months)
@@ -766,6 +767,11 @@ def run_adaptive_micro_search(title: str, visual_keywords: str, category: str) -
 
 # ---------------------------------------------------------------- 7. Main Orchestrator (`update_trend_packs`)
 def update_trend_packs(as_of: str = "2026-12-24", skip_live_gt: bool = False, use_llm_compiler: bool = True) -> dict[str, Any]:
+    with track_run("trend_updater", params={"as_of": as_of, "skip_live_gt": skip_live_gt, "use_llm_compiler": use_llm_compiler}) as run_log:
+        return _update_trend_packs_impl(as_of=as_of, skip_live_gt=skip_live_gt, use_llm_compiler=use_llm_compiler, run_log=run_log)
+
+
+def _update_trend_packs_impl(as_of: str = "2026-12-24", skip_live_gt: bool = False, use_llm_compiler: bool = True, run_log: Any = None) -> dict[str, Any]:
     t0 = time.time()
     env = load_dotenv_vars()
     window_info = compute_us_target_wear_window(as_of, lead_days=16)
@@ -890,6 +896,15 @@ def update_trend_packs(as_of: str = "2026-12-24", skip_live_gt: bool = False, us
         json.dumps({"as_of": as_of, "updated_at": result_pack["updated_at"], "sources_summary": result_pack["sources_summary"]}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
+    if run_log is not None:
+        run_log.set_metrics(
+            google_trends=gt_source_used,
+            web_articles=len(web_articles),
+            kb_docs=len(kb_docs),
+            kbt_mcp=result_pack["sources_summary"].get("kbt_mcp_source4"),
+            compiler=compiler_used,
+            snapshot=str(snap_dir),
+        )
     print(f"[TrendPulse] Updated {PACK_PATH.name} + snapshot {snap_dir.name} in {result_pack['duration_sec']}s | GT: {gt_source_used} | Reddit: {len(reddit_posts)} | KB: {len(kb_docs)} | Compiler: {compiler_used}")
     return result_pack
 

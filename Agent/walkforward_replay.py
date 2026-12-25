@@ -27,9 +27,23 @@ if str(AGENT_DIR) not in sys.path:
     sys.path.insert(0, str(AGENT_DIR))
 
 from dossier_builder import assess_seasonality, compute_unit_economics_guard, detect_tight_or_cup_fit
+from run_logger import track_run
 
 
 def run_walkforward_replay() -> dict[str, Any]:
+    with track_run("walkforward_replay") as run_log:
+        rep = _run_walkforward_impl()
+        run_log.set_metrics(
+            n_windows=rep["n_windows"],
+            total_rows=rep["total_rows"],
+            stale_pct=rep["pooled_stale_off_season_pct"],
+            tracking_signal=rep["tracking_signal_abs"],
+            beat_naive=rep["windows_beating_naive"],
+        )
+        return rep
+
+
+def _run_walkforward_impl() -> dict[str, Any]:
     files = sorted(glob.glob(str(ROOT / "data" / "raw" / "KBT_Phan_tich_*.xlsx")))
     if not files:
         raise FileNotFoundError("Không tìm thấy file KBT_Phan_tich_*.xlsx trong data/raw/")

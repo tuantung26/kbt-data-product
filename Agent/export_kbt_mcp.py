@@ -22,6 +22,9 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(r"C:\dataproduct")
+if str(ROOT / "Agent") not in sys.path:
+    sys.path.insert(0, str(ROOT / "Agent"))
+from run_logger import track_run
 MCP_CFG = Path(os.environ.get("KBT_MCP_CONFIG_PATH") or (Path.home() / ".gemini" / "config" / "mcp_config.json"))
 OUT_DIR = ROOT / "data" / "kbt_mcp_export"
 REGISTRY_PATH = ROOT / "Agent" / "trend_keyword_registry.json"
@@ -93,6 +96,11 @@ def save_json(path: Path, data: Any) -> int:
 
 
 def main() -> None:
+    with track_run("export_kbt_mcp", params={"mcp_cfg": str(MCP_CFG)}) as run_log:
+        _run_export_main(run_log)
+
+
+def _run_export_main(run_log: Any) -> None:
     t0 = time.time()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     if not MCP_CFG.exists():
@@ -168,6 +176,7 @@ def main() -> None:
     manifest["total_files"] = len(manifest["files"])
     manifest["stitched_shops_count"] = len(stitched_shops)
     save_json(OUT_DIR / "_manifest.json", manifest)
+    run_log.set_metrics(total_files=manifest["total_files"], stitched_shops=len(stitched_shops), out_dir=str(OUT_DIR))
     print(f"\nDONE! Exported {manifest['total_files']} files ({len(stitched_shops)} stitched shops) in {manifest['duration_sec']}s -> {OUT_DIR}")
 
 

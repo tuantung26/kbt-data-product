@@ -42,6 +42,7 @@ from dossier_builder import build_shortlist_dossiers
 from live_infer_engine import MULTI
 from multimodal_judge import judge_single_live_dossier, select_diverse_portfolio
 from nmf_style_anchor import TrainOnlyNMFStyleAnchor
+from run_logger import track_run
 from trend_updater import PACK_PATH, load_trend_pack, match_trend_pulse_for_item
 
 FORBIDDEN_LEAKAGE_KEYS = {
@@ -227,6 +228,15 @@ def main() -> None:
 
     t0 = time.time()
     run_id = args.run_id or f"{args.ablation}_{args.as_of}_{datetime.now().strftime('%H%M%S')}"
+    with track_run(
+        "eval_trendpulse",
+        params={"ablation": args.ablation, "as_of": args.as_of, "use_llm": args.use_llm, "oof_cv": args.oof_cv, "llm_repeats": args.llm_repeats, "seed": args.seed},
+        run_id=run_id,
+    ) as run_log:
+        _run_eval_main(args, run_id, t0, run_log)
+
+
+def _run_eval_main(args: argparse.Namespace, run_id: str, t0: float, run_log: Any) -> None:
     run_dir = OUT_DIR / "runs" / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
 
@@ -445,6 +455,16 @@ def main() -> None:
             encoding="utf-8",
         )
 
+    run_log.set_metrics(
+        ablation=args.ablation,
+        recall25=tp_stats["shortlist_recall25_nw"],
+        top10_gross=tp_stats["gross_orders_captured"],
+        top10_net=tp_stats["net_orders_captured"],
+        top10_nw=f"{tp_stats['net_winners']}/10",
+        traps=tp_stats["return_traps"],
+        cats=tp_stats["distinct_categories"],
+        manifest=str(run_dir / "run_manifest.json"),
+    )
     print(f"\n=== [{args.ablation}] RUN {run_id} ({manifest['duration_sec']}s | Leakage=0%) ===")
     print(f"  Manifest       : {run_dir / 'run_manifest.json'}")
     print(f"  Funnel Stats   : {funnel_stats}")

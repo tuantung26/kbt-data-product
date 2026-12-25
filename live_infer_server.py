@@ -43,6 +43,7 @@ from multimodal_judge import (
     normalize_chat_endpoint,
     resolve_model_id,
 )
+from run_logger import read_run_history, track_run
 from trend_updater import load_trend_pack, update_trend_packs
 
 ENGINE: LiveProductInferEngine | None = None
@@ -198,6 +199,9 @@ class KBTRequestHandler(SimpleHTTPRequestHandler):
         if path == "/api/trend_pack":
             self._send_json(200, {"ok": True, "trend_pack": load_trend_pack()})
             return
+        if path == "/api/logs":
+            self._send_json(200, {"ok": True, "runs": read_run_history(limit=30)})
+            return
         super().do_GET()
 
     def do_POST(self) -> None:
@@ -295,19 +299,31 @@ class KBTRequestHandler(SimpleHTTPRequestHandler):
                     title=title, price_usd=price, image_data_url=img_url, model_override=model_override
                 )
 
-            dossier = ENGINE.build_live_dossier(
-                title=title, price_usd=price, category_override=req_data.get("category"),
-                brand_override=req_data.get("brand"), as_of=str(req_data.get("as_of") or "2026-12-24"),
-                image_data_url=img_url, product_code=req_data.get("product_code"),
-                user_notes=req_data.get("user_notes"), vlm_perception=vlm_step0,
-                manual_attributes=manual_attrs, cost_usd=cost_val,
-                shein_rating=rating_val, shein_reviews=rev_val,
-                enable_adaptive_search=bool(req_data.get("enable_adaptive_search", True)),
-            )
-            result = judge_single_live_dossier(dossier, model_override=model_override, use_llm=use_llm)
-            result["v2_score_before_vlm_step0"] = v2_before
-            append_history_entry(result)
-            self._send_json(200, {"ok": True, "result": result, "history": read_recent_history(15)})
+            with track_run(
+                "api_infer",
+                params={"title": title[:80], "price_usd": price, "category": req_data.get("category"), "as_of": str(req_data.get("as_of") or "2026-12-25"), "use_llm": use_llm, "has_image": bool(img_url)},
+            ) as run_log:
+                dossier = ENGINE.build_live_dossier(
+                    title=title, price_usd=price, category_override=req_data.get("category"),
+                    brand_override=req_data.get("brand"), as_of=str(req_data.get("as_of") or "2026-12-25"),
+                    image_data_url=img_url, product_code=req_data.get("product_code"),
+                    user_notes=req_data.get("user_notes"), vlm_perception=vlm_step0,
+                    manual_attributes=manual_attrs, cost_usd=cost_val,
+                    shein_rating=rating_val, shein_reviews=rev_val,
+                    enable_adaptive_search=bool(req_data.get("enable_adaptive_search", True)),
+                )
+                result = judge_single_live_dossier(dossier, model_override=model_override, use_llm=use_llm)
+                result["v2_score_before_vlm_step0"] = v2_before
+                av = result.get("agent_verdict") or {}
+                run_log.set_metrics(
+                    decision=av.get("decision"),
+                    final_hybrid_score=av.get("final_hybrid_score"),
+                    v2_score=result.get("quantitative_signals", {}).get("v2_cascade_score_100"),
+                    policy_tier=(result.get("policy_guard") or {}).get("policy_tier"),
+                    backend=av.get("judge_backend"),
+                )
+                append_history_entry(result)
+                self._send_json(200, {"ok": True, "result": result, "history": read_recent_history(15), "run_id": run_log.run_id})
         except Exception as exc:
             traceback.print_exc()
             self._send_json(500, {"ok": False, "error": f"Lỗi khi chấm điểm sản phẩm: {exc}"})

@@ -113,3 +113,27 @@ python -I -W ignore .\Agent\walkforward_replay.py
 python -I -W ignore .\Agent\eval_trendpulse_test.py --ablation A2 --as-of 2026-12-25 --oof-cv
 python -I -W ignore .\Agent\eval_trendpulse_test.py --ablation A4 --as-of 2026-12-25 --llm-repeats 3
 ```
+
+## 7. Cơ chế Ghi Log Tập trung & Tra cứu Trace (`logs\` & `Agent\run_logger.py`)
+
+Mỗi lần chạy bất kỳ pipeline nào (`trend_updater.py`, `eval_trendpulse_test.py`, `walkforward_replay.py`, `export_kbt_mcp.py`, hoặc gọi `POST /api/infer` trên `live_infer_server.py`), hệ thống tự động ghi 2 nơi (đã chặn khỏi Git bằng `.gitignore`):
+- **Sổ cái tổng**: `logs\run_history.jsonl` (1 dòng JSON/lần chạy: `run_id`, `component`, `status`, `duration_sec`, `git_branch@sha`, `params`, `metrics`, `error`, `log_file`).
+- **Log chi tiết từng lần chạy**: `logs\runs\<run_id>.log` (timestamp từng bước + full traceback nếu lỗi).
+
+Lệnh tra cứu nhanh bằng CLI hoặc qua HTTP (`GET http://127.0.0.1:8765/api/logs`):
+
+```powershell
+cd C:\dataproduct
+
+# Xem 20 lần chạy gần nhất toàn repo
+python -I -W ignore .\Agent\run_logger.py --list 20
+
+# Lọc theo component (vd: eval_trendpulse, trend_updater, api_infer, walkforward)
+python -I -W ignore .\Agent\run_logger.py --component eval_trendpulse --list 10
+
+# Chỉ xem các lần chạy bị lỗi (FAILED)
+python -I -W ignore .\Agent\run_logger.py --failed
+
+# Mở toàn bộ file log chi tiết của một run_id cụ thể
+python -I -W ignore .\Agent\run_logger.py --show <run_id>
+```
