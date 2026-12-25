@@ -647,40 +647,64 @@ def judge_single_live_dossier(
     verdict: dict[str, Any]
     llm_error: str | None = None
 
+    has_img = bool((dossier.get("multimodal_visual") or {}).get("has_image"))
+
     if not use_llm:
-        verdict = structured_ref
+        verdict = dict(structured_ref)
+        verdict["judge_backend"] = (
+            "structured_evidence_judge"
+            if has_img
+            else "structured_evidence_judge_without_image"
+        )
     elif fpt_key:
         try:
             raw_v, resolved_m = call_openai_vlm(dossier, api_key=fpt_key, model=fpt_model, base_url=fpt_url)
-            raw_v["judge_backend"] = f"fpt_vlm ({resolved_m})"
+            raw_v["judge_backend"] = (
+                f"live_vlm_with_image ({resolved_m})"
+                if has_img
+                else f"live_evidence_judge_without_image ({resolved_m})"
+            )
             verdict = raw_v
         except Exception as exc:
             llm_error = str(exc)
             verdict = dict(structured_ref)
-            verdict["judge_backend"] = f"structured_fallback (fpt_error: {exc})"
+            verdict["judge_backend"] = f"structured_fallback_without_image (fpt_error: {exc})" if not has_img else f"structured_fallback (fpt_error: {exc})"
     elif openai_key:
         try:
             raw_v, resolved_m = call_openai_vlm(dossier, api_key=openai_key, model=model_override or env.get("KBT_VLM_MODEL") or "gpt-4o-mini", base_url=openai_url)
-            raw_v["judge_backend"] = f"openai_vlm ({resolved_m})"
+            raw_v["judge_backend"] = (
+                f"live_vlm_with_image ({resolved_m})"
+                if has_img
+                else f"live_evidence_judge_without_image ({resolved_m})"
+            )
             verdict = raw_v
         except Exception as exc:
             llm_error = str(exc)
             verdict = dict(structured_ref)
-            verdict["judge_backend"] = f"structured_fallback (openai_error: {exc})"
+            verdict["judge_backend"] = f"structured_fallback_without_image (openai_error: {exc})" if not has_img else f"structured_fallback (openai_error: {exc})"
     elif gemini_key:
         try:
             gm = model_override or env.get("KBT_VLM_MODEL") or "gemini-2.5-flash"
             raw_v = call_gemini_vlm(dossier, api_key=gemini_key, model=gm)
-            raw_v["judge_backend"] = f"gemini_vlm ({gm})"
+            raw_v["judge_backend"] = (
+                f"live_vlm_with_image ({gm})"
+                if has_img
+                else f"live_evidence_judge_without_image ({gm})"
+            )
             verdict = raw_v
         except Exception as exc:
             llm_error = str(exc)
             verdict = dict(structured_ref)
-            verdict["judge_backend"] = f"structured_fallback (gemini_error: {exc})"
+            verdict["judge_backend"] = f"structured_fallback_without_image (gemini_error: {exc})" if not has_img else f"structured_fallback (gemini_error: {exc})"
     else:
-        verdict = structured_ref
+        verdict = dict(structured_ref)
+        verdict["judge_backend"] = (
+            "structured_evidence_judge"
+            if has_img
+            else "structured_evidence_judge_without_image"
+        )
 
-    if not dossier["multimodal_visual"].get("has_image"):
+    if not has_img:
         verdict["visual_verdict"] = "unavailable_no_image"
 
     valid_decisions = {"PRIORITY_TEST", "TEST_WITH_SIZE_GUARD", "TEST_SMALL", "HOLD_OFF_SEASON", "SKIP_RISK"}
@@ -724,6 +748,15 @@ def judge_single_live_dossier(
         "research_queries": raw_kw.get("research_queries") if raw_kw.get("research_queries") is not None else (ref_kw.get("research_queries") or []),
     }
 
+    # Cap confidence when image/economics missing or trend conflict (gop_y.md §4.1, §4.3, §4.4)
+    conf = str(verdict.get("confidence") or "medium").strip().lower()
+    ec_stat = str((dossier.get("unit_economics") or {}).get("economics_status") or "")
+    tp_conflict = bool(((dossier.get("external_trend_pulse") or {}).get("trend_phase_eval") or {}).get("is_conflict"))
+    if (not has_img or ec_stat == "ECONOMICS_UNKNOWN" or tp_conflict) and conf == "high":
+        conf = "low" if (tp_conflict and not has_img) else "medium"
+    if tp_conflict and conf == "medium" and not has_img:
+        conf = "low"
+
     clean_dossier = build_vlm_user_prompt(dossier)
     return {
         **clean_dossier,
@@ -734,7 +767,7 @@ def judge_single_live_dossier(
             "decision": dec,
             "agent_delta": round(delta, 2),
             "final_hybrid_score": final_hybrid,
-            "confidence": verdict.get("confidence", "medium"),
+            "confidence": conf,
             "visual_verdict": verdict.get("visual_verdict", "unavailable_no_image"),
             "visual_notes": verdict.get("visual_notes") or dossier["multimodal_visual"].get("visual_hint"),
             "size_guard_note": verdict.get("size_guard_note") or structured_ref.get("size_guard_note"),
@@ -796,32 +829,38 @@ def judge_shortlist(
             "geekbi_reference_url": d["multimodal_visual"].get("geekbi_reference_url"),
         })
 
+        has_img_d = bool((d.get("multimodal_visual") or {}).get("has_image"))
         if used_backend.startswith("llm_blind_subagent") and cached_llm_map and d["id"] in cached_llm_map:
             verdict = dict(cached_llm_map[d["id"]])
             verdict["judge_backend"] = used_backend
         elif used_backend.startswith("fpt_vlm") and fpt_key:
             try:
                 verdict, res_m = call_openai_vlm(d, fpt_key, model=fpt_model, base_url=fpt_url)
-                verdict["judge_backend"] = f"fpt_vlm ({res_m})"
+                verdict["judge_backend"] = f"live_vlm_with_image ({res_m})" if has_img_d else f"live_evidence_judge_without_image ({res_m})"
             except Exception as exc:
                 verdict = structured_evidence_judge(d)
-                verdict["judge_backend"] = f"structured_fallback (fpt_error: {type(exc).__name__})"
+                verdict["judge_backend"] = f"structured_fallback_without_image (fpt_error: {type(exc).__name__})" if not has_img_d else f"structured_fallback (fpt_error: {type(exc).__name__})"
         elif used_backend.startswith("gemini_vlm") and gemini_key:
             try:
-                verdict = call_gemini_vlm(d, gemini_key, model=vlm_model or "gemini-2.5-flash")
-                verdict["judge_backend"] = used_backend
+                gm_s = vlm_model or "gemini-2.5-flash"
+                verdict = call_gemini_vlm(d, gemini_key, model=gm_s)
+                verdict["judge_backend"] = f"live_vlm_with_image ({gm_s})" if has_img_d else f"live_evidence_judge_without_image ({gm_s})"
             except Exception as exc:
                 verdict = structured_evidence_judge(d)
-                verdict["judge_backend"] = f"structured_fallback (gemini_error: {type(exc).__name__})"
+                verdict["judge_backend"] = f"structured_fallback_without_image (gemini_error: {type(exc).__name__})" if not has_img_d else f"structured_fallback (gemini_error: {type(exc).__name__})"
         elif used_backend.startswith("openai_vlm") and openai_key:
             try:
                 verdict, res_m = call_openai_vlm(d, openai_key, model=vlm_model or "gpt-4o-mini")
-                verdict["judge_backend"] = f"openai_vlm ({res_m})"
+                verdict["judge_backend"] = f"live_vlm_with_image ({res_m})" if has_img_d else f"live_evidence_judge_without_image ({res_m})"
             except Exception as exc:
                 verdict = structured_evidence_judge(d)
-                verdict["judge_backend"] = f"structured_fallback (openai_error: {type(exc).__name__})"
+                verdict["judge_backend"] = f"structured_fallback_without_image (openai_error: {type(exc).__name__})" if not has_img_d else f"structured_fallback (openai_error: {type(exc).__name__})"
         else:
             verdict = structured_evidence_judge(d)
+            verdict["judge_backend"] = "structured_evidence_judge" if has_img_d else "structured_evidence_judge_without_image"
+
+        if not has_img_d:
+            verdict["visual_verdict"] = "unavailable_no_image"
 
         delta = max(-18.0, min(10.0, float(verdict.get("agent_delta") or 0.0)))
         unclipped_base = float(d["quantitative_signals"]["unclipped_rank_score"])

@@ -83,11 +83,15 @@ def _run_walkforward_impl() -> dict[str, Any]:
             c_name = str(r[cat_col]) if cat_col and pd.notna(r[cat_col]) else "Váy liền"
             sea = assess_seasonality(t_name, c_name, t_k, {})
             h_tag = sea["holiday_tag"]
-            is_stale = h_tag in ("EXPIRED_XMAS_LEADTIME", "OFF_SEASON_HALLOWEEN")
+            w_stat = str(sea.get("window_status") or "")
+            decay = float(sea.get("lead_time_decay_factor") or 1.0)
+            is_stale = h_tag in ("EXPIRED_XMAS_LEADTIME", "OFF_SEASON_HALLOWEEN") or w_stat == "EXPIRED_BEFORE_ARRIVAL"
             if is_stale:
                 stale_cnt += 1
             ue = compute_unit_economics_guard(float(prices[idx_r]), 24.0)
-            sc = 50.0 + float(sea["seasonal_adjustment_hint"])
+            sc = 50.0 + float(sea["seasonal_adjustment_hint"]) * decay
+            if w_stat == "TOO_LATE_TO_SHIP":
+                sc -= 10.0
             if ue["economics_status"] == "HARD_FLOOR_NEGATIVE":
                 sc -= 25.0
             if detect_tight_or_cup_fit(t_name):

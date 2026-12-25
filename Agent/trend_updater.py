@@ -193,6 +193,9 @@ def compute_6_trend_metrics(weekly_series: list[float], lead_weeks: int = 2, lam
     else:
         lifecycle = "CLASSIC_EVERGREEN"
 
+    from time_features import compute_trajectory_metrics
+
+    traj = compute_trajectory_metrics(arr, lead_weeks=lead_weeks)
     return {
         "gt_recent_4w": round(recent_4w, 1),
         "gt_yoy_lead": round(yoy_lead, 1),
@@ -201,6 +204,11 @@ def compute_6_trend_metrics(weekly_series: list[float], lead_weeks: int = 2, lam
         "gt_multiscale_burst": round(burst_score, 3),
         "gt_entropy": round(ent, 3),
         "lifecycle": lifecycle,
+        "yoy_future_demand_ratio": traj["yoy_future_demand_ratio"],
+        "yoy_future_peak_weeks": traj["yoy_future_peak_weeks"],
+        "slope_4w": traj["slope_4w"],
+        "slope_8w": traj["slope_8w"],
+        "accel_4w_vs_8w": traj["accel_4w_vs_8w"],
     }
 
 
@@ -547,10 +555,50 @@ def compute_vel_mcp_safe(
     price_usd: float,
     mcp4: dict[str, Any] | None,
     c_vel: float = 3.0,
+    as_of: str | None = None,
+    max_stale_days: int = 7,
+    min_coverage: float = 0.5,
 ) -> dict[str, Any]:
-    """Discovery-only Vel_MCP_safe in [0.0, 3.0] using 5 Safe Anchor Masks & nhom_hang bridge."""
+    """Discovery-only Vel_MCP_safe in [0.0, 3.0] with strict freshness & coverage guards (gop_y.md §5.2)."""
     if not (mcp4 and mcp4.get("available")) or os.environ.get("KBT_ENABLE_MCP_VEL", "1") == "0":
-        return {"mcp_discovery_bonus": 0.0, "matched_kbt_kw": None, "matched_shein_id": None}
+        return {
+            "mcp_discovery_bonus": 0.0,
+            "matched_kbt_kw": None,
+            "matched_shein_id": None,
+            "freshness_days": None,
+            "coverage": 0.0,
+            "fallback_reason": "disabled_or_missing",
+        }
+
+    safe_prods = mcp4.get("safe_shein_products") or []
+    safe_kws = mcp4.get("safe_kbt_keywords") or []
+    cov_raw = mcp4.get("coverage")
+    if cov_raw is not None:
+        coverage = float(cov_raw)
+    else:
+        coverage = round(
+            0.5 * (1.0 if len(safe_prods) >= 5 else len(safe_prods) / 5.0)
+            + 0.5 * (1.0 if len(safe_kws) >= 5 else len(safe_kws) / 5.0),
+            3,
+        )
+
+    freshness_days: int | None = None
+    mcp_as_of = str(mcp4.get("as_of") or "")
+    if as_of and mcp_as_of:
+        try:
+            freshness_days = abs((date.fromisoformat(as_of[:10]) - date.fromisoformat(mcp_as_of[:10])).days)
+        except Exception:
+            freshness_days = None
+
+    if (freshness_days is not None and freshness_days > max_stale_days) or coverage < min_coverage:
+        return {
+            "mcp_discovery_bonus": 0.0,
+            "matched_kbt_kw": None,
+            "matched_shein_id": None,
+            "freshness_days": freshness_days,
+            "coverage": coverage,
+            "fallback_reason": "stale_or_low_coverage",
+        }
 
     low_t = str(title or "").lower()
     t_toks = {w for w in re.findall(r"[a-z]{3,}", low_t) if w not in STRUCTURAL_STOPWORDS}
@@ -558,7 +606,7 @@ def compute_vel_mcp_safe(
     # Component 1: safe SHEIN US products (>= $15, price-band close, non-mistagged)
     best_s_val, best_s_id = 0.0, None
     lp_x = math.log1p(max(1.0, float(price_usd or 25.0)))
-    for sp in (mcp4.get("safe_shein_products") or []):
+    for sp in safe_prods:
         if abs(lp_x - math.log1p(max(1.0, float(sp["gia_usd"])))) > 0.65:
             continue
         sp_toks = {w for w in re.findall(r"[a-z]{3,}", sp["ten"].lower()) if w not in STRUCTURAL_STOPWORDS}
@@ -576,7 +624,7 @@ def compute_vel_mcp_safe(
 
     # Component 2: safe KBT 7d keywords (using nhom_hang bridge)
     best_k_val, best_k_kw = 0.0, None
-    for kw_o in (mcp4.get("safe_kbt_keywords") or []):
+    for kw_o in safe_kws:
         kw_s = str(kw_o.get("tu_khoa") or "").lower()
         kw_toks = {w for w in re.findall(r"[a-z]{3,}", kw_s) if w not in STRUCTURAL_STOPWORDS}
         tok_sim = (len(t_toks & kw_toks) / math.sqrt(max(1, len(t_toks)) * max(1, len(kw_toks)))) if (t_toks and kw_toks) else 0.0
@@ -592,7 +640,14 @@ def compute_vel_mcp_safe(
 
     raw_vel = 0.6 * best_s_val + 0.4 * best_k_val
     bonus = round(float(np.clip(c_vel * raw_vel, 0.0, 3.0)), 2)
-    return {"mcp_discovery_bonus": bonus, "matched_kbt_kw": best_k_kw, "matched_shein_id": best_s_id}
+    return {
+        "mcp_discovery_bonus": bonus,
+        "matched_kbt_kw": best_k_kw,
+        "matched_shein_id": best_s_id,
+        "freshness_days": freshness_days if freshness_days is not None else 0,
+        "coverage": coverage,
+        "fallback_reason": None,
+    }
 
 
 # ---------------------------------------------------------------- 5. LLM Trend & Pain-Point Compiler Agent (Zero-Noise Compression)
@@ -1038,12 +1093,17 @@ def match_trend_pulse_for_item(
     except Exception:
         fresh_days = None
 
+    observed_at = str(pack.get("updated_at") or pack_as_of)
     source_prov = {
+        "source": "google_trends_us_52w",
+        "data_origin": "live_google_trends_us_52w" if gt_origin == "live" else "seasonal_prior_fallback",
         "origin": gt_origin,
+        "observed_at": observed_at,
         "as_of": pack_as_of,
         "coverage": gt_cov,
         "freshness_days": fresh_days,
-        "version": "signal-v1",
+        "confidence": "high" if (gt_origin == "live" and (fresh_days is None or fresh_days <= 3)) else "low",
+        "version": "signal-schema-v1",
     }
 
     # G_core-gated matching -> strictly separates matched [A] vs exogenous [X]
@@ -1068,11 +1128,16 @@ def match_trend_pulse_for_item(
         item_yoy_ratio = sum(w * k["metrics"]["gt_yoy_ratio"] for w, k, _ in scored_a[:3]) / w_sum
         item_recent = sum(w * k["metrics"]["gt_recent_4w"] for w, k, _ in scored_a[:3]) / w_sum
         item_entropy = sum(w * k["metrics"]["gt_entropy"] for w, k, _ in scored_a[:3]) / w_sum
+        item_yoy_fut = sum(w * float(k["metrics"].get("yoy_future_demand_ratio", 1.0)) for w, k, _ in scored_a[:3]) / w_sum
+        item_peak_wks = int(round(sum(w * float(k["metrics"].get("yoy_future_peak_weeks", 4)) for w, k, _ in scored_a[:3]) / w_sum))
+        item_slope_4w = sum(w * float(k["metrics"].get("slope_4w", 0.0)) for w, k, _ in scored_a[:3]) / w_sum
+        item_accel = sum(w * float(k["metrics"].get("accel_4w_vs_8w", 0.0)) for w, k, _ in scored_a[:3]) / w_sum
         top_kw_obj = scored_a[0][1]
         top_g_res = scored_a[0][2]
         lifecycle = top_kw_obj["metrics"]["lifecycle"]
     else:
         item_burst, item_yoy_lead, item_yoy_ratio, item_recent, item_entropy = 1.0, 45.0, 1.0, 45.0, 0.9
+        item_yoy_fut, item_peak_wks, item_slope_4w, item_accel = 1.0, 4, 0.0, 0.0
         lifecycle = "EVERGREEN_NEUTRAL"
         top_kw_obj = None
         top_g_res = {"ok": False, "score": 0.0, "matched_core_attributes": [], "conflicts": rejected_conflicts[:3], "similarity_components": {"attr_jaccard": 0.0, "token_cos": 0.0}, "match_rule_version": "gcore-v1"}
@@ -1081,15 +1146,41 @@ def match_trend_pulse_for_item(
     exog_burst = float(np.mean([k["metrics"]["gt_multiscale_burst"] for k in exog_x])) if exog_x else 1.0
     rel_burst_vs_cat = round(item_burst - exog_burst, 3)
 
-    # Hard rule from evaluate.md + ML Architect:
-    # Positive Trend_Discovery bonus MUST be 0.0 when GT origin is seasonal_prior/fallback/missing!
+    from time_features import classify_trend_phase
+
+    traj_agg = {
+        "yoy_future_demand_ratio": round(item_yoy_fut, 4),
+        "yoy_future_peak_weeks": item_peak_wks,
+        "slope_4w": round(item_slope_4w, 4),
+        "accel_4w_vs_8w": round(item_accel, 4),
+    }
+    phase_eval = classify_trend_phase(
+        burst=item_burst,
+        gt_entropy=item_entropy,
+        rel_burst_vs_cat=rel_burst_vs_cat,
+        trajectory=traj_agg,
+        origin=gt_origin if os.environ.get("KBT_ENABLE_LIVE_GT", "1") != "0" else "fallback",
+    )
+    trend_state = phase_eval["trend_state"]
+
+    # Hard rules (evaluate.md + gop_y.md §4.1):
+    # 1. Non-live GT -> Trend_Discovery = 0.0
+    # 2. CONFLICT (rel_burst_vs_cat <= -1.0) -> Trend_Discovery = 0.0, trend_alignment_bonus <= 0.0
+    # 3. PEAKING (peak_risk) -> Trend_Discovery = 0.0
     if top_kw_obj is None:
         trend_disc_bonus = 0.0
         trend_bonus = 0.0
     elif gt_origin != "live" or os.environ.get("KBT_ENABLE_LIVE_GT", "1") == "0":
         trend_disc_bonus = 0.0
-        # Keep only negative off-season signal if clearly off-season; never grant positive boost from fallback prior
         trend_bonus = -4.0 if lifecycle == "OFF_SEASON" else 0.0
+    elif phase_eval["is_conflict"]:
+        trend_disc_bonus = 0.0
+        trend_bonus = round(float(np.clip(rel_burst_vs_cat * 1.5, -4.0, 0.0)), 2)
+        lifecycle = "CONFLICT"
+    elif phase_eval["peak_risk"]:
+        trend_disc_bonus = 0.0
+        trend_bonus = 0.0
+        lifecycle = "PEAKING"
     else:
         raw_b = 0.0
         if lifecycle == "BREAKOUT_TRENDING":
@@ -1105,13 +1196,34 @@ def match_trend_pulse_for_item(
         trend_disc_bonus = round(max(0.0, trend_bonus), 2)
 
     mcp4 = pack.get("kbt_mcp_intelligence") or {}
-    mcp_vel_res = compute_vel_mcp_safe(category, title, price_usd, mcp4) if enable_mcp_vel else {"mcp_discovery_bonus": 0.0, "matched_kbt_kw": None, "matched_shein_id": None}
+    mcp_vel_res = (
+        compute_vel_mcp_safe(category, title, price_usd, mcp4, as_of=as_of)
+        if enable_mcp_vel
+        else {
+            "mcp_discovery_bonus": 0.0,
+            "matched_kbt_kw": None,
+            "matched_shein_id": None,
+            "freshness_days": None,
+            "coverage": 0.0,
+            "fallback_reason": "disabled_risk_context_only",
+        }
+    )
+    mcp_as_of = str(mcp4.get("as_of") or as_of)
+    try:
+        mcp_fresh_days = abs((date.fromisoformat(as_of[:10]) - date.fromisoformat(mcp_as_of[:10])).days) if mcp4.get("available") else None
+    except Exception:
+        mcp_fresh_days = None
+    mcp_cov = float(mcp_vel_res.get("coverage") or (1.0 if mcp4.get("available") else 0.0))
     mcp_prov = {
+        "source": "kbt_mcp_snapshot",
+        "data_origin": "snapshot_kbt_mcp" if mcp4.get("available") else "missing",
         "origin": "snapshot" if mcp4.get("available") else "missing",
-        "as_of": str(mcp4.get("as_of") or as_of),
-        "coverage": 1.0 if mcp4.get("available") else 0.0,
-        "freshness_days": 0 if mcp4.get("available") else None,
-        "version": "signal-v1",
+        "observed_at": str(mcp4.get("updated_at") or mcp_as_of),
+        "as_of": mcp_as_of,
+        "coverage": mcp_cov,
+        "freshness_days": mcp_fresh_days,
+        "confidence": "medium" if (mcp4.get("available") and (mcp_fresh_days is None or mcp_fresh_days <= 7) and mcp_cov >= 0.5) else "low",
+        "version": "signal-schema-v1",
     }
 
     cat_pack = (pack.get("by_category") or {}).get(category) or {}
@@ -1126,14 +1238,20 @@ def match_trend_pulse_for_item(
         "matched_trend_keyword": top_kw_obj["keyword"] if top_kw_obj else None,
         "matched_data_origin": top_kw_obj["data_origin"] if top_kw_obj else "unmatched_neutral",
         "g_core_match": top_g_res,
+        "trend_phase_eval": phase_eval,
         "qar_metrics": {
             "item_gt_burst_score": round(item_burst, 3),
             "item_gt_yoy_lead_score": round(item_yoy_lead, 1),
             "item_gt_yoy_ratio": round(item_yoy_ratio, 2),
             "item_gt_recent_4w": round(item_recent, 1),
             "item_gt_entropy": round(item_entropy, 3),
+            "yoy_future_demand_ratio": traj_agg["yoy_future_demand_ratio"],
+            "yoy_future_peak_weeks": traj_agg["yoy_future_peak_weeks"],
+            "slope_4w": traj_agg["slope_4w"],
+            "accel_4w_vs_8w": traj_agg["accel_4w_vs_8w"],
             "exog_category_burst_avg": round(exog_burst, 3),
             "relative_burst_vs_category": rel_burst_vs_cat,
+            "trend_state": trend_state,
             "trend_lifecycle": lifecycle,
             "trend_discovery_bonus": trend_disc_bonus,
             "mcp_discovery_bonus": mcp_vel_res["mcp_discovery_bonus"],

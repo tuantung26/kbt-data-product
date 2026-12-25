@@ -268,8 +268,11 @@ def _run_eval_main(args: argparse.Namespace, run_id: str, t0: float, run_log: An
     trend_pack_used = None if args.ablation == "A0" else trend_pack
     nmf_anchor = None
     if args.ablation == "A4":
+        os.environ["KBT_ENABLE_NMF_ANCHOR"] = "1"
         nmf_anchor = TrainOnlyNMFStyleAnchor(train_rows, n_components=18, seed=args.seed)
         nmf_anchor.bind_trend_pack(trend_pack_used)
+    else:
+        os.environ["KBT_ENABLE_NMF_ANCHOR"] = "0"
 
     oof_cv_report = None
     if args.oof_cv:
@@ -369,13 +372,40 @@ def _run_eval_main(args: argparse.Namespace, run_id: str, t0: float, run_log: An
     sel_aud = _audit(selected)
     def_aud = _audit(deferred)
 
-    # Recall@25 on shortlist & Top-10 metrics
+    # Recall@25/35/45 & Discovery Rescue metrics (gop_y.md §4.5)
     tot_test_nw = sum(int(r.get("y_net_winner") or 0) for r in test_rows)
     shortlist_nw = sum(o["y_net_winner"] for o in eval_outcomes)
     shortlist_traps = sum(o["y_return_trap"] for o in eval_outcomes)
+    rescued_from_26_plus = sum(
+        1 for d, o in zip(dossiers, eval_outcomes)
+        if int(d.get("v2_base_rank") or d.get("ml_shortlist_rank") or 0) >= 26 and int(o.get("y_net_winner") or 0) == 1
+    )
+
+    # Compute Recall@35 and Recall@45 on the same shortlist pipeline for funnel diagnostics
+    def _recall_at_k(k_val: int) -> float:
+        _, outs_k, _ = build_shortlist_dossiers(
+            pool_rows=test_rows, extracted_rules=extracted_rules, formulas=formulas,
+            cat_shift_list=cat_shift, images_dir=IMAGES_DIR, as_of=args.as_of,
+            shortlist_k=k_val, trend_pack=trend_pack_used, enable_tier15_reranker=enable_t15,
+            m_oof=max(args.m_oof, k_val), k_core=args.k_core, extract_flags_fn=extract_title_flags,
+            match_trend_fn=match_trend_pulse_for_item if trend_pack_used is not None else None,
+            enable_mcp_vel=enable_mcp_vel, nmf_anchor=nmf_anchor,
+        )
+        return round(sum(o["y_net_winner"] for o in outs_k) / max(1, tot_test_nw), 4)
+
+    recall_at_25 = round(shortlist_nw / max(1, tot_test_nw), 4)
+    recall_at_35 = _recall_at_k(35)
+    recall_at_45 = _recall_at_k(45)
+
     tp_stats = summarize_top_k([it["id"] for it in sel_aud[:10]], outcomes_map, test_rows)
     tp_stats["distinct_categories"] = len({it["category"] for it in sel_aud[:10]})
     tp_stats["shortlist_recall25_nw"] = f"{shortlist_nw}/{tot_test_nw}"
+    tp_stats["recall_at_25"] = recall_at_25
+    tp_stats["recall_at_35"] = recall_at_35
+    tp_stats["recall_at_45"] = recall_at_45
+    tp_stats["net_winners_rescued_from_rank_26_plus"] = rescued_from_26_plus
+    tp_stats["trend_only_candidates"] = funnel_stats.get("trend_only_candidates", 0)
+    tp_stats["trend_only_candidates_survived_policy"] = funnel_stats.get("trend_only_candidates_survived_policy", 0)
     tp_stats["shortlist_traps25"] = shortlist_traps
 
     # Pure V2 ML Top 10 baseline for comparison

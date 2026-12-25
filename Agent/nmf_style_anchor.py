@@ -104,7 +104,8 @@ class TrainOnlyNMFStyleAnchor:
     def score_item(self, title: str) -> dict[str, Any]:
         p_style = self.project_text(title)
         top_style_idx = int(np.argmax(p_style))
-        if self.kw_style_burst is None or self.gt_origin != "live" or os.environ.get("KBT_ENABLE_NMF_ANCHOR", "1") == "0":
+        # Demoted to research-only by default (gop_y.md §5.1): opt-in via KBT_ENABLE_NMF_ANCHOR=1
+        if self.kw_style_burst is None or self.gt_origin != "live" or os.environ.get("KBT_ENABLE_NMF_ANCHOR", "0") != "1":
             return {
                 "nmf_top_style_id": top_style_idx,
                 "nmf_top_style_weight": round(float(p_style[top_style_idx]), 3),

@@ -133,33 +133,43 @@ def compute_unit_economics_guard(
     pred_ret_pct: float,
     cost_usd: float | None = None,
     piece_count: int = 1,
+    shipping_cost_usd: float = 0.0,
+    ad_cost_usd: float = 0.0,
 ) -> dict[str, Any]:
-    """Shared Unit Economics & Break-Even Return Rate guard for both batch and live inference."""
+    """Shared Unit Economics & Break-Even Return Rate guard (gop_y.md §4.4 schema)."""
     price = max(0.5, float(price_usd))
     fee_rate = 0.10
+    platform_fee_usd = round(price * fee_rate, 2)
     ret_loss_usd = 7.50
+    ship_usd = round(float(shipping_cost_usd or 0.0), 2)
+    ad_usd = round(float(ad_cost_usd or 0.0), 2)
     pred_ret_prob = float(pred_ret_pct) / 100.0
-    net_rev_if_kept = price * (1.0 - fee_rate)
+    net_rev_if_kept = price - platform_fee_usd - ship_usd - ad_usd
     hard_floor = 15.0 if int(piece_count or 1) >= 2 else 12.0
 
     if cost_usd is not None and float(cost_usd) > 0:
-        c_val = float(cost_usd)
+        c_val = round(float(cost_usd), 2)
         gross_margin_kept = net_rev_if_kept - c_val
-        loss_if_returned = ret_loss_usd + 0.35 * c_val
+        loss_if_returned = ret_loss_usd + 0.35 * c_val + ship_usd + ad_usd
         breakeven_ret_pct = round(max(0.0, min(95.0, gross_margin_kept / max(0.01, gross_margin_kept + loss_if_returned) * 100.0)), 1)
         exp_profit_per_ord = round((1.0 - pred_ret_prob) * gross_margin_kept - pred_ret_prob * loss_if_returned, 2)
         status = "EXACT_PROFITABLE" if exp_profit_per_ord >= 3.0 else "EXACT_NEGATIVE"
         return {
             "mode": "exact_with_source_cost",
-            "cost_assumption_id": "kbt-us-tiktok-v1",
+            "cost_assumption_id": "kbt-us-tiktok-v2",
             "economics_status": status,
-            "source_cost_usd": round(c_val, 2),
+            "source_cost_usd": c_val,
+            "platform_fee_usd": platform_fee_usd,
+            "shipping_cost_usd": ship_usd,
+            "ad_cost_usd": ad_usd,
+            "return_handling_cost_usd": ret_loss_usd,
+            "net_profit_per_order": exp_profit_per_ord,
             "assumed_platform_fee_pct": 10.0,
             "gross_margin_if_kept_usd": round(gross_margin_kept, 2),
             "breakeven_return_rate_pct": breakeven_ret_pct,
             "expected_net_profit_per_order_usd": exp_profit_per_ord,
             "is_margin_safe_at_predicted_return": exp_profit_per_ord >= 3.0,
-            "note_vi": f"Với giá vốn ${c_val:.2f}, lãi kỳ vọng ${exp_profit_per_ord:.2f}/đơn (hòa vốn hoàn tại {breakeven_ret_pct}%).",
+            "note_vi": f"Với giá vốn ${c_val:.2f}, lãi ròng kỳ vọng ${exp_profit_per_ord:.2f}/đơn (hòa vốn hoàn tại {breakeven_ret_pct}%).",
         }
 
     target_profit = 5.00
@@ -168,16 +178,22 @@ def compute_unit_economics_guard(
     status = "HARD_FLOOR_NEGATIVE" if price < hard_floor else "ECONOMICS_UNKNOWN"
     return {
         "mode": "target_cost_ceiling_estimate",
-        "cost_assumption_id": "kbt-us-tiktok-v1",
+        "cost_assumption_id": "kbt-us-tiktok-v2",
         "economics_status": status,
+        "source_cost_usd": None,
+        "platform_fee_usd": platform_fee_usd,
+        "shipping_cost_usd": ship_usd,
+        "ad_cost_usd": ad_usd,
+        "return_handling_cost_usd": ret_loss_usd,
+        "net_profit_per_order": None,
         "assumed_platform_fee_pct": 10.0,
         "assumed_return_handling_loss_usd": ret_loss_usd,
         "hard_price_floor_usd": hard_floor,
         "max_safe_shein_cost_usd_for_5usd_profit": max_cost_r,
         "note_vi": (
-            f"Giá bán ${price:.2f} dưới sàn hòa vốn ${hard_floor:.0f} (chắc chắn âm biên sau phí sàn & hoàn ${ret_loss_usd:.2f})."
+            f"Giá bán ${price:.2f} dưới sàn hòa vốn ${hard_floor:.0f} (cost ceiling estimate: chắc chắn âm biên sau phí sàn & hoàn ${ret_loss_usd:.2f})."
             if status == "HARD_FLOOR_NEGATIVE"
-            else f"Thiếu giá vốn (ECONOMICS_UNKNOWN): để lãi ròng ≥ $5/đơn ở giá ${price:.2f} (hoàn {pred_ret_pct:.1f}%), giá nhập SHEIN cần ≤ ${max_cost_r:.2f}."
+            else f"Thiếu giá vốn (ECONOMICS_UNKNOWN — cost ceiling estimate): ở giá ${price:.2f} (hoàn {pred_ret_pct:.1f}%), trần giá nhập SHEIN tối đa ≈ ${max_cost_r:.2f} để đạt mục tiêu $5/đơn."
         ),
     }
 
@@ -225,8 +241,9 @@ def evaluate_policy_tier(
     if category == "Trang trí / quà" or NON_APPAREL_PAT.search(str(title or "")):
         hard_reasons.append("Non-apparel / Trang trí quà tặng (loại khỏi phễu thời trang)")
     h_tag = str((seasonality or {}).get("holiday_tag") or "EVERGREEN")
-    if h_tag in ("EXPIRED_XMAS_LEADTIME", "OFF_SEASON_HALLOWEEN"):
-        hard_reasons.append(f"Calendar Lead-Time Gate: {h_tag} (< 10 ngày ship US)")
+    w_stat = str((seasonality or {}).get("window_status") or "")
+    if h_tag in ("EXPIRED_XMAS_LEADTIME", "OFF_SEASON_HALLOWEEN") or w_stat == "EXPIRED_BEFORE_ARRIVAL":
+        hard_reasons.append(f"Calendar Lead-Time Gate: {h_tag}/{w_stat} (< 10 ngày ship US)")
     ec_stat = str((unit_economics or {}).get("economics_status") or "")
     if ec_stat in ("HARD_FLOOR_NEGATIVE", "EXACT_NEGATIVE"):
         hard_reasons.append(str(unit_economics.get("note_vi") or f"Âm biên lợi nhuận (${price_usd:.2f})"))
@@ -245,6 +262,11 @@ def evaluate_policy_tier(
     gt_orig = ((external_trend_pulse or {}).get("source_provenance") or {}).get("origin", "missing")
     if gt_orig in ("seasonal_prior", "fallback", "missing"):
         review_reasons.append(f"TREND_NON_LIVE ({gt_orig})")
+    tp_phase = (external_trend_pulse or {}).get("trend_phase_eval") or {}
+    if tp_phase.get("is_conflict"):
+        review_reasons.append(f"TREND_CONFLICT ({tp_phase.get('reason', 'rel_burst<=-1.0')})")
+    if tp_phase.get("peak_risk"):
+        review_reasons.append("TREND_PEAK_RISK (đang sát đỉnh, không cộng discovery bonus)")
 
     if hard_reasons:
         tier = "HARD_BLOCK"
@@ -259,7 +281,7 @@ def evaluate_policy_tier(
         "policy_tier": tier,
         "structural_negative_lock": neg_locked,
         "allow_priority_test": (tier == "CLEAR"),
-        "allow_discovery_bucket": (not hard_reasons and not neg_locked),
+        "allow_discovery_bucket": (not hard_reasons and not neg_locked and not bool(tp_phase.get("severe_conflict"))),
         "max_llm_delta": (0.0 if hard_reasons else (1.0 if not has_image else 10.0)),
         "hard_block_reasons": hard_reasons,
         "risk_penalty_reasons": risk_reasons,
@@ -514,6 +536,11 @@ def assess_seasonality(title: str, category: str, as_of_str: str, cat_shift_map:
     elif diff_pp <= -5.0 and holiday_tag == "EVERGREEN":
         seasonal_bonus -= 1.5
 
+    from time_features import compute_target_window_features, compute_holiday_lead_features
+
+    tw = compute_target_window_features(as_of, lead_time_days=16)
+    hl = compute_holiday_lead_features(title, category, as_of=as_of, lead_time_days=16)
+
     return {
         "as_of": as_of.isoformat(),
         "holiday_tag": holiday_tag,
@@ -521,18 +548,27 @@ def assess_seasonality(title: str, category: str, as_of_str: str, cat_shift_map:
         "category_trend_status": cat_status,
         "category_trend_diff_pp": round(diff_pp, 1),
         "seasonal_adjustment_hint": round(seasonal_bonus, 2),
+        "target_sell_start": tw["target_sell_start"],
+        "target_sell_end": tw["target_sell_end"],
+        "target_iso_week": tw["target_iso_week"],
+        "target_week_sin": tw["target_week_sin"],
+        "target_week_cos": tw["target_week_cos"],
+        "matched_holiday_key": hl["matched_holiday_key"],
+        "matched_holiday_label": hl["matched_holiday_label"],
+        "days_to_next_major_holiday": hl["days_to_next_major_holiday"],
+        "sell_window_remaining_days": hl["sell_window_remaining_days"],
+        "lead_time_decay_factor": hl["lead_time_decay_factor"],
+        "window_status": hl["window_status"],
     }
 
 
 def inspect_visual_asset(product_id: str, images_dir: Path, image_url: str | None = None) -> dict[str, Any]:
-    """Check local multimodal image file in Agent/images/<id>.* (or external image_url)."""
+    """Check local multimodal image file prioritizing data/product_images/ -> Agent/images/."""
+    from visual_feature_extractor import resolve_product_image_path, extract_pil_features, PRIMARY_IMAGES_DIR
+
+    PRIMARY_IMAGES_DIR.mkdir(parents=True, exist_ok=True)
     images_dir.mkdir(parents=True, exist_ok=True)
-    found_path: Path | None = None
-    for ext in (".jpg", ".jpeg", ".png", ".webp"):
-        p = images_dir / f"{product_id}{ext}"
-        if p.exists() and p.stat().st_size > 0:
-            found_path = p
-            break
+    found_path = resolve_product_image_path(product_id, search_dirs=[PRIMARY_IMAGES_DIR, images_dir])
 
     geekbi_url = f"https://www.geekbi.com/shein/goods/detail?goodsId={product_id}&siteId=2"
     if found_path is None:
@@ -545,7 +581,8 @@ def inspect_visual_asset(product_id: str, images_dir: Path, image_url: str | Non
             "mime_type": None,
             "base64_data": None,
             "image_meta": None,
-            "visual_hint": f"Chưa có file ảnh tại Agent/images/{product_id}.jpg — mở link GeekBI để kiểm tra ảnh thật trước khi duyệt.",
+            "dhash_64": None,
+            "visual_hint": f"Chưa có file ảnh tại data/product_images/{product_id}.jpg — mở link GeekBI để kiểm tra ảnh thật trước khi duyệt.",
         }
 
     mime, _ = mimetypes.guess_type(str(found_path))
@@ -554,6 +591,14 @@ def inspect_visual_asset(product_id: str, images_dir: Path, image_url: str | Non
     b64 = base64.b64encode(raw_bytes).decode("ascii")
 
     meta: dict[str, Any] = {"file_size_kb": round(len(raw_bytes) / 1024.0, 1)}
+    pil_feat = extract_pil_features(found_path)
+    if pil_feat.get("has_image"):
+        meta["sha256"] = pil_feat.get("sha256")
+        meta["dhash_64"] = pil_feat.get("dhash_64")
+        meta["vis_resolution_mp"] = pil_feat.get("vis_resolution_mp")
+        meta["vis_aspect_ratio"] = pil_feat.get("vis_aspect_ratio")
+        meta["vis_brightness_mean"] = pil_feat.get("vis_brightness_mean")
+        meta["vis_bg_clutter_score"] = pil_feat.get("vis_bg_clutter_score")
     try:
         from PIL import Image
         import io as _io
@@ -572,6 +617,7 @@ def inspect_visual_asset(product_id: str, images_dir: Path, image_url: str | Non
         "mime_type": mime,
         "base64_data": b64,
         "image_meta": meta,
+        "dhash_64": pil_feat.get("dhash_64"),
         "visual_hint": f"Đã nạp ảnh sản phẩm ({found_path.name}, {meta['file_size_kb']} KB) cho VLM kiểm định thị giác.",
     }
 
@@ -668,11 +714,53 @@ def build_shortlist_dossiers(
             external_trend_pulse=ext_tp,
         )
 
-        gt_prov = (ext_tp or {}).get("source_provenance") or {"origin": "missing", "as_of": as_of, "coverage": 0.0, "freshness_days": None, "version": "signal-v1"}
+        gt_prov = (ext_tp or {}).get("source_provenance") or {
+            "source": "google_trends_us_52w",
+            "data_origin": "missing",
+            "origin": "missing",
+            "observed_at": as_of,
+            "as_of": as_of,
+            "coverage": 0.0,
+            "freshness_days": None,
+            "confidence": "low",
+            "version": "signal-schema-v1",
+        }
+        mcp_prov = (ext_tp or {}).get("mcp_provenance") or {
+            "source": "kbt_mcp_snapshot",
+            "data_origin": "missing",
+            "origin": "missing",
+            "observed_at": as_of,
+            "as_of": as_of,
+            "coverage": 0.0,
+            "freshness_days": None,
+            "confidence": "low",
+            "version": "signal-schema-v1",
+        }
         source_provenance = {
             "gt": gt_prov,
-            "vlm": {"origin": "live" if vis["has_image"] else "missing", "as_of": as_of, "coverage": 1.0 if vis["has_image"] else 0.0, "freshness_days": 0, "version": "signal-v1"},
-            "economics": {"origin": "fallback", "as_of": as_of, "coverage": 0.5, "freshness_days": 0, "version": "kbt-us-tiktok-v1"},
+            "mcp": mcp_prov,
+            "vlm": {
+                "source": "local_product_image",
+                "data_origin": "live_image" if vis["has_image"] else "missing_image",
+                "origin": "live" if vis["has_image"] else "missing",
+                "observed_at": as_of,
+                "as_of": as_of,
+                "coverage": 1.0 if vis["has_image"] else 0.0,
+                "freshness_days": 0 if vis["has_image"] else None,
+                "confidence": "high" if vis["has_image"] else "low",
+                "version": "signal-schema-v1",
+            },
+            "economics": {
+                "source": "kbt_unit_economics",
+                "data_origin": unit_econ.get("mode", "target_cost_ceiling_estimate"),
+                "origin": "exact" if unit_econ.get("source_cost_usd") is not None else "fallback",
+                "observed_at": as_of,
+                "as_of": as_of,
+                "coverage": 1.0 if unit_econ.get("source_cost_usd") is not None else 0.5,
+                "freshness_days": 0,
+                "confidence": "high" if unit_econ.get("source_cost_usd") is not None else "low",
+                "version": "signal-schema-v1",
+            },
         }
         missing_ev: list[str] = []
         if not vis["has_image"]:
@@ -684,6 +772,7 @@ def build_shortlist_dossiers(
 
         dossier_obj: dict[str, Any] = {
             "ml_shortlist_rank": base_rank,
+            "v2_base_rank": base_rank,
             "id": pid,
             "name": title_s,
             "category": cat_s,
@@ -768,20 +857,32 @@ def build_shortlist_dossiers(
             t[0]["funnel_bucket"] = "K_core"
 
         # Bucket 2: K_discovery (rescue breakout/in-season items from #(k_c+1)..#M_oof)
+        # Strict gop_y.md §3.1/§4.1/§4.2: ONLY live GT without CONFLICT/PEAKING may grant positive discovery score!
         k_d_slots = max(0, shortlist_k - len(core_bucket))
         disc_cands = []
+        trend_only_candidates = 0
+        trend_only_survived_policy = 0
         for d_i, o_i, p_i in eligible_core_sorted[k_c:]:
+            gt_o = ((d_i.get("external_trend_pulse") or {}).get("source_provenance") or {}).get("origin", "missing")
+            qm = ((d_i.get("external_trend_pulse") or {}).get("qar_metrics") or {})
+            t_state = str(qm.get("trend_state") or "")
+            tr_disc = max(0.0, float(qm.get("trend_discovery_bonus") or 0.0))
+            mcp_disc = max(0.0, float(qm.get("mcp_discovery_bonus") or 0.0)) if enable_mcp_vel else 0.0
+            nmf_disc = max(0.0, float((d_i.get("nmf_style_anchor") or {}).get("nmf_discovery_bonus") or 0.0)) if nmf_anchor is not None else 0.0
+            is_live_valid = (gt_o == "live" and t_state not in ("CONFLICT", "PEAKING", "FALLBACK"))
+            if tr_disc > 0.0 and is_live_valid:
+                trend_only_candidates += 1
             if not p_i["allow_discovery_bucket"]:
                 continue
             if float(d_i["quantitative_signals"]["predicted_return_risk_pct"]) > 28.5:
                 continue
-            sea_h = max(0.0, float((d_i.get("seasonality_and_timing") or {}).get("seasonal_adjustment_hint") or 0.0))
-            qm = ((d_i.get("external_trend_pulse") or {}).get("qar_metrics") or {})
-            tr_disc = max(0.0, float(qm.get("trend_discovery_bonus") or 0.0))
-            mcp_disc = max(0.0, float(qm.get("mcp_discovery_bonus") or 0.0)) if enable_mcp_vel else 0.0
-            nmf_disc = max(0.0, float((d_i.get("nmf_style_anchor") or {}).get("nmf_discovery_bonus") or 0.0)) if nmf_anchor is not None else 0.0
-            disc_score = tr_disc + mcp_disc + nmf_disc + sea_h
+            if not is_live_valid:
+                continue
+            decay = float((d_i.get("seasonality_and_timing") or {}).get("lead_time_decay_factor") or 1.0)
+            disc_score = (tr_disc + mcp_disc + nmf_disc) * decay
             if disc_score > 0.0:
+                if tr_disc > 0.0:
+                    trend_only_survived_policy += 1
                 disc_cands.append((disc_score, float(d_i["quantitative_signals"]["v2_cascade_score_100"]), d_i, o_i, p_i))
 
         disc_cands.sort(key=lambda x: (-x[0], -x[1]))
@@ -803,6 +904,8 @@ def build_shortlist_dossiers(
         dossiers = [t[0] for t in chosen]
         eval_outcomes = [t[1] for t in chosen]
     else:
+        trend_only_candidates = 0
+        trend_only_survived_policy = 0
         for t in enriched_pool:
             t[0]["funnel_bucket"] = "V2_legacy"
         dossiers = [t[0] for t in enriched_pool[:shortlist_k]]
@@ -817,5 +920,7 @@ def build_shortlist_dossiers(
         "hard_blocked_tier1": hard_blocked_tier1,
         "tier15_enabled": bool(enable_tier15_reranker),
         "shortlist_sent_to_agent": len(dossiers),
+        "trend_only_candidates": trend_only_candidates,
+        "trend_only_candidates_survived_policy": trend_only_survived_policy,
     }
     return dossiers, eval_outcomes, funnel_stats

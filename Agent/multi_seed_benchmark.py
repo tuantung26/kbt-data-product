@@ -367,6 +367,12 @@ def evaluate_single_seed(
     tot_n = int(te["don_rong"].sum())
     tot_nw = int(te["y_net_winner"].sum())
     tot_tr = int(te["y_return_trap"].sum())
+    price_by_id = {str(r["id"]): float(r["gia_ban_tb"]) for _, r in te.iterrows()}
+    tot_net_rev = round(float(sum(float(r["don_rong"]) * float(r["gia_ban_tb"]) for _, r in te.iterrows())), 2)
+    te_ex = te[te["id"].astype(str) != PINNED_ID]
+    tot_n_ex = int(te_ex["don_rong"].sum())
+    tot_nw_ex = int(te_ex["y_net_winner"].sum())
+    tot_net_rev_ex = round(float(sum(float(r["don_rong"]) * float(r["gia_ban_tb"]) for _, r in te_ex.iterrows())), 2)
 
     def _eval_mode(enable_t15: bool, use_nmf: bool) -> dict[str, Any]:
         dos, outs, fstats = build_shortlist_dossiers(
@@ -402,14 +408,31 @@ def evaluate_single_seed(
         traps = sum(o["y_return_trap"] for o in sel_outs)
         net_o = sum(o["actual_net_orders"] for o in sel_outs)
         gross_o = sum(o["actual_orders"] for o in sel_outs)
+        net_rev = round(sum(o["actual_net_orders"] * price_by_id.get(o["id"], 0.0) for o in sel_outs), 2)
+
+        # Dual-View Ex-Hero (excluding #522987402) per gop_y.md evaluation contract
+        sel_ex = [o for o in sel_outs if o["id"] != PINNED_ID]
+        nw_ex = sum(o["y_net_winner"] for o in sel_ex)
+        net_o_ex = sum(o["actual_net_orders"] for o in sel_ex)
+        net_rev_ex = round(sum(o["actual_net_orders"] * price_by_id.get(o["id"], 0.0) for o in sel_ex), 2)
+        traps_ex = sum(o["y_return_trap"] for o in sel_ex)
+
         rec25_nw = sum(o["y_net_winner"] for o in outs)
+        rescued_26p = sum(
+            1 for d, o in zip(dos, outs)
+            if int(d.get("v2_base_rank") or d.get("ml_shortlist_rank") or 0) >= 26 and int(o.get("y_net_winner") or 0) == 1
+        )
         return {
             "recall25_nw": rec25_nw,
             "recall25_pct": round(rec25_nw / max(1, tot_nw) * 100.0, 1),
+            "net_winners_rescued_from_rank_26_plus": rescued_26p,
+            "trend_only_candidates": fstats.get("trend_only_candidates", 0),
+            "trend_only_candidates_survived_policy": fstats.get("trend_only_candidates_survived_policy", 0),
             "gross_orders": gross_o,
             "gross_share_pct": round(gross_o / max(1, tot_g) * 100.0, 1),
             "gross_lift": round((gross_o / 10.0) / max(1e-9, tot_g / N_TEST), 2),
             "net_orders": net_o,
+            "net_revenue_usd": net_rev,
             "net_share_pct": round(net_o / max(1, tot_n) * 100.0, 1),
             "net_lift": round((net_o / 10.0) / max(1e-9, tot_n / N_TEST), 2),
             "net_winners": nw,
@@ -419,25 +442,44 @@ def evaluate_single_seed(
             "distinct_categories": cats,
             "pinned_522987402_rank": pin_rank,
             "hard_blocked_tier1": fstats.get("hard_blocked_tier1", 0),
+            "with_hero_522987402": {
+                "net_orders": net_o,
+                "net_revenue_usd": net_rev,
+                "net_winners": nw,
+                "return_traps": traps,
+            },
+            "excl_hero_522987402": {
+                "net_orders": net_o_ex,
+                "net_revenue_usd": net_rev_ex,
+                "net_rev_share_pct": round(net_rev_ex / max(1e-9, tot_net_rev_ex) * 100.0, 1),
+                "net_winners": nw_ex,
+                "return_traps": traps_ex,
+                "pool_total_net_orders_ex_hero": tot_n_ex,
+                "pool_total_net_rev_ex_hero": tot_net_rev_ex,
+                "pool_total_nw_ex_hero": tot_nw_ex,
+            },
         }
 
+    # Production benchmark compares A0 (Pure V2) vs A2 (V2 + Policy + Live GT; NMF A4 demoted to research-only)
     ml_res = _eval_mode(enable_t15=False, use_nmf=False)
-    tp_res = _eval_mode(enable_t15=True, use_nmf=True)
+    tp_res = _eval_mode(enable_t15=True, use_nmf=False)
     dur = round(time.time() - t0, 2)
     print(
-        f"[Seed {seed:4d}] ({dur:5.1f}s) | Test(50): {tot_g}g/{tot_n}n/{tot_nw}NW/{tot_tr}Trap | "
-        f"ML Top10: {ml_res['net_orders']}n ({ml_res['net_share_pct']}%, {ml_res['net_lift']}x) NW={ml_res['net_winners']} Trap={ml_res['return_traps']} #522987402=R{ml_res['pinned_522987402_rank']} | "
-        f"TrendPulse A4: {tp_res['net_orders']}n ({tp_res['net_share_pct']}%, {tp_res['net_lift']}x) NW={tp_res['net_winners']} Trap={tp_res['return_traps']} Rec25={tp_res['recall25_nw']}/{tot_nw} #522987402=R{tp_res['pinned_522987402_rank']}"
+        f"[Seed {seed:4d}] ({dur:5.1f}s) | Test(50): {tot_g}g/{tot_n}n (${tot_net_rev:.0f}) | "
+        f"ML Top10: {ml_res['net_orders']}n (ex-hero {ml_res['excl_hero_522987402']['net_orders']}n/${ml_res['excl_hero_522987402']['net_revenue_usd']:.0f}) NW={ml_res['net_winners']} Trap={ml_res['return_traps']} | "
+        f"TrendPulse A2: {tp_res['net_orders']}n (ex-hero {tp_res['excl_hero_522987402']['net_orders']}n/${tp_res['excl_hero_522987402']['net_revenue_usd']:.0f}) NW={tp_res['net_winners']} Trap={tp_res['return_traps']} Rescued26+={tp_res['net_winners_rescued_from_rank_26_plus']}"
     )
     return {
         "seed": seed,
         "duration_sec": dur,
         "test_total_gross": tot_g,
         "test_total_net": tot_n,
+        "test_total_net_rev_usd": tot_net_rev,
         "test_total_nw": tot_nw,
         "test_total_traps": tot_tr,
         "pure_v2_ml": ml_res,
-        "trendpulse_a4": tp_res,
+        "trendpulse_a2": tp_res,
+        "trendpulse_a4": tp_res,  # backward-compatible key for existing dashboard JS
     }
 
 
@@ -467,6 +509,10 @@ def main() -> None:
                 "total_return_traps_5runs": int(sum(x["return_traps"] for x in arr)),
                 "mean_recall25_pct": round(float(np.mean([x["recall25_pct"] for x in arr])), 1),
                 "mean_distinct_cats": round(float(np.mean([x["distinct_categories"] for x in arr])), 1),
+                "mean_net_rev_usd": round(float(np.mean([x["net_revenue_usd"] for x in arr])), 2),
+                "mean_ex_hero_net_orders": round(float(np.mean([x["excl_hero_522987402"]["net_orders"] for x in arr])), 2),
+                "mean_ex_hero_net_rev_usd": round(float(np.mean([x["excl_hero_522987402"]["net_revenue_usd"] for x in arr])), 2),
+                "total_rescued_from_rank_26_plus": int(sum(x["net_winners_rescued_from_rank_26_plus"] for x in arr)),
                 "pinned_522987402_in_top10": f"{sum(1 for x in arr if x['pinned_522987402_rank'] is not None)}/{len(arr)}",
             }
 
@@ -478,7 +524,8 @@ def main() -> None:
             "top_k": 10,
             "pinned_id": PINNED_ID,
             "pure_v2_ml_summary": _agg("pure_v2_ml"),
-            "trendpulse_a4_summary": _agg("trendpulse_a4"),
+            "trendpulse_a2_summary": _agg("trendpulse_a2"),
+            "trendpulse_a4_summary": _agg("trendpulse_a2"),  # alias for dashboard compatibility
             "runs": runs,
             "agent_team_critique": [],
         }
