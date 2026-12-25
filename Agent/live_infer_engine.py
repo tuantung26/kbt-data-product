@@ -974,6 +974,7 @@ class LiveProductInferEngine:
         category_override: str | None = None,
         brand_override: str | None = None,
         as_of: str = "2026-12-23",
+        target_sell_date: str | None = None,
         image_data_url: str | None = None,
         product_code: str | None = None,
         user_notes: str | None = None,
@@ -1207,7 +1208,7 @@ class LiveProductInferEngine:
         formulas_map = {str(f.get("name")): f for f in self.engine_js.get("formulas", [])}
         matched_formulas = match_formulas_for_row(pseudo_row, formulas_map)
         cat_shift_map = {str(c.get("category")): c for c in self.engine_js.get("trends", {}).get("cat_shift", [])}
-        season = assess_seasonality(synth_rule_text, danh_muc, as_of, cat_shift_map)
+        season = assess_seasonality(synth_rule_text, danh_muc, as_of, cat_shift_map, target_sell_date=target_sell_date)
 
         # 7. Unit Economics & Break-Even Return Rate Guard (shared with batch dossier_builder for 100% parity)
         unit_econ = compute_unit_economics_guard(

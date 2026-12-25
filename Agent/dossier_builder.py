@@ -479,7 +479,13 @@ def match_formulas_for_row(row: dict[str, Any], formulas_by_name: dict[str, dict
     return hits[:3]
 
 
-def assess_seasonality(title: str, category: str, as_of_str: str, cat_shift_map: dict[str, dict[str, Any]]) -> dict[str, Any]:
+def assess_seasonality(
+    title: str,
+    category: str,
+    as_of_str: str,
+    cat_shift_map: dict[str, dict[str, Any]],
+    target_sell_date: str | None = None,
+) -> dict[str, Any]:
     """Check US Holiday shipping lead-time (~10 days) & 5-week empirical category momentum."""
     try:
         as_of = date.fromisoformat(as_of_str)
@@ -538,8 +544,8 @@ def assess_seasonality(title: str, category: str, as_of_str: str, cat_shift_map:
 
     from time_features import compute_target_window_features, compute_holiday_lead_features
 
-    tw = compute_target_window_features(as_of, lead_time_days=16)
-    hl = compute_holiday_lead_features(title, category, as_of=as_of, lead_time_days=16)
+    tw = compute_target_window_features(as_of, lead_time_days=16, target_sell_date=target_sell_date)
+    hl = compute_holiday_lead_features(title, category, as_of=as_of, lead_time_days=16, target_sell_date=target_sell_date)
 
     return {
         "as_of": as_of.isoformat(),
@@ -548,8 +554,11 @@ def assess_seasonality(title: str, category: str, as_of_str: str, cat_shift_map:
         "category_trend_status": cat_status,
         "category_trend_diff_pp": round(diff_pp, 1),
         "seasonal_adjustment_hint": round(seasonal_bonus, 2),
+        "target_date_mode": tw["target_date_mode"],
         "target_sell_start": tw["target_sell_start"],
         "target_sell_end": tw["target_sell_end"],
+        "order_deadline": tw["order_deadline"],
+        "days_until_order_deadline": tw["days_until_order_deadline"],
         "target_iso_week": tw["target_iso_week"],
         "target_week_sin": tw["target_week_sin"],
         "target_week_cos": tw["target_week_cos"],
@@ -629,6 +638,7 @@ def build_shortlist_dossiers(
     cat_shift_list: list[dict[str, Any]],
     images_dir: Path,
     as_of: str = "2026-12-24",
+    target_sell_date: str | None = None,
     shortlist_k: int = 25,
     trend_pack: dict[str, Any] | None = None,
     enable_tier15_reranker: bool | None = None,
@@ -676,7 +686,7 @@ def build_shortlist_dossiers(
 
         pos_rules, neg_rules = match_rules_for_row(row, extracted_rules)
         matched_formulas = match_formulas_for_row(row, formulas_map)
-        season = assess_seasonality(title_s, cat_s, as_of, cat_shift_map)
+        season = assess_seasonality(title_s, cat_s, as_of, cat_shift_map, target_sell_date=target_sell_date)
         vis = inspect_visual_asset(pid, images_dir, row.get("image_url"))
 
         pred_ret = float(row.get("pred_ret_pct") or 22.0)

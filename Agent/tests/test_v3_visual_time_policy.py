@@ -266,8 +266,22 @@ def test_unit_economics_schema_and_unknown_guard() -> None:
 def test_forward_time_features_12_months() -> None:
     tw = compute_target_window_features("2026-12-24", lead_time_days=16)
     assert tw["target_sell_start"] == "2027-01-09"
+    assert tw["target_date_mode"] == "auto_as_of_plus_lead"
     assert -1.0 <= tw["target_week_sin"] <= 1.0
     assert -1.0 <= tw["target_week_cos"] <= 1.0
+
+    # Custom user-entered target_sell_date (e.g. Valentine wave starting 2027-02-01)
+    tw_custom = compute_target_window_features("2026-12-25", lead_time_days=16, target_sell_date="2027-02-01")
+    assert tw_custom["target_date_mode"] == "user_target_sell_date"
+    assert tw_custom["target_sell_start"] == "2027-02-01"
+    assert tw_custom["order_deadline"] == "2027-01-16"
+    assert tw_custom["days_until_order_deadline"] == 22
+
+    hl_custom = compute_holiday_lead_features(
+        "Red Lace Valentine Dress", "Váy liền", as_of="2026-12-25", lead_time_days=16, target_sell_date="2027-02-01"
+    )
+    assert hl_custom["matched_holiday_key"] == "valentine"
+    assert hl_custom["sell_window_remaining_days"] == 13
 
     hl_xmas = compute_holiday_lead_features("Christmas Santa Sweater", "Áo", as_of="2026-12-20", lead_time_days=16)
     assert hl_xmas["sell_window_remaining_days"] <= 0

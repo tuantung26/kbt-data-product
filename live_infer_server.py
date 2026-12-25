@@ -282,11 +282,13 @@ class KBTRequestHandler(SimpleHTTPRequestHandler):
             rev_raw = req_data.get("shein_reviews")
             rev_val = int(float(rev_raw)) if (rev_raw not in (None, "")) else None
             manual_attrs = req_data.get("manual_attributes") or []
+            target_sell_date = str(req_data.get("target_sell_date") or "").strip() or None
 
             # Baseline title-only V2 score for transparent before/after comparison
             dos_base = ENGINE.build_live_dossier(
                 title=title, price_usd=price, category_override=req_data.get("category"),
                 brand_override=req_data.get("brand"), as_of=str(req_data.get("as_of") or "2026-12-23"),
+                target_sell_date=target_sell_date,
                 product_code=req_data.get("product_code"), user_notes=req_data.get("user_notes"),
                 cost_usd=cost_val, shein_rating=rating_val, shein_reviews=rev_val,
             )
@@ -301,11 +303,12 @@ class KBTRequestHandler(SimpleHTTPRequestHandler):
 
             with track_run(
                 "api_infer",
-                params={"title": title[:80], "price_usd": price, "category": req_data.get("category"), "as_of": str(req_data.get("as_of") or "2026-12-25"), "use_llm": use_llm, "has_image": bool(img_url)},
+                params={"title": title[:80], "price_usd": price, "category": req_data.get("category"), "as_of": str(req_data.get("as_of") or "2026-12-25"), "target_sell_date": target_sell_date, "use_llm": use_llm, "has_image": bool(img_url)},
             ) as run_log:
                 dossier = ENGINE.build_live_dossier(
                     title=title, price_usd=price, category_override=req_data.get("category"),
                     brand_override=req_data.get("brand"), as_of=str(req_data.get("as_of") or "2026-12-25"),
+                    target_sell_date=target_sell_date,
                     image_data_url=img_url, product_code=req_data.get("product_code"),
                     user_notes=req_data.get("user_notes"), vlm_perception=vlm_step0,
                     manual_attributes=manual_attrs, cost_usd=cost_val,

@@ -100,17 +100,35 @@ def parse_as_of_date(as_of: Any) -> date:
 def compute_target_window_features(
     as_of: Any,
     lead_time_days: int = DEFAULT_LEAD_TIME_DAYS,
+    target_sell_date: Any = None,
 ) -> Dict[str, Any]:
-    """Dịch cửa sổ đánh giá sang `t_target = as_of + lead_time_days` và mã hóa tuần hoàn."""
+    """
+    Dịch cửa sổ đánh giá sang `t_target`:
+      - Nếu người dùng tự nhập `target_sell_date`: dùng thẳng làm `t_target` và tính ngược `order_deadline = t_target - lead_time_days`.
+      - Nếu bỏ trống: tự động tính `t_target = as_of + lead_time_days`.
+    """
     d_as_of = parse_as_of_date(as_of)
-    d_target = d_as_of + timedelta(days=int(lead_time_days))
+    lead_d = int(lead_time_days)
+    has_custom_target = target_sell_date is not None and str(target_sell_date).strip() != ""
+    if has_custom_target:
+        d_target = parse_as_of_date(target_sell_date)
+        d_order_deadline = d_target - timedelta(days=lead_d)
+        mode = "user_target_sell_date"
+    else:
+        d_target = d_as_of + timedelta(days=lead_d)
+        d_order_deadline = d_as_of
+        mode = "auto_as_of_plus_lead"
+
     iso_week = int(d_target.isocalendar().week)
     angle = 2.0 * math.pi * (iso_week / 52.0)
     return {
         "as_of_date": d_as_of.isoformat(),
-        "lead_time_days": int(lead_time_days),
+        "lead_time_days": lead_d,
+        "target_date_mode": mode,
         "target_sell_start": d_target.isoformat(),
         "target_sell_end": (d_target + timedelta(days=30)).isoformat(),
+        "order_deadline": d_order_deadline.isoformat(),
+        "days_until_order_deadline": int((d_order_deadline - d_as_of).days),
         "target_iso_week": iso_week,
         "target_month": int(d_target.month),
         "target_week_sin": round(math.sin(angle), 5),
@@ -132,20 +150,24 @@ def compute_holiday_lead_features(
     as_of: Any = None,
     lead_time_days: int = DEFAULT_LEAD_TIME_DAYS,
     gt_entropy: Optional[float] = None,
+    target_sell_date: Any = None,
 ) -> Dict[str, Any]:
     """
-    Tính khoảng cách tới dịp lễ khớp với sản phẩm tại `t_target = as_of + lead_time_days`,
+    Tính khoảng cách tới dịp lễ khớp với sản phẩm tại `t_target`
+    (ưu tiên `target_sell_date` nếu người dùng tự nhập, ngược lại `as_of + lead_time_days`),
     số ngày còn bán được (`sell_window_remaining_days`), và `lead_time_decay_factor`.
     """
     d_as_of = parse_as_of_date(as_of)
-    d_target = d_as_of + timedelta(days=int(lead_time_days))
+    has_custom_target = target_sell_date is not None and str(target_sell_date).strip() != ""
+    d_target = parse_as_of_date(target_sell_date) if has_custom_target else (d_as_of + timedelta(days=int(lead_time_days)))
+    ref_for_occ = d_target if has_custom_target else d_as_of
     blob = f"{title or ''} {category or ''}".lower()
 
     matched_holidays: List[Tuple[int, Dict[str, Any], date]] = []
     nearest_any: Optional[Tuple[int, Dict[str, Any], date]] = None
 
     for h in US_RETAIL_HOLIDAYS:
-        h_date = _next_occurrence(d_as_of, h["month"], h["day"])
+        h_date = _next_occurrence(ref_for_occ, h["month"], h["day"])
         # Số ngày từ khi hàng bắt đầu bán (t_target) tới ngày lễ (cutoff)
         rem_days = (h_date - d_target).days
         if nearest_any is None or abs(rem_days) < abs(nearest_any[0]):

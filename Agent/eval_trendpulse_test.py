@@ -214,6 +214,7 @@ def run_oof_5x2_cv(
 def main() -> None:
     ap = argparse.ArgumentParser(description="KBT-TrendPulse Measurement-Locked Benchmark & Ablation Harness")
     ap.add_argument("--as-of", default="2026-12-24")
+    ap.add_argument("--target-sell-date", default=None, help="Optional custom target sell date (YYYY-MM-DD); defaults to as_of + 16d")
     ap.add_argument("--trend-pack", default=str(PACK_PATH))
     ap.add_argument("--use-llm", action="store_true", help="Call live LLM (default False = fast deterministic $0 gate)")
     ap.add_argument("--seed", type=int, default=42)
@@ -291,6 +292,7 @@ def _run_eval_main(args: argparse.Namespace, run_id: str, t0: float, run_log: An
         cat_shift_list=cat_shift,
         images_dir=IMAGES_DIR,
         as_of=args.as_of,
+        target_sell_date=args.target_sell_date,
         shortlist_k=25,
         trend_pack=trend_pack_used,
         enable_tier15_reranker=enable_t15,

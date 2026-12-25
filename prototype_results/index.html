@@ -413,8 +413,12 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
           </select>
         </div>
         <div class="fg">
-          <label for="lvDate">Ngày mốc mở bán (as_of)</label>
-          <input id="lvDate" type="date" value="2026-12-24">
+          <label for="lvDate">Ngày ra quyết định (as_of)</label>
+          <input id="lvDate" type="date" value="2026-12-25">
+        </div>
+        <div class="fg">
+          <label for="lvTargetDate">Ngày muốn bán trên sàn (tùy chọn — bỏ trống tự +16 ngày)</label>
+          <input id="lvTargetDate" type="date" value="">
         </div>
         <div class="fg">
           <label for="lvCode">Mã tham chiếu (tùy chọn)</label>
@@ -1583,7 +1587,7 @@ if (AG) {
               <span class="muted"><code>${esc(av.judge_backend)}</code> · ${av.latency_ms} ms</span>
             </div>
             <div style="font-size:15.5px;font-weight:650;margin-bottom:4px">${esc(res.name)}</div>
-            <div class="muted" style="margin-bottom:8px">Mã: <b>${esc(res.id)}</b> · Danh mục: <b>${esc(res.category)}</b> · Màu: <b>${esc(res.color)}</b> (${esc(res.color_source || '')}) · Giá: <b>$${fmt2(res.price_usd)}</b> (khung <code>${esc(res.price_band)}</code>) · Ngày: <code>${esc(sea.as_of)}</code></div>
+            <div class="muted" style="margin-bottom:8px">Mã: <b>${esc(res.id)}</b> · Danh mục: <b>${esc(res.category)}</b> · Màu: <b>${esc(res.color)}</b> (${esc(res.color_source || '')}) · Giá: <b>$${fmt2(res.price_usd)}</b> (khung <code>${esc(res.price_band)}</code>) · Ngày mốc: <code>${esc(sea.as_of)}</code>${sea.target_sell_start ? ` · Bán từ: <code>${esc(sea.target_sell_start)}</code> (Hạn đặt hàng: <code>${esc(sea.order_deadline || sea.as_of)}</code>)` : ''}</div>
 
             ${prov.vlm_step0_note ? `<div class="note" style="border-left-color:var(--mid);margin:8px 0;padding:8px 12px">👁️ <b>Bước 0 — VLM đọc Ảnh điền Feature:</b> ${esc(prov.vlm_step0_note)}${prov.visual_search_keywords ? `<br><span class="muted">Từ khóa tìm kiếm thị giác KNN: <code>${esc(prov.visual_search_keywords)}</code></span>` : ''}</div>` : ''}
             ${cl ? `<div class="note" style="border-left-color:var(--warn);margin:8px 0">⚠️ <b>Trùng mẫu lịch sử (${esc(cl.match_type)}):</b> Mã <a href="https://www.geekbi.com/shein/goods/detail?goodsId=${esc(cl.matched_id)}&siteId=2" target="_blank" rel="noopener"><b>#${esc(cl.matched_id)}</b></a> ($${fmt1(cl.matched_price_usd)}) — từng bán <b>${cl.historical_gross_orders} đơn / ${cl.historical_net_orders} đơn ròng</b> (${esc(cl.historical_class)}).</div>` : ''}
@@ -1792,7 +1796,8 @@ if (AG) {
           title,
           price_usd: price,
           category: $('#lvCat').value,
-          as_of: $('#lvDate').value || '2026-12-24',
+          as_of: $('#lvDate').value || '2026-12-25',
+          target_sell_date: $('#lvTargetDate') ? ($('#lvTargetDate').value || null) : null,
           product_code: $('#lvCode').value.trim(),
           user_notes: $('#lvNotes').value.trim(),
           cost_usd: $('#lvCost').value ? parseFloat($('#lvCost').value) : null,
