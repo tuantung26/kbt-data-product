@@ -217,7 +217,7 @@ def main() -> None:
     ap.add_argument("--trend-pack", default=str(PACK_PATH))
     ap.add_argument("--use-llm", action="store_true", help="Call live LLM (default False = fast deterministic $0 gate)")
     ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--ablation", choices=["A0", "A1", "A2", "A3", "A4"], default="A1")
+    ap.add_argument("--ablation", choices=["A0", "A1", "A2", "A3", "A4"], default="A2")
     ap.add_argument("--run-id", default=None)
     ap.add_argument("--m-oof", type=int, default=60)
     ap.add_argument("--k-core", type=int, default=18)
