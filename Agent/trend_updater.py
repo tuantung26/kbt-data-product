@@ -882,7 +882,15 @@ def update_trend_packs(as_of: str = "2026-12-24", skip_live_gt: bool = False, us
         json.dumps(result_pack["sources_summary"] | {"updated_at": result_pack["updated_at"], "as_of": as_of}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    print(f"[TrendPulse] Updated {PACK_PATH.name} in {result_pack['duration_sec']}s | GT: {gt_source_used} | Reddit: {len(reddit_posts)} | KB: {len(kb_docs)} | Compiler: {compiler_used}")
+    # Sprint 4: Archive frozen weekly snapshot for Prospective Shadow Walk-Forward
+    snap_dir = ROOT / "data" / "snapshots" / f"as_of={as_of}"
+    snap_dir.mkdir(parents=True, exist_ok=True)
+    (snap_dir / "seasonal_trend_packs.json").write_text(json.dumps(result_pack, ensure_ascii=False, indent=2), encoding="utf-8")
+    (snap_dir / "snapshot_manifest.json").write_text(
+        json.dumps({"as_of": as_of, "updated_at": result_pack["updated_at"], "sources_summary": result_pack["sources_summary"]}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    print(f"[TrendPulse] Updated {PACK_PATH.name} + snapshot {snap_dir.name} in {result_pack['duration_sec']}s | GT: {gt_source_used} | Reddit: {len(reddit_posts)} | KB: {len(kb_docs)} | Compiler: {compiler_used}")
     return result_pack
 
 

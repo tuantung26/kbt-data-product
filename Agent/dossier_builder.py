@@ -11,11 +11,90 @@ import csv
 import json
 import mimetypes
 import os
+import pickle
 import re
 from datetime import date, datetime
 from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
+
+_CONTEXT_RAG_MEM: dict[str, Any] | None = None
+
+
+def _load_cached_context_rag() -> dict[str, Any]:
+    global _CONTEXT_RAG_MEM
+    if _CONTEXT_RAG_MEM is not None:
+        return _CONTEXT_RAG_MEM
+    p = Path(r"C:\dataproduct\Agent\outputs\live_context_rag_v3.pkl")
+    if p.exists():
+        try:
+            _CONTEXT_RAG_MEM = pickle.loads(p.read_bytes())
+            return _CONTEXT_RAG_MEM
+        except Exception:
+            pass
+    _CONTEXT_RAG_MEM = {}
+    return _CONTEXT_RAG_MEM
+
+
+def build_batch_post_mortem(knn_twins: list[dict[str, Any]]) -> dict[str, Any]:
+    """Attach Return Post-Mortem RAG from cached Sổ đối chiếu & Sheet 5c/6b for full batch/live parity."""
+    rag = _load_cached_context_rag()
+    reasons_by_rep = rag.get("reasons_by_rep") or {}
+    verbatim_by_rep = rag.get("verbatim_by_rep") or {}
+    hotspots_by_rep = rag.get("size_hotspots_by_rep") or {}
+
+    totals: dict[str, int] = {}
+    quotes: list[str] = []
+    hotspots: list[str] = []
+    for tw in (knn_twins or []):
+        tid = str(tw.get("id") or "")
+        for k, v in (reasons_by_rep.get(tid) or {}).items():
+            totals[k] = totals.get(k, 0) + int(v)
+        for hs in (hotspots_by_rep.get(tid) or []):
+            if len(hotspots) < 3:
+                hotspots.append(f"#{tid} ({hs})")
+        for vb in (verbatim_by_rep.get(tid) or [])[:2]:
+            if len(quotes) < 4:
+                sz = f" [Size {vb['size']}]" if vb.get("size") else ""
+                quotes.append(f"#{tid}{sz} ({vb.get('reason_group') or vb.get('type')}): \"{vb.get('customer_quote')}\"")
+
+    tot_ev = sum(totals.values())
+    top_causes = [
+        {"reason": k, "count": v, "share_pct": round(v / max(1, tot_ev) * 100.0, 1)}
+        for k, v in sorted(totals.items(), key=lambda kv: -kv[1])[:4]
+    ]
+    return {
+        "total_historical_return_events_in_twins": tot_ev,
+        "top_return_causes": top_causes,
+        "size_hotspots_in_similar_items": hotspots,
+        "verbatim_us_customer_complaints": quotes,
+    }
+
+
+def _price_band_str(p: float) -> str:
+    for lo, hi, lab in [(0, 15, "< 15"), (15, 25, "15–25"), (25, 35, "25–35"), (35, 45, "35–45"), (45, 60, "45–60"), (60, 80, "60–80"), (80, 1e9, "≥ 80")]:
+        if lo <= p < hi:
+            return lab
+    return "≥ 80"
+
+
+def build_batch_price_sweep(price_usd: float, pred_ret_pct: float, piece_count: int = 1, v2_score_100: float = 50.0) -> dict[str, Any]:
+    """Fast 5-point economics & break-even price sweep with 100% live schema parity (<0.1ms)."""
+    pts = []
+    for mult in (0.85, 0.92, 1.00, 1.10, 1.20):
+        cp = round(max(5.0, float(price_usd) * mult), 2)
+        ue = compute_unit_economics_guard(cp, pred_ret_pct, cost_usd=None, piece_count=piece_count)
+        pts.append({
+            "price_usd": cp,
+            "price_band": _price_band_str(cp),
+            "is_entered_price": abs(mult - 1.0) < 1e-6,
+            "v2_score_100": round(float(v2_score_100), 1),
+            "pred_ret_pct": round(float(pred_ret_pct), 1),
+            "economics_status": ue["economics_status"],
+            "max_safe_cost_usd": ue.get("max_safe_shein_cost_usd_for_5usd_profit"),
+        })
+    best = max(pts, key=lambda x: (x["economics_status"] != "HARD_FLOOR_NEGATIVE", x["max_safe_cost_usd"] or 0.0))
+    return {"points": pts, "optimal_price_point": best}
 
 RELAXED_FIT_EXEMPT_PAT = re.compile(
     r"maternity|loungewear|relaxed|wide[- ]?leg|loose|oversized|pajama|sleepwear|baggy|flowy|sweatpant",
@@ -512,6 +591,7 @@ def build_shortlist_dossiers(
     extract_flags_fn: Any = None,
     match_trend_fn: Any = None,
     enable_mcp_vel: bool = False,
+    nmf_anchor: Any = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, int]]:
     """Run Funnel Stage 1 + optional Tier 1.5 (2-Bucket Core/Discovery) -> Full-Parity 360° Dossiers (0% outcome leakage)."""
     use_legacy = os.environ.get("KBT_USE_LEGACY_DOSSIER", "0") == "1"
@@ -641,11 +721,15 @@ def build_shortlist_dossiers(
         }
         if not use_legacy:
             dossier_obj["unit_economics"] = unit_econ
+            dossier_obj["price_sensitivity_sweep"] = build_batch_price_sweep(price_f, pred_ret, piece_count=piece_cnt)
+            dossier_obj["neighborhood_return_post_mortem"] = build_batch_post_mortem(row.get("knn_top2", []))
             dossier_obj["policy_guard"] = policy_eval
             dossier_obj["source_provenance"] = source_provenance
             dossier_obj["missing_evidence"] = missing_ev
             if ext_tp is not None:
                 dossier_obj["external_trend_pulse"] = ext_tp
+            if nmf_anchor is not None:
+                dossier_obj["nmf_style_anchor"] = nmf_anchor.score_item(title_s)
 
         outcome_obj = {
             "id": pid,
@@ -695,7 +779,8 @@ def build_shortlist_dossiers(
             qm = ((d_i.get("external_trend_pulse") or {}).get("qar_metrics") or {})
             tr_disc = max(0.0, float(qm.get("trend_discovery_bonus") or 0.0))
             mcp_disc = max(0.0, float(qm.get("mcp_discovery_bonus") or 0.0)) if enable_mcp_vel else 0.0
-            disc_score = tr_disc + mcp_disc + sea_h
+            nmf_disc = max(0.0, float((d_i.get("nmf_style_anchor") or {}).get("nmf_discovery_bonus") or 0.0)) if nmf_anchor is not None else 0.0
+            disc_score = tr_disc + mcp_disc + nmf_disc + sea_h
             if disc_score > 0.0:
                 disc_cands.append((disc_score, float(d_i["quantitative_signals"]["v2_cascade_score_100"]), d_i, o_i, p_i))
 

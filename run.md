@@ -95,5 +95,21 @@ python -I -W ignore .\Agent\trend_updater.py --as-of 2026-12-24
 ```
 
 - Tự động tính `Target_Wear_Window = as_of + 16 ngày` (bù lead-time ship sang Mỹ).
-- Kéo dữ liệu từ **3 nguồn tách biệt**: (1) **Google Trends 52 tuần Mỹ** (`SerpApi` nếu có `SERPAPI_API_KEY` trong `.env`, hoặc `pytrends` miễn phí có fallback mùa vụ), (2) **Pain Points & bài viết khách Mỹ** (file drop-in trong `knowledge_base\` + public Reddit JSON `r/femalefashionadvice`, `r/MidsizeFashion` + optional `TAVILY_API_KEY`/`SERPER_API_KEY`), và (3) **Động lượng nội bộ KBT** từ `prototype_results\engine_data.js`.
-- Nén toàn bộ thành 1 gói sạch `Agent\seasonal_trend_packs.json` để `live_infer_engine.py` và `multimodal_judge.py` tiêu thụ ở thời gian chạy (không tăng số ô người dùng phải nhập).
+- Kéo dữ liệu từ **4 nguồn tách biệt**: (1) **Google Trends 52 tuần Mỹ** (`SerpApi` batch-5: 6 lượt / 26 từ khóa live nếu có `SERPAPI_API_KEY` trong `.env`, hoặc `pytrends` + fallback mùa vụ), (2) **Pain Points & bài viết khách Mỹ** (`knowledge_base\` + `Tavily` web search + Reddit public JSON), (3) **Động lượng nội bộ KBT** từ `prototype_results\engine_data.js`, và (4) **KBT Live MCP** (`Agent\export_kbt_mcp.py` stitch đủ shop hạng A–D).
+- Nén toàn bộ thành 1 gói sạch `Agent\seasonal_trend_packs.json` đồng thời lưu snapshot đóng băng vào `data\snapshots\as_of=YYYY-MM-DD\`.
+
+## 6. Kiểm thử CI Tầng A, Walk-Forward Replay & Ablation (`A0 → A4`)
+
+```powershell
+cd C:\dataproduct
+
+# 1. Chạy toàn bộ 8 bài test Unit, Parity, Walk-Forward & Chống rò rỉ (<5s, $0)
+python -I -W ignore .\Agent\tests\test_trendpulse_v2.py
+
+# 2. Chạy Retrospective Walk-Forward Replay trên 9 mốc Dữ liệu backtest (110 dòng)
+python -I -W ignore .\Agent\walkforward_replay.py
+
+# 3. Chạy Ablation A0..A4 + 5x2 OOF CV + R=3 Stability Gate (thêm --use-llm --write-dashboard-js để cập nhật Tab 6)
+python -I -W ignore .\Agent\eval_trendpulse_test.py --ablation A2 --as-of 2026-12-25 --oof-cv
+python -I -W ignore .\Agent\eval_trendpulse_test.py --ablation A4 --as-of 2026-12-25 --llm-repeats 3
+```

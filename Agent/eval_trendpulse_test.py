@@ -41,6 +41,7 @@ if str(AGENT_DIR) not in sys.path:
 from dossier_builder import build_shortlist_dossiers
 from live_infer_engine import MULTI
 from multimodal_judge import judge_single_live_dossier, select_diverse_portfolio
+from nmf_style_anchor import TrainOnlyNMFStyleAnchor
 from trend_updater import PACK_PATH, load_trend_pack, match_trend_pulse_for_item
 
 FORBIDDEN_LEAKAGE_KEYS = {
@@ -215,11 +216,12 @@ def main() -> None:
     ap.add_argument("--trend-pack", default=str(PACK_PATH))
     ap.add_argument("--use-llm", action="store_true", help="Call live LLM (default False = fast deterministic $0 gate)")
     ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--ablation", choices=["A0", "A1", "A2", "A3"], default="A1")
+    ap.add_argument("--ablation", choices=["A0", "A1", "A2", "A3", "A4"], default="A1")
     ap.add_argument("--run-id", default=None)
     ap.add_argument("--m-oof", type=int, default=60)
     ap.add_argument("--k-core", type=int, default=18)
     ap.add_argument("--oof-cv", action="store_true", help="Also run 5x2 Repeated Stratified OOF CV on 883 Train rows")
+    ap.add_argument("--llm-repeats", type=int, default=1, help="Repeat R times (e.g. R=3) to measure Top-10 Jaccard & MAD(agent_delta)")
     ap.add_argument("--write-dashboard-js", action="store_true", help="Overwrite prototype_results/trendpulse_eval.js")
     args = ap.parse_args()
 
@@ -246,14 +248,18 @@ def main() -> None:
     # A1: Tier 1.5 2-Bucket + G_core + 3-Tier Policy (force KBT_ENABLE_LIVE_GT=0, no MCP vel)
     # A2: A1 + Live Google Trends 52w (SerpApi 26/26)
     # A3: A2 + Vel_MCP_safe (discovery-only)
-    enable_t15 = args.ablation in ("A1", "A2", "A3")
+    # A4: A2 + Train-Only NMF(K=18) Style Embedding Anchor
+    enable_t15 = args.ablation in ("A1", "A2", "A3", "A4")
     enable_mcp_vel = (args.ablation == "A3")
-    prev_live_gt_env = os.environ.get("KBT_ENABLE_LIVE_GT")
     if args.ablation == "A1":
         os.environ["KBT_ENABLE_LIVE_GT"] = "0"
-    elif args.ablation in ("A2", "A3"):
+    elif args.ablation in ("A2", "A3", "A4"):
         os.environ["KBT_ENABLE_LIVE_GT"] = "1"
     trend_pack_used = None if args.ablation == "A0" else trend_pack
+    nmf_anchor = None
+    if args.ablation == "A4":
+        nmf_anchor = TrainOnlyNMFStyleAnchor(train_rows, n_components=18, seed=args.seed)
+        nmf_anchor.bind_trend_pack(trend_pack_used)
 
     oof_cv_report = None
     if args.oof_cv:
@@ -280,6 +286,7 @@ def main() -> None:
         extract_flags_fn=extract_title_flags,
         match_trend_fn=match_trend_pulse_for_item if trend_pack_used is not None else None,
         enable_mcp_vel=enable_mcp_vel,
+        nmf_anchor=nmf_anchor,
     )
 
     # Hard Sprint 0 Leakage Assertion BEFORE Stage 3!
@@ -295,18 +302,42 @@ def main() -> None:
         av["_final_rank_key"] = round(v2_100 + float(av["agent_delta"]) + 0.05 * unclipped, 3)
         return idx, res
 
-    judged_indexed: list[tuple[int, dict[str, Any]]] = []
-    if args.use_llm:
-        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
-            for item in ex.map(_eval_one, enumerate(dossiers)):
-                judged_indexed.append(item)
-    else:
-        for idx_d in enumerate(dossiers):
-            judged_indexed.append(_eval_one(idx_d))
-    judged_indexed.sort(key=lambda x: x[0])
-    judged = [x[1] for x in judged_indexed]
+    def _run_judge_pass() -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+        j_idx: list[tuple[int, dict[str, Any]]] = []
+        if args.use_llm:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+                for item in ex.map(_eval_one, enumerate(dossiers)):
+                    j_idx.append(item)
+        else:
+            for idx_d in enumerate(dossiers):
+                j_idx.append(_eval_one(idx_d))
+        j_idx.sort(key=lambda x: x[0])
+        j_all = [x[1] for x in j_idx]
+        s_top, d_rest = select_diverse_portfolio(j_all, final_k=10, max_per_category=4, max_per_brand=2)
+        return j_all, s_top, d_rest
 
-    selected, deferred = select_diverse_portfolio(judged, final_k=10, max_per_category=4, max_per_brand=2)
+    n_rep = max(1, int(args.llm_repeats))
+    judged, selected, deferred = _run_judge_pass()
+    stability_report = None
+    if n_rep > 1:
+        top10_sets = [{x["id"] for x in selected}]
+        deltas_mat = [[float(x["agent_verdict"]["agent_delta"]) for x in judged]]
+        for _ in range(1, n_rep):
+            j_r, s_r, _ = _run_judge_pass()
+            top10_sets.append({x["id"] for x in s_r})
+            deltas_mat.append([float(x["agent_verdict"]["agent_delta"]) for x in j_r])
+        jacc_pairs = [
+            len(top10_sets[i] & top10_sets[j]) / max(1, len(top10_sets[i] | top10_sets[j]))
+            for i in range(n_rep) for j in range(i + 1, n_rep)
+        ]
+        d_arr = np.array(deltas_mat, dtype=float)
+        mad_delta = float(np.mean(np.abs(d_arr - np.mean(d_arr, axis=0, keepdims=True))))
+        stability_report = {
+            "repeats": n_rep,
+            "mean_top10_jaccard": round(float(np.mean(jacc_pairs)), 3),
+            "mad_agent_delta": round(mad_delta, 3),
+            "stability_gate_passed": (float(np.mean(jacc_pairs)) >= 0.80 and mad_delta <= 1.5),
+        }
 
     def _audit(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
         out = []
@@ -369,6 +400,7 @@ def main() -> None:
             "pure_v2_ml_top_10": ml_stats,
             "run_top_10": tp_stats,
             "oof_5x2_cv": oof_cv_report,
+            "stability_report": stability_report,
         },
     }
     (run_dir / "run_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")

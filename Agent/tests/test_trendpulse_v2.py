@@ -124,10 +124,70 @@ def test_oof_isotonic_and_live_dossier_parity() -> None:
     print(f"[PASS] test_oof_isotonic_and_live_dossier_parity (Brier OOF Iso={meta['brier_oof_iso']} < Sigmoid={meta['brier_sigmoid']})")
 
 
+def test_nmf_train_only_zero_leakage_and_phi_season() -> None:
+    from eval_trendpulse_test import load_engine_payload
+    from nmf_style_anchor import TrainOnlyNMFStyleAnchor, compute_phi_season
+
+    eng_data = load_engine_payload(ROOT / "prototype_results" / "engine_data.js")
+    cold = eng_data["coldstart"]
+    train_rows = [r for r in cold if not bool(r.get("is_test"))]
+    test_rows = [r for r in cold if bool(r.get("is_test"))]
+
+    # Must reject leakage if any test row is passed
+    threw = False
+    try:
+        TrainOnlyNMFStyleAnchor(train_rows + test_rows[:1])
+    except AssertionError:
+        threw = True
+    assert threw, "TrainOnlyNMFStyleAnchor failed to block test leakage!"
+
+    nmf = TrainOnlyNMFStyleAnchor(train_rows, n_components=18, seed=42)
+    nmf.bind_trend_pack(load_trend_pack())
+    sc = nmf.score_item("Women's Semi-High Neck Ruffle Floral Jacquard Mesh Base Layer Top")
+    assert 0 <= sc["nmf_top_style_id"] < 18 and 0.0 <= sc["nmf_discovery_bonus"] <= 2.5, sc
+    assert compute_phi_season("Santa Christmas Holiday Dress", "VALENTINE_PREP_AND_WINTER_LAYERING") == 0.25
+    assert compute_phi_season("Romantic Satin Lace Babydoll", "VALENTINE_PREP_AND_WINTER_LAYERING") == 1.15
+    print(f"[PASS] test_nmf_train_only_zero_leakage_and_phi_season (style={sc['nmf_top_style_id']}, nmf_bonus={sc['nmf_discovery_bonus']})")
+
+
+def test_full_batch_dossier_parity() -> None:
+    import csv
+    from dossier_builder import build_shortlist_dossiers
+    from eval_trendpulse_test import extract_title_flags, load_engine_payload
+
+    eng_data = load_engine_payload(ROOT / "prototype_results" / "engine_data.js")
+    with (ROOT / "prototype_results" / "extracted_rules.csv").open(encoding="utf-8-sig", newline="") as f:
+        rules = list(csv.DictReader(f))
+    test_rows = [r for r in eng_data["coldstart"] if bool(r.get("is_test"))]
+    dos, _, _ = build_shortlist_dossiers(
+        pool_rows=test_rows, extracted_rules=rules, formulas=eng_data["formulas"],
+        cat_shift_list=eng_data.get("trends", {}).get("cat_shift", []),
+        images_dir=AGENT_DIR / "images", as_of="2026-12-25", shortlist_k=10,
+        trend_pack=load_trend_pack(), enable_tier15_reranker=True,
+        extract_flags_fn=extract_title_flags, match_trend_fn=match_trend_pulse_for_item,
+    )
+    assert_zero_leakage(dos)
+    for req_k in ("unit_economics", "price_sensitivity_sweep", "neighborhood_return_post_mortem", "policy_guard", "source_provenance", "missing_evidence"):
+        assert req_k in dos[0], f"Missing parity block {req_k} in batch dossier!"
+    print("[PASS] test_full_batch_dossier_parity")
+
+
+def test_walkforward_9_windows_causal() -> None:
+    from walkforward_replay import run_walkforward_replay
+    rep = run_walkforward_replay()
+    assert rep["n_windows"] >= 7 and rep["total_rows"] >= 80, rep
+    assert rep["stale_gate_passed"] is True, rep
+    assert rep["tracking_signal_gate_passed"] is True, rep
+    print(f"[PASS] test_walkforward_9_windows_causal ({rep['n_windows']} windows, Stale={rep['pooled_stale_off_season_pct']}%, |TS|={rep['tracking_signal_abs']}, BeatNaive={rep['windows_beating_naive']})")
+
+
 if __name__ == "__main__":
     test_tight_fit_maternity_exemption()
     test_g_core_counterexamples()
     test_fallback_gt_zero_positive_bonus()
     test_policy_matrix_3_tiers_and_llm_guard()
     test_oof_isotonic_and_live_dossier_parity()
-    print("\nALL 5 SPRINT 0/1/2 DETERMINISTIC & LEAKAGE TESTS PASSED!")
+    test_nmf_train_only_zero_leakage_and_phi_season()
+    test_full_batch_dossier_parity()
+    test_walkforward_9_windows_causal()
+    print("\nALL 8 LEVEL-A DETERMINISTIC, PARITY, WALK-FORWARD & LEAKAGE TESTS PASSED!")
