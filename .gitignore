@@ -39,6 +39,7 @@ venv/
 # Nested Git repositories / unrelated worktrees
 KBT-SKILL/
 dataproduct/
+cralw-shein-optimizer/
 
 # Local Claude state
 .claude/
