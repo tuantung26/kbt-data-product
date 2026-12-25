@@ -346,6 +346,30 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
         <div class="sub">Mọi quyết định &amp; bộ keyword dưới đây đều được sinh ra khi <b>che hoàn toàn số đơn thực tế</b>, chỉ mở đối chiếu hậu kiểm sau khi hoàn tất.</div>
         <div id="tpAuditTable"></div>
       </div>
+
+      <div id="msBenchWrap" style="display:none;margin-top:26px">
+        <h2>🔁 Kiểm chứng Độ Ổn Định qua 5 Lần Xoay Tập Train/Test (5 Seeds × 50 Mẫu Test → Trích Top 10)</h2>
+        <p class="lead">Mỗi lần xoay dùng một seed độc lập (<code>42, 101, 2026, 777, 999</code>), re-train hoàn toàn từ đầu trên <b>933 mẫu Train</b> (0% rò rỉ) và đánh giá trên <b>50 mẫu Test phân tầng 3 lớp</b> (luôn giữ mã <code>#522987402</code> trong tập Test) để đo phương sai thật thay vì phụ thuộc vào 1 lần chia duy nhất.</p>
+        <div class="note" id="msBenchNote" style="border-left-color:var(--good)"></div>
+        <div class="kpis" id="msBenchKpis"></div>
+        <div class="grid" style="margin-bottom:16px">
+          <div class="card">
+            <h3>% Đơn Ròng Gom Được qua 5 Seeds (Top 10 / 50 Mẫu Test · Nền Ngẫu nhiên = 20%)</h3>
+            <div class="sub">So sánh tỷ trọng đơn ròng thực tế mà <code>KBT-TrendPulse (A4)</code> gom được trên 5 tập Test độc lập:</div>
+            <div id="msChart"></div>
+          </div>
+          <div class="card">
+            <h3>Nhận xét &amp; Phản biện từ Đội Multi-Agent (Data Skeptic &amp; Merchandising Critic)</h3>
+            <div class="sub">Tổng hợp tự động độ ổn định, phương sai giữa các seed và khuyến nghị vận hành thực tế:</div>
+            <div id="msAgentCritique"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Bảng Chi Tiết 5 Lần Xoay Train/Test (Pure V2 ML vs. <code>KBT-TrendPulse A4</code>)</h3>
+          <div class="sub">Mỗi dòng là một lần chia hoàn toàn mới (`933 Train / 50 Test`, trích `Top 10`, giữ `#522987402`):</div>
+          <div id="msTable"></div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -525,6 +549,7 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 <script src="rule_data.js?v=20261222_v4"></script>
 <script src="agent_data.js?v=20261222_v4"></script>
 <script src="trendpulse_eval.js?v=20261225_v1"></script>
+<script src="multiseed_eval.js?v=20261225_v1"></script>
 <script>
 (() => {
 const $ = (s, el = document) => el.querySelector(s);
@@ -1144,44 +1169,47 @@ if (AG) {
     const tp = c.trendpulse_agent_top_10 || {};
     const tG = TP.test_total_gross_orders || totGross;
     const tN = TP.test_total_net_orders || totNet;
+    const tPool = TP.test_pool_size || cmp.test_pool_size || 50;
+    const tNwTot = TP.test_total_net_winners || 7;
+    const randFrac = 10 / Math.max(1, tPool);
 
     const wf = TP.walkforward_replay;
     const oof = TP.oof_5x2_cv;
     const cal = TP.calibrator_summary;
     const extraNotes = [
-      cal ? `Hiệu chuẩn 5-fold Train-OOF Isotonic: <b>Brier ${cal.brier_oof_iso}</b> vs Sigmoid ${cal.brier_sigmoid} (<b>-34,8%</b> sai số, 0% rò rỉ Test)` : '',
-      oof ? `OOF 5×2 CV (883 Train): Recall@25 <b>${fmt1(oof.A0_mean_recall25*100)}% → ${fmt1(oof.A1_mean_recall25*100)}%</b>` : '',
+      cal ? `Hiệu chuẩn 5-fold Train-OOF Isotonic: <b>Brier ${cal.brier_oof_iso}</b> vs Sigmoid ${cal.brier_sigmoid} (0% rò rỉ Test)` : '',
+      oof ? `OOF 5×2 CV (${oof.n_train_rows} Train): Recall@25 <b>${fmt1(oof.A0_mean_recall25*100)}% → ${fmt1(oof.A1_mean_recall25*100)}%</b>` : '',
       wf ? `Walk-Forward ${wf.n_windows} mốc lịch sử: <b>Stale ${wf.pooled_stale_off_season_pct}%</b> (<5% PASS) · <b>|TS| ${wf.tracking_signal_abs}</b> (<3,75 PASS)` : ''
     ].filter(Boolean).join(' · ');
 
-    $('#tpBenchNote').innerHTML = `<b>Kết quả hậu kiểm nhánh <code>KBT-TrendPulse</code> (${esc(TP.ablation || 'v2')} · ${esc(TP.evaluated_at)} · ${TP.llm_live_count}/${TP.shortlist_count} gọi live <code>${esc(TP.backend_used)}</code> trong ${TP.duration_sec}s):</b> Top 10 gom được <b>${tp.gross_orders_captured} đơn tổng</b> (<b>${tp.gross_orders_share_pct}%</b>, Lift <b>${tp.gross_orders_lift}×</b>) · <b>${tp.net_orders_captured} đơn ròng</b> (<b>${tp.net_orders_share_pct}%</b>, Lift <b>${tp.net_orders_lift}×</b>) · trúng <b>${tp.net_winners}/${tp.k} (${tp.net_winner_pct}%, Lift ${tp.net_winner_lift}×) Net Winner</b> · <b>${tp.return_traps} Bẫy hoàn cao</b> · đa dạng <b>${tp.distinct_categories} danh mục</b>.${extraNotes ? `<br><span class="muted">✅ ${extraNotes}</span>` : ''}`;
+    $('#tpBenchNote').innerHTML = `<b>Kết quả hậu kiểm nhánh <code>KBT-TrendPulse</code> (${esc(TP.ablation || 'v2')} · Tập Test ${tPool} mẫu · ${esc(TP.evaluated_at)} · ${TP.llm_live_count}/${TP.shortlist_count} gọi live <code>${esc(TP.backend_used)}</code> trong ${TP.duration_sec}s):</b> Top 10 gom được <b>${tp.gross_orders_captured} đơn tổng</b> (<b>${tp.gross_orders_share_pct}%</b>, Lift <b>${tp.gross_orders_lift}×</b>) · <b>${tp.net_orders_captured} đơn ròng</b> (<b>${tp.net_orders_share_pct}%</b>, Lift <b>${tp.net_orders_lift}×</b>) · trúng <b>${tp.net_winners}/${tp.k} (${tp.net_winner_pct}%, Lift ${tp.net_winner_lift}×) Net Winner</b> · <b>${tp.return_traps} Bẫy hoàn cao</b> · đa dạng <b>${tp.distinct_categories} danh mục</b>.${extraNotes ? `<br><span class="muted">✅ ${extraNotes}</span>` : ''}`;
 
     $('#tpBenchKpis').innerHTML = [
-      ['Tổng đơn thực tế (TrendPulse Top 10)', `${tp.gross_orders_captured} đơn`, `Chiếm ${tp.gross_orders_share_pct}% của 100 mẫu · Lift ${tp.gross_orders_lift}×`],
+      ['Tổng đơn thực tế (TrendPulse Top 10)', `${tp.gross_orders_captured} đơn`, `Chiếm ${tp.gross_orders_share_pct}% của ${tPool} mẫu · Lift ${tp.gross_orders_lift}×`],
       ['Tổng đơn ròng (đã trừ hoàn)', `${tp.net_orders_captured} đ.ròng`, `Chiếm ${tp.net_orders_share_pct}% tổng ${tN} đ.ròng · Lift ${tp.net_orders_lift}×`],
-      ['Trúng Net Winner (Top 10)', `${tp.net_winners}/${tp.k} (${tp.net_winner_pct}%)`, `Lift ${tp.net_winner_lift}× (ML thuần: ${ml.net_winners}/10 · V2 Agent: ${v2a.net_winners}/10)`],
+      ['Trúng Net Winner (Top 10)', `${tp.net_winners}/${tp.k} (${tp.net_winner_pct}%)`, `Lift ${tp.net_winner_lift}× so với nền ${fmt1(tNwTot / tPool * 100)}% (ML thuần: ${ml.net_winners}/10)`],
       ['Dính Bẫy hoàn cao', `${tp.return_traps}/10 mẫu`, `ML thuần dính ${ml.return_traps} mẫu · Đa dạng ${tp.distinct_categories} danh mục`],
-      ['Tỷ lệ gọi Live VLM thành công', `${TP.llm_live_count}/${TP.shortlist_count}`, `Thời gian chấm 25 mẫu: ${TP.duration_sec}s (4 luồng song song)`]
+      ['Tỷ lệ gọi Live VLM thành công', `${TP.llm_live_count}/${TP.shortlist_count}`, `Thời gian chấm ${TP.shortlist_count} mẫu: ${TP.duration_sec}s (4 luồng song song)`]
     ].map(([l, v, n]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="n">${n}</div></div>`).join('');
 
     const fmtCompRow = (label, o) => ({
       mode: label,
-      gross: `${o.gross_orders_captured} / ${tG} (${fmt1(o.gross_orders_captured / tG * 100)}% · Lift ${fmt2((o.gross_orders_captured / Math.max(1, o.k)) / (tG / 100))}×)`,
+      gross: `${o.gross_orders_captured} / ${tG} (${fmt1(o.gross_orders_captured / tG * 100)}% · Lift ${fmt2((o.gross_orders_captured / Math.max(1, o.k)) / (tG / tPool))}×)`,
       net: `${o.net_orders_captured} / ${tN} (${o.net_orders_share_pct}% · Lift ${o.net_orders_lift}×)`,
       nw: `${o.net_winners}/${o.k} (${o.net_winner_pct}% · Lift ${o.net_winner_lift}×)`,
       trap: `${o.return_traps} mẫu`
     });
     table($('#tpCompTable'), [
-      { k: 'mode', t: 'Phương án (Top 10 trên 100 mẫu Test)' },
+      { k: 'mode', t: `Phương án (Top 10 trên ${tPool} mẫu Test)` },
       { k: 'gross', t: 'Đơn tổng thực tế', num: 1 },
       { k: 'net', t: 'Đơn ròng thực tế', num: 1 },
       { k: 'nw', t: 'Net Winner', num: 1 },
       { k: 'trap', t: 'Bẫy hoàn', num: 1 }
     ], [
-      { mode: '0. Chọn ngẫu nhiên 10 mẫu', gross: `${fmt1(tG * 0.1)} / ${tG} (10,0% · 1,00×)`, net: `${fmt1(tN * 0.1)} / ${tN} (10,0% · 1,00×)`, nw: '1,3/10 (13,0%)', trap: '0,7 mẫu' },
+      { mode: '0. Chọn ngẫu nhiên 10 mẫu', gross: `${fmt1(tG * randFrac)} / ${tG} (${fmt1(randFrac * 100)}% · 1,00×)`, net: `${fmt1(tN * randFrac)} / ${tN} (${fmt1(randFrac * 100)}% · 1,00×)`, nw: `${fmt1(tNwTot * randFrac)}/10 (${fmt1(tNwTot / tPool * 100)}%)`, trap: '–' },
       fmtCompRow('1. Thuần V2 ML Top 10', ml),
-      fmtCompRow('2. Hybrid Agent V2 (cũ)', v2a),
-      fmtCompRow('3. KBT-TrendPulse + DeepSeek-V4.1-Flash', tp)
+      fmtCompRow('2. Hybrid Agent V2 (Structured)', v2a),
+      fmtCompRow(`3. KBT-TrendPulse (${esc(TP.ablation || 'A4')}) + Live VLM`, tp)
     ]);
 
     const origRenderAg = renderAgChart;
@@ -1227,6 +1255,78 @@ if (AG) {
         return `<div>${esc(r.agent_verdict?.reasoning_vi || '')}</div>` + (kws.length ? `<div class="muted" style="margin-top:3px">🔑 ${kws.map(k => `<code>${esc(k)}</code>`).join(' · ')}</div>` : '');
       }}
     ], [...TP.selected_top_10, ...(TP.deferred_15 || [])], { per: 15 });
+  }
+
+  /* --- 5-Seed Rotated Train/Test Stability Benchmark Panel --- */
+  const MS = window.MULTISEED_EVAL;
+  if (MS && MS.runs && MS.runs.length) {
+    $('#msBenchWrap').style.display = 'block';
+    const mlS = MS.pure_v2_ml_summary || {};
+    const tpS = MS.trendpulse_a4_summary || {};
+    $('#msBenchNote').innerHTML = `<b>Tổng kết 5 lần xoay tập Train/Test (${MS.n_train} Train / ${MS.n_test} Test · Seeds: ${MS.seeds.join(', ')} · Cập nhật ${esc(MS.evaluated_at)}):</b> Trung bình Top 10 <b>KBT-TrendPulse (A4)</b> gom được <b>${fmt1(tpS.mean_net_share_pct)}% ± ${fmt1(tpS.std_net_share_pct)}%</b> tổng đơn ròng tập Test (<b>Lift ${fmt2(tpS.mean_net_lift)}× ± ${fmt2(tpS.std_net_lift)}×</b> so với nền ngẫu nhiên 20%), trúng trung bình <b>${fmt2(tpS.mean_net_winners)}/10 Net Winner</b> (Lift <b>${fmt2(tpS.mean_nw_lift)}×</b>), tổng Bẫy hoàn qua cả 5 lần là <b>${tpS.total_return_traps_5runs}</b> (so với Pure V2 ML: <b>${mlS.total_return_traps_5runs}</b>), và bắt trúng case <code>#${esc(MS.pinned_id)}</code> trong Top 10 ở <b>${esc(tpS.pinned_522987402_in_top10)} lần xoay</b>.`;
+
+    $('#msBenchKpis').innerHTML = [
+      ['Đơn ròng Top 10 (TB ± Std)', `${fmt1(tpS.mean_net_share_pct)}% ± ${fmt1(tpS.std_net_share_pct)}%`, `Nền ngẫu nhiên 20,0% · Pure ML: ${fmt1(mlS.mean_net_share_pct)}%`],
+      ['Lift Đơn ròng (TB ± Std)', `${fmt2(tpS.mean_net_lift)}× ± ${fmt2(tpS.std_net_lift)}×`, `Pure V2 ML: ${fmt2(mlS.mean_net_lift)}× ± ${fmt2(mlS.std_net_lift)}×`],
+      ['Net Winner / 10 (TB 5 lần)', `${fmt2(tpS.mean_net_winners)}/10 (${fmt2(tpS.mean_nw_lift)}×)`, `Recall@25 TB: ${fmt1(tpS.mean_recall25_pct)}% · Pure ML: ${fmt2(mlS.mean_net_winners)}/10`],
+      ['Tổng Bẫy hoàn (5 lần)', `${tpS.total_return_traps_5runs} mẫu`, `TB ${fmt2(tpS.mean_return_traps)}/lần (Pure V2 ML: ${mlS.total_return_traps_5runs} mẫu)`],
+      [`Bắt trúng #${MS.pinned_id} Top 10`, `${tpS.pinned_522987402_in_top10} lần`, `Đa dạng TB: ${fmt1(tpS.mean_distinct_cats)} danh mục / Top 10`]
+    ].map(([l, v, n]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="n">${n}</div></div>`).join('');
+
+    const origRender2 = renderAgChart;
+    renderAgChart = function() {
+      origRender2();
+      hbar($('#msChart'), MS.runs.map(r => {
+        const a4 = r.trendpulse_a4;
+        const ml = r.pure_v2_ml;
+        return {
+          label: `Seed ${r.seed}`,
+          value: a4.net_share_pct,
+          valText: `${fmt1(a4.net_share_pct)}% (${fmt2(a4.net_lift)}×) · ML ${fmt1(ml.net_share_pct)}%`,
+          color: a4.net_share_pct >= 40 ? 'var(--good)' : (a4.net_share_pct >= 25 ? 'var(--mid)' : 'var(--warn)'),
+          tip: `<b>Seed ${r.seed}</b> (${r.test_total_gross}g / ${r.test_total_net}n / ${r.test_total_nw} NW)<br>TrendPulse A4 Top 10: <b>${a4.net_orders}/${r.test_total_net} ròng (${fmt1(a4.net_share_pct)}%, Lift ${fmt2(a4.net_lift)}×)</b> · NW ${a4.net_winners}/10 · Trap ${a4.return_traps} · #${MS.pinned_id}: #${a4.pinned_522987402_rank || 'ngoài Top 10'}<br>Pure V2 ML Top 10: ${ml.net_orders} ròng (${fmt1(ml.net_share_pct)}%) · NW ${ml.net_winners}/10 · Trap ${ml.return_traps}`
+        };
+      }), { max: 100, labW: 80, valW: 165, tick: v => v + '%' });
+    };
+    renderAgChart();
+
+    const critList = MS.agent_team_critique || [];
+    $('#msAgentCritique').innerHTML = critList.length
+      ? `<ul style="margin:0;padding-left:18px;font-size:12.5px;line-height:1.55">${critList.map(c => `<li style="margin-bottom:6px"><b>${esc(c.role)}:</b> ${esc(c.summary_vi)}</li>`).join('')}</ul>`
+      : '<div class="muted">Đang chờ đội Agent tổng hợp nhận xét 5-seed.</div>';
+
+    const rowsTbl = [
+      ...MS.runs.map(r => ({
+        seed: `<b>Seed ${r.seed}</b>`,
+        pool: `${r.test_total_gross}g / ${r.test_total_net}n · ${r.test_total_nw} NW`,
+        ml_net: `${r.pure_v2_ml.net_orders}n (${fmt1(r.pure_v2_ml.net_share_pct)}% · ${fmt2(r.pure_v2_ml.net_lift)}×)`,
+        tp_net: `<b>${r.trendpulse_a4.net_orders}n (${fmt1(r.trendpulse_a4.net_share_pct)}% · ${fmt2(r.trendpulse_a4.net_lift)}×)</b>`,
+        nw: `${r.trendpulse_a4.net_winners}/10 (ML: ${r.pure_v2_ml.net_winners}/10)`,
+        trap: `${r.trendpulse_a4.return_traps} (ML: ${r.pure_v2_ml.return_traps})`,
+        rec25: `${r.trendpulse_a4.recall25_nw}/${r.test_total_nw} (${fmt1(r.trendpulse_a4.recall25_pct)}%)`,
+        pin: r.trendpulse_a4.pinned_522987402_rank ? `<span class="pill good">Top 10 (#${r.trendpulse_a4.pinned_522987402_rank})</span>` : '<span class="pill warn">Ngoài Top 10</span>'
+      })),
+      {
+        seed: '<b>TRUNG BÌNH (5 lần)</b>',
+        pool: `${MS.n_test} mẫu / lần`,
+        ml_net: `<b>${fmt1(mlS.mean_net_share_pct)}% ± ${fmt1(mlS.std_net_share_pct)}% (${fmt2(mlS.mean_net_lift)}×)</b>`,
+        tp_net: `<b style="color:var(--good)">${fmt1(tpS.mean_net_share_pct)}% ± ${fmt1(tpS.std_net_share_pct)}% (${fmt2(tpS.mean_net_lift)}×)</b>`,
+        nw: `<b>${fmt2(tpS.mean_net_winners)}/10 (ML: ${fmt2(mlS.mean_net_winners)}/10)</b>`,
+        trap: `<b>Tổng ${tpS.total_return_traps_5runs} (ML: ${mlS.total_return_traps_5runs})</b>`,
+        rec25: `<b>${fmt1(tpS.mean_recall25_pct)}%</b>`,
+        pin: `<b>${esc(tpS.pinned_522987402_in_top10)} lần</b>`
+      }
+    ];
+    table($('#msTable'), [
+      { k: 'seed', t: 'Lần xoay', f: v => v },
+      { k: 'pool', t: 'Tập Test (50 mẫu)' },
+      { k: 'ml_net', t: 'Pure V2 ML Top 10', f: v => v },
+      { k: 'tp_net', t: 'KBT-TrendPulse A4 Top 10', f: v => v },
+      { k: 'nw', t: 'Net Winner / 10', f: v => v },
+      { k: 'trap', t: 'Bẫy hoàn', f: v => v },
+      { k: 'rec25', t: 'Recall@25 NW', f: v => v },
+      { k: 'pin', t: `Case #${MS.pinned_id}`, f: v => v }
+    ], rowsTbl);
   }
 } else {
   $('#agNote').innerHTML = '<b>Chưa nạp được <code>agent_data.js</code>:</b> Hãy nhấn <b>Ctrl + F5</b> để tải lại trang hoặc chạy <code>python Agent/agent_pipeline.py --backend llm_blind_cache</code>.';

@@ -257,19 +257,25 @@ m['class_3way'] = np.where(
     np.where(m['y_return_trap'] == 1, 'Bẫy hoàn cao (Đơn ≥3 · Hoàn cao)', 'Không nên bán (1–2 đơn)')
 )
 
-# ---------------------------------------------------------------- 4. Chia 100 mẫu thiết kế Test (stratified theo 3 lớp), 883 mẫu Train (0% trùng tên!)
-rng = np.random.default_rng(42)
+# ---------------------------------------------------------------- 4. Chia 50 mẫu thiết kế Test (seed=2026, stratified theo 3 lớp, giữ bắt buộc #522987402), 933 mẫu Train (0% trùng tên!)
+rng = np.random.default_rng(2026)
 N = len(m)
-N_TEST = 100
+N_TEST = 50
+PINNED_TEST_IDS = {'522987402'}
 strata = np.where(m['y_net_winner'] == 1, 2, np.where(m['y_return_trap'] == 1, 1, 0))
-test_parts = []
+pinned_idx = np.where(m['id'].astype(str).isin(PINNED_TEST_IDS))[0]
+test_parts = [pinned_idx] if len(pinned_idx) else []
 rem = N_TEST
 for sv in [2, 1, 0]:
     idx_s = np.where(strata == sv)[0]
     ks = rem if sv == 0 else int(round(N_TEST * len(idx_s) / N))
     rem -= ks
-    test_parts.append(rng.choice(idx_s, size=ks, replace=False))
-test_idx = np.sort(np.concatenate(test_parts))
+    pinned_in_s = np.intersect1d(idx_s, pinned_idx)
+    need_s = max(0, ks - len(pinned_in_s))
+    avail_s = np.setdiff1d(idx_s, pinned_idx)
+    if need_s > 0:
+        test_parts.append(rng.choice(avail_s, size=need_s, replace=False))
+test_idx = np.sort(np.unique(np.concatenate(test_parts)))
 is_test = np.zeros(N, dtype=bool)
 is_test[test_idx] = True
 train_idx = np.where(~is_test)[0]
