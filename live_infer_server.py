@@ -43,6 +43,7 @@ from multimodal_judge import (
     normalize_chat_endpoint,
     resolve_model_id,
 )
+from trend_updater import load_trend_pack, update_trend_packs
 
 ENGINE: LiveProductInferEngine | None = None
 
@@ -75,9 +76,32 @@ def build_health_status() -> dict[str, Any]:
         provider = "gemini_vlm"
         resolved_model = env.get("KBT_VLM_MODEL") or "gemini-2.5-flash"
 
+    tp_pack = load_trend_pack()
+    tp_meta = None
+    if tp_pack:
+        tw = tp_pack.get("target_wear_window") or {}
+        src = tp_pack.get("sources_summary") or {}
+        kw_sigs = tp_pack.get("keyword_signals") or []
+        gt_live = sum(1 for k in kw_sigs if str(k.get("data_origin") or "") != "us_retail_seasonal_prior_52w")
+        themes = tw.get("active_themes") or []
+        tp_meta = {
+            "updated_at": tp_pack.get("updated_at"),
+            "as_of": tp_pack.get("as_of"),
+            "window_label": f"{tw.get('target_wear_start', '')} → {tw.get('target_wear_end', '')} ({tw.get('window_code', '')})",
+            "theme": ", ".join(themes[:2]) if themes else "",
+            "gt_live_count": gt_live,
+            "gt_total": len(kw_sigs),
+            "gt_backend": src.get("google_trends"),
+            "reddit_posts": int(src.get("reddit_discussions_fetched") or 0),
+            "kb_docs": len(src.get("knowledge_base_files") or []),
+            "web_articles": int(src.get("web_articles_fetched") or 0),
+            "kbt_mcp_source4": src.get("kbt_mcp_source4") or "unavailable",
+            "compiler_backend": src.get("compiler_backend"),
+        }
+
     return {
         "ok": True,
-        "version": "v3_2pass_multimodal_rag",
+        "version": "v3_trendpulse_multimodal_rag",
         "engine_ready": ENGINE is not None,
         "catalog_designs": len(ENGINE.bundle.get("hist_records", [])) if ENGINE else 0,
         "has_api_key": has_key,
@@ -88,6 +112,7 @@ def build_health_status() -> dict[str, Any]:
         "available_models": models_list,
         "categories": [c[0] for c in CATEGORY] + ["Khác"],
         "attribute_groups": {grp: list(d.keys()) for grp, d in MULTI.items()},
+        "trend_pack_summary": tp_meta,
     }
 
 
@@ -172,10 +197,31 @@ class KBTRequestHandler(SimpleHTTPRequestHandler):
             else:
                 self._send_json(200, {"ok": True, "batch": None})
             return
+        if path == "/api/trend_pack":
+            self._send_json(200, {"ok": True, "trend_pack": load_trend_pack()})
+            return
         super().do_GET()
 
     def do_POST(self) -> None:
         path = self.path.split("?", 1)[0]
+        if path == "/api/update_trends":
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+                req_data = json.loads(self.rfile.read(length).decode("utf-8")) if length > 0 else {}
+                as_of = str(req_data.get("as_of") or datetime.now().strftime("%Y-%m-%d")).strip()
+                skip_live_gt = bool(req_data.get("skip_live_gt", False))
+                use_llm_comp = bool(req_data.get("use_llm_compiler", True))
+                pack = update_trend_packs(
+                    as_of=as_of,
+                    skip_live_gt=skip_live_gt,
+                    use_llm_compiler=use_llm_comp,
+                )
+                self._send_json(200, {"ok": True, "trend_pack": pack, "health": build_health_status()})
+            except Exception as exc:
+                traceback.print_exc()
+                self._send_json(500, {"ok": False, "error": f"Lỗi cập nhật TrendPulse: {exc}"})
+            return
+
         if path == "/api/batch_csv":
             try:
                 length = int(self.headers.get("Content-Length") or 0)
@@ -253,11 +299,12 @@ class KBTRequestHandler(SimpleHTTPRequestHandler):
 
             dossier = ENGINE.build_live_dossier(
                 title=title, price_usd=price, category_override=req_data.get("category"),
-                brand_override=req_data.get("brand"), as_of=str(req_data.get("as_of") or "2026-12-23"),
+                brand_override=req_data.get("brand"), as_of=str(req_data.get("as_of") or "2026-12-24"),
                 image_data_url=img_url, product_code=req_data.get("product_code"),
                 user_notes=req_data.get("user_notes"), vlm_perception=vlm_step0,
                 manual_attributes=manual_attrs, cost_usd=cost_val,
                 shein_rating=rating_val, shein_reviews=rev_val,
+                enable_adaptive_search=bool(req_data.get("enable_adaptive_search", True)),
             )
             result = judge_single_live_dossier(dossier, model_override=model_override, use_llm=use_llm)
             result["v2_score_before_vlm_step0"] = v2_before

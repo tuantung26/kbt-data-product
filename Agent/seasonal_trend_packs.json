@@ -1,0 +1,5581 @@
+{
+  "updated_at": "2026-12-24 11:11:14",
+  "as_of": "2026-12-24",
+  "duration_sec": 70.0,
+  "target_wear_window": {
+    "as_of": "2026-12-24",
+    "lead_time_days": 16,
+    "target_wear_start": "2027-01-09",
+    "target_wear_end": "2027-02-08",
+    "window_code": "VALENTINE_PREP_AND_WINTER_LAYERING",
+    "active_themes": [
+      "Valentine's Day / Date Night (Feb 14)",
+      "Galentine's Party",
+      "Winter Layering (Mesh/Knit)",
+      "Winter Resort / Cruise Escape"
+    ],
+    "avoid_themes": [
+      "Christmas / Santa / Xmas prints (trễ hạn ship)",
+      "Halloween costumes"
+    ]
+  },
+  "sources_summary": {
+    "google_trends": "serpapi_google_trends_us_batch5 (26/26 live)",
+    "knowledge_base_files": [
+      "knowledge_base/us_womens_fashion_painpoints.md"
+    ],
+    "reddit_discussions_fetched": 0,
+    "web_articles_fetched": 8,
+    "compiler_backend": "llm_compiler (DeepSeek-V4.1-Flash)",
+    "kbt_mcp_source4": "kbt_mcp_live (100 KBT kw · 100 SHEIN US · 2568 TikCRM)"
+  },
+  "keyword_signals": [
+    {
+      "keyword": "satin lace cami top",
+      "category": "Áo",
+      "attributes": [
+        "Chất liệu::Satin",
+        "Chất liệu::Ren (lace)",
+        "Tay / cổ áo::Hai dây"
+      ],
+      "season_type": "evergreen_valentine",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 4.6,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.92,
+        "gt_wow_growth_pct": -19.9,
+        "gt_multiscale_burst": 0.783,
+        "gt_entropy": 0.616,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    },
+    {
+      "keyword": "floral mesh mock neck top",
+      "category": "Áo",
+      "attributes": [
+        "Chất liệu::Lưới / xuyên thấu",
+        "Tay / cổ áo::Cổ cao"
+      ],
+      "season_type": "winter_spring",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 25.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 6.0,
+        "gt_wow_growth_pct": -100.0,
+        "gt_multiscale_burst": 4.884,
+        "gt_entropy": -0.0,
+        "lifecycle": "BREAKOUT_TRENDING"
+      }
+    },
+    {
+      "keyword": "asymmetrical satin blouse",
+      "category": "Áo",
+      "attributes": [
+        "Chất liệu::Satin",
+        "Tay / cổ áo::Trễ vai"
+      ],
+      "season_type": "evergreen_party",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 5.2,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 2.04,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.903,
+        "gt_entropy": 0.35,
+        "lifecycle": "BREAKOUT_TRENDING"
+      }
+    },
+    {
+      "keyword": "corset bustier going out top",
+      "category": "Áo",
+      "attributes": [
+        "Phong cách::Sexy",
+        "Dịp sử dụng::Tiệc / đi chơi đêm"
+      ],
+      "season_type": "evergreen_party",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.0,
+        "gt_entropy": -0.0,
+        "lifecycle": "CLASSIC_EVERGREEN"
+      }
+    },
+    {
+      "keyword": "sheer mesh long sleeve top",
+      "category": "Áo",
+      "attributes": [
+        "Chất liệu::Lưới / xuyên thấu",
+        "Tay / cổ áo::Tay dài"
+      ],
+      "season_type": "fall_winter",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 13.2,
+        "gt_yoy_lead": 9.2,
+        "gt_yoy_ratio": 1.03,
+        "gt_wow_growth_pct": 8.3,
+        "gt_multiscale_burst": 0.616,
+        "gt_entropy": 0.84,
+        "lifecycle": "OFF_SEASON"
+      }
+    },
+    {
+      "keyword": "ruched bodycon mini dress",
+      "category": "Váy liền",
+      "attributes": [
+        "Dáng / chi tiết::Nhún / ruched",
+        "Dáng / chi tiết::Ôm (bodycon / fitted)",
+        "Độ dài::Mini / ngắn"
+      ],
+      "season_type": "evergreen_party",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 1.2,
+        "gt_yoy_lead": 0.7,
+        "gt_yoy_ratio": 1.23,
+        "gt_wow_growth_pct": -23.4,
+        "gt_multiscale_burst": 0.429,
+        "gt_entropy": 0.669,
+        "lifecycle": "OFF_SEASON"
+      }
+    },
+    {
+      "keyword": "sequin party mini dress",
+      "category": "Váy liền",
+      "attributes": [
+        "Chất liệu::Kim sa / sequin",
+        "Dịp sử dụng::Tiệc / đi chơi đêm",
+        "Độ dài::Mini / ngắn"
+      ],
+      "season_type": "holiday_party",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 11.5,
+        "gt_yoy_lead": 2.5,
+        "gt_yoy_ratio": 3.29,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 0.566,
+        "gt_entropy": 0.831,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    },
+    {
+      "keyword": "satin slip midi dress",
+      "category": "Váy liền",
+      "attributes": [
+        "Chất liệu::Satin",
+        "Độ dài::Midi"
+      ],
+      "season_type": "valentine_spring",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 2.0,
+        "gt_yoy_lead": 2.4,
+        "gt_yoy_ratio": 1.22,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 0.418,
+        "gt_entropy": 0.692,
+        "lifecycle": "OFF_SEASON"
+      }
+    },
+    {
+      "keyword": "burgundy lace mini dress",
+      "category": "Váy liền",
+      "attributes": [
+        "Chất liệu::Ren (lace)",
+        "Độ dài::Mini / ngắn"
+      ],
+      "season_type": "valentine_winter",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 29.2,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 6.83,
+        "gt_wow_growth_pct": -50.0,
+        "gt_multiscale_burst": 0.529,
+        "gt_entropy": 0.788,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    },
+    {
+      "keyword": "sleeveless basic mini dress",
+      "category": "Váy liền",
+      "attributes": [
+        "Tay / cổ áo::Không tay",
+        "Phong cách::Tối giản",
+        "Độ dài::Mini / ngắn"
+      ],
+      "season_type": "summer_spring",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 0.493,
+        "gt_entropy": 0.454,
+        "lifecycle": "OFF_SEASON"
+      }
+    },
+    {
+      "keyword": "slit satin evening gown",
+      "category": "Váy liền",
+      "attributes": [
+        "Chất liệu::Satin",
+        "Dáng / chi tiết::Xẻ tà",
+        "Dịp sử dụng::Trang trọng / cưới"
+      ],
+      "season_type": "formal_prom",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 0.585,
+        "gt_entropy": 0.462,
+        "lifecycle": "OFF_SEASON"
+      }
+    },
+    {
+      "keyword": "two piece mini skirt set",
+      "category": "Bộ đồ (set)",
+      "attributes": [
+        "Độ dài::Mini / ngắn"
+      ],
+      "season_type": "spring_summer",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 4.8,
+        "gt_yoy_lead": 10.2,
+        "gt_yoy_ratio": 1.22,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 0.609,
+        "gt_entropy": 0.816,
+        "lifecycle": "OFF_SEASON"
+      }
+    },
+    {
+      "keyword": "knit two piece lounge set",
+      "category": "Bộ đồ (set)",
+      "attributes": [
+        "Chất liệu::Len / dệt kim"
+      ],
+      "season_type": "fall_winter",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 1.9,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.38,
+        "gt_wow_growth_pct": -100.0,
+        "gt_multiscale_burst": 1.062,
+        "gt_entropy": 0.333,
+        "lifecycle": "CLASSIC_EVERGREEN"
+      }
+    },
+    {
+      "keyword": "matching clubwear two piece set",
+      "category": "Bộ đồ (set)",
+      "attributes": [
+        "Dịp sử dụng::Tiệc / đi chơi đêm",
+        "Phong cách::Sexy"
+      ],
+      "season_type": "evergreen_party",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.0,
+        "gt_entropy": 1.0,
+        "lifecycle": "CLASSIC_EVERGREEN"
+      }
+    },
+    {
+      "keyword": "satin lace babydoll lingerie",
+      "category": "Nội y / đồ ngủ",
+      "attributes": [
+        "Chất liệu::Satin",
+        "Chất liệu::Ren (lace)",
+        "Dịp sử dụng::Hẹn hò"
+      ],
+      "season_type": "valentine_peak",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 0.493,
+        "gt_entropy": -0.0,
+        "lifecycle": "OFF_SEASON"
+      }
+    },
+    {
+      "keyword": "sexy lace lingerie set",
+      "category": "Nội y / đồ ngủ",
+      "attributes": [
+        "Chất liệu::Ren (lace)",
+        "Phong cách::Sexy"
+      ],
+      "season_type": "valentine_peak",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 3.8,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.75,
+        "gt_wow_growth_pct": -28.6,
+        "gt_multiscale_burst": 1.742,
+        "gt_entropy": 0.551,
+        "lifecycle": "BREAKOUT_TRENDING"
+      }
+    },
+    {
+      "keyword": "silk satin pajama set women",
+      "category": "Nội y / đồ ngủ",
+      "attributes": [
+        "Chất liệu::Satin"
+      ],
+      "season_type": "evergreen_gift",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 8.9,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 2.77,
+        "gt_wow_growth_pct": 25.0,
+        "gt_multiscale_burst": 3.495,
+        "gt_entropy": 0.337,
+        "lifecycle": "BREAKOUT_TRENDING"
+      }
+    },
+    {
+      "keyword": "zipper cosplay bodysuit costume",
+      "category": "Hóa trang",
+      "attributes": [
+        "Dáng / chi tiết::Khóa kéo",
+        "Dịp sử dụng::Hóa trang / role play"
+      ],
+      "season_type": "evergreen_roleplay",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.0,
+        "gt_entropy": 1.0,
+        "lifecycle": "CLASSIC_EVERGREEN"
+      }
+    },
+    {
+      "keyword": "sexy roleplay outfit women",
+      "category": "Hóa trang",
+      "attributes": [
+        "Phong cách::Sexy",
+        "Dịp sử dụng::Hóa trang / role play"
+      ],
+      "season_type": "evergreen_roleplay",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.0,
+        "gt_entropy": 1.0,
+        "lifecycle": "CLASSIC_EVERGREEN"
+      }
+    },
+    {
+      "keyword": "halloween witch costume women",
+      "category": "Hóa trang",
+      "attributes": [
+        "Dịp sử dụng::Halloween"
+      ],
+      "season_type": "halloween_only",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 0.6,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.12,
+        "gt_wow_growth_pct": -46.6,
+        "gt_multiscale_burst": 0.175,
+        "gt_entropy": 0.438,
+        "lifecycle": "OFF_SEASON"
+      }
+    },
+    {
+      "keyword": "party sequin jumpsuit women",
+      "category": "Jumpsuit / romper",
+      "attributes": [
+        "Chất liệu::Kim sa / sequin",
+        "Dịp sử dụng::Tiệc / đi chơi đêm"
+      ],
+      "season_type": "holiday_party",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.0,
+        "gt_entropy": 1.0,
+        "lifecycle": "CLASSIC_EVERGREEN"
+      }
+    },
+    {
+      "keyword": "zipper bodycon catsuit jumpsuit",
+      "category": "Jumpsuit / romper",
+      "attributes": [
+        "Dáng / chi tiết::Khóa kéo",
+        "Dáng / chi tiết::Ôm (bodycon / fitted)"
+      ],
+      "season_type": "evergreen_party",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.0,
+        "gt_entropy": 1.0,
+        "lifecycle": "CLASSIC_EVERGREEN"
+      }
+    },
+    {
+      "keyword": "lace bodysuit women",
+      "category": "Bodysuit",
+      "attributes": [
+        "Chất liệu::Ren (lace)"
+      ],
+      "season_type": "evergreen",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 9.0,
+        "gt_yoy_lead": 13.2,
+        "gt_yoy_ratio": 0.95,
+        "gt_wow_growth_pct": 11.1,
+        "gt_multiscale_burst": 0.602,
+        "gt_entropy": 0.862,
+        "lifecycle": "OFF_SEASON"
+      }
+    },
+    {
+      "keyword": "long sleeve ribbed bodysuit",
+      "category": "Bodysuit",
+      "attributes": [
+        "Chất liệu::Len / dệt kim",
+        "Tay / cổ áo::Tay dài"
+      ],
+      "season_type": "fall_winter",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 4.8,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.97,
+        "gt_wow_growth_pct": -33.4,
+        "gt_multiscale_burst": 1.836,
+        "gt_entropy": 0.598,
+        "lifecycle": "BREAKOUT_TRENDING"
+      }
+    },
+    {
+      "keyword": "pleated mini skirt y2k",
+      "category": "Chân váy",
+      "attributes": [
+        "Phong cách::Y2K",
+        "Độ dài::Mini / ngắn"
+      ],
+      "season_type": "evergreen",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 0.8,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.16,
+        "gt_wow_growth_pct": -64.6,
+        "gt_multiscale_burst": 0.576,
+        "gt_entropy": 0.488,
+        "lifecycle": "OFF_SEASON"
+      }
+    },
+    {
+      "keyword": "shapewear tummy control bodysuit",
+      "category": "Định hình (shapewear)",
+      "attributes": [
+        "Dáng / chi tiết::Ôm (bodycon / fitted)"
+      ],
+      "season_type": "evergreen",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 2.2,
+        "gt_yoy_lead": 3.0,
+        "gt_yoy_ratio": 1.07,
+        "gt_wow_growth_pct": -20.0,
+        "gt_multiscale_burst": 0.36,
+        "gt_entropy": 0.69,
+        "lifecycle": "OFF_SEASON"
+      }
+    }
+  ],
+  "by_category": {
+    "Áo": {
+      "hot_micro_trends_now": [
+        "Floral/jacquard mesh mock-neck top mặc layer trong blazer/cardigan (breakout, recent 4w cao)",
+        "Sheer mesh long-sleeve top layer trên cami hoặc dưới slip dress cho winter layering",
+        "Satin lace-trim cami / date-night top màu burgundy, đỏ rượu, blush cho Valentine & Galentine",
+        "Corset bustier going-out top cho date night, ưu tiên form ôm có smock sau"
+      ],
+      "fading_or_saturated": [
+        "Satin cami trơn không ren, không lớp lót: bão hòa, khó chốt giá",
+        "Áo thun in chữ/họa tiết Giáng sinh, lễ hội: trễ mùa ship",
+        "Áo lưới trơn không họa tiết, không lining: nguội và dễ bị chê xuyên thấu"
+      ],
+      "pain_point_triplets": [
+        {
+          "aspect": "Satin/lace cami top",
+          "pain_point_vi": "Vải satin rẻ tích điện dính người, nhăn khi mở túi, ngực mỏng lộ nội y, dây không tăng đơ dễ tuột và không bra-friendly.",
+          "visual_check_and_hook_vi": "Soi ảnh có double-lined bust, adjustable straps, ren viền ngực rõ; hook: 'bra-friendly lace trim', 'silky draped date night top'."
+        },
+        {
+          "aspect": "Floral mesh mock-neck layering top",
+          "pain_point_vi": "Cổ lưới đứng cứng/ngứa cổ, nách và bắp tay chật theo form châu Á, lưới quá xuyên thấu nếu thiếu lớp lót thân.",
+          "visual_check_and_hook_vi": "Soi họa tiết jacquard dày, cổ co giãn mềm, có lining hoặc bèo ngực che; hook: 'soft stretchy non-itchy mesh', 'layering base top under blazer'."
+        },
+        {
+          "aspect": "Corset bustier going-out top",
+          "pain_point_vi": "Xương corset cấn ngực/eo, cúp bị hở, khóa sau cứng khó kéo và không mặc được áo ngực thường.",
+          "visual_check_and_hook_vi": "Soi boning mềm, smock co giãn sau lưng, độ che cúp; hook: 'comfortable bustier top', 'no-poke boning'."
+        }
+      ],
+      "seasonal_seo_seeds": [
+        "floral mesh mock neck top",
+        "sheer mesh long sleeve top",
+        "satin lace cami top",
+        "corset bustier going out top",
+        "valentine date night top women"
+      ],
+      "top_gt_keywords": [
+        {
+          "keyword": "floral mesh mock neck top",
+          "burst": 4.884,
+          "yoy_lead": 0.0,
+          "recent_4w": 25.0,
+          "lifecycle": "BREAKOUT_TRENDING",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "asymmetrical satin blouse",
+          "burst": 1.903,
+          "yoy_lead": 0.0,
+          "recent_4w": 5.2,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "corset bustier going out top",
+          "burst": 1.0,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "satin lace cami top",
+          "burst": 0.783,
+          "yoy_lead": 0.0,
+          "recent_4w": 4.6,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
+        }
+      ],
+      "internal_kbt_momentum": {
+        "category": "Áo",
+        "total_events": 65,
+        "early_events": 26,
+        "late_events": 39,
+        "early_share_pct": 6.4,
+        "late_share_pct": 15.1,
+        "diff_pp": 8.7,
+        "status": "Đang lên ↑"
+      }
+    },
+    "Váy liền": {
+      "hot_micro_trends_now": [
+        "Satin slip midi dress màu burgundy/đỏ/blush cho Valentine date night",
+        "Sequin party mini dress cho Galentine & tiệc đêm",
+        "Ruched bodycon mini dress có nhún eo giúp che bụng",
+        "Slit satin evening gown / halter date-night dress cho dịp formal"
+      ],
+      "fading_or_saturated": [
+        "Burgundy lace mini dress: recent cao nhưng đã FADING_STALE, dễ bão hòa",
+        "Sleeveless basic mini dress trơn: thiếu điểm nhấn TikTok, dễ bị chê rẻ",
+        "Maxi/formal trơn không chi tiết: tỷ lệ hoàn cao, khó bán trên TikTok Shop"
+      ],
+      "pain_point_triplets": [
+        {
+          "aspect": "Ruched bodycon mini dress",
+          "pain_point_vi": "Khách Mỹ sợ váy mini quá ngắn khi ngồi lộ vòng 3, vải mỏng lộ bụng dưới, khóa kim loại cấn da hoặc rỉ sau giặt.",
+          "visual_check_and_hook_vi": "Soi chiều dài váy theo inch, chiều cao người mẫu, nhún eo co giãn và khóa được bọc; hook: 'tummy-flattering ruched fit', 'mini dress length 33 inches'."
+        },
+        {
+          "aspect": "Satin slip midi dress",
+          "pain_point_vi": "Satin tích điện, vải mỏng lộ nội y, dây trượt vai và không bra-friendly khiến khách hoàn hàng.",
+          "visual_check_and_hook_vi": "Soi double lining, adjustable straps, đường cắt bias ôm đẹp; hook: 'double-lined satin slip dress', 'bra-friendly date night midi'."
+        },
+        {
+          "aspect": "Sequin party mini dress",
+          "pain_point_vi": "Sequin cứng cào da, rụng lấp lánh, lining ngứa và váy nặng khiến khách không mặc lâu.",
+          "visual_check_and_hook_vi": "Soi full lining, sequin mềm không rụng, đường may kín; hook: 'soft sequin party dress', 'fully lined no-itch'."
+        }
+      ],
+      "seasonal_seo_seeds": [
+        "satin slip midi dress",
+        "sequin party mini dress",
+        "ruched bodycon mini dress",
+        "valentine red dress women",
+        "slit satin evening gown"
+      ],
+      "top_gt_keywords": [
+        {
+          "keyword": "slit satin evening gown",
+          "burst": 0.585,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "sequin party mini dress",
+          "burst": 0.566,
+          "yoy_lead": 2.5,
+          "recent_4w": 11.5,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "burgundy lace mini dress",
+          "burst": 0.529,
+          "yoy_lead": 0.0,
+          "recent_4w": 29.2,
+          "lifecycle": "FADING_STALE",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "sleeveless basic mini dress",
+          "burst": 0.493,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
+        }
+      ],
+      "internal_kbt_momentum": {
+        "category": "Váy liền",
+        "total_events": 337,
+        "early_events": 181,
+        "late_events": 156,
+        "early_share_pct": 44.7,
+        "late_share_pct": 60.5,
+        "diff_pp": 15.8,
+        "status": "Đang lên ↑"
+      }
+    },
+    "Bộ đồ (set)": {
+      "hot_micro_trends_now": [
+        "Two-piece mini skirt set cho Galentine/date night, ưu tiên co giãn",
+        "Knit two-piece lounge set cho winter layering & resort travel",
+        "Matching clubwear two-piece set cho going-out đêm",
+        "Co-ord satin/lace-trim set màu đỏ rượu/blush cho Valentine"
+      ],
+      "fading_or_saturated": [
+        "Set trơn tối giản giá $45–$60: thiếu điểm nhấn thị giác, khó chốt",
+        "Set in họa tiết Giáng sinh/lễ hội: trễ mùa ship",
+        "Set clubwear sequin rẻ, bóng quá mức: dễ rụng và bị chê rẻ"
+      ],
+      "pain_point_triplets": [
+        {
+          "aspect": "Two-piece mini skirt set",
+          "pain_point_vi": "Nỗi sợ lớn nhất là lệch tỷ lệ: áo vừa size M nhưng chân váy chật hông hoặc quá ngắn khi ngồi.",
+          "visual_check_and_hook_vi": "Bắt buộc có bảng số đo inch riêng cho Top và Skirt, cạp chun sau/co giãn; hook: 'true-to-size two piece set', 'separate top & skirt measurements'."
+        },
+        {
+          "aspect": "Knit two-piece lounge set",
+          "pain_point_vi": "Knit dễ xù lông, giãn sag, mỏng lộ và tay áo ngắn so với khách cao trên 5'6\".",
+          "visual_check_and_hook_vi": "Soi độ dày knit, độ co giãn, chiều dài tay và ống quần; hook: 'cozy non-pilling knit set', 'travel lounge set'."
+        },
+        {
+          "aspect": "Matching clubwear two-piece set",
+          "pain_point_vi": "Vải mỏng, khóa kéo cứng, áo và quần lệch màu/lệch form khiến khách trả hàng.",
+          "visual_check_and_hook_vi": "Soi lining, độ co giãn, khóa kéo trơn và màu giữa 2 món; hook: 'stretchy clubwear two piece set', 'matching color co-ord'."
+        }
+      ],
+      "seasonal_seo_seeds": [
+        "two piece mini skirt set",
+        "knit two piece lounge set",
+        "matching clubwear two piece set",
+        "valentine two piece set women",
+        "galentine party outfit set"
+      ],
+      "top_gt_keywords": [
+        {
+          "keyword": "knit two piece lounge set",
+          "burst": 1.062,
+          "yoy_lead": 0.0,
+          "recent_4w": 1.9,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "matching clubwear two piece set",
+          "burst": 1.0,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
+          "lifecycle": "CLASSIC_EVERGREEN",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "two piece mini skirt set",
+          "burst": 0.609,
+          "yoy_lead": 10.2,
+          "recent_4w": 4.8,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
+        }
+      ],
+      "internal_kbt_momentum": {
+        "category": "Bộ đồ (set)",
+        "total_events": 16,
+        "early_events": 10,
+        "late_events": 6,
+        "early_share_pct": 2.5,
+        "late_share_pct": 2.3,
+        "diff_pp": -0.1,
+        "status": "Ổn định →"
+      }
+    },
+    "Nội y / đồ ngủ": {
+      "hot_micro_trends_now": [
+        "Silk satin pajama set women cho Valentine gift, pajama party & resort",
+        "Sexy lace lingerie set cho Valentine date night",
+        "Satin lace babydoll lingerie cho Galentine/Valentine",
+        "Satin pajama set có ren viền, tông đỏ rượu/blush/đen"
+      ],
+      "fading_or_saturated": [
+        "Ren thô, cúp lệch: bão hòa và hoàn cao",
+        "Đồ ngủ in họa tiết Giáng sinh: trễ mùa ship",
+        "Babydoll ren đen trơn không chi tiết: nguội, khó dừng lướt"
+      ],
+      "pain_point_triplets": [
+        {
+          "aspect": "Lace/satin babydoll lingerie",
+          "pain_point_vi": "Lệch cúp ngực A/B vs C/D, ren thô gây ngứa, dây lưng không co giãn đủ.",
+          "visual_check_and_hook_vi": "Soi bảng size cúp ngực US, dây lưng co giãn, ren mềm; hook: 'true cup size lingerie', 'soft non-itchy lace'."
+        },
+        {
+          "aspect": "Silk satin pajama set women",
+          "pain_point_vi": "Satin tích điện, vải mỏng lộ, nút bị hở và quần ngắn với khách cao.",
+          "visual_check_and_hook_vi": "Soi độ dày vải, nút placket kín, inseam quần; hook: 'non-static satin pajama set', 'true-to-size pajama set'."
+        },
+        {
+          "aspect": "Sexy lace lingerie set",
+          "pain_point_vi": "Dây siết vai, thiếu phụ kiện garter, size châu Á nhỏ khiến khách hoàn hàng.",
+          "visual_check_and_hook_vi": "Soi adjustable straps, độ co giãn và size chart US; hook: 'adjustable lace lingerie set', 'US size lingerie set'."
+        }
+      ],
+      "seasonal_seo_seeds": [
+        "silk satin pajama set women",
+        "sexy lace lingerie set",
+        "satin lace babydoll lingerie",
+        "valentine lingerie set women",
+        "galentine pajama party set"
+      ],
+      "top_gt_keywords": [
+        {
+          "keyword": "silk satin pajama set women",
+          "burst": 3.495,
+          "yoy_lead": 0.0,
+          "recent_4w": 8.9,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "sexy lace lingerie set",
+          "burst": 1.742,
+          "yoy_lead": 0.0,
+          "recent_4w": 3.8,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "satin lace babydoll lingerie",
+          "burst": 0.493,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
+        }
+      ],
+      "internal_kbt_momentum": {
+        "category": "Nội y / đồ ngủ",
+        "total_events": 46,
+        "early_events": 27,
+        "late_events": 19,
+        "early_share_pct": 6.7,
+        "late_share_pct": 7.4,
+        "diff_pp": 0.7,
+        "status": "Ổn định →"
+      }
+    },
+    "Hóa trang": {
+      "hot_micro_trends_now": [
+        "Sexy roleplay outfit women cho Valentine date night",
+        "Zipper cosplay bodysuit costume cho party/cosplay",
+        "Valentine angel/devil roleplay set tông đỏ-đen",
+        "Galentine party costume accessories: tai thỏ, cánh, găng tay"
+      ],
+      "fading_or_saturated": [
+        "Halloween witch costume women: off-season, tránh nhập",
+        "Costume Santa/Xmas: trễ mùa ship",
+        "Costume in họa tiết Halloween/ghost: nguội hoàn toàn"
+      ],
+      "pain_point_triplets": [
+        {
+          "aspect": "Zipper cosplay bodysuit costume",
+          "pain_point_vi": "Khóa kéo kẹt ở ngực/eo, thân torso ngắn với khách cao trên 5'6\", vải không co giãn.",
+          "visual_check_and_hook_vi": "Soi torso length theo inch, khóa kéo trơn, độ co giãn; hook: 'torso length 28 inches', 'smooth zipper cosplay bodysuit'."
+        },
+        {
+          "aspect": "Sexy roleplay outfit women",
+          "pain_point_vi": "Vải rẻ, thiếu phụ kiện đi kèm, size chạy nhỏ và dễ lộ đường may.",
+          "visual_check_and_hook_vi": "Soi danh sách phụ kiện, size chart, độ co giãn; hook: 'complete roleplay outfit', 'true-to-size costume'."
+        },
+        {
+          "aspect": "Lace/strappy roleplay set",
+          "pain_point_vi": "Ren ngứa, cúp hở, dây trượt khiến khách không tự tin mặc.",
+          "visual_check_and_hook_vi": "Soi ren mềm, dây tăng đơ, lớp lót cúp; hook: 'comfortable roleplay lingerie', 'adjustable strappy costume'."
+        }
+      ],
+      "seasonal_seo_seeds": [
+        "sexy roleplay outfit women",
+        "zipper cosplay bodysuit costume",
+        "valentine roleplay outfit",
+        "galentine party costume",
+        "cosplay bodysuit women"
+      ],
+      "top_gt_keywords": [
+        {
+          "keyword": "zipper cosplay bodysuit costume",
+          "burst": 1.0,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
+          "lifecycle": "CLASSIC_EVERGREEN",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "sexy roleplay outfit women",
+          "burst": 1.0,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
+          "lifecycle": "CLASSIC_EVERGREEN",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "halloween witch costume women",
+          "burst": 0.175,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.6,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
+        }
+      ],
+      "internal_kbt_momentum": {
+        "category": "Hóa trang",
+        "total_events": 51,
+        "early_events": 51,
+        "late_events": 0,
+        "early_share_pct": 12.6,
+        "late_share_pct": 0.0,
+        "diff_pp": -12.6,
+        "status": "Đang giảm ↓"
+      }
+    },
+    "Jumpsuit / romper": {
+      "hot_micro_trends_now": [
+        "Party sequin jumpsuit women cho Valentine/Galentine party",
+        "Zipper bodycon catsuit jumpsuit cho date night/going-out",
+        "Satin halter jumpsuit màu đỏ rượu/đen cho Valentine",
+        "Knit lounge romper cho winter resort/cruise escape"
+      ],
+      "fading_or_saturated": [
+        "Jumpsuit/costume in họa tiết Halloween: off-season",
+        "Romper trơn basic: bão hòa, thiếu điểm nhấn video",
+        "Jumpsuit in họa tiết Giáng sinh: trễ mùa ship"
+      ],
+      "pain_point_triplets": [
+        {
+          "aspect": "Zipper bodycon catsuit jumpsuit",
+          "pain_point_vi": "Torso ngắn với khách cao, khóa kéo kẹt, tay áo chật và bước đi bị kéo.",
+          "visual_check_and_hook_vi": "Soi torso length inch, độ co giãn 4 chiều, khóa kéo trơn; hook: 'long torso friendly catsuit', 'smooth zipper bodycon jumpsuit'."
+        },
+        {
+          "aspect": "Party sequin jumpsuit women",
+          "pain_point_vi": "Sequin cào da, rụng, jumpsuit nặng và lining ngứa.",
+          "visual_check_and_hook_vi": "Soi full lining, sequin mềm không rụng, đường may kín; hook: 'fully lined sequin jumpsuit', 'no-shed sequin party jumpsuit'."
+        },
+        {
+          "aspect": "Romper",
+          "pain_point_vi": "Quá ngắn khi ngồi, đáy chật, ống quần trễ và dễ hở khi vận động.",
+          "visual_check_and_hook_vi": "Soi inseam, chiều dài romper inch, độ co giãn đáy; hook: 'romper length 32 inches', 'stretchy no-gap romper'."
+        }
+      ],
+      "seasonal_seo_seeds": [
+        "party sequin jumpsuit women",
+        "zipper bodycon catsuit jumpsuit",
+        "valentine jumpsuit women",
+        "galentine party jumpsuit",
+        "date night romper"
+      ],
+      "top_gt_keywords": [
+        {
+          "keyword": "party sequin jumpsuit women",
+          "burst": 1.0,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
+          "lifecycle": "CLASSIC_EVERGREEN",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "zipper bodycon catsuit jumpsuit",
+          "burst": 1.0,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
+          "lifecycle": "CLASSIC_EVERGREEN",
+          "origin": "live_google_trends_us_52w"
+        }
+      ],
+      "internal_kbt_momentum": {
+        "category": "Jumpsuit / romper",
+        "total_events": 42,
+        "early_events": 21,
+        "late_events": 21,
+        "early_share_pct": 5.2,
+        "late_share_pct": 8.1,
+        "diff_pp": 3.0,
+        "status": "Đang lên ↑"
+      }
+    },
+    "Bodysuit": {
+      "hot_micro_trends_now": [
+        "Long sleeve ribbed bodysuit cho winter layering dưới blazer",
+        "Lace bodysuit women cho Valentine date night",
+        "Shapewear tummy control bodysuit để mặc dưới váy ôm",
+        "Mock-neck/satin lace-trim bodysuit tông đỏ rượu/đen"
+      ],
+      "fading_or_saturated": [
+        "Bodysuit cotton basic trơn: bão hòa, khó dừng lướt",
+        "Bodysuit costume/Halloween: off-season",
+        "Bodysuit in họa tiết Giáng sinh: trễ mùa ship"
+      ],
+      "pain_point_triplets": [
+        {
+          "aspect": "Long sleeve ribbed bodysuit",
+          "pain_point_vi": "Nút bấm đáy yếu, tay ngắn, thân bị kéo lên khi mặc và dễ hằn đường.",
+          "visual_check_and_hook_vi": "Soi snap closure đáy, torso length, độ co giãn rib; hook: 'snap closure bodysuit', 'long torso friendly bodysuit'."
+        },
+        {
+          "aspect": "Lace bodysuit women",
+          "pain_point_vi": "Ren ngứa, cúp hở, dây trượt và không bra-friendly.",
+          "visual_check_and_hook_vi": "Soi ren mềm, adjustable straps, lining cúp; hook: 'soft lace bodysuit', 'bra-friendly lace bodysuit'."
+        },
+        {
+          "aspect": "Shapewear tummy control bodysuit",
+          "pain_point_vi": "Bị cuộn xuống bụng, siết quá chặt, lộ đường viền dưới đồ.",
+          "visual_check_and_hook_vi": "Soi waistband chống cuộn, độ nén vừa, size chart US; hook: 'no-roll shapewear bodysuit', 'smooth tummy control bodysuit'."
+        }
+      ],
+      "seasonal_seo_seeds": [
+        "long sleeve ribbed bodysuit",
+        "lace bodysuit women",
+        "shapewear tummy control bodysuit",
+        "valentine bodysuit women",
+        "mock neck bodysuit layering"
+      ],
+      "top_gt_keywords": [
+        {
+          "keyword": "long sleeve ribbed bodysuit",
+          "burst": 1.836,
+          "yoy_lead": 0.0,
+          "recent_4w": 4.8,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "lace bodysuit women",
+          "burst": 0.602,
+          "yoy_lead": 13.2,
+          "recent_4w": 9.0,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
+        }
+      ],
+      "internal_kbt_momentum": {
+        "category": "Bodysuit",
+        "total_events": 28,
+        "early_events": 19,
+        "late_events": 9,
+        "early_share_pct": 4.7,
+        "late_share_pct": 3.5,
+        "diff_pp": -1.2,
+        "status": "Ổn định →"
+      }
+    }
+  },
+  "kbt_mcp_intelligence": {
+    "available": true,
+    "kbt_chot_den": "2026-12-23",
+    "du_bao_tuan": "2026-12-24 → 2026-12-30",
+    "tikcrm_so_don": 2568,
+    "tikcrm_den": "2026-12-24",
+    "kbt_keywords_count": 100,
+    "shein_products_count": 100,
+    "holidays_count": 9,
+    "early_warnings_count": 19,
+    "top_kbt_keywords": [
+      {
+        "tu_khoa": "mini dress",
+        "nhom_hang": "Đầm",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.512,
+        "du_bao_ban_7d": 121.8,
+        "du_bao_dt_7d_usd": 3940.0,
+        "da_ban_1d": 23,
+        "da_ban_7d": 149,
+        "da_ban_15d": 408,
+        "gia_de_tiep_can": {
+          "mien": "Đầm ngắn & mini",
+          "ma_mien": "dress_short",
+          "khach_hay_tra_usd": [
+            39,
+            51
+          ],
+          "muc_giua_usd": 43.78,
+          "de_len_don": "$40–45",
+          "gia_tri_don_usd": 43.84,
+          "so_cai_da_ban": 1245,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua đầm ngắn & mini ở $39–51 mỗi cái (giữa $44), dải dễ lên đơn nhất $40–45"
+        }
+      },
+      {
+        "tu_khoa": "dress",
+        "nhom_hang": "Đầm",
+        "trang_thai": "Có xu hướng giảm",
+        "xac_suat_7d": 0.183,
+        "du_bao_ban_7d": 61.8,
+        "du_bao_dt_7d_usd": 2200.0,
+        "da_ban_1d": 6,
+        "da_ban_7d": 84,
+        "da_ban_15d": 239,
+        "gia_de_tiep_can": {
+          "mien": "Đầm khác (bodycon, chữ A…)",
+          "ma_mien": "dress",
+          "khach_hay_tra_usd": [
+            40,
+            57
+          ],
+          "muc_giua_usd": 47.38,
+          "de_len_don": "$30–35",
+          "gia_tri_don_usd": 47.44,
+          "so_cai_da_ban": 636,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua đầm khác (bodycon, chữ A…) ở $40–57 mỗi cái (giữa $47), dải dễ lên đơn nhất $30–35"
+        }
+      },
+      {
+        "tu_khoa": "lingerie set",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.172,
+        "du_bao_ban_7d": 53.7,
+        "du_bao_dt_7d_usd": 1513.0,
+        "da_ban_1d": 13,
+        "da_ban_7d": 96,
+        "da_ban_15d": 240,
+        "gia_de_tiep_can": {
+          "mien": "Nội y sexy (teddy, babydoll, ren)",
+          "ma_mien": "sexy",
+          "khach_hay_tra_usd": [
+            25,
+            36
+          ],
+          "muc_giua_usd": 31.02,
+          "de_len_don": "$20–25",
+          "gia_tri_don_usd": 31.11,
+          "so_cai_da_ban": 3231,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua nội y sexy (teddy, babydoll, ren) ở $25–36 mỗi cái (giữa $31), dải dễ lên đơn nhất $20–25"
+        }
+      },
+      {
+        "tu_khoa": "lingerie set",
+        "nhom_hang": "Set đồ",
+        "trang_thai": "Có xu hướng giảm",
+        "xac_suat_7d": 0.075,
+        "du_bao_ban_7d": 38.2,
+        "du_bao_dt_7d_usd": 1103.0,
+        "da_ban_1d": 3,
+        "da_ban_7d": 53,
+        "da_ban_15d": 134,
+        "gia_de_tiep_can": {
+          "mien": "Nội y sexy (teddy, babydoll, ren)",
+          "ma_mien": "sexy",
+          "khach_hay_tra_usd": [
+            25,
+            36
+          ],
+          "muc_giua_usd": 31.02,
+          "de_len_don": "$20–25",
+          "gia_tri_don_usd": 31.11,
+          "so_cai_da_ban": 3231,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua nội y sexy (teddy, babydoll, ren) ở $25–36 mỗi cái (giữa $31), dải dễ lên đơn nhất $20–25"
+        }
+      },
+      {
+        "tu_khoa": "lingerie",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.096,
+        "du_bao_ban_7d": 35.9,
+        "du_bao_dt_7d_usd": 927.0,
+        "da_ban_1d": 7,
+        "da_ban_7d": 44,
+        "da_ban_15d": 182,
+        "gia_de_tiep_can": {
+          "mien": "Nội y sexy (teddy, babydoll, ren)",
+          "ma_mien": "sexy",
+          "khach_hay_tra_usd": [
+            25,
+            36
+          ],
+          "muc_giua_usd": 31.02,
+          "de_len_don": "$20–25",
+          "gia_tri_don_usd": 31.11,
+          "so_cai_da_ban": 3231,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua nội y sexy (teddy, babydoll, ren) ở $25–36 mỗi cái (giữa $31), dải dễ lên đơn nhất $20–25"
+        }
+      },
+      {
+        "tu_khoa": "blouse",
+        "nhom_hang": "Áo",
+        "trang_thai": "Hot",
+        "xac_suat_7d": 0.149,
+        "du_bao_ban_7d": 35.8,
+        "du_bao_dt_7d_usd": 1154.0,
+        "da_ban_1d": 10,
+        "da_ban_7d": 52,
+        "da_ban_15d": 114,
+        "gia_de_tiep_can": {
+          "mien": "Áo sơ mi & blouse",
+          "ma_mien": "blouse",
+          "khach_hay_tra_usd": [
+            36,
+            46
+          ],
+          "muc_giua_usd": 40.14,
+          "de_len_don": "$35–40",
+          "gia_tri_don_usd": 40.29,
+          "so_cai_da_ban": 1783,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo sơ mi & blouse ở $36–46 mỗi cái (giữa $40), dải dễ lên đơn nhất $35–40"
+        }
+      },
+      {
+        "tu_khoa": "jumpsuit",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.57,
+        "du_bao_ban_7d": 33.1,
+        "du_bao_dt_7d_usd": 998.0,
+        "da_ban_1d": 4,
+        "da_ban_7d": 28,
+        "da_ban_15d": 59,
+        "gia_de_tiep_can": {
+          "mien": "Jumpsuit & romper",
+          "ma_mien": "jumpsuit",
+          "khach_hay_tra_usd": [
+            35,
+            46
+          ],
+          "muc_giua_usd": 39.74,
+          "de_len_don": "$30–35",
+          "gia_tri_don_usd": 39.9,
+          "so_cai_da_ban": 1830,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua jumpsuit & romper ở $35–46 mỗi cái (giữa $40), dải dễ lên đơn nhất $30–35"
+        }
+      },
+      {
+        "tu_khoa": "fitted jumpsuit",
+        "nhom_hang": "Đồ liền",
+        "trang_thai": "Siêu hot",
+        "xac_suat_7d": 0.464,
+        "du_bao_ban_7d": 31.1,
+        "du_bao_dt_7d_usd": 987.0,
+        "da_ban_1d": 6,
+        "da_ban_7d": 31,
+        "da_ban_15d": 47,
+        "gia_de_tiep_can": {
+          "mien": "Jumpsuit & romper",
+          "ma_mien": "jumpsuit",
+          "khach_hay_tra_usd": [
+            35,
+            46
+          ],
+          "muc_giua_usd": 39.74,
+          "de_len_don": "$30–35",
+          "gia_tri_don_usd": 39.9,
+          "so_cai_da_ban": 1830,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua jumpsuit & romper ở $35–46 mỗi cái (giữa $40), dải dễ lên đơn nhất $30–35"
+        }
+      },
+      {
+        "tu_khoa": "knit top",
+        "nhom_hang": "Áo",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.201,
+        "du_bao_ban_7d": 23.7,
+        "du_bao_dt_7d_usd": 790.0,
+        "da_ban_1d": 3,
+        "da_ban_7d": 31,
+        "da_ban_15d": 68,
+        "gia_de_tiep_can": {
+          "mien": "Áo len & cardigan",
+          "ma_mien": "sweater",
+          "khach_hay_tra_usd": [
+            37,
+            52
+          ],
+          "muc_giua_usd": 43.41,
+          "de_len_don": "$35–40",
+          "gia_tri_don_usd": 43.48,
+          "so_cai_da_ban": 722,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo len & cardigan ở $37–52 mỗi cái (giữa $43), dải dễ lên đơn nhất $35–40"
+        }
+      },
+      {
+        "tu_khoa": "bodycon dress",
+        "nhom_hang": "Đầm",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.134,
+        "du_bao_ban_7d": 21.1,
+        "du_bao_dt_7d_usd": 712.0,
+        "da_ban_1d": 4,
+        "da_ban_7d": 28,
+        "da_ban_15d": 82,
+        "gia_de_tiep_can": {
+          "mien": "Đầm khác (bodycon, chữ A…)",
+          "ma_mien": "dress",
+          "khach_hay_tra_usd": [
+            40,
+            57
+          ],
+          "muc_giua_usd": 47.38,
+          "de_len_don": "$30–35",
+          "gia_tri_don_usd": 47.44,
+          "so_cai_da_ban": 636,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua đầm khác (bodycon, chữ A…) ở $40–57 mỗi cái (giữa $47), dải dễ lên đơn nhất $30–35"
+        }
+      },
+      {
+        "tu_khoa": "jumpsuit",
+        "nhom_hang": "Đồ liền",
+        "trang_thai": "Hot",
+        "xac_suat_7d": 0.073,
+        "du_bao_ban_7d": 19.6,
+        "du_bao_dt_7d_usd": 671.0,
+        "da_ban_1d": 5,
+        "da_ban_7d": 31,
+        "da_ban_15d": 84,
+        "gia_de_tiep_can": {
+          "mien": "Jumpsuit & romper",
+          "ma_mien": "jumpsuit",
+          "khach_hay_tra_usd": [
+            35,
+            46
+          ],
+          "muc_giua_usd": 39.74,
+          "de_len_don": "$30–35",
+          "gia_tri_don_usd": 39.9,
+          "so_cai_da_ban": 1830,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua jumpsuit & romper ở $35–46 mỗi cái (giữa $40), dải dễ lên đơn nhất $30–35"
+        }
+      },
+      {
+        "tu_khoa": "t shirt",
+        "nhom_hang": "Áo",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.042,
+        "du_bao_ban_7d": 17.3,
+        "du_bao_dt_7d_usd": 537.0,
+        "da_ban_1d": 4,
+        "da_ban_7d": 25,
+        "da_ban_15d": 73,
+        "gia_de_tiep_can": {
+          "mien": "Áo phông (T-shirt)",
+          "ma_mien": "tee",
+          "khach_hay_tra_usd": [
+            33,
+            41
+          ],
+          "muc_giua_usd": 36.96,
+          "de_len_don": "$35–40",
+          "gia_tri_don_usd": 36.98,
+          "so_cai_da_ban": 1221,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo phông (T-shirt) ở $33–41 mỗi cái (giữa $37), dải dễ lên đơn nhất $35–40"
+        }
+      },
+      {
+        "tu_khoa": "tee",
+        "nhom_hang": "Áo",
+        "trang_thai": "Có xu hướng giảm",
+        "xac_suat_7d": 0.098,
+        "du_bao_ban_7d": 16.9,
+        "du_bao_dt_7d_usd": 576.0,
+        "da_ban_1d": 1,
+        "da_ban_7d": 24,
+        "da_ban_15d": 49,
+        "gia_de_tiep_can": {
+          "mien": "Áo phông (T-shirt)",
+          "ma_mien": "tee",
+          "khach_hay_tra_usd": [
+            33,
+            41
+          ],
+          "muc_giua_usd": 36.96,
+          "de_len_don": "$35–40",
+          "gia_tri_don_usd": 36.98,
+          "so_cai_da_ban": 1221,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo phông (T-shirt) ở $33–41 mỗi cái (giữa $37), dải dễ lên đơn nhất $35–40"
+        }
+      },
+      {
+        "tu_khoa": "bra",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Hot",
+        "xac_suat_7d": 0.044,
+        "du_bao_ban_7d": 14.7,
+        "du_bao_dt_7d_usd": 381.0,
+        "da_ban_1d": 5,
+        "da_ban_7d": 21,
+        "da_ban_15d": 50,
+        "gia_de_tiep_can": {
+          "mien": "Áo ngực & bralette",
+          "ma_mien": "bra",
+          "khach_hay_tra_usd": [
+            24,
+            34
+          ],
+          "muc_giua_usd": 27.27,
+          "de_len_don": "$20–25",
+          "gia_tri_don_usd": 27.48,
+          "so_cai_da_ban": 530,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo ngực & bralette ở $24–34 mỗi cái (giữa $27), dải dễ lên đơn nhất $20–25"
+        }
+      },
+      {
+        "tu_khoa": "tank top",
+        "nhom_hang": "Áo",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.025,
+        "du_bao_ban_7d": 12.9,
+        "du_bao_dt_7d_usd": 335.0,
+        "da_ban_1d": 4,
+        "da_ban_7d": 25,
+        "da_ban_15d": 68,
+        "gia_de_tiep_can": {
+          "mien": "Áo 2 dây & tank top",
+          "ma_mien": "tank",
+          "khach_hay_tra_usd": [
+            31,
+            40
+          ],
+          "muc_giua_usd": 34.41,
+          "de_len_don": "$30–35",
+          "gia_tri_don_usd": 34.43,
+          "so_cai_da_ban": 1169,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo 2 dây & tank top ở $31–40 mỗi cái (giữa $34), dải dễ lên đơn nhất $30–35"
+        }
+      },
+      {
+        "tu_khoa": "crop top",
+        "nhom_hang": "Áo",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.021,
+        "du_bao_ban_7d": 12.8,
+        "du_bao_dt_7d_usd": 351.0,
+        "da_ban_1d": 1,
+        "da_ban_7d": 19,
+        "da_ban_15d": 52,
+        "gia_de_tiep_can": {
+          "mien": "Áo kiểu khác",
+          "ma_mien": "top",
+          "khach_hay_tra_usd": [
+            33,
+            44
+          ],
+          "muc_giua_usd": 37.0,
+          "de_len_don": "$45–50",
+          "gia_tri_don_usd": 36.99,
+          "so_cai_da_ban": 132,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo kiểu khác ở $33–44 mỗi cái (giữa $37), dải dễ lên đơn nhất $45–50"
+        }
+      },
+      {
+        "tu_khoa": "corset",
+        "nhom_hang": "Đồ liền",
+        "trang_thai": "Tăng mạnh",
+        "xac_suat_7d": 0.291,
+        "du_bao_ban_7d": 10.3,
+        "du_bao_dt_7d_usd": 324.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 11,
+        "da_ban_15d": 15,
+        "gia_de_tiep_can": {
+          "mien": "Áo 2 dây & tank top",
+          "ma_mien": "tank",
+          "khach_hay_tra_usd": [
+            31,
+            40
+          ],
+          "muc_giua_usd": 34.41,
+          "de_len_don": "$30–35",
+          "gia_tri_don_usd": 34.43,
+          "so_cai_da_ban": 1169,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo 2 dây & tank top ở $31–40 mỗi cái (giữa $34), dải dễ lên đơn nhất $30–35"
+        }
+      },
+      {
+        "tu_khoa": "jacket",
+        "nhom_hang": "Áo khoác",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.161,
+        "du_bao_ban_7d": 9.7,
+        "du_bao_dt_7d_usd": 365.0,
+        "da_ban_1d": 2,
+        "da_ban_7d": 16,
+        "da_ban_15d": 37,
+        "gia_de_tiep_can": {
+          "mien": "Áo khoác",
+          "ma_mien": "coat",
+          "khach_hay_tra_usd": [
+            43,
+            60
+          ],
+          "muc_giua_usd": 50.31,
+          "de_len_don": "$50–60",
+          "gia_tri_don_usd": 50.51,
+          "so_cai_da_ban": 553,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo khoác ở $43–60 mỗi cái (giữa $50), dải dễ lên đơn nhất $50–60"
+        }
+      },
+      {
+        "tu_khoa": "shorts",
+        "nhom_hang": "Quần và váy",
+        "trang_thai": "Hot",
+        "xac_suat_7d": 0.096,
+        "du_bao_ban_7d": 9.5,
+        "du_bao_dt_7d_usd": 305.0,
+        "da_ban_1d": 4,
+        "da_ban_7d": 13,
+        "da_ban_15d": 29,
+        "gia_de_tiep_can": {
+          "mien": "Quần short",
+          "ma_mien": "shorts",
+          "khach_hay_tra_usd": [
+            34,
+            43
+          ],
+          "muc_giua_usd": 37.41,
+          "de_len_don": "$35–40",
+          "gia_tri_don_usd": 37.41,
+          "so_cai_da_ban": 454,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua quần short ở $34–43 mỗi cái (giữa $37), dải dễ lên đơn nhất $35–40"
+        }
+      },
+      {
+        "tu_khoa": "decor",
+        "nhom_hang": "Khác",
+        "trang_thai": "Có xu hướng giảm",
+        "xac_suat_7d": 0.028,
+        "du_bao_ban_7d": 8.8,
+        "du_bao_dt_7d_usd": 256.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 9,
+        "da_ban_15d": 56,
+        "gia_de_tiep_can": null
+      },
+      {
+        "tu_khoa": "sweatshirt",
+        "nhom_hang": "Áo",
+        "trang_thai": "Tăng mạnh",
+        "xac_suat_7d": 0.057,
+        "du_bao_ban_7d": 8.7,
+        "du_bao_dt_7d_usd": 469.0,
+        "da_ban_1d": 3,
+        "da_ban_7d": 9,
+        "da_ban_15d": 16,
+        "gia_de_tiep_can": {
+          "mien": "Áo nỉ & hoodie",
+          "ma_mien": "hoodie",
+          "khach_hay_tra_usd": [
+            45,
+            68
+          ],
+          "muc_giua_usd": 57.56,
+          "de_len_don": "$60–80",
+          "gia_tri_don_usd": 58.06,
+          "so_cai_da_ban": 133,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo nỉ & hoodie ở $45–68 mỗi cái (giữa $58), dải dễ lên đơn nhất $60–80"
+        }
+      },
+      {
+        "tu_khoa": "decor",
+        "nhom_hang": "Set đồ",
+        "trang_thai": "Có xu hướng giảm",
+        "xac_suat_7d": 0.226,
+        "du_bao_ban_7d": 8.6,
+        "du_bao_dt_7d_usd": 227.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 16,
+        "da_ban_15d": 27,
+        "gia_de_tiep_can": null
+      },
+      {
+        "tu_khoa": "decor",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.116,
+        "du_bao_ban_7d": 8.6,
+        "du_bao_dt_7d_usd": 206.0,
+        "da_ban_1d": 1,
+        "da_ban_7d": 11,
+        "da_ban_15d": 34,
+        "gia_de_tiep_can": null
+      },
+      {
+        "tu_khoa": "party dress",
+        "nhom_hang": "Đầm",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.021,
+        "du_bao_ban_7d": 8.3,
+        "du_bao_dt_7d_usd": 270.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 4,
+        "da_ban_15d": 38,
+        "gia_de_tiep_can": {
+          "mien": "Đầm dự tiệc & dạ hội",
+          "ma_mien": "dress_party",
+          "khach_hay_tra_usd": [
+            41,
+            56
+          ],
+          "muc_giua_usd": 47.31,
+          "de_len_don": "$35–40",
+          "gia_tri_don_usd": 47.31,
+          "so_cai_da_ban": 2943,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua đầm dự tiệc & dạ hội ở $41–56 mỗi cái (giữa $47), dải dễ lên đơn nhất $35–40"
+        }
+      },
+      {
+        "tu_khoa": "mini skirt",
+        "nhom_hang": "Quần và váy",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.021,
+        "du_bao_ban_7d": 6.0,
+        "du_bao_dt_7d_usd": 239.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 13,
+        "da_ban_15d": 33,
+        "gia_de_tiep_can": {
+          "mien": "Chân váy",
+          "ma_mien": "skirt",
+          "khach_hay_tra_usd": [
+            36,
+            48
+          ],
+          "muc_giua_usd": 40.56,
+          "de_len_don": "$45–50",
+          "gia_tri_don_usd": 40.67,
+          "so_cai_da_ban": 1385,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua chân váy ở $36–48 mỗi cái (giữa $41), dải dễ lên đơn nhất $45–50"
+        }
+      },
+      {
+        "tu_khoa": "costume",
+        "nhom_hang": "Set đồ",
+        "trang_thai": "Có xu hướng giảm",
+        "xac_suat_7d": 0.028,
+        "du_bao_ban_7d": 5.7,
+        "du_bao_dt_7d_usd": 145.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 7,
+        "da_ban_15d": 17,
+        "gia_de_tiep_can": {
+          "mien": "Trang phục hoá trang",
+          "ma_mien": "costume",
+          "khach_hay_tra_usd": [
+            38,
+            45
+          ],
+          "muc_giua_usd": 40.9,
+          "de_len_don": "$40–45",
+          "gia_tri_don_usd": 41.05,
+          "so_cai_da_ban": 2339,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua trang phục hoá trang ở $38–45 mỗi cái (giữa $41), dải dễ lên đơn nhất $40–45"
+        }
+      },
+      {
+        "tu_khoa": "party top",
+        "nhom_hang": "Đồ liền",
+        "trang_thai": "Có xu hướng giảm",
+        "xac_suat_7d": 0.043,
+        "du_bao_ban_7d": 5.5,
+        "du_bao_dt_7d_usd": 165.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 8,
+        "da_ban_15d": 17,
+        "gia_de_tiep_can": {
+          "mien": "Áo kiểu khác",
+          "ma_mien": "top",
+          "khach_hay_tra_usd": [
+            33,
+            44
+          ],
+          "muc_giua_usd": 37.0,
+          "de_len_don": "$45–50",
+          "gia_tri_don_usd": 36.99,
+          "so_cai_da_ban": 132,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo kiểu khác ở $33–44 mỗi cái (giữa $37), dải dễ lên đơn nhất $45–50"
+        }
+      },
+      {
+        "tu_khoa": "skirt",
+        "nhom_hang": "Quần và váy",
+        "trang_thai": "Có xu hướng giảm",
+        "xac_suat_7d": 0.037,
+        "du_bao_ban_7d": 5.5,
+        "du_bao_dt_7d_usd": 152.0,
+        "da_ban_1d": 1,
+        "da_ban_7d": 9,
+        "da_ban_15d": 33,
+        "gia_de_tiep_can": {
+          "mien": "Chân váy",
+          "ma_mien": "skirt",
+          "khach_hay_tra_usd": [
+            36,
+            48
+          ],
+          "muc_giua_usd": 40.56,
+          "de_len_don": "$45–50",
+          "gia_tri_don_usd": 40.67,
+          "so_cai_da_ban": 1385,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua chân váy ở $36–48 mỗi cái (giữa $41), dải dễ lên đơn nhất $45–50"
+        }
+      },
+      {
+        "tu_khoa": "mesh jumpsuit",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Tăng mạnh",
+        "xac_suat_7d": 0.025,
+        "du_bao_ban_7d": 5.1,
+        "du_bao_dt_7d_usd": 129.0,
+        "da_ban_1d": 2,
+        "da_ban_7d": 5,
+        "da_ban_15d": 14,
+        "gia_de_tiep_can": {
+          "mien": "Jumpsuit & romper",
+          "ma_mien": "jumpsuit",
+          "khach_hay_tra_usd": [
+            35,
+            46
+          ],
+          "muc_giua_usd": 39.74,
+          "de_len_don": "$30–35",
+          "gia_tri_don_usd": 39.9,
+          "so_cai_da_ban": 1830,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua jumpsuit & romper ở $35–46 mỗi cái (giữa $40), dải dễ lên đơn nhất $30–35"
+        }
+      },
+      {
+        "tu_khoa": "shirt",
+        "nhom_hang": "Áo khoác",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.028,
+        "du_bao_ban_7d": 5.0,
+        "du_bao_dt_7d_usd": 164.0,
+        "da_ban_1d": 2,
+        "da_ban_7d": 6,
+        "da_ban_15d": 11,
+        "gia_de_tiep_can": {
+          "mien": "Áo sơ mi & blouse",
+          "ma_mien": "blouse",
+          "khach_hay_tra_usd": [
+            36,
+            46
+          ],
+          "muc_giua_usd": 40.14,
+          "de_len_don": "$35–40",
+          "gia_tri_don_usd": 40.29,
+          "so_cai_da_ban": 1783,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo sơ mi & blouse ở $36–46 mỗi cái (giữa $40), dải dễ lên đơn nhất $35–40"
+        }
+      },
+      {
+        "tu_khoa": "party top",
+        "nhom_hang": "Áo",
+        "trang_thai": "Có xu hướng giảm",
+        "xac_suat_7d": 0.067,
+        "du_bao_ban_7d": 4.9,
+        "du_bao_dt_7d_usd": 155.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 11,
+        "da_ban_15d": 15,
+        "gia_de_tiep_can": {
+          "mien": "Áo kiểu khác",
+          "ma_mien": "top",
+          "khach_hay_tra_usd": [
+            33,
+            44
+          ],
+          "muc_giua_usd": 37.0,
+          "de_len_don": "$45–50",
+          "gia_tri_don_usd": 36.99,
+          "so_cai_da_ban": 132,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo kiểu khác ở $33–44 mỗi cái (giữa $37), dải dễ lên đơn nhất $45–50"
+        }
+      },
+      {
+        "tu_khoa": "lace blouse",
+        "nhom_hang": "Áo",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.004,
+        "du_bao_ban_7d": 4.7,
+        "du_bao_dt_7d_usd": 164.0,
+        "da_ban_1d": 1,
+        "da_ban_7d": 4,
+        "da_ban_15d": 16,
+        "gia_de_tiep_can": {
+          "mien": "Áo sơ mi & blouse",
+          "ma_mien": "blouse",
+          "khach_hay_tra_usd": [
+            36,
+            46
+          ],
+          "muc_giua_usd": 40.14,
+          "de_len_don": "$35–40",
+          "gia_tri_don_usd": 40.29,
+          "so_cai_da_ban": 1783,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo sơ mi & blouse ở $36–46 mỗi cái (giữa $40), dải dễ lên đơn nhất $35–40"
+        }
+      },
+      {
+        "tu_khoa": "pleated dress",
+        "nhom_hang": "Đầm",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.004,
+        "du_bao_ban_7d": 4.4,
+        "du_bao_dt_7d_usd": 157.0,
+        "da_ban_1d": 1,
+        "da_ban_7d": 4,
+        "da_ban_15d": 12,
+        "gia_de_tiep_can": {
+          "mien": "Đầm khác (bodycon, chữ A…)",
+          "ma_mien": "dress",
+          "khach_hay_tra_usd": [
+            40,
+            57
+          ],
+          "muc_giua_usd": 47.38,
+          "de_len_don": "$30–35",
+          "gia_tri_don_usd": 47.44,
+          "so_cai_da_ban": 636,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua đầm khác (bodycon, chữ A…) ở $40–57 mỗi cái (giữa $47), dải dễ lên đơn nhất $30–35"
+        }
+      },
+      {
+        "tu_khoa": "knit dress",
+        "nhom_hang": "Đầm",
+        "trang_thai": "Có xu hướng giảm",
+        "xac_suat_7d": 0.037,
+        "du_bao_ban_7d": 4.4,
+        "du_bao_dt_7d_usd": 148.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 7,
+        "da_ban_15d": 22,
+        "gia_de_tiep_can": {
+          "mien": "Đầm len",
+          "ma_mien": "dress_sweater",
+          "khach_hay_tra_usd": [
+            42,
+            55
+          ],
+          "muc_giua_usd": 48.72,
+          "de_len_don": "$50–60",
+          "gia_tri_don_usd": 48.72,
+          "so_cai_da_ban": 437,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua đầm len ở $42–55 mỗi cái (giữa $49), dải dễ lên đơn nhất $50–60"
+        }
+      },
+      {
+        "tu_khoa": "jumpsuit",
+        "nhom_hang": "Set đồ",
+        "trang_thai": "Có xu hướng giảm",
+        "xac_suat_7d": 0.032,
+        "du_bao_ban_7d": 4.3,
+        "du_bao_dt_7d_usd": 110.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 6,
+        "da_ban_15d": 17,
+        "gia_de_tiep_can": {
+          "mien": "Jumpsuit & romper",
+          "ma_mien": "jumpsuit",
+          "khach_hay_tra_usd": [
+            35,
+            46
+          ],
+          "muc_giua_usd": 39.74,
+          "de_len_don": "$30–35",
+          "gia_tri_don_usd": 39.9,
+          "so_cai_da_ban": 1830,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua jumpsuit & romper ở $35–46 mỗi cái (giữa $40), dải dễ lên đơn nhất $30–35"
+        }
+      },
+      {
+        "tu_khoa": "lace jumpsuit",
+        "nhom_hang": "Đồ liền",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.009,
+        "du_bao_ban_7d": 4.2,
+        "du_bao_dt_7d_usd": 144.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 2,
+        "da_ban_15d": 11,
+        "gia_de_tiep_can": {
+          "mien": "Jumpsuit & romper",
+          "ma_mien": "jumpsuit",
+          "khach_hay_tra_usd": [
+            35,
+            46
+          ],
+          "muc_giua_usd": 39.74,
+          "de_len_don": "$30–35",
+          "gia_tri_don_usd": 39.9,
+          "so_cai_da_ban": 1830,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua jumpsuit & romper ở $35–46 mỗi cái (giữa $40), dải dễ lên đơn nhất $30–35"
+        }
+      },
+      {
+        "tu_khoa": "bodycon jumpsuit",
+        "nhom_hang": "Đồ liền",
+        "trang_thai": "Có xu hướng giảm",
+        "xac_suat_7d": 0.014,
+        "du_bao_ban_7d": 4.1,
+        "du_bao_dt_7d_usd": 132.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 8,
+        "da_ban_15d": 14,
+        "gia_de_tiep_can": {
+          "mien": "Jumpsuit & romper",
+          "ma_mien": "jumpsuit",
+          "khach_hay_tra_usd": [
+            35,
+            46
+          ],
+          "muc_giua_usd": 39.74,
+          "de_len_don": "$30–35",
+          "gia_tri_don_usd": 39.9,
+          "so_cai_da_ban": 1830,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua jumpsuit & romper ở $35–46 mỗi cái (giữa $40), dải dễ lên đơn nhất $30–35"
+        }
+      },
+      {
+        "tu_khoa": "decor",
+        "nhom_hang": "Đầm",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.077,
+        "du_bao_ban_7d": 4.1,
+        "du_bao_dt_7d_usd": 158.0,
+        "da_ban_1d": 1,
+        "da_ban_7d": 4,
+        "da_ban_15d": 5,
+        "gia_de_tiep_can": null
+      },
+      {
+        "tu_khoa": "halter top",
+        "nhom_hang": "Áo",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.028,
+        "du_bao_ban_7d": 3.9,
+        "du_bao_dt_7d_usd": 131.0,
+        "da_ban_1d": 1,
+        "da_ban_7d": 6,
+        "da_ban_15d": 19,
+        "gia_de_tiep_can": {
+          "mien": "Áo 2 dây & tank top",
+          "ma_mien": "tank",
+          "khach_hay_tra_usd": [
+            31,
+            40
+          ],
+          "muc_giua_usd": 34.41,
+          "de_len_don": "$30–35",
+          "gia_tri_don_usd": 34.43,
+          "so_cai_da_ban": 1169,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo 2 dây & tank top ở $31–40 mỗi cái (giữa $34), dải dễ lên đơn nhất $30–35"
+        }
+      },
+      {
+        "tu_khoa": "cami top",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.074,
+        "du_bao_ban_7d": 3.8,
+        "du_bao_dt_7d_usd": 93.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 3,
+        "da_ban_15d": 6,
+        "gia_de_tiep_can": {
+          "mien": "Áo 2 dây & tank top",
+          "ma_mien": "tank",
+          "khach_hay_tra_usd": [
+            31,
+            40
+          ],
+          "muc_giua_usd": 34.41,
+          "de_len_don": "$30–35",
+          "gia_tri_don_usd": 34.43,
+          "so_cai_da_ban": 1169,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo 2 dây & tank top ở $31–40 mỗi cái (giữa $34), dải dễ lên đơn nhất $30–35"
+        }
+      },
+      {
+        "tu_khoa": "sweater",
+        "nhom_hang": "Áo",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.006,
+        "du_bao_ban_7d": 3.8,
+        "du_bao_dt_7d_usd": 131.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 6,
+        "da_ban_15d": 29,
+        "gia_de_tiep_can": {
+          "mien": "Áo len & cardigan",
+          "ma_mien": "sweater",
+          "khach_hay_tra_usd": [
+            37,
+            52
+          ],
+          "muc_giua_usd": 43.41,
+          "de_len_don": "$35–40",
+          "gia_tri_don_usd": 43.48,
+          "so_cai_da_ban": 722,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo len & cardigan ở $37–52 mỗi cái (giữa $43), dải dễ lên đơn nhất $35–40"
+        }
+      },
+      {
+        "tu_khoa": "romper",
+        "nhom_hang": "Đồ liền",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.011,
+        "du_bao_ban_7d": 3.7,
+        "du_bao_dt_7d_usd": 123.0,
+        "da_ban_1d": 1,
+        "da_ban_7d": 7,
+        "da_ban_15d": 14,
+        "gia_de_tiep_can": {
+          "mien": "Jumpsuit & romper",
+          "ma_mien": "jumpsuit",
+          "khach_hay_tra_usd": [
+            35,
+            46
+          ],
+          "muc_giua_usd": 39.74,
+          "de_len_don": "$30–35",
+          "gia_tri_don_usd": 39.9,
+          "so_cai_da_ban": 1830,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua jumpsuit & romper ở $35–46 mỗi cái (giữa $40), dải dễ lên đơn nhất $30–35"
+        }
+      },
+      {
+        "tu_khoa": "fitted dress",
+        "nhom_hang": "Đầm",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.004,
+        "du_bao_ban_7d": 3.7,
+        "du_bao_dt_7d_usd": 121.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 2,
+        "da_ban_15d": 19,
+        "gia_de_tiep_can": {
+          "mien": "Đầm khác (bodycon, chữ A…)",
+          "ma_mien": "dress",
+          "khach_hay_tra_usd": [
+            40,
+            57
+          ],
+          "muc_giua_usd": 47.38,
+          "de_len_don": "$30–35",
+          "gia_tri_don_usd": 47.44,
+          "so_cai_da_ban": 636,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua đầm khác (bodycon, chữ A…) ở $40–57 mỗi cái (giữa $47), dải dễ lên đơn nhất $30–35"
+        }
+      },
+      {
+        "tu_khoa": "hoodie",
+        "nhom_hang": "Áo khoác",
+        "trang_thai": "Có xu hướng giảm",
+        "xac_suat_7d": 0.05,
+        "du_bao_ban_7d": 3.6,
+        "du_bao_dt_7d_usd": 132.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 5,
+        "da_ban_15d": 12,
+        "gia_de_tiep_can": {
+          "mien": "Áo nỉ & hoodie",
+          "ma_mien": "hoodie",
+          "khach_hay_tra_usd": [
+            45,
+            68
+          ],
+          "muc_giua_usd": 57.56,
+          "de_len_don": "$60–80",
+          "gia_tri_don_usd": 58.06,
+          "so_cai_da_ban": 133,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo nỉ & hoodie ở $45–68 mỗi cái (giữa $58), dải dễ lên đơn nhất $60–80"
+        }
+      },
+      {
+        "tu_khoa": "wrap top",
+        "nhom_hang": "Áo",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.042,
+        "du_bao_ban_7d": 3.6,
+        "du_bao_dt_7d_usd": 142.0,
+        "da_ban_1d": 1,
+        "da_ban_7d": 3,
+        "da_ban_15d": 8,
+        "gia_de_tiep_can": {
+          "mien": "Áo kiểu khác",
+          "ma_mien": "top",
+          "khach_hay_tra_usd": [
+            33,
+            44
+          ],
+          "muc_giua_usd": 37.0,
+          "de_len_don": "$45–50",
+          "gia_tri_don_usd": 36.99,
+          "so_cai_da_ban": 132,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo kiểu khác ở $33–44 mỗi cái (giữa $37), dải dễ lên đơn nhất $45–50"
+        }
+      },
+      {
+        "tu_khoa": "ornament",
+        "nhom_hang": "Set đồ",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.019,
+        "du_bao_ban_7d": 3.6,
+        "du_bao_dt_7d_usd": 88.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 2,
+        "da_ban_15d": 28,
+        "gia_de_tiep_can": null
+      },
+      {
+        "tu_khoa": "knit sweater",
+        "nhom_hang": "Đầm",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.015,
+        "du_bao_ban_7d": 3.5,
+        "du_bao_dt_7d_usd": 137.0,
+        "da_ban_1d": 1,
+        "da_ban_7d": 4,
+        "da_ban_15d": 8,
+        "gia_de_tiep_can": {
+          "mien": "Áo len & cardigan",
+          "ma_mien": "sweater",
+          "khach_hay_tra_usd": [
+            37,
+            52
+          ],
+          "muc_giua_usd": 43.41,
+          "de_len_don": "$35–40",
+          "gia_tri_don_usd": 43.48,
+          "so_cai_da_ban": 722,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo len & cardigan ở $37–52 mỗi cái (giữa $43), dải dễ lên đơn nhất $35–40"
+        }
+      },
+      {
+        "tu_khoa": "sleeveless top",
+        "nhom_hang": "Áo",
+        "trang_thai": "Tăng mạnh",
+        "xac_suat_7d": 0.103,
+        "du_bao_ban_7d": 3.4,
+        "du_bao_dt_7d_usd": 113.0,
+        "da_ban_1d": 2,
+        "da_ban_7d": 4,
+        "da_ban_15d": 8,
+        "gia_de_tiep_can": {
+          "mien": "Áo kiểu khác",
+          "ma_mien": "top",
+          "khach_hay_tra_usd": [
+            33,
+            44
+          ],
+          "muc_giua_usd": 37.0,
+          "de_len_don": "$45–50",
+          "gia_tri_don_usd": 36.99,
+          "so_cai_da_ban": 132,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo kiểu khác ở $33–44 mỗi cái (giữa $37), dải dễ lên đơn nhất $45–50"
+        }
+      },
+      {
+        "tu_khoa": "lingerie set",
+        "nhom_hang": "Đồ mặc nhà",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.065,
+        "du_bao_ban_7d": 3.2,
+        "du_bao_dt_7d_usd": 111.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 3,
+        "da_ban_15d": 11,
+        "gia_de_tiep_can": {
+          "mien": "Nội y sexy (teddy, babydoll, ren)",
+          "ma_mien": "sexy",
+          "khach_hay_tra_usd": [
+            25,
+            36
+          ],
+          "muc_giua_usd": 31.02,
+          "de_len_don": "$20–25",
+          "gia_tri_don_usd": 31.11,
+          "so_cai_da_ban": 3231,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua nội y sexy (teddy, babydoll, ren) ở $25–36 mỗi cái (giữa $31), dải dễ lên đơn nhất $20–25"
+        }
+      },
+      {
+        "tu_khoa": "tee",
+        "nhom_hang": "Đồ liền",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.029,
+        "du_bao_ban_7d": 3.1,
+        "du_bao_dt_7d_usd": 90.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 4,
+        "da_ban_15d": 5,
+        "gia_de_tiep_can": {
+          "mien": "Áo phông (T-shirt)",
+          "ma_mien": "tee",
+          "khach_hay_tra_usd": [
+            33,
+            41
+          ],
+          "muc_giua_usd": 36.96,
+          "de_len_don": "$35–40",
+          "gia_tri_don_usd": 36.98,
+          "so_cai_da_ban": 1221,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo phông (T-shirt) ở $33–41 mỗi cái (giữa $37), dải dễ lên đơn nhất $35–40"
+        }
+      },
+      {
+        "tu_khoa": "teddy jumpsuit",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Có xu hướng giảm",
+        "xac_suat_7d": 0.048,
+        "du_bao_ban_7d": 3.1,
+        "du_bao_dt_7d_usd": 105.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 6,
+        "da_ban_15d": 84,
+        "gia_de_tiep_can": {
+          "mien": "Nội y sexy (teddy, babydoll, ren)",
+          "ma_mien": "sexy",
+          "khach_hay_tra_usd": [
+            25,
+            36
+          ],
+          "muc_giua_usd": 31.02,
+          "de_len_don": "$20–25",
+          "gia_tri_don_usd": 31.11,
+          "so_cai_da_ban": 3231,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua nội y sexy (teddy, babydoll, ren) ở $25–36 mỗi cái (giữa $31), dải dễ lên đơn nhất $20–25"
+        }
+      },
+      {
+        "tu_khoa": "casual pants",
+        "nhom_hang": "Quần và váy",
+        "trang_thai": "Có xu hướng giảm",
+        "xac_suat_7d": 0.041,
+        "du_bao_ban_7d": 3.1,
+        "du_bao_dt_7d_usd": 92.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 5,
+        "da_ban_15d": 8,
+        "gia_de_tiep_can": {
+          "mien": "Quần dài & legging",
+          "ma_mien": "pants",
+          "khach_hay_tra_usd": [
+            31,
+            48
+          ],
+          "muc_giua_usd": 40.14,
+          "de_len_don": "$25–30",
+          "gia_tri_don_usd": 40.78,
+          "so_cai_da_ban": 164,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua quần dài & legging ở $31–48 mỗi cái (giữa $40), dải dễ lên đơn nhất $25–30"
+        }
+      },
+      {
+        "tu_khoa": "fitted jacket",
+        "nhom_hang": "Áo khoác",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.019,
+        "du_bao_ban_7d": 2.9,
+        "du_bao_dt_7d_usd": 111.0,
+        "da_ban_1d": 1,
+        "da_ban_7d": 3,
+        "da_ban_15d": 3,
+        "gia_de_tiep_can": {
+          "mien": "Áo khoác",
+          "ma_mien": "coat",
+          "khach_hay_tra_usd": [
+            43,
+            60
+          ],
+          "muc_giua_usd": 50.31,
+          "de_len_don": "$50–60",
+          "gia_tri_don_usd": 50.51,
+          "so_cai_da_ban": 553,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo khoác ở $43–60 mỗi cái (giữa $50), dải dễ lên đơn nhất $50–60"
+        }
+      },
+      {
+        "tu_khoa": "pajama set",
+        "nhom_hang": "Đồ mặc nhà",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.018,
+        "du_bao_ban_7d": 2.6,
+        "du_bao_dt_7d_usd": 86.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 4,
+        "da_ban_15d": 24,
+        "gia_de_tiep_can": {
+          "mien": "Đồ ngủ & mặc nhà",
+          "ma_mien": "sleep",
+          "khach_hay_tra_usd": [
+            31,
+            47
+          ],
+          "muc_giua_usd": 38.47,
+          "de_len_don": "$25–30",
+          "gia_tri_don_usd": 39.04,
+          "so_cai_da_ban": 423,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua đồ ngủ & mặc nhà ở $31–47 mỗi cái (giữa $38), dải dễ lên đơn nhất $25–30"
+        }
+      },
+      {
+        "tu_khoa": "fitted tee",
+        "nhom_hang": "Áo",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.015,
+        "du_bao_ban_7d": 2.5,
+        "du_bao_dt_7d_usd": 91.0,
+        "da_ban_1d": 1,
+        "da_ban_7d": 3,
+        "da_ban_15d": 6,
+        "gia_de_tiep_can": {
+          "mien": "Áo phông (T-shirt)",
+          "ma_mien": "tee",
+          "khach_hay_tra_usd": [
+            33,
+            41
+          ],
+          "muc_giua_usd": 36.96,
+          "de_len_don": "$35–40",
+          "gia_tri_don_usd": 36.98,
+          "so_cai_da_ban": 1221,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo phông (T-shirt) ở $33–41 mỗi cái (giữa $37), dải dễ lên đơn nhất $35–40"
+        }
+      },
+      {
+        "tu_khoa": "dress",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.05,
+        "du_bao_ban_7d": 2.4,
+        "du_bao_dt_7d_usd": 74.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 3,
+        "da_ban_15d": 8,
+        "gia_de_tiep_can": {
+          "mien": "Đầm khác (bodycon, chữ A…)",
+          "ma_mien": "dress",
+          "khach_hay_tra_usd": [
+            40,
+            57
+          ],
+          "muc_giua_usd": 47.38,
+          "de_len_don": "$30–35",
+          "gia_tri_don_usd": 47.44,
+          "so_cai_da_ban": 636,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua đầm khác (bodycon, chữ A…) ở $40–57 mỗi cái (giữa $47), dải dễ lên đơn nhất $30–35"
+        }
+      },
+      {
+        "tu_khoa": "casual dress",
+        "nhom_hang": "Đầm",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.012,
+        "du_bao_ban_7d": 2.4,
+        "du_bao_dt_7d_usd": 71.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 5,
+        "da_ban_15d": 13,
+        "gia_de_tiep_can": {
+          "mien": "Đầm khác (bodycon, chữ A…)",
+          "ma_mien": "dress",
+          "khach_hay_tra_usd": [
+            40,
+            57
+          ],
+          "muc_giua_usd": 47.38,
+          "de_len_don": "$30–35",
+          "gia_tri_don_usd": 47.44,
+          "so_cai_da_ban": 636,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua đầm khác (bodycon, chữ A…) ở $40–57 mỗi cái (giữa $47), dải dễ lên đơn nhất $30–35"
+        }
+      },
+      {
+        "tu_khoa": "shirt",
+        "nhom_hang": "Áo",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.002,
+        "du_bao_ban_7d": 2.4,
+        "du_bao_dt_7d_usd": 75.0,
+        "da_ban_1d": 1,
+        "da_ban_7d": 3,
+        "da_ban_15d": 11,
+        "gia_de_tiep_can": {
+          "mien": "Áo sơ mi & blouse",
+          "ma_mien": "blouse",
+          "khach_hay_tra_usd": [
+            36,
+            46
+          ],
+          "muc_giua_usd": 40.14,
+          "de_len_don": "$35–40",
+          "gia_tri_don_usd": 40.29,
+          "so_cai_da_ban": 1783,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo sơ mi & blouse ở $36–46 mỗi cái (giữa $40), dải dễ lên đơn nhất $35–40"
+        }
+      },
+      {
+        "tu_khoa": "decor",
+        "nhom_hang": "Đồ liền",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.01,
+        "du_bao_ban_7d": 2.2,
+        "du_bao_dt_7d_usd": 102.0,
+        "da_ban_1d": 2,
+        "da_ban_7d": 4,
+        "da_ban_15d": 5,
+        "gia_de_tiep_can": null
+      },
+      {
+        "tu_khoa": "ribbed top",
+        "nhom_hang": "Áo",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.015,
+        "du_bao_ban_7d": 2.2,
+        "du_bao_dt_7d_usd": 72.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 2,
+        "da_ban_15d": 6,
+        "gia_de_tiep_can": {
+          "mien": "Áo kiểu khác",
+          "ma_mien": "top",
+          "khach_hay_tra_usd": [
+            33,
+            44
+          ],
+          "muc_giua_usd": 37.0,
+          "de_len_don": "$45–50",
+          "gia_tri_don_usd": 36.99,
+          "so_cai_da_ban": 132,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo kiểu khác ở $33–44 mỗi cái (giữa $37), dải dễ lên đơn nhất $45–50"
+        }
+      },
+      {
+        "tu_khoa": "dress",
+        "nhom_hang": "Đồ mặc nhà",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.002,
+        "du_bao_ban_7d": 2.2,
+        "du_bao_dt_7d_usd": 46.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 3,
+        "da_ban_15d": 6,
+        "gia_de_tiep_can": {
+          "mien": "Đầm khác (bodycon, chữ A…)",
+          "ma_mien": "dress",
+          "khach_hay_tra_usd": [
+            40,
+            57
+          ],
+          "muc_giua_usd": 47.38,
+          "de_len_don": "$30–35",
+          "gia_tri_don_usd": 47.44,
+          "so_cai_da_ban": 636,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua đầm khác (bodycon, chữ A…) ở $40–57 mỗi cái (giữa $47), dải dễ lên đơn nhất $30–35"
+        }
+      },
+      {
+        "tu_khoa": "sheer jumpsuit",
+        "nhom_hang": "Đồ liền",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.005,
+        "du_bao_ban_7d": 2.2,
+        "du_bao_dt_7d_usd": 78.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 3,
+        "da_ban_15d": 7,
+        "gia_de_tiep_can": {
+          "mien": "Jumpsuit & romper",
+          "ma_mien": "jumpsuit",
+          "khach_hay_tra_usd": [
+            35,
+            46
+          ],
+          "muc_giua_usd": 39.74,
+          "de_len_don": "$30–35",
+          "gia_tri_don_usd": 39.9,
+          "so_cai_da_ban": 1830,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua jumpsuit & romper ở $35–46 mỗi cái (giữa $40), dải dễ lên đơn nhất $30–35"
+        }
+      },
+      {
+        "tu_khoa": "matching set",
+        "nhom_hang": "Set đồ",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.02,
+        "du_bao_ban_7d": 2.1,
+        "du_bao_dt_7d_usd": 57.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 3,
+        "da_ban_15d": 7,
+        "gia_de_tiep_can": {
+          "mien": "Set đồ 2 mảnh",
+          "ma_mien": "set",
+          "khach_hay_tra_usd": [
+            36,
+            55
+          ],
+          "muc_giua_usd": 43.23,
+          "de_len_don": "$40–45",
+          "gia_tri_don_usd": 43.23,
+          "so_cai_da_ban": 552,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua set đồ 2 mảnh ở $36–55 mỗi cái (giữa $43), dải dễ lên đơn nhất $40–45"
+        }
+      },
+      {
+        "tu_khoa": "ornament",
+        "nhom_hang": "Khác",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.005,
+        "du_bao_ban_7d": 2.0,
+        "du_bao_dt_7d_usd": 46.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 0,
+        "da_ban_15d": 20,
+        "gia_de_tiep_can": null
+      },
+      {
+        "tu_khoa": "pleated skirt",
+        "nhom_hang": "Quần và váy",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.002,
+        "du_bao_ban_7d": 1.9,
+        "du_bao_dt_7d_usd": 65.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 0,
+        "da_ban_15d": 7,
+        "gia_de_tiep_can": {
+          "mien": "Chân váy",
+          "ma_mien": "skirt",
+          "khach_hay_tra_usd": [
+            36,
+            48
+          ],
+          "muc_giua_usd": 40.56,
+          "de_len_don": "$45–50",
+          "gia_tri_don_usd": 40.67,
+          "so_cai_da_ban": 1385,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua chân váy ở $36–48 mỗi cái (giữa $41), dải dễ lên đơn nhất $45–50"
+        }
+      },
+      {
+        "tu_khoa": "plaid shirt",
+        "nhom_hang": "Áo",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.007,
+        "du_bao_ban_7d": 1.9,
+        "du_bao_dt_7d_usd": 58.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 3,
+        "da_ban_15d": 7,
+        "gia_de_tiep_can": {
+          "mien": "Áo sơ mi & blouse",
+          "ma_mien": "blouse",
+          "khach_hay_tra_usd": [
+            36,
+            46
+          ],
+          "muc_giua_usd": 40.14,
+          "de_len_don": "$35–40",
+          "gia_tri_don_usd": 40.29,
+          "so_cai_da_ban": 1783,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo sơ mi & blouse ở $36–46 mỗi cái (giữa $40), dải dễ lên đơn nhất $35–40"
+        }
+      },
+      {
+        "tu_khoa": "mesh bra",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.033,
+        "du_bao_ban_7d": 1.8,
+        "du_bao_dt_7d_usd": 61.0,
+        "da_ban_1d": 1,
+        "da_ban_7d": 6,
+        "da_ban_15d": 11,
+        "gia_de_tiep_can": {
+          "mien": "Áo ngực & bralette",
+          "ma_mien": "bra",
+          "khach_hay_tra_usd": [
+            24,
+            34
+          ],
+          "muc_giua_usd": 27.27,
+          "de_len_don": "$20–25",
+          "gia_tri_don_usd": 27.48,
+          "so_cai_da_ban": 530,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo ngực & bralette ở $24–34 mỗi cái (giữa $27), dải dễ lên đơn nhất $20–25"
+        }
+      },
+      {
+        "tu_khoa": "sleeveless jumpsuit",
+        "nhom_hang": "Đồ liền",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.026,
+        "du_bao_ban_7d": 1.8,
+        "du_bao_dt_7d_usd": 64.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 2,
+        "da_ban_15d": 8,
+        "gia_de_tiep_can": {
+          "mien": "Jumpsuit & romper",
+          "ma_mien": "jumpsuit",
+          "khach_hay_tra_usd": [
+            35,
+            46
+          ],
+          "muc_giua_usd": 39.74,
+          "de_len_don": "$30–35",
+          "gia_tri_don_usd": 39.9,
+          "so_cai_da_ban": 1830,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua jumpsuit & romper ở $35–46 mỗi cái (giữa $40), dải dễ lên đơn nhất $30–35"
+        }
+      },
+      {
+        "tu_khoa": "knit sweater",
+        "nhom_hang": "Đồ mặc nhà",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.017,
+        "du_bao_ban_7d": 1.8,
+        "du_bao_dt_7d_usd": 78.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 2,
+        "da_ban_15d": 8,
+        "gia_de_tiep_can": {
+          "mien": "Áo len & cardigan",
+          "ma_mien": "sweater",
+          "khach_hay_tra_usd": [
+            37,
+            52
+          ],
+          "muc_giua_usd": 43.41,
+          "de_len_don": "$35–40",
+          "gia_tri_don_usd": 43.48,
+          "so_cai_da_ban": 722,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo len & cardigan ở $37–52 mỗi cái (giữa $43), dải dễ lên đơn nhất $35–40"
+        }
+      },
+      {
+        "tu_khoa": "lace bra",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Có xu hướng giảm",
+        "xac_suat_7d": 0.03,
+        "du_bao_ban_7d": 1.8,
+        "du_bao_dt_7d_usd": 62.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 6,
+        "da_ban_15d": 10,
+        "gia_de_tiep_can": {
+          "mien": "Áo ngực & bralette",
+          "ma_mien": "bra",
+          "khach_hay_tra_usd": [
+            24,
+            34
+          ],
+          "muc_giua_usd": 27.27,
+          "de_len_don": "$20–25",
+          "gia_tri_don_usd": 27.48,
+          "so_cai_da_ban": 530,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo ngực & bralette ở $24–34 mỗi cái (giữa $27), dải dễ lên đơn nhất $20–25"
+        }
+      },
+      {
+        "tu_khoa": "santa hat",
+        "nhom_hang": "Phụ kiện",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.013,
+        "du_bao_ban_7d": 1.8,
+        "du_bao_dt_7d_usd": 45.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 3,
+        "da_ban_15d": 7,
+        "gia_de_tiep_can": {
+          "mien": "Phụ kiện",
+          "ma_mien": "accessory",
+          "khach_hay_tra_usd": [
+            22,
+            37
+          ],
+          "muc_giua_usd": 29.43,
+          "de_len_don": "$20–25",
+          "gia_tri_don_usd": 30.28,
+          "so_cai_da_ban": 60,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua phụ kiện ở $22–37 mỗi cái (giữa $29), dải dễ lên đơn nhất $20–25"
+        }
+      },
+      {
+        "tu_khoa": "leather shorts",
+        "nhom_hang": "Quần và váy",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.013,
+        "du_bao_ban_7d": 1.7,
+        "du_bao_dt_7d_usd": 69.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 2,
+        "da_ban_15d": 4,
+        "gia_de_tiep_can": {
+          "mien": "Quần short",
+          "ma_mien": "shorts",
+          "khach_hay_tra_usd": [
+            34,
+            43
+          ],
+          "muc_giua_usd": 37.41,
+          "de_len_don": "$35–40",
+          "gia_tri_don_usd": 37.41,
+          "so_cai_da_ban": 454,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua quần short ở $34–43 mỗi cái (giữa $37), dải dễ lên đơn nhất $35–40"
+        }
+      },
+      {
+        "tu_khoa": "sheer blouse",
+        "nhom_hang": "Áo",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.004,
+        "du_bao_ban_7d": 1.7,
+        "du_bao_dt_7d_usd": 65.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 2,
+        "da_ban_15d": 4,
+        "gia_de_tiep_can": {
+          "mien": "Áo sơ mi & blouse",
+          "ma_mien": "blouse",
+          "khach_hay_tra_usd": [
+            36,
+            46
+          ],
+          "muc_giua_usd": 40.14,
+          "de_len_don": "$35–40",
+          "gia_tri_don_usd": 40.29,
+          "so_cai_da_ban": 1783,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo sơ mi & blouse ở $36–46 mỗi cái (giữa $40), dải dễ lên đơn nhất $35–40"
+        }
+      },
+      {
+        "tu_khoa": "backless bra",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.004,
+        "du_bao_ban_7d": 1.7,
+        "du_bao_dt_7d_usd": 50.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 0,
+        "da_ban_15d": 4,
+        "gia_de_tiep_can": {
+          "mien": "Áo ngực & bralette",
+          "ma_mien": "bra",
+          "khach_hay_tra_usd": [
+            24,
+            34
+          ],
+          "muc_giua_usd": 27.27,
+          "de_len_don": "$20–25",
+          "gia_tri_don_usd": 27.48,
+          "so_cai_da_ban": 530,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo ngực & bralette ở $24–34 mỗi cái (giữa $27), dải dễ lên đơn nhất $20–25"
+        }
+      },
+      {
+        "tu_khoa": "knit blouse",
+        "nhom_hang": "Áo",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.017,
+        "du_bao_ban_7d": 1.7,
+        "du_bao_dt_7d_usd": 60.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 2,
+        "da_ban_15d": 5,
+        "gia_de_tiep_can": {
+          "mien": "Áo sơ mi & blouse",
+          "ma_mien": "blouse",
+          "khach_hay_tra_usd": [
+            36,
+            46
+          ],
+          "muc_giua_usd": 40.14,
+          "de_len_don": "$35–40",
+          "gia_tri_don_usd": 40.29,
+          "so_cai_da_ban": 1783,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo sơ mi & blouse ở $36–46 mỗi cái (giữa $40), dải dễ lên đơn nhất $35–40"
+        }
+      },
+      {
+        "tu_khoa": "maternity blouse",
+        "nhom_hang": "Áo",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.006,
+        "du_bao_ban_7d": 1.7,
+        "du_bao_dt_7d_usd": 51.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 1,
+        "da_ban_15d": 6,
+        "gia_de_tiep_can": {
+          "mien": "Đồ bầu",
+          "ma_mien": "maternity",
+          "khach_hay_tra_usd": [
+            37,
+            49
+          ],
+          "muc_giua_usd": 42.19,
+          "de_len_don": "$35–40",
+          "gia_tri_don_usd": 42.06,
+          "so_cai_da_ban": 397,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua đồ bầu ở $37–49 mỗi cái (giữa $42), dải dễ lên đơn nhất $35–40"
+        }
+      },
+      {
+        "tu_khoa": "knit skirt",
+        "nhom_hang": "Quần và váy",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.004,
+        "du_bao_ban_7d": 1.7,
+        "du_bao_dt_7d_usd": 55.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 3,
+        "da_ban_15d": 3,
+        "gia_de_tiep_can": {
+          "mien": "Chân váy",
+          "ma_mien": "skirt",
+          "khach_hay_tra_usd": [
+            36,
+            48
+          ],
+          "muc_giua_usd": 40.56,
+          "de_len_don": "$45–50",
+          "gia_tri_don_usd": 40.67,
+          "so_cai_da_ban": 1385,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua chân váy ở $36–48 mỗi cái (giữa $41), dải dễ lên đơn nhất $45–50"
+        }
+      },
+      {
+        "tu_khoa": "thongs",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.005,
+        "du_bao_ban_7d": 1.6,
+        "du_bao_dt_7d_usd": 47.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 1,
+        "da_ban_15d": 8,
+        "gia_de_tiep_can": {
+          "mien": "Quần lót",
+          "ma_mien": "panty",
+          "khach_hay_tra_usd": [
+            26,
+            35
+          ],
+          "muc_giua_usd": 30.05,
+          "de_len_don": "$25–30",
+          "gia_tri_don_usd": 30.23,
+          "so_cai_da_ban": 353,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua quần lót ở $26–35 mỗi cái (giữa $30), dải dễ lên đơn nhất $25–30"
+        }
+      },
+      {
+        "tu_khoa": "fleece sweater",
+        "nhom_hang": "Áo",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.005,
+        "du_bao_ban_7d": 1.6,
+        "du_bao_dt_7d_usd": 55.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 1,
+        "da_ban_15d": 3,
+        "gia_de_tiep_can": {
+          "mien": "Áo len & cardigan",
+          "ma_mien": "sweater",
+          "khach_hay_tra_usd": [
+            37,
+            52
+          ],
+          "muc_giua_usd": 43.41,
+          "de_len_don": "$35–40",
+          "gia_tri_don_usd": 43.48,
+          "so_cai_da_ban": 722,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo len & cardigan ở $37–52 mỗi cái (giữa $43), dải dễ lên đơn nhất $35–40"
+        }
+      },
+      {
+        "tu_khoa": "costume",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.004,
+        "du_bao_ban_7d": 1.6,
+        "du_bao_dt_7d_usd": 48.0,
+        "da_ban_1d": 1,
+        "da_ban_7d": 1,
+        "da_ban_15d": 3,
+        "gia_de_tiep_can": {
+          "mien": "Trang phục hoá trang",
+          "ma_mien": "costume",
+          "khach_hay_tra_usd": [
+            38,
+            45
+          ],
+          "muc_giua_usd": 40.9,
+          "de_len_don": "$40–45",
+          "gia_tri_don_usd": 41.05,
+          "so_cai_da_ban": 2339,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua trang phục hoá trang ở $38–45 mỗi cái (giữa $41), dải dễ lên đơn nhất $40–45"
+        }
+      },
+      {
+        "tu_khoa": "costume",
+        "nhom_hang": "Khác",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.007,
+        "du_bao_ban_7d": 1.6,
+        "du_bao_dt_7d_usd": 59.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 0,
+        "da_ban_15d": 11,
+        "gia_de_tiep_can": {
+          "mien": "Trang phục hoá trang",
+          "ma_mien": "costume",
+          "khach_hay_tra_usd": [
+            38,
+            45
+          ],
+          "muc_giua_usd": 40.9,
+          "de_len_don": "$40–45",
+          "gia_tri_don_usd": 41.05,
+          "so_cai_da_ban": 2339,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua trang phục hoá trang ở $38–45 mỗi cái (giữa $41), dải dễ lên đơn nhất $40–45"
+        }
+      },
+      {
+        "tu_khoa": "poster",
+        "nhom_hang": "Khác",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.01,
+        "du_bao_ban_7d": 1.6,
+        "du_bao_dt_7d_usd": 40.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 0,
+        "da_ban_15d": 7,
+        "gia_de_tiep_can": null
+      },
+      {
+        "tu_khoa": "santa costume",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.009,
+        "du_bao_ban_7d": 1.6,
+        "du_bao_dt_7d_usd": 50.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 1,
+        "da_ban_15d": 9,
+        "gia_de_tiep_can": {
+          "mien": "Trang phục hoá trang",
+          "ma_mien": "costume",
+          "khach_hay_tra_usd": [
+            38,
+            45
+          ],
+          "muc_giua_usd": 40.9,
+          "de_len_don": "$40–45",
+          "gia_tri_don_usd": 41.05,
+          "so_cai_da_ban": 2339,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua trang phục hoá trang ở $38–45 mỗi cái (giữa $41), dải dễ lên đơn nhất $40–45"
+        }
+      },
+      {
+        "tu_khoa": "bodycon jacket",
+        "nhom_hang": "Áo khoác",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.006,
+        "du_bao_ban_7d": 1.5,
+        "du_bao_dt_7d_usd": 53.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 2,
+        "da_ban_15d": 4,
+        "gia_de_tiep_can": {
+          "mien": "Áo khoác",
+          "ma_mien": "coat",
+          "khach_hay_tra_usd": [
+            43,
+            60
+          ],
+          "muc_giua_usd": 50.31,
+          "de_len_don": "$50–60",
+          "gia_tri_don_usd": 50.51,
+          "so_cai_da_ban": 553,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo khoác ở $43–60 mỗi cái (giữa $50), dải dễ lên đơn nhất $50–60"
+        }
+      },
+      {
+        "tu_khoa": "briefs",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.008,
+        "du_bao_ban_7d": 1.5,
+        "du_bao_dt_7d_usd": 41.0,
+        "da_ban_1d": 1,
+        "da_ban_7d": 5,
+        "da_ban_15d": 9,
+        "gia_de_tiep_can": {
+          "mien": "Quần lót",
+          "ma_mien": "panty",
+          "khach_hay_tra_usd": [
+            26,
+            35
+          ],
+          "muc_giua_usd": 30.05,
+          "de_len_don": "$25–30",
+          "gia_tri_don_usd": 30.23,
+          "so_cai_da_ban": 353,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua quần lót ở $26–35 mỗi cái (giữa $30), dải dễ lên đơn nhất $25–30"
+        }
+      },
+      {
+        "tu_khoa": "mini dress",
+        "nhom_hang": "Đồ bầu",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.011,
+        "du_bao_ban_7d": 1.5,
+        "du_bao_dt_7d_usd": 53.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 1,
+        "da_ban_15d": 4,
+        "gia_de_tiep_can": {
+          "mien": "Đầm ngắn & mini",
+          "ma_mien": "dress_short",
+          "khach_hay_tra_usd": [
+            39,
+            51
+          ],
+          "muc_giua_usd": 43.78,
+          "de_len_don": "$40–45",
+          "gia_tri_don_usd": 43.84,
+          "so_cai_da_ban": 1245,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua đầm ngắn & mini ở $39–51 mỗi cái (giữa $44), dải dễ lên đơn nhất $40–45"
+        }
+      },
+      {
+        "tu_khoa": "tank top",
+        "nhom_hang": "Quần và váy",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.003,
+        "du_bao_ban_7d": 1.5,
+        "du_bao_dt_7d_usd": 55.0,
+        "da_ban_1d": 1,
+        "da_ban_7d": 1,
+        "da_ban_15d": 3,
+        "gia_de_tiep_can": {
+          "mien": "Áo 2 dây & tank top",
+          "ma_mien": "tank",
+          "khach_hay_tra_usd": [
+            31,
+            40
+          ],
+          "muc_giua_usd": 34.41,
+          "de_len_don": "$30–35",
+          "gia_tri_don_usd": 34.43,
+          "so_cai_da_ban": 1169,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo 2 dây & tank top ở $31–40 mỗi cái (giữa $34), dải dễ lên đơn nhất $30–35"
+        }
+      },
+      {
+        "tu_khoa": "backless top",
+        "nhom_hang": "Áo",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.005,
+        "du_bao_ban_7d": 1.5,
+        "du_bao_dt_7d_usd": 52.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 0,
+        "da_ban_15d": 3,
+        "gia_de_tiep_can": {
+          "mien": "Áo kiểu khác",
+          "ma_mien": "top",
+          "khach_hay_tra_usd": [
+            33,
+            44
+          ],
+          "muc_giua_usd": 37.0,
+          "de_len_don": "$45–50",
+          "gia_tri_don_usd": 36.99,
+          "so_cai_da_ban": 132,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo kiểu khác ở $33–44 mỗi cái (giữa $37), dải dễ lên đơn nhất $45–50"
+        }
+      },
+      {
+        "tu_khoa": "mesh dress",
+        "nhom_hang": "Set đồ",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.004,
+        "du_bao_ban_7d": 1.4,
+        "du_bao_dt_7d_usd": 52.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 1,
+        "da_ban_15d": 3,
+        "gia_de_tiep_can": {
+          "mien": "Đầm khác (bodycon, chữ A…)",
+          "ma_mien": "dress",
+          "khach_hay_tra_usd": [
+            40,
+            57
+          ],
+          "muc_giua_usd": 47.38,
+          "de_len_don": "$30–35",
+          "gia_tri_don_usd": 47.44,
+          "so_cai_da_ban": 636,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua đầm khác (bodycon, chữ A…) ở $40–57 mỗi cái (giữa $47), dải dễ lên đơn nhất $30–35"
+        }
+      },
+      {
+        "tu_khoa": "fitted blouse",
+        "nhom_hang": "Áo",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.004,
+        "du_bao_ban_7d": 1.4,
+        "du_bao_dt_7d_usd": 55.0,
+        "da_ban_1d": 1,
+        "da_ban_7d": 1,
+        "da_ban_15d": 7,
+        "gia_de_tiep_can": {
+          "mien": "Áo sơ mi & blouse",
+          "ma_mien": "blouse",
+          "khach_hay_tra_usd": [
+            36,
+            46
+          ],
+          "muc_giua_usd": 40.14,
+          "de_len_don": "$35–40",
+          "gia_tri_don_usd": 40.29,
+          "so_cai_da_ban": 1783,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo sơ mi & blouse ở $36–46 mỗi cái (giữa $40), dải dễ lên đơn nhất $35–40"
+        }
+      },
+      {
+        "tu_khoa": "knit sweater",
+        "nhom_hang": "Quần và váy",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.003,
+        "du_bao_ban_7d": 1.4,
+        "du_bao_dt_7d_usd": 49.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 1,
+        "da_ban_15d": 2,
+        "gia_de_tiep_can": {
+          "mien": "Áo len & cardigan",
+          "ma_mien": "sweater",
+          "khach_hay_tra_usd": [
+            37,
+            52
+          ],
+          "muc_giua_usd": 43.41,
+          "de_len_don": "$35–40",
+          "gia_tri_don_usd": 43.48,
+          "so_cai_da_ban": 722,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo len & cardigan ở $37–52 mỗi cái (giữa $43), dải dễ lên đơn nhất $35–40"
+        }
+      },
+      {
+        "tu_khoa": "teddy lingerie",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.006,
+        "du_bao_ban_7d": 1.4,
+        "du_bao_dt_7d_usd": 39.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 1,
+        "da_ban_15d": 13,
+        "gia_de_tiep_can": {
+          "mien": "Nội y sexy (teddy, babydoll, ren)",
+          "ma_mien": "sexy",
+          "khach_hay_tra_usd": [
+            25,
+            36
+          ],
+          "muc_giua_usd": 31.02,
+          "de_len_don": "$20–25",
+          "gia_tri_don_usd": 31.11,
+          "so_cai_da_ban": 3231,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua nội y sexy (teddy, babydoll, ren) ở $25–36 mỗi cái (giữa $31), dải dễ lên đơn nhất $20–25"
+        }
+      },
+      {
+        "tu_khoa": "seamless bra",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.002,
+        "du_bao_ban_7d": 1.4,
+        "du_bao_dt_7d_usd": 37.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 3,
+        "da_ban_15d": 3,
+        "gia_de_tiep_can": {
+          "mien": "Áo ngực & bralette",
+          "ma_mien": "bra",
+          "khach_hay_tra_usd": [
+            24,
+            34
+          ],
+          "muc_giua_usd": 27.27,
+          "de_len_don": "$20–25",
+          "gia_tri_don_usd": 27.48,
+          "so_cai_da_ban": 530,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo ngực & bralette ở $24–34 mỗi cái (giữa $27), dải dễ lên đơn nhất $20–25"
+        }
+      },
+      {
+        "tu_khoa": "wrap dress",
+        "nhom_hang": "Đầm",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.004,
+        "du_bao_ban_7d": 1.4,
+        "du_bao_dt_7d_usd": 48.0,
+        "da_ban_1d": 1,
+        "da_ban_7d": 3,
+        "da_ban_15d": 5,
+        "gia_de_tiep_can": {
+          "mien": "Đầm khác (bodycon, chữ A…)",
+          "ma_mien": "dress",
+          "khach_hay_tra_usd": [
+            40,
+            57
+          ],
+          "muc_giua_usd": 47.38,
+          "de_len_don": "$30–35",
+          "gia_tri_don_usd": 47.44,
+          "so_cai_da_ban": 636,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua đầm khác (bodycon, chữ A…) ở $40–57 mỗi cái (giữa $47), dải dễ lên đơn nhất $30–35"
+        }
+      },
+      {
+        "tu_khoa": "t shirt",
+        "nhom_hang": "Đồ bầu",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.002,
+        "du_bao_ban_7d": 1.4,
+        "du_bao_dt_7d_usd": 36.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 4,
+        "da_ban_15d": 8,
+        "gia_de_tiep_can": {
+          "mien": "Áo phông (T-shirt)",
+          "ma_mien": "tee",
+          "khach_hay_tra_usd": [
+            33,
+            41
+          ],
+          "muc_giua_usd": 36.96,
+          "de_len_don": "$35–40",
+          "gia_tri_don_usd": 36.98,
+          "so_cai_da_ban": 1221,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo phông (T-shirt) ở $33–41 mỗi cái (giữa $37), dải dễ lên đơn nhất $35–40"
+        }
+      },
+      {
+        "tu_khoa": "jumpsuit",
+        "nhom_hang": "Đồ bầu",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.002,
+        "du_bao_ban_7d": 1.4,
+        "du_bao_dt_7d_usd": 35.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 0,
+        "da_ban_15d": 4,
+        "gia_de_tiep_can": {
+          "mien": "Jumpsuit & romper",
+          "ma_mien": "jumpsuit",
+          "khach_hay_tra_usd": [
+            35,
+            46
+          ],
+          "muc_giua_usd": 39.74,
+          "de_len_don": "$30–35",
+          "gia_tri_don_usd": 39.9,
+          "so_cai_da_ban": 1830,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua jumpsuit & romper ở $35–46 mỗi cái (giữa $40), dải dễ lên đơn nhất $30–35"
+        }
+      },
+      {
+        "tu_khoa": "lace lingerie",
+        "nhom_hang": "Set đồ",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.018,
+        "du_bao_ban_7d": 1.4,
+        "du_bao_dt_7d_usd": 48.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 2,
+        "da_ban_15d": 4,
+        "gia_de_tiep_can": {
+          "mien": "Nội y sexy (teddy, babydoll, ren)",
+          "ma_mien": "sexy",
+          "khach_hay_tra_usd": [
+            25,
+            36
+          ],
+          "muc_giua_usd": 31.02,
+          "de_len_don": "$20–25",
+          "gia_tri_don_usd": 31.11,
+          "so_cai_da_ban": 3231,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua nội y sexy (teddy, babydoll, ren) ở $25–36 mỗi cái (giữa $31), dải dễ lên đơn nhất $20–25"
+        }
+      },
+      {
+        "tu_khoa": "party coat",
+        "nhom_hang": "Áo khoác",
+        "trang_thai": "Chững lại",
+        "xac_suat_7d": 0.012,
+        "du_bao_ban_7d": 1.3,
+        "du_bao_dt_7d_usd": 62.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 3,
+        "da_ban_15d": 3,
+        "gia_de_tiep_can": {
+          "mien": "Áo khoác",
+          "ma_mien": "coat",
+          "khach_hay_tra_usd": [
+            43,
+            60
+          ],
+          "muc_giua_usd": 50.31,
+          "de_len_don": "$50–60",
+          "gia_tri_don_usd": 50.51,
+          "so_cai_da_ban": 553,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo khoác ở $43–60 mỗi cái (giữa $50), dải dễ lên đơn nhất $50–60"
+        }
+      },
+      {
+        "tu_khoa": "casual sweatshirt",
+        "nhom_hang": "Áo",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.004,
+        "du_bao_ban_7d": 1.3,
+        "du_bao_dt_7d_usd": 50.0,
+        "da_ban_1d": 0,
+        "da_ban_7d": 1,
+        "da_ban_15d": 3,
+        "gia_de_tiep_can": {
+          "mien": "Áo nỉ & hoodie",
+          "ma_mien": "hoodie",
+          "khach_hay_tra_usd": [
+            45,
+            68
+          ],
+          "muc_giua_usd": 57.56,
+          "de_len_don": "$60–80",
+          "gia_tri_don_usd": 58.06,
+          "so_cai_da_ban": 133,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo nỉ & hoodie ở $45–68 mỗi cái (giữa $58), dải dễ lên đơn nhất $60–80"
+        }
+      },
+      {
+        "tu_khoa": "crop top",
+        "nhom_hang": "Set đồ",
+        "trang_thai": "Ít dữ liệu",
+        "xac_suat_7d": 0.004,
+        "du_bao_ban_7d": 1.3,
+        "du_bao_dt_7d_usd": 42.0,
+        "da_ban_1d": 1,
+        "da_ban_7d": 2,
+        "da_ban_15d": 5,
+        "gia_de_tiep_can": {
+          "mien": "Áo kiểu khác",
+          "ma_mien": "top",
+          "khach_hay_tra_usd": [
+            33,
+            44
+          ],
+          "muc_giua_usd": 37.0,
+          "de_len_don": "$45–50",
+          "gia_tri_don_usd": 36.99,
+          "so_cai_da_ban": 132,
+          "mot_ma_chi_phoi": false,
+          "tom_tat": "Khách KBT hay mua áo kiểu khác ở $33–44 mỗi cái (giữa $37), dải dễ lên đơn nhất $45–50"
+        }
+      }
+    ],
+    "top_shein_us_products": [
+      {
+        "ma_shein": "591454408",
+        "ten": "INAWLY Solva Elegant Pleated Waist Long Sleeve Dress",
+        "gia_usd": 16.49,
+        "ban_7d": 255,
+        "ban_30d": 400,
+        "diem_goi_y": 82.1,
+        "nhom_hang": "Đầm hẹn hò",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/INAWLY-Solva-Elegant-Pleated-Waist-Long-Sleeve-Dress-p-591454408.html"
+      },
+      {
+        "ma_shein": "572383747",
+        "ten": "High Waist Black Fishnet Tights With Vertical Bows, Stretchy Hollow Mesh Pantyhose, Gothic Party Fashion Women Sheer Net Stockings",
+        "gia_usd": 2.4,
+        "ban_7d": 875,
+        "ban_30d": 3750,
+        "diem_goi_y": 82.0,
+        "nhom_hang": "Nội y ren & teddy",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/High-Waist-Black-Fishnet-Tights-With-Vertical-Bows-Stretchy-Hollow-Mesh-Pantyhose-Gothic-Party-Fashion-Women-Sheer-Net-Stockings-p-572383747.html"
+      },
+      {
+        "ma_shein": "584539034",
+        "ten": "1/2pcs Women's Fleece Lined High Waist Warm Leggings, Soft Elastic Tight Pants, Transparent Visual Effect, Suitable For Autumn/Winter Daily Wear And Boots Matching",
+        "gia_usd": 9.24,
+        "ban_7d": 1750,
+        "ban_30d": 7500,
+        "diem_goi_y": 77.8,
+        "nhom_hang": "Đồ nỉ & giữ nhiệt",
+        "dip": "Đợt lạnh giữa đông",
+        "kho": "unknown",
+        "link": "https://us.shein.com/1-2pcs-Women-s-Fleece-Lined-High-Waist-Warm-Leggings-Soft-Elastic-Tight-Pants-Transparent-Visual-Effect-Suitable-For-Autumn-Winter-Daily-Wear-And-Boots-Matching-p-584539034.html"
+      },
+      {
+        "ma_shein": "569380211",
+        "ten": "1 Pair Women's Hollow Fishnet Stockings, Gothic Style Sheer Fishnet Tights, Sexy Hollow Pantyhose, Suitable For Nightclub Party Night",
+        "gia_usd": 5.69,
+        "ban_7d": 707,
+        "ban_30d": 3030,
+        "diem_goi_y": 77.6,
+        "nhom_hang": "Nội y ren & teddy",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/1-Pair-Women-s-Hollow-Fishnet-Stockings-Gothic-Style-Sheer-Fishnet-Tights-Sexy-Hollow-Pantyhose-Suitable-For-Nightclub-Party-Night-p-569380211.html"
+      },
+      {
+        "ma_shein": "587880112",
+        "ten": "Turnttoni Sequin Mini Bodycon Skirt For Holiday Party Clubbing Clothes Burgundy Fall Sexy",
+        "gia_usd": 22.04,
+        "ban_7d": 117,
+        "ban_30d": 400,
+        "diem_goi_y": 75.1,
+        "nhom_hang": "Đồ sequin tím–vàng–xanh",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Turnttoni-Sequin-Mini-Bodycon-Skirt-For-Holiday-Party-Clubbing-Clothes-Burgundy-Fall-Sexy-p-587880112.html"
+      },
+      {
+        "ma_shein": "577516570",
+        "ten": "Women's High Waist Shaping Floral Lace Tights, Light Control Tummy Support, Non-Slip Waistband, Breathable Mesh, Suitable For Daily Wear",
+        "gia_usd": 7.19,
+        "ban_7d": 361,
+        "ban_30d": 1545,
+        "diem_goi_y": 72.9,
+        "nhom_hang": "Nội y ren & teddy",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Women-s-High-Waist-Shaping-Floral-Lace-Tights-Light-Control-Tummy-Support-Non-Slip-Waistband-Breathable-Mesh-Suitable-For-Daily-Wear-p-577516570.html"
+      },
+      {
+        "ma_shein": "569588920",
+        "ten": "1 Pair Women's Floral Lace Pantyhose/Stockings, Vintage Black Rose Design, Sexy Lace Fishnet Black Pantyhose, Vintage Rose Hollow Out Silk Stockings, Sexy Japanese Style Fishnet Lace Bodysuit, Suitable For Various Occasions",
+        "gia_usd": 2.51,
+        "ban_7d": 753,
+        "ban_30d": 3226,
+        "diem_goi_y": 72.6,
+        "nhom_hang": "Nội y ren & teddy",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/1-Pair-Women-s-Floral-Lace-Pantyhose-Stockings-Vintage-Black-Rose-Design-Sexy-Lace-Fishnet-Black-Pantyhose-Vintage-Rose-Hollow-Out-Silk-Stockings-Sexy-Japanese-Style-Fishnet-Lace-Bodysuit-Suitable-For-Various-Occasions-p-569588920.html"
+      },
+      {
+        "ma_shein": "116688693",
+        "ten": "Women Lace-Up Waist Cincher Corset Vest",
+        "gia_usd": 12.9,
+        "ban_7d": 420,
+        "ban_30d": 1800,
+        "diem_goi_y": 71.9,
+        "nhom_hang": "Costume & corset lễ hội",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Women-Lace-Up-Waist-Cincher-Corset-Vest-p-116688693.html"
+      },
+      {
+        "ma_shein": "149597618",
+        "ten": "1pc Women's Black Sexy Open Crotch Lace Bodysuit, Backless Sheer Bowknot Bodystocking, Suitable For Home Or Private Party Use, Sexy Lingerie",
+        "gia_usd": 5.79,
+        "ban_7d": 280,
+        "ban_30d": 1200,
+        "diem_goi_y": 71.4,
+        "nhom_hang": "Nội y ren & teddy",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/1pc-Women-s-Black-Sexy-Open-Crotch-Lace-Bodysuit-Backless-Sheer-Bowknot-Bodystocking-Suitable-For-Home-Or-Private-Party-Use-Sexy-Lingerie-p-149597618.html"
+      },
+      {
+        "ma_shein": "326811442",
+        "ten": "SHEIN Women's Mesh Underwire Thin Cup Sexy Lingerie Set Valentine's",
+        "gia_usd": 10.09,
+        "ban_7d": 280,
+        "ban_30d": 1200,
+        "diem_goi_y": 71.0,
+        "nhom_hang": "Nội y ren & teddy",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/SHEIN-Women-s-Mesh-Underwire-Thin-Cup-Sexy-Lingerie-Set-Valentine-s-p-326811442.html"
+      },
+      {
+        "ma_shein": "573152308",
+        "ten": "New Year Christmas Red Christmas Mesh Dress Cute Bow Feather Decoration Transparent Mesh Party Clothing",
+        "gia_usd": 4.6,
+        "ban_7d": 345,
+        "ban_30d": 1481,
+        "diem_goi_y": 70.9,
+        "nhom_hang": "Nội y ren & teddy",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/New-Year-Christmas-Red-Christmas-Mesh-Dress-Cute-Bow-Feather-Decoration-Transparent-Mesh-Party-Clothing-p-573152308.html"
+      },
+      {
+        "ma_shein": "592502580",
+        "ten": "SHEIN Autumn New Fashion Women's Dress, High Neck Long Sleeve, Pleated Design, Waist-Cinching Cut, Asymmetrical Silhouette, Sexy Lace Trim",
+        "gia_usd": 20.59,
+        "ban_7d": 484,
+        "ban_30d": 2074,
+        "diem_goi_y": 70.4,
+        "nhom_hang": "Đầm hẹn hò",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/SHEIN-Autumn-New-Fashion-Women-s-Dress-High-Neck-Long-Sleeve-Pleated-Design-Waist-Cinching-Cut-Asymmetrical-Silhouette-Sexy-Lace-Trim-p-592502580.html"
+      },
+      {
+        "ma_shein": "588407754",
+        "ten": "INAWLY Solva Women Black White Contrast Raglan Long Sleeve Mini Dress, Crew Neck Stretchy Bodycon Tight Dress, Casual Going Out Short Dress",
+        "gia_usd": 50.8,
+        "ban_7d": 121,
+        "ban_30d": 500,
+        "diem_goi_y": 70.3,
+        "nhom_hang": "Đầm hẹn hò",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/INAWLY-Solva-Women-Black-White-Contrast-Raglan-Long-Sleeve-Mini-Dress-Crew-Neck-Stretchy-Bodycon-Tight-Dress-Casual-Going-Out-Short-Dress-p-588407754.html"
+      },
+      {
+        "ma_shein": "320283154",
+        "ten": "SHEIN PETITE Women's Black Summer Lace Tube Top,Solid Color Corset Top For Techno Club Night Rave,Daily ,Parties,Pool Holiday,Beach Vacation & Night Out ,Petite Women",
+        "gia_usd": 39.32,
+        "ban_7d": 280,
+        "ban_30d": 1200,
+        "diem_goi_y": 70.2,
+        "nhom_hang": "Costume & corset lễ hội",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/SHEIN-PETITE-Women-s-Black-Summer-Lace-Tube-Top-Solid-Color-Corset-Top-For-Techno-Club-Night-Rave-Daily-Parties-Pool-Holiday-Beach-Vacation-Night-Out-Petite-Women-p-320283154.html"
+      },
+      {
+        "ma_shein": "585713704",
+        "ten": "Omancia Women's Off-Shoulder Brushed Fabric Twist Long Sleeve Fitted Solid Color Sexy Short Dress For Autumn/Winter Date",
+        "gia_usd": 15.53,
+        "ban_7d": 576,
+        "ban_30d": 2471,
+        "diem_goi_y": 69.9,
+        "nhom_hang": "Đầm hẹn hò",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Omancia-Women-s-Off-Shoulder-Brushed-Fabric-Twist-Long-Sleeve-Fitted-Solid-Color-Sexy-Short-Dress-For-Autumn-Winter-Date-p-585713704.html"
+      },
+      {
+        "ma_shein": "561118236",
+        "ten": "Women's Striped Square Neck Elegant Top, Slim Fit Inner Layer For Autumn/Winter, Y2K Style Halloween Costume, Vacation Holiday Beach Party, Preppy American Retro Daily Commute Casual Top, Christmas Outfit",
+        "gia_usd": 8.69,
+        "ban_7d": 543,
+        "ban_30d": 2326,
+        "diem_goi_y": 69.3,
+        "nhom_hang": "Costume & corset lễ hội",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Women-s-Striped-Square-Neck-Elegant-Top-Slim-Fit-Inner-Layer-For-Autumn-Winter-Y2K-Style-Halloween-Costume-Vacation-Holiday-Beach-Party-Preppy-American-Retro-Daily-Commute-Casual-Top-Christmas-Outfit-p-561118236.html"
+      },
+      {
+        "ma_shein": "577359849",
+        "ten": "SHEIN LUNE Women's Autumn/Winter Elegant Fitted Contrast Lace Long Sleeve Dress For Banquet, Office Commute, Party, Afternoon Tea, Dating",
+        "gia_usd": 15.79,
+        "ban_7d": 84,
+        "ban_30d": 360,
+        "diem_goi_y": 69.3,
+        "nhom_hang": "Đầm hẹn hò",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/SHEIN-LUNE-Women-s-Autumn-Winter-Elegant-Fitted-Contrast-Lace-Long-Sleeve-Dress-For-Banquet-Office-Commute-Party-Afternoon-Tea-Dating-p-577359849.html"
+      },
+      {
+        "ma_shein": "409718585",
+        "ten": "SHEIN Brazilian South American Green Contrast Yellow Striped Printed Women's T-Shirt,Casual Summer Vacation Top,Daily Commuting Festival Gift,Fashion Tee",
+        "gia_usd": 7.89,
+        "ban_7d": 4719,
+        "ban_30d": 20222,
+        "diem_goi_y": 69.1,
+        "nhom_hang": "Đồ xanh lá",
+        "dip": "St. Patrick's Day",
+        "kho": "unknown",
+        "link": "https://us.shein.com/SHEIN-Brazilian-South-American-Green-Contrast-Yellow-Striped-Printed-Women-s-T-Shirt-Casual-Summer-Vacation-Top-Daily-Commuting-Festival-Gift-Fashion-Tee-p-409718585.html"
+      },
+      {
+        "ma_shein": "551064175",
+        "ten": "Dayanna Comas Women's Light Beige High Neck Knit Mini Dress,Elegant Casual Autumn Brunch Everyday Commute Dropped Shoulder Waist-Defining Clothes Day Time Date",
+        "gia_usd": 17.17,
+        "ban_7d": 477,
+        "ban_30d": 2044,
+        "diem_goi_y": 69.1,
+        "nhom_hang": "Đầm hẹn hò",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Dayanna-Comas-Women-s-Light-Beige-High-Neck-Knit-Mini-Dress-Elegant-Casual-Autumn-Brunch-Everyday-Commute-Dropped-Shoulder-Waist-Defining-Clothes-Day-Time-Date-p-551064175.html"
+      },
+      {
+        "ma_shein": "525948626",
+        "ten": "Sexy Plaid Tie Jumpsuit & Plaid Skirt 3-Piece Costume Set",
+        "gia_usd": 11.39,
+        "ban_7d": 394,
+        "ban_30d": 1689,
+        "diem_goi_y": 69.1,
+        "nhom_hang": "Costume & corset lễ hội",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Sexy-Plaid-Tie-Jumpsuit-Plaid-Skirt-3-Piece-Costume-Set-p-525948626.html"
+      },
+      {
+        "ma_shein": "438121480",
+        "ten": "DAZY Women's Casual Fitted Sleeveless Top With Contrast Trim, Suitable For Spring And Summer",
+        "gia_usd": 6.71,
+        "ban_7d": 3163,
+        "ban_30d": 13556,
+        "diem_goi_y": 68.9,
+        "nhom_hang": "Short & crop top",
+        "dip": "Spring Break",
+        "kho": "unknown",
+        "link": "https://us.shein.com/DAZY-Women-s-Casual-Fitted-Sleeveless-Top-With-Contrast-Trim-Suitable-For-Spring-And-Summer-p-438121480.html"
+      },
+      {
+        "ma_shein": "588969016",
+        "ten": "Sweetra Women's Elegant Fashion Versatile Commute & Comfortable Double-Brushed Milk Silk Spliced Lace Design Mini Dress",
+        "gia_usd": 34.63,
+        "ban_7d": 519,
+        "ban_30d": 2222,
+        "diem_goi_y": 68.9,
+        "nhom_hang": "Đầm hẹn hò",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Sweetra-Women-s-Elegant-Fashion-Versatile-Commute-Comfortable-Double-Brushed-Milk-Silk-Spliced-Lace-Design-Mini-Dress-p-588969016.html"
+      },
+      {
+        "ma_shein": "560387531",
+        "ten": "Women's Elegant Slim Fit Black Top, Stand Collar Lace Patchwork Bell Sleeve Design, Vacation Beach Holiday Casual Sexy Night Outfit, Women's Halloween Costume, Oktoberfest Outfit",
+        "gia_usd": 10.87,
+        "ban_7d": 366,
+        "ban_30d": 1570,
+        "diem_goi_y": 68.7,
+        "nhom_hang": "Costume & corset lễ hội",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Women-s-Elegant-Slim-Fit-Black-Top-Stand-Collar-Lace-Patchwork-Bell-Sleeve-Design-Vacation-Beach-Holiday-Casual-Sexy-Night-Outfit-Women-s-Halloween-Costume-Oktoberfest-Outfit-p-560387531.html"
+      },
+      {
+        "ma_shein": "584554798",
+        "ten": "Women's Brown Leopard Print Plunging V Neck Long Sleeve Ruched High Slit Bodycon Dress For Cocktail Parties & Date Nights",
+        "gia_usd": 26.35,
+        "ban_7d": 100,
+        "ban_30d": 429,
+        "diem_goi_y": 68.4,
+        "nhom_hang": "Đầm hẹn hò",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Women-s-Brown-Leopard-Print-Plunging-V-Neck-Long-Sleeve-Ruched-High-Slit-Bodycon-Dress-For-Cocktail-Parties-Date-Nights-p-584554798.html"
+      },
+      {
+        "ma_shein": "554721905",
+        "ten": "1pc Sexy Glow-In-The-Dark Jumpsuit, Sexy Cool Glowing Mesh Bodycon Dress, Strapless Hollow-Out Sheer Patchwork Set",
+        "gia_usd": 3.8,
+        "ban_7d": 140,
+        "ban_30d": 600,
+        "diem_goi_y": 68.4,
+        "nhom_hang": "Đầm hẹn hò",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/1pc-Sexy-Glow-In-The-Dark-Jumpsuit-Sexy-Cool-Glowing-Mesh-Bodycon-Dress-Strapless-Hollow-Out-Sheer-Patchwork-Set-p-554721905.html"
+      },
+      {
+        "ma_shein": "557417004",
+        "ten": "MISSGUIDED Sheer Floral Lace Long Sleeve Crop Top With Square Neckline And Scallop Trim - Perfect For Date Night, Valentine's Day And Party Season",
+        "gia_usd": 13.67,
+        "ban_7d": 420,
+        "ban_30d": 1800,
+        "diem_goi_y": 68.1,
+        "nhom_hang": "Đồ chủ đề Valentine",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/MISSGUIDED-Sheer-Floral-Lace-Long-Sleeve-Crop-Top-With-Square-Neckline-And-Scallop-Trim-Perfect-For-Date-Night-Valentine-s-Day-And-Party-Season-p-557417004.html"
+      },
+      {
+        "ma_shein": "527741774",
+        "ten": "Women's Black Lace Bodysuit, Sexy Elegant Square Neck Long Sleeve Slim Fit, Flattering Silhouette, Suitable For Daily Commute, Date, Vacation, Autumn Street Style",
+        "gia_usd": 18.61,
+        "ban_7d": 519,
+        "ban_30d": 2222,
+        "diem_goi_y": 68.1,
+        "nhom_hang": "Nội y ren & teddy",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Women-s-Black-Lace-Bodysuit-Sexy-Elegant-Square-Neck-Long-Sleeve-Slim-Fit-Flattering-Silhouette-Suitable-For-Daily-Commute-Date-Vacation-Autumn-Street-Style-p-527741774.html"
+      },
+      {
+        "ma_shein": "573575710",
+        "ten": "Bluhae Winter Women's Contrast Lace Long Sleeve Sexy Fashion Bodysuit",
+        "gia_usd": 14.12,
+        "ban_7d": 275,
+        "ban_30d": 1179,
+        "diem_goi_y": 68.1,
+        "nhom_hang": "Nội y ren & teddy",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Bluhae-Winter-Women-s-Contrast-Lace-Long-Sleeve-Sexy-Fashion-Bodysuit-p-573575710.html"
+      },
+      {
+        "ma_shein": "461493150",
+        "ten": "CovetEZ Curve SHEIN CovetEZ White Mesh Knit Plus Size Beach Formal Vacation Cover-Up, New Autumn Casual",
+        "gia_usd": 7.25,
+        "ban_7d": 2712,
+        "ban_30d": 11622,
+        "diem_goi_y": 67.9,
+        "nhom_hang": "Cover-up & đồ biển",
+        "dip": "Spring Break",
+        "kho": "unknown",
+        "link": "https://us.shein.com/CovetEZ-Curve-SHEIN-CovetEZ-White-Mesh-Knit-Plus-Size-Beach-Formal-Vacation-Cover-Up-New-Autumn-Casual-p-461493150.html"
+      },
+      {
+        "ma_shein": "55404839",
+        "ten": "Women's Black Lace Pattern Lingerie Bra Wireless Push Up Lingerie Bra Underwire Lift Lingerie Bra Suitable For Wedding Dress",
+        "gia_usd": 9.6,
+        "ban_7d": 519,
+        "ban_30d": 2222,
+        "diem_goi_y": 67.9,
+        "nhom_hang": "Nội y ren & teddy",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Women-s-Black-Lace-Pattern-Lingerie-Bra-Wireless-Push-Up-Lingerie-Bra-Underwire-Lift-Lingerie-Bra-Suitable-For-Wedding-Dress-p-55404839.html"
+      },
+      {
+        "ma_shein": "22238888",
+        "ten": "1 Pc Wrap Waist Trainer Body Shaper Double Belt Corset Shapewear Sheath Woman Flat Tightens Belly Sheath Tummy Control Girdle",
+        "gia_usd": 9.7,
+        "ban_7d": 519,
+        "ban_30d": 2222,
+        "diem_goi_y": 67.8,
+        "nhom_hang": "Costume & corset lễ hội",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/1-Pc-Wrap-Waist-Trainer-Body-Shaper-Double-Belt-Corset-Shapewear-Sheath-Woman-Flat-Tightens-Belly-Sheath-Tummy-Control-Girdle-p-22238888.html"
+      },
+      {
+        "ma_shein": "522785279",
+        "ten": "Apperloth A Women's Elegant Mesh Waist-Cinching Top With Boning Support, Off-Shoulder Semi-Sheer Lace Floral Ruffle Trim Spaghetti Strap Camisole, Shaping Lingerie, White, Suitable For Electronic Music Festival, Halloween, Birthday, Vacation",
+        "gia_usd": 21.8,
+        "ban_7d": 140,
+        "ban_30d": 600,
+        "diem_goi_y": 67.8,
+        "nhom_hang": "Nội y ren & teddy",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Apperloth-A-Women-s-Elegant-Mesh-Waist-Cinching-Top-With-Boning-Support-Off-Shoulder-Semi-Sheer-Lace-Floral-Ruffle-Trim-Spaghetti-Strap-Camisole-Shaping-Lingerie-White-Suitable-For-Electronic-Music-Festival-Halloween-Birthday-Vacation-p-522785279.html"
+      },
+      {
+        "ma_shein": "433852725",
+        "ten": "Flirla Women's Pants, Everyday/Casual/Leisure Straight-Leg Pockets Elastic Waistband Straps Red And White Plaid Wideleg Beach Autumn",
+        "gia_usd": 7.47,
+        "ban_7d": 1939,
+        "ban_30d": 8311,
+        "diem_goi_y": 67.6,
+        "nhom_hang": "Cover-up & đồ biển",
+        "dip": "Spring Break",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Flirla-Women-s-Pants-Everyday-Casual-Leisure-Straight-Leg-Pockets-Elastic-Waistband-Straps-Red-And-White-Plaid-Wideleg-Beach-Autumn-p-433852725.html"
+      },
+      {
+        "ma_shein": "349770906",
+        "ten": "Women's Sequin Fashion Versatile Mini Skirt",
+        "gia_usd": 10.74,
+        "ban_7d": 529,
+        "ban_30d": 2269,
+        "diem_goi_y": 67.6,
+        "nhom_hang": "Đồ sequin tím–vàng–xanh",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Women-s-Sequin-Fashion-Versatile-Mini-Skirt-p-349770906.html"
+      },
+      {
+        "ma_shein": "422567418",
+        "ten": "Sexy Lingerie, Open Crotch Design, Floral Lace Patchwork Ruffle Elegant Women's Jumpsuit, Bedroom Seduction Set, Date Night",
+        "gia_usd": 7.19,
+        "ban_7d": 446,
+        "ban_30d": 1911,
+        "diem_goi_y": 67.6,
+        "nhom_hang": "Nội y ren & teddy",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Sexy-Lingerie-Open-Crotch-Design-Floral-Lace-Patchwork-Ruffle-Elegant-Women-s-Jumpsuit-Bedroom-Seduction-Set-Date-Night-p-422567418.html"
+      },
+      {
+        "ma_shein": "584218210",
+        "ten": "Women's 220g Sexy Thickened Warm Tights, Leggings, Fleece Lined, Black, Suitable For -10 To 10°C, Semi-Sheer, High Waist, Autumn Winter Collection",
+        "gia_usd": 7.8,
+        "ban_7d": 716,
+        "ban_30d": 3070,
+        "diem_goi_y": 67.4,
+        "nhom_hang": "Đồ nỉ & giữ nhiệt",
+        "dip": "Đợt lạnh giữa đông",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Women-s-220g-Sexy-Thickened-Warm-Tights-Leggings-Fleece-Lined-Black-Suitable-For-10-To-10-C-Semi-Sheer-High-Waist-Autumn-Winter-Collection-p-584218210.html"
+      },
+      {
+        "ma_shein": "576521731",
+        "ten": "Lingerie Set/Role Play Costume, Camisole, Fishnet Jumpsuit 2 Pieces Pajama Bikini",
+        "gia_usd": 4.22,
+        "ban_7d": 74,
+        "ban_30d": 316,
+        "diem_goi_y": 67.3,
+        "nhom_hang": "Nội y ren & teddy",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Lingerie-Set-Role-Play-Costume-Camisole-Fishnet-Jumpsuit-2-Pieces-Pajama-Bikini-p-576521731.html"
+      },
+      {
+        "ma_shein": "533676729",
+        "ten": "Women's Solid Color Contrast Lace Side Slit Hem Sexy Camisole Lingerie Dress",
+        "gia_usd": 9.44,
+        "ban_7d": 353,
+        "ban_30d": 1511,
+        "diem_goi_y": 67.1,
+        "nhom_hang": "Nội y ren & teddy",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Women-s-Solid-Color-Contrast-Lace-Side-Slit-Hem-Sexy-Camisole-Lingerie-Dress-p-533676729.html"
+      },
+      {
+        "ma_shein": "540236339",
+        "ten": "Women's Self Love Motivational T-Shirt, I Celebrate Me Black Queen Cartoon Lady Pink Splash Heart Star Positive Quote Casual Loose Fit Top",
+        "gia_usd": 4.78,
+        "ban_7d": 498,
+        "ban_30d": 2133,
+        "diem_goi_y": 67.0,
+        "nhom_hang": "Đồ chủ đề Valentine",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Women-s-Self-Love-Motivational-T-Shirt-I-Celebrate-Me-Black-Queen-Cartoon-Lady-Pink-Splash-Heart-Star-Positive-Quote-Casual-Loose-Fit-Top-p-540236339.html"
+      },
+      {
+        "ma_shein": "565861642",
+        "ten": "LocalWinter Clothes,Floral Ghost Dog Boop Graphic Sweatshirt,Christmas Outfit Women,Going Out Tops,Holiday Outfits For Women Mardi Gras Outfit Women",
+        "gia_usd": 9.99,
+        "ban_7d": 91,
+        "ban_30d": 390,
+        "diem_goi_y": 66.9,
+        "nhom_hang": "Đồ sequin tím–vàng–xanh",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/LocalWinter-Clothes-Floral-Ghost-Dog-Boop-Graphic-Sweatshirt-Christmas-Outfit-Women-Going-Out-Tops-Holiday-Outfits-For-Women-Mardi-Gras-Outfit-Women-p-565861642.html"
+      },
+      {
+        "ma_shein": "558048562",
+        "ten": "Autumn/Winter New Black Semi-High Neck Slim Fit Long Sleeve Dress, Minimalist Elegant Casual Vacation Office Daily Date Travel",
+        "gia_usd": 35.53,
+        "ban_7d": 303,
+        "ban_30d": 1298,
+        "diem_goi_y": 66.8,
+        "nhom_hang": "Đầm hẹn hò",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Autumn-Winter-New-Black-Semi-High-Neck-Slim-Fit-Long-Sleeve-Dress-Minimalist-Elegant-Casual-Vacation-Office-Daily-Date-Travel-p-558048562.html"
+      },
+      {
+        "ma_shein": "575133560",
+        "ten": "Women's Shiny Sheer Pantyhose, Glittery Tights, Suitable For Party, Evening Wear And Daily Outfit",
+        "gia_usd": 2.8,
+        "ban_7d": 972,
+        "ban_30d": 4167,
+        "diem_goi_y": 66.7,
+        "nhom_hang": "Đồ nỉ & giữ nhiệt",
+        "dip": "Đợt lạnh giữa đông",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Women-s-Shiny-Sheer-Pantyhose-Glittery-Tights-Suitable-For-Party-Evening-Wear-And-Daily-Outfit-p-575133560.html"
+      },
+      {
+        "ma_shein": "590202419",
+        "ten": "ALO  Unisex 1/4 Zip Sweatsuit Set, Half-Zip Pullover Sweatshirt & Joggers 2-Piece Casual Outfit,Loose Fit / Relaxed Fit",
+        "gia_usd": 133.71,
+        "ban_7d": 37,
+        "ban_30d": 80,
+        "diem_goi_y": 66.6,
+        "nhom_hang": "Đồ nỉ & giữ nhiệt",
+        "dip": "Đợt lạnh giữa đông",
+        "kho": "unknown",
+        "link": "https://us.shein.com/ALO-Unisex-1-4-Zip-Sweatsuit-Set-Half-Zip-Pullover-Sweatshirt-Joggers-2-Piece-Casual-Outfit-Loose-Fit-Relaxed-Fit-p-590202419.html"
+      },
+      {
+        "ma_shein": "539515781",
+        "ten": "Apperloth A Vintage Black Mesh Corset Top With Boning, Semi-Sheer Lace Floral Off-Shoulder Lace-Up Back Curved Hem Bustier Top, Women's Halloween Christmas New Year Party Outfit",
+        "gia_usd": 15.69,
+        "ban_7d": 223,
+        "ban_30d": 956,
+        "diem_goi_y": 66.6,
+        "nhom_hang": "Costume & corset lễ hội",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Apperloth-A-Vintage-Black-Mesh-Corset-Top-With-Boning-Semi-Sheer-Lace-Floral-Off-Shoulder-Lace-Up-Back-Curved-Hem-Bustier-Top-Women-s-Halloween-Christmas-New-Year-Party-Outfit-p-539515781.html"
+      },
+      {
+        "ma_shein": "559744010",
+        "ten": "Denimoi Sexy Bustier Corset Top Lace Up Back Fashion Top GNO Date Night Dinner Clubwear",
+        "gia_usd": 21.74,
+        "ban_7d": 436,
+        "ban_30d": 1867,
+        "diem_goi_y": 66.5,
+        "nhom_hang": "Costume & corset lễ hội",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Denimoi-Sexy-Bustier-Corset-Top-Lace-Up-Back-Fashion-Top-GNO-Date-Night-Dinner-Clubwear-p-559744010.html"
+      },
+      {
+        "ma_shein": "93026096",
+        "ten": "SHEIN BAE Spring Summer Women'sSequin Short Skirt For Party/Sequin Mini Skirt/Summer Skirt For Women, Club",
+        "gia_usd": 60.86,
+        "ban_7d": 140,
+        "ban_30d": 600,
+        "diem_goi_y": 66.4,
+        "nhom_hang": "Đồ sequin tím–vàng–xanh",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/SHEIN-BAE-Spring-Summer-Women-sSequin-Short-Skirt-For-Party-Sequin-Mini-Skirt-Summer-Skirt-For-Women-Club-p-93026096.html"
+      },
+      {
+        "ma_shein": "480629663",
+        "ten": "SEREN Front-Knot Knit Shawl Cape, Lightweight Sequin Beach Cover-Up, Y2K Hot Girl Vacation Jacket, Summer Top",
+        "gia_usd": 13.05,
+        "ban_7d": 519,
+        "ban_30d": 2222,
+        "diem_goi_y": 66.3,
+        "nhom_hang": "Đồ sequin tím–vàng–xanh",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/SEREN-Front-Knot-Knit-Shawl-Cape-Lightweight-Sequin-Beach-Cover-Up-Y2K-Hot-Girl-Vacation-Jacket-Summer-Top-p-480629663.html"
+      },
+      {
+        "ma_shein": "161905925",
+        "ten": "SHEIN x IZA MUSERA Suede Hot Pants Micro Mini Shorts Only Summer Vacation Holiday Festival Club Rave Fall Autumn Winter Witch Gothic Horror Grunge Spooky",
+        "gia_usd": 19.71,
+        "ban_7d": 420,
+        "ban_30d": 1800,
+        "diem_goi_y": 66.1,
+        "nhom_hang": "Short & crop top",
+        "dip": "Spring Break",
+        "kho": "unknown",
+        "link": "https://us.shein.com/SHEIN-x-IZA-MUSERA-Suede-Hot-Pants-Micro-Mini-Shorts-Only-Summer-Vacation-Holiday-Festival-Club-Rave-Fall-Autumn-Winter-Witch-Gothic-Horror-Grunge-Spooky-p-161905925.html"
+      },
+      {
+        "ma_shein": "575803382",
+        "ten": "4PCS Women Satin Slip Nightgown, Spaghetti Strap Butterfly Print Sleep Dress Ruffle Hem Nightdress Soft Home Loungewear For Bedroom",
+        "gia_usd": 16.92,
+        "ban_7d": 128,
+        "ban_30d": 550,
+        "diem_goi_y": 66.1,
+        "nhom_hang": "Đầm hẹn hò",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/4PCS-Women-Satin-Slip-Nightgown-Spaghetti-Strap-Butterfly-Print-Sleep-Dress-Ruffle-Hem-Nightdress-Soft-Home-Loungewear-For-Bedroom-p-575803382.html"
+      },
+      {
+        "ma_shein": "163542202",
+        "ten": "SHEIN BAE Women's Solid Color Contrast Lace Cropped Fitted Fashion Camisole, Going Out Top, Date Night Women, Lace Corset",
+        "gia_usd": 12.29,
+        "ban_7d": 358,
+        "ban_30d": 1533,
+        "diem_goi_y": 66.0,
+        "nhom_hang": "Costume & corset lễ hội",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/SHEIN-BAE-Women-s-Solid-Color-Contrast-Lace-Cropped-Fitted-Fashion-Camisole-Going-Out-Top-Date-Night-Women-Lace-Corset-p-163542202.html"
+      },
+      {
+        "ma_shein": "63424520",
+        "ten": "Women's Lace-Up Shapewear Corset, Waist Cinching, Bust Enhancing",
+        "gia_usd": 13.05,
+        "ban_7d": 342,
+        "ban_30d": 1467,
+        "diem_goi_y": 65.9,
+        "nhom_hang": "Costume & corset lễ hội",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Women-s-Lace-Up-Shapewear-Corset-Waist-Cinching-Bust-Enhancing-p-63424520.html"
+      },
+      {
+        "ma_shein": "576750791",
+        "ten": "Women's Quilted Thickened Straight Leg Pants, Fleece Lined High Waist Drawstring Zipper Pocket Winter Outdoor Long Pants",
+        "gia_usd": 16.89,
+        "ban_7d": 629,
+        "ban_30d": 2696,
+        "diem_goi_y": 65.8,
+        "nhom_hang": "Đồ nỉ & giữ nhiệt",
+        "dip": "Đợt lạnh giữa đông",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Women-s-Quilted-Thickened-Straight-Leg-Pants-Fleece-Lined-High-Waist-Drawstring-Zipper-Pocket-Winter-Outdoor-Long-Pants-p-576750791.html"
+      },
+      {
+        "ma_shein": "585161428",
+        "ten": "1/3 Pairs Shiny Sexy Sheer Glossy Tights, Pearl Apricot Shiny Black & Bronze, High Stretch Slimming, Perfect For Party & Daily Wear",
+        "gia_usd": 2.5,
+        "ban_7d": 543,
+        "ban_30d": 2325,
+        "diem_goi_y": 65.8,
+        "nhom_hang": "Đồ nỉ & giữ nhiệt",
+        "dip": "Đợt lạnh giữa đông",
+        "kho": "unknown",
+        "link": "https://us.shein.com/1-3-Pairs-Shiny-Sexy-Sheer-Glossy-Tights-Pearl-Apricot-Shiny-Black-Bronze-High-Stretch-Slimming-Perfect-For-Party-Daily-Wear-p-585161428.html"
+      },
+      {
+        "ma_shein": "343814794",
+        "ten": "Glamine Women's Fashionable Party Sequin Mini Skirt, Summer White Party Skirt",
+        "gia_usd": 13.48,
+        "ban_7d": 384,
+        "ban_30d": 1644,
+        "diem_goi_y": 65.7,
+        "nhom_hang": "Đồ sequin tím–vàng–xanh",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Glamine-Women-s-Fashionable-Party-Sequin-Mini-Skirt-Summer-White-Party-Skirt-p-343814794.html"
+      },
+      {
+        "ma_shein": "578750152",
+        "ten": "Aloruh Women Tops Vacation Outfits Woman Going Out Tops Christmas Club Outfits For Women Sexy Top Cute Tops Sequin Top Gold Top Festival Outfits For Wome",
+        "gia_usd": 13.72,
+        "ban_7d": 170,
+        "ban_30d": 731,
+        "diem_goi_y": 65.5,
+        "nhom_hang": "Đồ sequin tím–vàng–xanh",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Aloruh-Women-Tops-Vacation-Outfits-Woman-Going-Out-Tops-Christmas-Club-Outfits-For-Women-Sexy-Top-Cute-Tops-Sequin-Top-Gold-Top-Festival-Outfits-For-Wome-p-578750152.html"
+      },
+      {
+        "ma_shein": "570352172",
+        "ten": "DAZY Women's Black Long Sleeve Loose Sheer Sequin Feather & Faux Fur Patchwork Top, Sparkling Party Evening Date Top, Autumn/Winter New Years Outfit",
+        "gia_usd": 17.75,
+        "ban_7d": 211,
+        "ban_30d": 905,
+        "diem_goi_y": 65.4,
+        "nhom_hang": "Đồ sequin tím–vàng–xanh",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/DAZY-Women-s-Black-Long-Sleeve-Loose-Sheer-Sequin-Feather-Faux-Fur-Patchwork-Top-Sparkling-Party-Evening-Date-Top-Autumn-Winter-New-Years-Outfit-p-570352172.html"
+      },
+      {
+        "ma_shein": "578362327",
+        "ten": "Women's Houndstooth Short Winter Thermal Lined Jacket, Faux Fur Lining, Stand Collar, Long Sleeve, Zipper And Drawstring Design, Fashionable Winter Outerwear Jacket, Suitable For Cold Weather",
+        "gia_usd": 59.07,
+        "ban_7d": 512,
+        "ban_30d": 2194,
+        "diem_goi_y": 65.3,
+        "nhom_hang": "Đồ nỉ & giữ nhiệt",
+        "dip": "Đợt lạnh giữa đông",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Women-s-Houndstooth-Short-Winter-Thermal-Lined-Jacket-Faux-Fur-Lining-Stand-Collar-Long-Sleeve-Zipper-And-Drawstring-Design-Fashionable-Winter-Outerwear-Jacket-Suitable-For-Cold-Weather-p-578362327.html"
+      },
+      {
+        "ma_shein": "557173996",
+        "ten": "Women's Solid Color Street Style Sexy Casual Shorts For Vacation",
+        "gia_usd": 16.95,
+        "ban_7d": 543,
+        "ban_30d": 2326,
+        "diem_goi_y": 65.2,
+        "nhom_hang": "Short & crop top",
+        "dip": "Spring Break",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Women-s-Solid-Color-Street-Style-Sexy-Casual-Shorts-For-Vacation-p-557173996.html"
+      },
+      {
+        "ma_shein": "393197476",
+        "ten": "Yuwenier Elegant Solid Color Fitted Corset Top, With Boning Support, Lace-Up Back For Shaping, Short Tube Top, For Valentine's Day, Daily Wear, Vacation, Christmas",
+        "gia_usd": 21.72,
+        "ban_7d": 519,
+        "ban_30d": 2222,
+        "diem_goi_y": 65.1,
+        "nhom_hang": "Đồ chủ đề Valentine",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Yuwenier-Elegant-Solid-Color-Fitted-Corset-Top-With-Boning-Support-Lace-Up-Back-For-Shaping-Short-Tube-Top-For-Valentine-s-Day-Daily-Wear-Vacation-Christmas-p-393197476.html"
+      },
+      {
+        "ma_shein": "363962369",
+        "ten": "Apperloth A Women's High Waist Elastic Satin A-Line Mini Skirt, Elegant Classic Soft Comfortable Summer Holiday Party Halloween Costume",
+        "gia_usd": 15.86,
+        "ban_7d": 316,
+        "ban_30d": 1356,
+        "diem_goi_y": 65.1,
+        "nhom_hang": "Costume & corset lễ hội",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Apperloth-A-Women-s-High-Waist-Elastic-Satin-A-Line-Mini-Skirt-Elegant-Classic-Soft-Comfortable-Summer-Holiday-Party-Halloween-Costume-p-363962369.html"
+      },
+      {
+        "ma_shein": "586006951",
+        "ten": "Lapel Style Sequin Fringe Midi Dress, Black Elegant Formal Evening Party Dress",
+        "gia_usd": 34.08,
+        "ban_7d": 45,
+        "ban_30d": 194,
+        "diem_goi_y": 65.1,
+        "nhom_hang": "Đồ sequin tím–vàng–xanh",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Lapel-Style-Sequin-Fringe-Midi-Dress-Black-Elegant-Formal-Evening-Party-Dress-p-586006951.html"
+      },
+      {
+        "ma_shein": "489266706",
+        "ten": "IslaSuriya Women's Patchwork Sequin Pleated Fashion Halter Neck Top",
+        "gia_usd": 8.59,
+        "ban_7d": 379,
+        "ban_30d": 1622,
+        "diem_goi_y": 65.0,
+        "nhom_hang": "Đồ sequin tím–vàng–xanh",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/IslaSuriya-Women-s-Patchwork-Sequin-Pleated-Fashion-Halter-Neck-Top-p-489266706.html"
+      },
+      {
+        "ma_shein": "452559079",
+        "ten": "Slaydiva Black Strapless Eyelet Lace-Up Corset Capri Pants Set Sexy Bandage Bodycon 2 Pieces Outfit Women Club Going Out Night Out New Year Halloween",
+        "gia_usd": 13.09,
+        "ban_7d": 321,
+        "ban_30d": 1378,
+        "diem_goi_y": 65.0,
+        "nhom_hang": "Costume & corset lễ hội",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Slaydiva-Black-Strapless-Eyelet-Lace-Up-Corset-Capri-Pants-Set-Sexy-Bandage-Bodycon-2-Pieces-Outfit-Women-Club-Going-Out-Night-Out-New-Year-Halloween-p-452559079.html"
+      },
+      {
+        "ma_shein": "50127727",
+        "ten": "SHEIN EZwear 3 Multi-Pack Set Women Versatile Casual Simple Long Sleeve T-Shirt, Valentine's Day Fall And Beach Everyday White Grey Black Autumn/Winter",
+        "gia_usd": 16.59,
+        "ban_7d": 519,
+        "ban_30d": 2222,
+        "diem_goi_y": 65.0,
+        "nhom_hang": "Đồ chủ đề Valentine",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/SHEIN-EZwear-3-Multi-Pack-Set-Women-Versatile-Casual-Simple-Long-Sleeve-T-Shirt-Valentine-s-Day-Fall-And-Beach-Everyday-White-Grey-Black-Autumn-Winter-p-50127727.html"
+      },
+      {
+        "ma_shein": "571441152",
+        "ten": "Y2K Tops Women's Camo Leopard Cross Graphic Sweatshirt, Casual Long Sleeve Round Neck Pullover For Fall And Country Outfits, Oversize Long Sleeve Tops",
+        "gia_usd": 9.99,
+        "ban_7d": 546,
+        "ban_30d": 2341,
+        "diem_goi_y": 64.9,
+        "nhom_hang": "Đồ nỉ & giữ nhiệt",
+        "dip": "Đợt lạnh giữa đông",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Y2K-Tops-Women-s-Camo-Leopard-Cross-Graphic-Sweatshirt-Casual-Long-Sleeve-Round-Neck-Pullover-For-Fall-And-Country-Outfits-Oversize-Long-Sleeve-Tops-p-571441152.html"
+      },
+      {
+        "ma_shein": "575491027",
+        "ten": "Women's Cardigan Sweater, Women's Cardigan Jacket, Autumn Women's Autumn Clothing, Casual Knitwear, Outerwear, Versatile Daily Winter Clothing Top",
+        "gia_usd": 19.49,
+        "ban_7d": 259,
+        "ban_30d": 1110,
+        "diem_goi_y": 64.8,
+        "nhom_hang": "Áo khoác & lông",
+        "dip": "Đợt lạnh giữa đông",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Women-s-Cardigan-Sweater-Women-s-Cardigan-Jacket-Autumn-Women-s-Autumn-Clothing-Casual-Knitwear-Outerwear-Versatile-Daily-Winter-Clothing-Top-p-575491027.html"
+      },
+      {
+        "ma_shein": "510219503",
+        "ten": "Zelie Women's Black Lace Long Sleeve Layering Top, Sheer Lace, Layering Black, Valentine's Day, New Year Outfit",
+        "gia_usd": 5.86,
+        "ban_7d": 519,
+        "ban_30d": 2222,
+        "diem_goi_y": 64.8,
+        "nhom_hang": "Đồ chủ đề Valentine",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Zelie-Women-s-Black-Lace-Long-Sleeve-Layering-Top-Sheer-Lace-Layering-Black-Valentine-s-Day-New-Year-Outfit-p-510219503.html"
+      },
+      {
+        "ma_shein": "546823663",
+        "ten": "NostaNoir Women's Sequins & Sequin Embellished Long Sleeve Round Neck T-Shirt, Fuzzy Slim Fit Top, Casual Office Home Inner Layer T-Shirt, Autumn/Winter",
+        "gia_usd": 7.95,
+        "ban_7d": 176,
+        "ban_30d": 756,
+        "diem_goi_y": 64.8,
+        "nhom_hang": "Đồ sequin tím–vàng–xanh",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/NostaNoir-Women-s-Sequins-Sequin-Embellished-Long-Sleeve-Round-Neck-T-Shirt-Fuzzy-Slim-Fit-Top-Casual-Office-Home-Inner-Layer-T-Shirt-Autumn-Winter-p-546823663.html"
+      },
+      {
+        "ma_shein": "55424094",
+        "ten": "ROMWE Grunge Punk YERIMUA Black Glitter Sequin Sexy Low Waist Stretchy Party Mini Shorts",
+        "gia_usd": 9.31,
+        "ban_7d": 275,
+        "ban_30d": 1178,
+        "diem_goi_y": 64.8,
+        "nhom_hang": "Đồ sequin tím–vàng–xanh",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/ROMWE-Grunge-Punk-YERIMUA-Black-Glitter-Sequin-Sexy-Low-Waist-Stretchy-Party-Mini-Shorts-p-55424094.html"
+      },
+      {
+        "ma_shein": "437092158",
+        "ten": "FOR BEAUTY Women's Summer New Knit Top, Casual Style, Yellow Solid Color Loose Shoulder Coverage, Bohemian Style, Suitable For Beach And Vacation",
+        "gia_usd": 10.15,
+        "ban_7d": 1265,
+        "ban_30d": 5422,
+        "diem_goi_y": 64.7,
+        "nhom_hang": "Cover-up & đồ biển",
+        "dip": "Spring Break",
+        "kho": "unknown",
+        "link": "https://us.shein.com/FOR-BEAUTY-Women-s-Summer-New-Knit-Top-Casual-Style-Yellow-Solid-Color-Loose-Shoulder-Coverage-Bohemian-Style-Suitable-For-Beach-And-Vacation-p-437092158.html"
+      },
+      {
+        "ma_shein": "580867204",
+        "ten": "SHEIN Clasi Christmas Red Sequin Pearl Adorned Knitted Top,Elegant Autumn Birthday Ribbed Hollow Cut Collarbone Pearl Bow Sparkling Party Robe Fall Winter",
+        "gia_usd": 24.16,
+        "ban_7d": 75,
+        "ban_30d": 321,
+        "diem_goi_y": 64.7,
+        "nhom_hang": "Đồ sequin tím–vàng–xanh",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/SHEIN-Clasi-Christmas-Red-Sequin-Pearl-Adorned-Knitted-Top-Elegant-Autumn-Birthday-Ribbed-Hollow-Cut-Collarbone-Pearl-Bow-Sparkling-Party-Robe-Fall-Winter-p-580867204.html"
+      },
+      {
+        "ma_shein": "487943165",
+        "ten": "Sundraya Women's Denim Effect Print Lace Patchwork Sexy Romantic Fashion Camisole Tank Top Night Out Vacation Blue And Pink Summer",
+        "gia_usd": 4.89,
+        "ban_7d": 867,
+        "ban_30d": 3716,
+        "diem_goi_y": 64.6,
+        "nhom_hang": "Short & crop top",
+        "dip": "Spring Break",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Sundraya-Women-s-Denim-Effect-Print-Lace-Patchwork-Sexy-Romantic-Fashion-Camisole-Tank-Top-Night-Out-Vacation-Blue-And-Pink-Summer-p-487943165.html"
+      },
+      {
+        "ma_shein": "562477791",
+        "ten": "SHEIN Franclia European And American New Fashion Fabric Elegant French Preppy Design Split Anti-Exposure Skort Sexy Women's Skirt, Summer, Autumn Outfit, Vacation",
+        "gia_usd": 17.09,
+        "ban_7d": 519,
+        "ban_30d": 2222,
+        "diem_goi_y": 64.6,
+        "nhom_hang": "Short & crop top",
+        "dip": "Spring Break",
+        "kho": "unknown",
+        "link": "https://us.shein.com/SHEIN-Franclia-European-And-American-New-Fashion-Fabric-Elegant-French-Preppy-Design-Split-Anti-Exposure-Skort-Sexy-Women-s-Skirt-Summer-Autumn-Outfit-Vacation-p-562477791.html"
+      },
+      {
+        "ma_shein": "559080399",
+        "ten": "Avenya Halter Neck Tie Back Open Back Sexy Elegant Romantic Ruffle Mini Dress, Party Dinner Date Night, Wedding Guest Outfit, Birthday Dark Purple Summer",
+        "gia_usd": 24.44,
+        "ban_7d": 218,
+        "ban_30d": 933,
+        "diem_goi_y": 64.6,
+        "nhom_hang": "Đồ sequin tím–vàng–xanh",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Avenya-Halter-Neck-Tie-Back-Open-Back-Sexy-Elegant-Romantic-Ruffle-Mini-Dress-Party-Dinner-Date-Night-Wedding-Guest-Outfit-Birthday-Dark-Purple-Summer-p-559080399.html"
+      },
+      {
+        "ma_shein": "583856060",
+        "ten": "Women's High Neck Velvet Satin Long Sleeve Evening Gown, Formal Maxi Dress For Wedding Guest, Banquet, Dinner, Prom And Elegant Party Occasions",
+        "gia_usd": 147.42,
+        "ban_7d": 38,
+        "ban_30d": 162,
+        "diem_goi_y": 64.6,
+        "nhom_hang": "Đầm hẹn hò",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Women-s-High-Neck-Velvet-Satin-Long-Sleeve-Evening-Gown-Formal-Maxi-Dress-For-Wedding-Guest-Banquet-Dinner-Prom-And-Elegant-Party-Occasions-p-583856060.html"
+      },
+      {
+        "ma_shein": "569640535",
+        "ten": "Aloruh Women's Sexy Fall/Winter Knit Mini Sweater Dress – Solid Color, Casual, Bodycon, Warm – Perfect For Street Style, Daily Wear, Or Worthy Birthday Parti",
+        "gia_usd": 30.16,
+        "ban_7d": 135,
+        "ban_30d": 578,
+        "diem_goi_y": 64.4,
+        "nhom_hang": "Đầm hẹn hò",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Aloruh-Women-s-Sexy-Fall-Winter-Knit-Mini-Sweater-Dress-Solid-Color-Casual-Bodycon-Warm-Perfect-For-Street-Style-Daily-Wear-Or-Worthy-Birthday-Parti-p-569640535.html"
+      },
+      {
+        "ma_shein": "523073278",
+        "ten": "Slaydiva Burgundy Faux Leather 2 Pieces Outfits Women Crisscross Halter Mesh Lace-Up Crop Top High Waist Shorts Sexy Club Night Out Set Party Summer",
+        "gia_usd": 16.55,
+        "ban_7d": 280,
+        "ban_30d": 1200,
+        "diem_goi_y": 64.4,
+        "nhom_hang": "Short & crop top",
+        "dip": "Spring Break",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Slaydiva-Burgundy-Faux-Leather-2-Pieces-Outfits-Women-Crisscross-Halter-Mesh-Lace-Up-Crop-Top-High-Waist-Shorts-Sexy-Club-Night-Out-Set-Party-Summer-p-523073278.html"
+      },
+      {
+        "ma_shein": "562272801",
+        "ten": "SHEIN Franclia European American New Fashion Faux Suede Elegant Anti-Exposure Skorts Sexy Women's Fall Skirt Clothing Outfit Vacation Outing Y2K Casual Beach Daily",
+        "gia_usd": 14.54,
+        "ban_7d": 461,
+        "ban_30d": 1978,
+        "diem_goi_y": 64.2,
+        "nhom_hang": "Cover-up & đồ biển",
+        "dip": "Spring Break",
+        "kho": "unknown",
+        "link": "https://us.shein.com/SHEIN-Franclia-European-American-New-Fashion-Faux-Suede-Elegant-Anti-Exposure-Skorts-Sexy-Women-s-Fall-Skirt-Clothing-Outfit-Vacation-Outing-Y2K-Casual-Beach-Daily-p-562272801.html"
+      },
+      {
+        "ma_shein": "402868594",
+        "ten": "Glamine Women's Lace Sexy Versatile Date Party Tube Top Corsets Women Tops Lace Corset Black Lace Corset Lace Tube Top Strapless Top",
+        "gia_usd": 14.94,
+        "ban_7d": 233,
+        "ban_30d": 1000,
+        "diem_goi_y": 64.2,
+        "nhom_hang": "Costume & corset lễ hội",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Glamine-Women-s-Lace-Sexy-Versatile-Date-Party-Tube-Top-Corsets-Women-Tops-Lace-Corset-Black-Lace-Corset-Lace-Tube-Top-Strapless-Top-p-402868594.html"
+      },
+      {
+        "ma_shein": "576253949",
+        "ten": "Dulcita Spring Summer Autumn Winter French Elegant Old Money Style Knit & Woven Patchwork Shawl Design Birthday Party Dress Slim Fit Bodycon Mermaid Tail Women's Dress",
+        "gia_usd": 18.29,
+        "ban_7d": 124,
+        "ban_30d": 530,
+        "diem_goi_y": 64.2,
+        "nhom_hang": "Đầm hẹn hò",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Dulcita-Spring-Summer-Autumn-Winter-French-Elegant-Old-Money-Style-Knit-Woven-Patchwork-Shawl-Design-Birthday-Party-Dress-Slim-Fit-Bodycon-Mermaid-Tail-Women-s-Dress-p-576253949.html"
+      },
+      {
+        "ma_shein": "107650541",
+        "ten": "EgrlEra Women Solid Color PU Leather Skinny Shorts Y2k Sexy Black Leather Shorts Y2k Halloween Party Night Summer",
+        "gia_usd": 12.08,
+        "ban_7d": 280,
+        "ban_30d": 1200,
+        "diem_goi_y": 64.1,
+        "nhom_hang": "Short & crop top",
+        "dip": "Spring Break",
+        "kho": "unknown",
+        "link": "https://us.shein.com/EgrlEra-Women-Solid-Color-PU-Leather-Skinny-Shorts-Y2k-Sexy-Black-Leather-Shorts-Y2k-Halloween-Party-Night-Summer-p-107650541.html"
+      },
+      {
+        "ma_shein": "491616600",
+        "ten": "DAZY Round Neck Lace Trim Shoulder Strap Sleeveless Fitted White And Black Polka Dot Polka Dot Print Sweet Women's Tank Top Brunch Summer Cute Vintage",
+        "gia_usd": 7.09,
+        "ban_7d": 944,
+        "ban_30d": 4044,
+        "diem_goi_y": 63.9,
+        "nhom_hang": "Short & crop top",
+        "dip": "Spring Break",
+        "kho": "unknown",
+        "link": "https://us.shein.com/DAZY-Round-Neck-Lace-Trim-Shoulder-Strap-Sleeveless-Fitted-White-And-Black-Polka-Dot-Polka-Dot-Print-Sweet-Women-s-Tank-Top-Brunch-Summer-Cute-Vintage-p-491616600.html"
+      },
+      {
+        "ma_shein": "579732548",
+        "ten": "ALO Women's Accolade 1/4 Zip Pullover, Oversized Stand Collar Sweatshirt With Long Sleeves And Ribbed Cuffs, Casual Fall And Winter Lounge Top",
+        "gia_usd": 69.9,
+        "ban_7d": 341,
+        "ban_30d": 1462,
+        "diem_goi_y": 63.9,
+        "nhom_hang": "Đồ nỉ & giữ nhiệt",
+        "dip": "Đợt lạnh giữa đông",
+        "kho": "unknown",
+        "link": "https://us.shein.com/ALO-Women-s-Accolade-1-4-Zip-Pullover-Oversized-Stand-Collar-Sweatshirt-With-Long-Sleeves-And-Ribbed-Cuffs-Casual-Fall-And-Winter-Lounge-Top-p-579732548.html"
+      },
+      {
+        "ma_shein": "346748435",
+        "ten": "Aloruh Women's Punk Rock Bohemian Music Festival Y2K Black Lace Layered Ruffle Super Short Shorts, New Ultra Low-Waist Ruffled Red Skirt",
+        "gia_usd": 7.47,
+        "ban_7d": 140,
+        "ban_30d": 600,
+        "diem_goi_y": 63.9,
+        "nhom_hang": "Đồ chủ đề Valentine",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Aloruh-Women-s-Punk-Rock-Bohemian-Music-Festival-Y2K-Black-Lace-Layered-Ruffle-Super-Short-Shorts-New-Ultra-Low-Waist-Ruffled-Red-Skirt-p-346748435.html"
+      },
+      {
+        "ma_shein": "589208773",
+        "ten": "Winter Coats For Women, Cozy Lined Hooded Winter Jacket, Adjustable Waist Warm Parka, Casual Fall Winter Outfits",
+        "gia_usd": 37.02,
+        "ban_7d": 204,
+        "ban_30d": 700,
+        "diem_goi_y": 63.8,
+        "nhom_hang": "Áo khoác & lông",
+        "dip": "Đợt lạnh giữa đông",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Winter-Coats-For-Women-Cozy-Lined-Hooded-Winter-Jacket-Adjustable-Waist-Warm-Parka-Casual-Fall-Winter-Outfits-p-589208773.html"
+      },
+      {
+        "ma_shein": "577294587",
+        "ten": "SuriyaCove Women's Polka Dot Print Sweatshirt",
+        "gia_usd": 12.91,
+        "ban_7d": 415,
+        "ban_30d": 1780,
+        "diem_goi_y": 63.8,
+        "nhom_hang": "Đồ nỉ & giữ nhiệt",
+        "dip": "Đợt lạnh giữa đông",
+        "kho": "unknown",
+        "link": "https://us.shein.com/SuriyaCove-Women-s-Polka-Dot-Print-Sweatshirt-p-577294587.html"
+      },
+      {
+        "ma_shein": "72849523",
+        "ten": "LuminousWealth Women's 2026 Autumn/Winter Elegant Pleated Mesh A-Line Skirt, Skirt, Suitable For Casual Or Office Wear, Minimalist And Elegant | Polyester Mesh Skirt, Suitable For All Seasons, Daily, Party Wear, Women's Halloween Costume, Christmas",
+        "gia_usd": 21.74,
+        "ban_7d": 197,
+        "ban_30d": 844,
+        "diem_goi_y": 63.8,
+        "nhom_hang": "Costume & corset lễ hội",
+        "dip": "Mardi Gras",
+        "kho": "unknown",
+        "link": "https://us.shein.com/LuminousWealth-Women-s-2026-Autumn-Winter-Elegant-Pleated-Mesh-A-Line-Skirt-Skirt-Suitable-For-Casual-Or-Office-Wear-Minimalist-And-Elegant-Polyester-Mesh-Skirt-Suitable-For-All-Seasons-Daily-Party-Wear-Women-s-Halloween-Costume-Christmas-p-72849523.html"
+      },
+      {
+        "ma_shein": "413826716",
+        "ten": "Women's Solid Color Vacation Shapewear Camisole Casual White Summer, Clean Girl Aesthetic",
+        "gia_usd": 8.46,
+        "ban_7d": 280,
+        "ban_30d": 1200,
+        "diem_goi_y": 63.8,
+        "nhom_hang": "Short & crop top",
+        "dip": "Spring Break",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Women-s-Solid-Color-Vacation-Shapewear-Camisole-Casual-White-Summer-Clean-Girl-Aesthetic-p-413826716.html"
+      },
+      {
+        "ma_shein": "514820108",
+        "ten": "Sexy Elastic Hollow Out Backless Halter Neck Jumpsuit For Role Play",
+        "gia_usd": 4.19,
+        "ban_7d": 249,
+        "ban_30d": 1067,
+        "diem_goi_y": 63.6,
+        "nhom_hang": "Costume & role play",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Sexy-Elastic-Hollow-Out-Backless-Halter-Neck-Jumpsuit-For-Role-Play-p-514820108.html"
+      },
+      {
+        "ma_shein": "101445154",
+        "ten": "Elegant Women's Blue Floral Embroidered Puff Sleeve Round Neck Smock Midi Dress With Ruffle Hem",
+        "gia_usd": 21.48,
+        "ban_7d": 1089,
+        "ban_30d": 4667,
+        "diem_goi_y": 63.4,
+        "nhom_hang": "Đầm hoa & pastel",
+        "dip": "Lễ Phục sinh",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Elegant-Women-s-Blue-Floral-Embroidered-Puff-Sleeve-Round-Neck-Smock-Midi-Dress-With-Ruffle-Hem-p-101445154.html"
+      },
+      {
+        "ma_shein": "65392753",
+        "ten": "Summer Casual Dress, Black Half-Collar Slim Fit Elegant Style, Suitable For Weddings, Birthdays, Parties, New Year, Valentine's Day, Vacation",
+        "gia_usd": 13.72,
+        "ban_7d": 363,
+        "ban_30d": 1556,
+        "diem_goi_y": 63.4,
+        "nhom_hang": "Đồ chủ đề Valentine",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Summer-Casual-Dress-Black-Half-Collar-Slim-Fit-Elegant-Style-Suitable-For-Weddings-Birthdays-Parties-New-Year-Valentine-s-Day-Vacation-p-65392753.html"
+      },
+      {
+        "ma_shein": "552815987",
+        "ten": "Easowa Women's Casual Patchwork Contrast Color Long Sleeve Sweatshirt Valentine's Day Fall School Everyday Brown And White Stripe",
+        "gia_usd": 16.5,
+        "ban_7d": 373,
+        "ban_30d": 1600,
+        "diem_goi_y": 63.4,
+        "nhom_hang": "Đồ chủ đề Valentine",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Easowa-Women-s-Casual-Patchwork-Contrast-Color-Long-Sleeve-Sweatshirt-Valentine-s-Day-Fall-School-Everyday-Brown-And-White-Stripe-p-552815987.html"
+      },
+      {
+        "ma_shein": "515952001",
+        "ten": "ii Women's Casual Bow Pullover Sweater, Christmas Valentine's Day Autumn/Winter Knit Top, Vacation Style",
+        "gia_usd": 21.35,
+        "ban_7d": 327,
+        "ban_30d": 1400,
+        "diem_goi_y": 63.3,
+        "nhom_hang": "Đồ chủ đề Valentine",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/ii-Women-s-Casual-Bow-Pullover-Sweater-Christmas-Valentine-s-Day-Autumn-Winter-Knit-Top-Vacation-Style-p-515952001.html"
+      },
+      {
+        "ma_shein": "533077349",
+        "ten": "2026 Autumn/Winter New Black High Neck Slim Fit Shirt, Long Sleeve High Neck Top, Shiny Patent Leather Top, Fleece Lined Top, Elastic High Neck Top, Motorcycle Jacket Style, Dark Romantic Y2K Millennium Avant-Garde Style, Nightclub Outfit, Night Out Outfit, Minimalist Luxury Street Style, Urban Chic, Winter Essential, Slimming, Multi-Scenario, Halloween Party Outfit, Christmas Outfit, Valentine's Day Outfit",
+        "gia_usd": 10.41,
+        "ban_7d": 192,
+        "ban_30d": 822,
+        "diem_goi_y": 63.3,
+        "nhom_hang": "Đồ chủ đề Valentine",
+        "dip": "Valentine",
+        "kho": "unknown",
+        "link": "https://us.shein.com/2026-Autumn-Winter-New-Black-High-Neck-Slim-Fit-Shirt-Long-Sleeve-High-Neck-Top-Shiny-Patent-Leather-Top-Fleece-Lined-Top-Elastic-High-Neck-Top-Motorcycle-Jacket-Style-Dark-Romantic-Y2K-Millennium-Avant-Garde-Style-Nightclub-Outfit-Night-Out-Outfit-Minimalist-Luxury-Street-Style-Urban-Chic-Winter-Essential-Slimming-Multi-Scenario-Halloween-Party-Outfit-Christmas-Outfit-Valentine-s-Day-Outfit-p-533077349.html"
+      },
+      {
+        "ma_shein": "562474750",
+        "ten": "IslaSuriya Women's Green Boat Neck Flare Sleeve Casual Retro 2000s Top Everyday Night Out Fall",
+        "gia_usd": 13.65,
+        "ban_7d": 463,
+        "ban_30d": 1983,
+        "diem_goi_y": 63.2,
+        "nhom_hang": "Đồ xanh lá",
+        "dip": "St. Patrick's Day",
+        "kho": "unknown",
+        "link": "https://us.shein.com/IslaSuriya-Women-s-Green-Boat-Neck-Flare-Sleeve-Casual-Retro-2000s-Top-Everyday-Night-Out-Fall-p-562474750.html"
+      },
+      {
+        "ma_shein": "529222900",
+        "ten": "DOUCIU Women's Elegant Deep V-Neck Long Sleeve Dress, Casual Split Semi-Sheer Beach Cover-Up, Suitable For Summer Bohemian Style",
+        "gia_usd": 19.02,
+        "ban_7d": 363,
+        "ban_30d": 1556,
+        "diem_goi_y": 63.1,
+        "nhom_hang": "Cover-up & đồ biển",
+        "dip": "Spring Break",
+        "kho": "unknown",
+        "link": "https://us.shein.com/DOUCIU-Women-s-Elegant-Deep-V-Neck-Long-Sleeve-Dress-Casual-Split-Semi-Sheer-Beach-Cover-Up-Suitable-For-Summer-Bohemian-Style-p-529222900.html"
+      },
+      {
+        "ma_shein": "97656412",
+        "ten": "Women's Seamless High Waist Butt Lifting Workout Shorts, Black Summer Sports Casual Style",
+        "gia_usd": 6.59,
+        "ban_7d": 519,
+        "ban_30d": 2222,
+        "diem_goi_y": 63.0,
+        "nhom_hang": "Short & crop top",
+        "dip": "Spring Break",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Women-s-Seamless-High-Waist-Butt-Lifting-Workout-Shorts-Black-Summer-Sports-Casual-Style-p-97656412.html"
+      },
+      {
+        "ma_shein": "575134826",
+        "ten": "Women Y2K Camo Crewneck Sweatshirt, Leopard \"Jesus The Way Truth Life\" Slogan Print Pullover, Loose Long Sleeve Top For Fall Daily & Street Wear",
+        "gia_usd": 68.83,
+        "ban_7d": 317,
+        "ban_30d": 1358,
+        "diem_goi_y": 63.0,
+        "nhom_hang": "Đồ nỉ & giữ nhiệt",
+        "dip": "Đợt lạnh giữa đông",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Women-Y2K-Camo-Crewneck-Sweatshirt-Leopard-Jesus-The-Way-Truth-Life-Slogan-Print-Pullover-Loose-Long-Sleeve-Top-For-Fall-Daily-Street-Wear-p-575134826.html"
+      },
+      {
+        "ma_shein": "457093652",
+        "ten": "Coolane Women's Autumn Country Concert Vacation Holiday Party Going Out Beach Chic Casual Boho Basic Minimalist Striped Pants",
+        "gia_usd": 6.5,
+        "ban_7d": 799,
+        "ban_30d": 3422,
+        "diem_goi_y": 62.9,
+        "nhom_hang": "Cover-up & đồ biển",
+        "dip": "Spring Break",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Coolane-Women-s-Autumn-Country-Concert-Vacation-Holiday-Party-Going-Out-Beach-Chic-Casual-Boho-Basic-Minimalist-Striped-Pants-p-457093652.html"
+      },
+      {
+        "ma_shein": "40996565",
+        "ten": "Aloruh Low-Waist Mini Shorts For Young Women Versatile Festival Style Party Skirt Summer",
+        "gia_usd": 15.09,
+        "ban_7d": 519,
+        "ban_30d": 2222,
+        "diem_goi_y": 62.9,
+        "nhom_hang": "Short & crop top",
+        "dip": "Spring Break",
+        "kho": "unknown",
+        "link": "https://us.shein.com/Aloruh-Low-Waist-Mini-Shorts-For-Young-Women-Versatile-Festival-Style-Party-Skirt-Summer-p-40996565.html"
+      }
+    ],
+    "upcoming_holidays": [
+      {
+        "ma_dip": "christmas",
+        "ten": "Giáng sinh",
+        "ngay": "2026-12-25",
+        "han_dat_hang": "2026-12-16",
+        "con_ngay_toi_han": -8,
+        "nhom_dan_dau": [
+          "Đầm tiệc nhung & đỏ",
+          "Nội y & bodysuit Noel",
+          "Pajama & đồ mặc nhà Noel"
+        ]
+      },
+      {
+        "ma_dip": "nye",
+        "ten": "Tiệc Giao thừa",
+        "ngay": "2026-12-31",
+        "han_dat_hang": "2026-12-22",
+        "con_ngay_toi_han": -2,
+        "nhom_dan_dau": [
+          "Jumpsuit dự tiệc",
+          "Áo khoác lông & choàng tiệc",
+          "Đầm sequin & glitter"
+        ]
+      },
+      {
+        "ma_dip": "winter",
+        "ten": "Đợt lạnh giữa đông",
+        "ngay": "2027-01-15",
+        "han_dat_hang": "2027-01-06",
+        "con_ngay_toi_han": 13,
+        "nhom_dan_dau": [
+          "Đồ nỉ & giữ nhiệt",
+          "Đầm len",
+          "Áo khoác & lông"
+        ]
+      },
+      {
+        "ma_dip": "mardi",
+        "ten": "Mardi Gras",
+        "ngay": "2027-02-09",
+        "han_dat_hang": "2027-01-31",
+        "con_ngay_toi_han": 38,
+        "nhom_dan_dau": [
+          "Costume & corset lễ hội",
+          "Đồ sequin tím–vàng–xanh"
+        ]
+      },
+      {
+        "ma_dip": "valentine",
+        "ten": "Valentine",
+        "ngay": "2027-02-14",
+        "han_dat_hang": "2027-02-05",
+        "con_ngay_toi_han": 43,
+        "nhom_dan_dau": [
+          "Nội y ren & teddy",
+          "Đầm hẹn hò",
+          "Costume & role play"
+        ]
+      },
+      {
+        "ma_dip": "springbreak",
+        "ten": "Spring Break",
+        "ngay": "2027-03-13",
+        "han_dat_hang": "2027-03-04",
+        "con_ngay_toi_han": 70,
+        "nhom_dan_dau": [
+          "Short & crop top",
+          "Cover-up & đồ biển",
+          "Bikini & đồ bơi"
+        ]
+      },
+      {
+        "ma_dip": "stpat",
+        "ten": "St. Patrick's Day",
+        "ngay": "2027-03-17",
+        "han_dat_hang": "2027-03-08",
+        "con_ngay_toi_han": 74,
+        "nhom_dan_dau": [
+          "Đồ xanh lá"
+        ]
+      },
+      {
+        "ma_dip": "easter",
+        "ten": "Lễ Phục sinh",
+        "ngay": "2027-03-28",
+        "han_dat_hang": "2027-03-19",
+        "con_ngay_toi_han": 85,
+        "nhom_dan_dau": [
+          "Đầm hoa & pastel"
+        ]
+      },
+      {
+        "ma_dip": "mothers",
+        "ten": "Ngày của Mẹ",
+        "ngay": "2027-05-09",
+        "han_dat_hang": "2027-04-30",
+        "con_ngay_toi_han": 127,
+        "nhom_dan_dau": [
+          "Đầm maxi & midi",
+          "Đồ ngủ & mặc nhà làm quà"
+        ]
+      }
+    ],
+    "tikcrm_top_return_reasons": [
+      {
+        "ly_do": "Item is too small",
+        "nhom_ly_do": "Size nhỏ",
+        "so_don": 72
+      },
+      {
+        "ly_do": "Fabric, material or style not as expected",
+        "nhom_ly_do": "Chất liệu / không như mô tả",
+        "so_don": 66
+      },
+      {
+        "ly_do": "Item is too big",
+        "nhom_ly_do": "Size to",
+        "so_don": 56
+      },
+      {
+        "ly_do": "No longer needed",
+        "nhom_ly_do": "Khách đổi ý",
+        "so_don": 47
+      },
+      {
+        "ly_do": "Bought by mistake",
+        "nhom_ly_do": "Khách đổi ý",
+        "so_don": 31
+      },
+      {
+        "ly_do": "Product wouldn't arrive on time",
+        "nhom_ly_do": "Giao chậm",
+        "so_don": 31
+      },
+      {
+        "ly_do": "Item doesn't match description",
+        "nhom_ly_do": "Chất liệu / không như mô tả",
+        "so_don": 21
+      },
+      {
+        "ly_do": "Item arrived too late",
+        "nhom_ly_do": "Giao chậm",
+        "so_don": 19
+      },
+      {
+        "ly_do": "Automatically canceled due to collection time out",
+        "nhom_ly_do": "Giao chậm",
+        "so_don": 11
+      },
+      {
+        "ly_do": "Wrong item was sent",
+        "nhom_ly_do": "Sai / thiếu hàng",
+        "so_don": 9
+      }
+    ],
+    "tikcrm_responsibility": [
+      {
+        "Trách nhiệm": "Listing / bảng size",
+        "%": 37.5
+      },
+      {
+        "Trách nhiệm": "Sản phẩm / shop SHEIN",
+        "%": 28.8
+      },
+      {
+        "Trách nhiệm": "Shop SHEIN / vận chuyển",
+        "%": 15.8
+      },
+      {
+        "Trách nhiệm": "Khách (không trừ shop)",
+        "%": 9
+      },
+      {
+        "Trách nhiệm": "Shop SHEIN / đóng gói",
+        "%": 5.2
+      },
+      {
+        "Trách nhiệm": "Vận chuyển",
+        "%": 3.3
+      }
+    ],
+    "early_warning_by_id": {
+      "529222900": {
+        "muc": "Đỏ - dừng nhập",
+        "dang_ban": "Đã ngừng",
+        "don_60n": 405,
+        "hoan_60n": 154,
+        "don_14n": 0
+      },
+      "569868832": {
+        "muc": "Đỏ - dừng nhập",
+        "dang_ban": "Còn bán (14 ngày)",
+        "don_60n": 25,
+        "hoan_60n": 11,
+        "don_14n": 9
+      },
+      "51912339": {
+        "muc": "Đỏ - dừng nhập",
+        "dang_ban": "Còn bán (14 ngày)",
+        "don_60n": 26,
+        "hoan_60n": 13,
+        "don_14n": 6
+      },
+      "580531197": {
+        "muc": "Đỏ - dừng nhập",
+        "dang_ban": "Còn bán (14 ngày)",
+        "don_60n": 34,
+        "hoan_60n": 13,
+        "don_14n": 9
+      },
+      "255685861": {
+        "muc": "Đỏ - dừng nhập",
+        "dang_ban": "Đã ngừng",
+        "don_60n": 15,
+        "hoan_60n": 11,
+        "don_14n": 0
+      },
+      "551867029": {
+        "muc": "Đỏ - dừng nhập",
+        "dang_ban": "Đã ngừng",
+        "don_60n": 20,
+        "hoan_60n": 13,
+        "don_14n": 0
+      },
+      "579089455": {
+        "muc": "Đỏ - dừng nhập",
+        "dang_ban": "Còn bán (14 ngày)",
+        "don_60n": 66,
+        "hoan_60n": 12,
+        "don_14n": 46
+      },
+      "568605528": {
+        "muc": "Đỏ - dừng nhập",
+        "dang_ban": "Đã ngừng",
+        "don_60n": 8,
+        "hoan_60n": 8,
+        "don_14n": 0
+      },
+      "534292205": {
+        "muc": "Đỏ - dừng nhập",
+        "dang_ban": "Đã ngừng",
+        "don_60n": 21,
+        "hoan_60n": 11,
+        "don_14n": 0
+      },
+      "534838296": {
+        "muc": "Đỏ - dừng nhập",
+        "dang_ban": "Đã ngừng",
+        "don_60n": 15,
+        "hoan_60n": 9,
+        "don_14n": 0
+      },
+      "565599950": {
+        "muc": "Đỏ - dừng nhập",
+        "dang_ban": "Đã ngừng",
+        "don_60n": 14,
+        "hoan_60n": 9,
+        "don_14n": 0
+      },
+      "570625709": {
+        "muc": "Cam - theo dõi",
+        "dang_ban": "Đã ngừng",
+        "don_60n": 24,
+        "hoan_60n": 12,
+        "don_14n": 0
+      },
+      "573958785": {
+        "muc": "Cam - theo dõi",
+        "dang_ban": "Đã ngừng",
+        "don_60n": 8,
+        "hoan_60n": 6,
+        "don_14n": 0
+      },
+      "575632315": {
+        "muc": "Cam - theo dõi",
+        "dang_ban": "Còn bán (14 ngày)",
+        "don_60n": 38,
+        "hoan_60n": 11,
+        "don_14n": 3
+      },
+      "450995040": {
+        "muc": "Cam - theo dõi",
+        "dang_ban": "Đã ngừng",
+        "don_60n": 15,
+        "hoan_60n": 8,
+        "don_14n": 0
+      },
+      "503792015": {
+        "muc": "Cam - theo dõi",
+        "dang_ban": "Còn bán (14 ngày)",
+        "don_60n": 19,
+        "hoan_60n": 8,
+        "don_14n": 3
+      },
+      "444309027": {
+        "muc": "Cam - theo dõi",
+        "dang_ban": "Đã ngừng",
+        "don_60n": 9,
+        "hoan_60n": 6,
+        "don_14n": 0
+      },
+      "546042429": {
+        "muc": "Cam - theo dõi",
+        "dang_ban": "Đã ngừng",
+        "don_60n": 107,
+        "hoan_60n": 33,
+        "don_14n": 0
+      },
+      "569334546": {
+        "muc": "Cam - theo dõi",
+        "dang_ban": "Đã ngừng",
+        "don_60n": 9,
+        "hoan_60n": 6,
+        "don_14n": 0
+      }
+    },
+    "sku_score_by_id": {
+      "568647126": {
+        "diem": 9.5,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao, Chất lượng / khác mô tả",
+        "hoan_lam_muot_pct": 52.7,
+        "lai_gop_ky_vong": null,
+        "viec_can_lam": null
+      },
+      "571418838": {
+        "diem": 11.9,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao",
+        "hoan_lam_muot_pct": 55.3,
+        "lai_gop_ky_vong": null,
+        "viec_can_lam": null
+      },
+      "561204668": {
+        "diem": 14.2,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao, Hủy nhiều, Điểm SHEIN thấp, Shop mới (<1 năm)",
+        "hoan_lam_muot_pct": 27.5,
+        "lai_gop_ky_vong": 7.89,
+        "viec_can_lam": null
+      },
+      "561204606": {
+        "diem": 14.5,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao, Hủy nhiều, Điểm SHEIN thấp, Shop mới (<1 năm)",
+        "hoan_lam_muot_pct": 29.7,
+        "lai_gop_ky_vong": 0.72,
+        "viec_can_lam": null
+      },
+      "570625709": {
+        "diem": 16.6,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao",
+        "hoan_lam_muot_pct": 38,
+        "lai_gop_ky_vong": null,
+        "viec_can_lam": null
+      },
+      "580531197": {
+        "diem": 17.8,
+        "hang": "D - Tránh",
+        "tick_xau": "Điểm SHEIN thấp, Chất lượng kém, Khác ảnh/mô tả, Sai/thiếu hàng, Shop mới (<1 năm)",
+        "hoan_lam_muot_pct": 17.3,
+        "lai_gop_ky_vong": 7.47,
+        "viec_can_lam": null
+      },
+      "567243251": {
+        "diem": 17.9,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao",
+        "hoan_lam_muot_pct": 38.2,
+        "lai_gop_ky_vong": null,
+        "viec_can_lam": null
+      },
+      "546047443": {
+        "diem": 18.7,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao, Điểm SHEIN thấp, Shop mới (<1 năm)",
+        "hoan_lam_muot_pct": 29.1,
+        "lai_gop_ky_vong": 6.49,
+        "viec_can_lam": null
+      },
+      "529222900": {
+        "diem": 30.5,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao, Gửi sai / thiếu, Ship chậm",
+        "hoan_lam_muot_pct": 29.3,
+        "lai_gop_ky_vong": 19.48,
+        "viec_can_lam": null
+      },
+      "566798227": {
+        "diem": 31.8,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao",
+        "hoan_lam_muot_pct": 31.3,
+        "lai_gop_ky_vong": null,
+        "viec_can_lam": null
+      },
+      "567975947": {
+        "diem": 31.8,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao",
+        "hoan_lam_muot_pct": 31.3,
+        "lai_gop_ky_vong": null,
+        "viec_can_lam": null
+      },
+      "545969496": {
+        "diem": 32.6,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao, Điểm SHEIN thấp, Chất lượng kém",
+        "hoan_lam_muot_pct": 26.1,
+        "lai_gop_ky_vong": 1.46,
+        "viec_can_lam": null
+      },
+      "551867029": {
+        "diem": 33.8,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao, Hủy nhiều",
+        "hoan_lam_muot_pct": 23.8,
+        "lai_gop_ky_vong": 17.92,
+        "viec_can_lam": null
+      },
+      "323051639": {
+        "diem": 34.1,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao",
+        "hoan_lam_muot_pct": 30.7,
+        "lai_gop_ky_vong": 17.01,
+        "viec_can_lam": null
+      },
+      "503792015": {
+        "diem": 34.2,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao",
+        "hoan_lam_muot_pct": 30.1,
+        "lai_gop_ky_vong": null,
+        "viec_can_lam": null
+      },
+      "569868832": {
+        "diem": 34.4,
+        "hang": "D - Tránh",
+        "tick_xau": "Điểm SHEIN thấp, Shop mới (<1 năm)",
+        "hoan_lam_muot_pct": 21.1,
+        "lai_gop_ky_vong": 4.47,
+        "viec_can_lam": null
+      },
+      "568198158": {
+        "diem": 34.6,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao",
+        "hoan_lam_muot_pct": 29.8,
+        "lai_gop_ky_vong": null,
+        "viec_can_lam": null
+      },
+      "520399255": {
+        "diem": 38.5,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao",
+        "hoan_lam_muot_pct": 29.4,
+        "lai_gop_ky_vong": -41.11,
+        "viec_can_lam": "Sửa bảng size / ghi chú size trên listing"
+      },
+      "557230522": {
+        "diem": 40.3,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao",
+        "hoan_lam_muot_pct": 32,
+        "lai_gop_ky_vong": 15.31,
+        "viec_can_lam": null
+      },
+      "398569611": {
+        "diem": 41.2,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao, Shop mới (<1 năm)",
+        "hoan_lam_muot_pct": 21.9,
+        "lai_gop_ky_vong": 14.39,
+        "viec_can_lam": null
+      },
+      "522987402": {
+        "diem": 41.8,
+        "hang": "D - Tránh",
+        "tick_xau": "Shop mới (<1 năm), Ship chậm",
+        "hoan_lam_muot_pct": 20.9,
+        "lai_gop_ky_vong": 15.81,
+        "viec_can_lam": null
+      },
+      "559800993": {
+        "diem": 41.9,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao, Hủy nhiều",
+        "hoan_lam_muot_pct": 26.1,
+        "lai_gop_ky_vong": 7.57,
+        "viec_can_lam": null
+      },
+      "519851272": {
+        "diem": 42.1,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao",
+        "hoan_lam_muot_pct": 25.5,
+        "lai_gop_ky_vong": null,
+        "viec_can_lam": null
+      },
+      "464099702": {
+        "diem": 43.2,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao",
+        "hoan_lam_muot_pct": 25.6,
+        "lai_gop_ky_vong": null,
+        "viec_can_lam": null
+      },
+      "546453972": {
+        "diem": 44.1,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao",
+        "hoan_lam_muot_pct": 23.8,
+        "lai_gop_ky_vong": null,
+        "viec_can_lam": null
+      },
+      "40912027": {
+        "diem": 44.7,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao",
+        "hoan_lam_muot_pct": 26.7,
+        "lai_gop_ky_vong": 8.68,
+        "viec_can_lam": null
+      },
+      "557915446": {
+        "diem": 45.5,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao, Shop mới (<1 năm)",
+        "hoan_lam_muot_pct": 24,
+        "lai_gop_ky_vong": 9.48,
+        "viec_can_lam": null
+      },
+      "51912339": {
+        "diem": 45.9,
+        "hang": "D - Tránh",
+        "tick_xau": null,
+        "hoan_lam_muot_pct": 26.9,
+        "lai_gop_ky_vong": 15.08,
+        "viec_can_lam": null
+      },
+      "405029669": {
+        "diem": 45.9,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao",
+        "hoan_lam_muot_pct": 24.2,
+        "lai_gop_ky_vong": 16.66,
+        "viec_can_lam": null
+      },
+      "388958799": {
+        "diem": 46.2,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao",
+        "hoan_lam_muot_pct": 24.1,
+        "lai_gop_ky_vong": null,
+        "viec_can_lam": null
+      },
+      "575272990": {
+        "diem": 46.3,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao",
+        "hoan_lam_muot_pct": 25.6,
+        "lai_gop_ky_vong": 8.73,
+        "viec_can_lam": null
+      },
+      "450212696": {
+        "diem": 47.2,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao",
+        "hoan_lam_muot_pct": 24.3,
+        "lai_gop_ky_vong": 11.74,
+        "viec_can_lam": null
+      },
+      "579089455": {
+        "diem": 47.5,
+        "hang": "D - Tránh",
+        "tick_xau": "Điểm SHEIN thấp",
+        "hoan_lam_muot_pct": 17.3,
+        "lai_gop_ky_vong": 13.9,
+        "viec_can_lam": null
+      },
+      "562656842": {
+        "diem": 50.2,
+        "hang": "C - Hạn chế",
+        "tick_xau": "Ship chậm",
+        "hoan_lam_muot_pct": 20.3,
+        "lai_gop_ky_vong": null,
+        "viec_can_lam": null
+      },
+      "42427144": {
+        "diem": 52.9,
+        "hang": "C - Hạn chế",
+        "tick_xau": null,
+        "hoan_lam_muot_pct": 20.8,
+        "lai_gop_ky_vong": null,
+        "viec_can_lam": null
+      },
+      "426659347": {
+        "diem": 56.8,
+        "hang": "C - Hạn chế",
+        "tick_xau": null,
+        "hoan_lam_muot_pct": 18.8,
+        "lai_gop_ky_vong": null,
+        "viec_can_lam": null
+      },
+      "546042429": {
+        "diem": 57,
+        "hang": "C - Hạn chế",
+        "tick_xau": "Hoàn cao",
+        "hoan_lam_muot_pct": 22.9,
+        "lai_gop_ky_vong": 9.59,
+        "viec_can_lam": null
+      },
+      "404628775": {
+        "diem": 61.3,
+        "hang": "C - Hạn chế",
+        "tick_xau": null,
+        "hoan_lam_muot_pct": 21.5,
+        "lai_gop_ky_vong": 10.69,
+        "viec_can_lam": null
+      },
+      "475067292": {
+        "diem": 62.2,
+        "hang": "C - Hạn chế",
+        "tick_xau": null,
+        "hoan_lam_muot_pct": 21.6,
+        "lai_gop_ky_vong": 15.49,
+        "viec_can_lam": null
+      },
+      "448108712": {
+        "diem": 63.6,
+        "hang": "C - Hạn chế",
+        "tick_xau": "Shop mới (<1 năm)",
+        "hoan_lam_muot_pct": 11.1,
+        "lai_gop_ky_vong": 15.13,
+        "viec_can_lam": null
+      },
+      "144220955": {
+        "diem": 64.7,
+        "hang": "C - Hạn chế",
+        "tick_xau": null,
+        "hoan_lam_muot_pct": 20.6,
+        "lai_gop_ky_vong": 8.89,
+        "viec_can_lam": null
+      },
+      "121768510": {
+        "diem": 68.1,
+        "hang": "B - Dùng được",
+        "tick_xau": null,
+        "hoan_lam_muot_pct": 17.4,
+        "lai_gop_ky_vong": 14.09,
+        "viec_can_lam": null
+      },
+      "476548718": {
+        "diem": 70.7,
+        "hang": "B - Dùng được",
+        "tick_xau": null,
+        "hoan_lam_muot_pct": 17.1,
+        "lai_gop_ky_vong": 18.6,
+        "viec_can_lam": null
+      },
+      "449599178": {
+        "diem": 75.7,
+        "hang": "B - Dùng được",
+        "tick_xau": null,
+        "hoan_lam_muot_pct": 11.4,
+        "lai_gop_ky_vong": null,
+        "viec_can_lam": null
+      },
+      "255685861": {
+        "diem": null,
+        "hang": null,
+        "tick_xau": null,
+        "hoan_lam_muot_pct": null,
+        "lai_gop_ky_vong": null,
+        "viec_can_lam": null
+      },
+      "444309027": {
+        "diem": null,
+        "hang": null,
+        "tick_xau": null,
+        "hoan_lam_muot_pct": null,
+        "lai_gop_ky_vong": null,
+        "viec_can_lam": null
+      },
+      "450995040": {
+        "diem": null,
+        "hang": null,
+        "tick_xau": null,
+        "hoan_lam_muot_pct": null,
+        "lai_gop_ky_vong": null,
+        "viec_can_lam": null
+      },
+      "534292205": {
+        "diem": null,
+        "hang": null,
+        "tick_xau": null,
+        "hoan_lam_muot_pct": null,
+        "lai_gop_ky_vong": null,
+        "viec_can_lam": null
+      },
+      "534838296": {
+        "diem": null,
+        "hang": null,
+        "tick_xau": null,
+        "hoan_lam_muot_pct": null,
+        "lai_gop_ky_vong": null,
+        "viec_can_lam": null
+      },
+      "565599950": {
+        "diem": null,
+        "hang": null,
+        "tick_xau": null,
+        "hoan_lam_muot_pct": null,
+        "lai_gop_ky_vong": null,
+        "viec_can_lam": null
+      },
+      "568605528": {
+        "diem": null,
+        "hang": null,
+        "tick_xau": null,
+        "hoan_lam_muot_pct": null,
+        "lai_gop_ky_vong": null,
+        "viec_can_lam": null
+      },
+      "569334546": {
+        "diem": null,
+        "hang": null,
+        "tick_xau": null,
+        "hoan_lam_muot_pct": null,
+        "lai_gop_ky_vong": null,
+        "viec_can_lam": null
+      },
+      "573958785": {
+        "diem": null,
+        "hang": null,
+        "tick_xau": null,
+        "hoan_lam_muot_pct": null,
+        "lai_gop_ky_vong": null,
+        "viec_can_lam": null
+      },
+      "575632315": {
+        "diem": null,
+        "hang": null,
+        "tick_xau": null,
+        "hoan_lam_muot_pct": null,
+        "lai_gop_ky_vong": null,
+        "viec_can_lam": null
+      }
+    },
+    "alt_shop_by_id": {
+      "51912339": {
+        "hien_tai": {
+          "ma_goc": 51912339,
+          "vai_tro": "Hiện tại",
+          "ma_shein": 51912339,
+          "mall_id": 1907073200,
+          "giong_ten": 1,
+          "gia_nhap": 13.2,
+          "gia_ban_tb": 41,
+          "p_hoan_%": 45.9,
+          "nguon_p": "mã này: 14/18 đơn quy đổi",
+          "lai_gop_ky_vong": 6.12,
+          "chenh_so_hien_tai": null,
+          "goodsScore": 4.58,
+          "reviewNum": 500,
+          "ban_30n": 333,
+          "mallSold": null,
+          "ten_shein": "Women's Solid-Color Tube Minimalist Short Elegant Casual Dress Party Summer",
+          "link": "https://www.geekbi.com/shein/goods/detail?goodsId=51912339&siteId=2"
+        },
+        "thay_the_tot_nhat": null
+      },
+      "561204606": {
+        "hien_tai": {
+          "ma_goc": 561204606,
+          "vai_tro": "Hiện tại",
+          "ma_shein": 561204606,
+          "mall_id": 3214105549,
+          "giong_ten": 1,
+          "gia_nhap": 16.77,
+          "gia_ban_tb": 27.5,
+          "p_hoan_%": 30.2,
+          "nguon_p": "mã này: 40/124 đơn quy đổi",
+          "lai_gop_ky_vong": 0.54,
+          "chenh_so_hien_tai": null,
+          "goodsScore": 4,
+          "reviewNum": 50,
+          "ban_30n": 607,
+          "mallSold": 2620,
+          "ten_shein": "Women's Halloween Police Costume Sexy Lingerie Role Play Outfit With Front Zipper High Nec",
+          "link": "https://www.geekbi.com/shein/goods/detail?goodsId=561204606&siteId=2"
+        },
+        "thay_the_tot_nhat": null
+      },
+      "561204668": {
+        "hien_tai": {
+          "ma_goc": 561204668,
+          "vai_tro": "Hiện tại",
+          "ma_shein": 561204668,
+          "mall_id": 1,
+          "giong_ten": 1,
+          "gia_nhap": 11.18,
+          "gia_ban_tb": 28.68,
+          "p_hoan_%": 28.2,
+          "nguon_p": "mã này: 25/81 đơn quy đổi",
+          "lai_gop_ky_vong": 7.65,
+          "chenh_so_hien_tai": null,
+          "goodsScore": 3.95,
+          "reviewNum": 46,
+          "ban_30n": 216,
+          "mallSold": 350,
+          "ten_shein": "Women's Halloween Police Costume Sexy Lingerie Role Play Outfit With Front Zipper High Nec",
+          "link": "https://www.geekbi.com/shein/goods/detail?goodsId=561204668&siteId=2"
+        },
+        "thay_the_tot_nhat": null
+      },
+      "569868832": {
+        "hien_tai": {
+          "ma_goc": 569868832,
+          "vai_tro": "Hiện tại",
+          "ma_shein": 569868832,
+          "mall_id": 1,
+          "giong_ten": 1,
+          "gia_nhap": 2.9,
+          "gia_ban_tb": 11.01,
+          "p_hoan_%": 42.3,
+          "nguon_p": "mã này: 11/14 đơn quy đổi",
+          "lai_gop_ky_vong": 0.81,
+          "chenh_so_hien_tai": null,
+          "goodsScore": 3.94,
+          "reviewNum": 100,
+          "ban_30n": 1357,
+          "mallSold": 25770,
+          "ten_shein": "7-Piece Resin Christmas Nativity Scene Set, Includes Baby Jesus, Mary, Joseph, Angel, Shep",
+          "link": "https://www.geekbi.com/shein/goods/detail?goodsId=569868832&siteId=2"
+        },
+        "thay_the_tot_nhat": null
+      },
+      "580531197": {
+        "hien_tai": {
+          "ma_goc": 580531197,
+          "vai_tro": "Hiện tại",
+          "ma_shein": 580531197,
+          "mall_id": 7130007481,
+          "giong_ten": 1,
+          "gia_nhap": 6.16,
+          "gia_ban_tb": 17.79,
+          "p_hoan_%": 40.6,
+          "nguon_p": "mã này: 13/21 đơn quy đổi",
+          "lai_gop_ky_vong": 1.87,
+          "chenh_so_hien_tai": null,
+          "goodsScore": 3,
+          "reviewNum": 26,
+          "ban_30n": 667,
+          "mallSold": 800,
+          "ten_shein": "The Grinch Green Furry Plush Gloves, Adult One Size Christmas Cosplay Costume Accessory, H",
+          "link": "https://www.geekbi.com/shein/goods/detail?goodsId=580531197&siteId=2"
+        },
+        "thay_the_tot_nhat": null
+      },
+      "579089455": {
+        "hien_tai": {
+          "ma_goc": 579089455,
+          "vai_tro": "Hiện tại",
+          "ma_shein": 579089455,
+          "mall_id": 7378552546,
+          "giong_ten": 1,
+          "gia_nhap": 3.1,
+          "gia_ban_tb": 21.87,
+          "p_hoan_%": 37.1,
+          "nguon_p": "mã này: 12/22 đơn quy đổi",
+          "lai_gop_ky_vong": 8.33,
+          "chenh_so_hien_tai": null,
+          "goodsScore": 2.12,
+          "reviewNum": 8,
+          "ban_30n": 203,
+          "mallSold": 10870,
+          "ten_shein": "Christmas Bear Hanging Ornament, Plush Teddy Bear Christmas Tree Hanging Decoration, Vinta",
+          "link": "https://www.geekbi.com/shein/goods/detail?goodsId=579089455&siteId=2"
+        },
+        "thay_the_tot_nhat": null
+      },
+      "545969496": {
+        "hien_tai": {
+          "ma_goc": 545969496,
+          "vai_tro": "Hiện tại",
+          "ma_shein": 545969496,
+          "mall_id": 4664690603,
+          "giong_ten": 1,
+          "gia_nhap": 36.46,
+          "gia_ban_tb": 53.5,
+          "p_hoan_%": 25.9,
+          "nguon_p": "mã này: 24/86 đơn quy đổi",
+          "lai_gop_ky_vong": 1.54,
+          "chenh_so_hien_tai": null,
+          "goodsScore": 4.15,
+          "reviewNum": 95,
+          "ban_30n": 200,
+          "mallSold": 116145,
+          "ten_shein": "LUMIGAL Women's Velvet Fitted Bodycon Dress With Lace Hem And Asymmetrical Skirt",
+          "link": "https://www.geekbi.com/shein/goods/detail?goodsId=545969496&siteId=2"
+        },
+        "thay_the_tot_nhat": null
+      },
+      "546047443": {
+        "hien_tai": {
+          "ma_goc": 546047443,
+          "vai_tro": "Hiện tại",
+          "ma_shein": 546047443,
+          "mall_id": 1,
+          "giong_ten": 1,
+          "gia_nhap": 4.24,
+          "gia_ban_tb": 17.69,
+          "p_hoan_%": 31,
+          "nguon_p": "mã này: 17/46 đơn quy đổi",
+          "lai_gop_ky_vong": 6.02,
+          "chenh_so_hien_tai": null,
+          "goodsScore": 3.77,
+          "reviewNum": 100,
+          "ban_30n": 600,
+          "mallSold": 7800,
+          "ten_shein": "Autumn \"Welcome\" Hanging Sign, Round Wreath Autumn Theme Design, Front Door Decoration, Su",
+          "link": "https://www.geekbi.com/shein/goods/detail?goodsId=546047443&siteId=2"
+        },
+        "thay_the_tot_nhat": null
+      }
+    }
+  }
+}

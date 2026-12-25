@@ -1,0 +1,1013 @@
+"""KBT-TrendPulse: 3-Source Decoupled Trend & Pain-Point Engine.
+
+Combines the best verified mechanisms from our 9-paper synthesis:
+  1. Source 1 — Google Trends 52-Week US + Global (`KeyTrend` + `GTM-Transformer` + `Snapchat`):
+       - Fetches 52 weeks of weekly interest via SerpApi (if SERPAPI_API_KEY in `.env`) or
+         `pytrends` (with certifi SSL + polite rate limiting + multi-sample averaging).
+       - Compresses 52w series into 6 compact metrics (NEVER feeding 52 raw cols to GBDT):
+           * `gt_recent_4w` (current US heat)
+           * `gt_yoy_lead` (GTM-Transformer lag 30-52w / target-wear-window YoY proxy!)
+           * `gt_yoy_ratio` (this year vs same window last year)
+           * `gt_wow_growth` (week-over-week growth %)
+           * `gt_multiscale_burst` (Snapchat Weighted Harmonic Mean over N in {4, 8, 16}w)
+           * `gt_entropy` (StreetStyle 12-month Shannon entropy: Evergreen vs Seasonal Spike)
+       - Assigns Fashion-Forward lifecycle tag:
+           BREAKOUT_TRENDING | RISING_SEASONAL | CLASSIC_EVERGREEN | FADING_STALE | OFF_SEASON
+  2. Source 2 — External Market Articles & US Customer Discussions (`Snapchat` + Pain-Point RAG):
+       - Reads all drop-in `.md`/`.txt` files in `C:\dataproduct\knowledge_base\`.
+       - Queries Tavily (`TAVILY_API_KEY`) or Serper (`SERPER_API_KEY`) if configured in `.env`,
+         PLUS Reddit public JSON (`r/femalefashionadvice`, `r/MidsizeFashion`) with zero-key fallback.
+       - Compresses into clean 3-column Pain-Point Triplets (`Aspect -> Pain Point -> Check/Hook`)
+         and `hot_micro_trends_now` / `fading_or_saturated` / `seasonal_seo_seeds` via LLM.
+  3. Source 3 — Internal KBT Style Momentum (`engine_data.js` 5-week category shifts + EXP smoothing).
+
+Outputs:
+  - `Agent/seasonal_trend_packs.json` (compact, auditable, consumed in <1ms per SKU by Live/Batch Infer)
+  - Also exposes `run_adaptive_micro_search(...)` for Step 2.5 Adaptive RAG on novel OOD products.
+"""
+from __future__ import annotations
+import argparse
+import json
+import math
+import os
+import re
+import ssl
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
+ROOT = Path(r"C:\dataproduct")
+AGENT_DIR = ROOT / "Agent"
+KB_DIR = ROOT / "knowledge_base"
+PROTO_DIR = ROOT / "prototype_results"
+OUT_DIR = AGENT_DIR / "outputs"
+MCP_EXPORT_DIR = ROOT / "data" / "kbt_mcp_export"
+REGISTRY_PATH = AGENT_DIR / "trend_keyword_registry.json"
+PACK_PATH = AGENT_DIR / "seasonal_trend_packs.json"
+
+if str(AGENT_DIR) not in sys.path:
+    sys.path.insert(0, str(AGENT_DIR))
+
+from multimodal_judge import (
+    extract_json_object,
+    get_ssl_context,
+    load_dotenv_vars,
+    normalize_chat_endpoint,
+    resolve_model_id,
+)
+
+
+# ---------------------------------------------------------------- 1. US Retail & Weather Lead-Time Calendar (12 months)
+def compute_us_target_wear_window(as_of_str: str, lead_days: int = 16) -> dict[str, Any]:
+    """Shift decision date forward by ~16 days (US shipping + video ramp) to identify the true shopping window."""
+    try:
+        as_of = date.fromisoformat(as_of_str)
+    except ValueError:
+        as_of = date.today()
+    wear_start = as_of + timedelta(days=lead_days)
+    wear_end = wear_start + timedelta(days=30)
+    m = wear_start.month
+    d = wear_start.day
+
+    if (m == 12 and d >= 26) or m == 1 or (m == 2 and d <= 10):
+        window_name = "VALENTINE_PREP_AND_WINTER_LAYERING"
+        themes = ["Valentine's Day / Date Night (Feb 14)", "Galentine's Party", "Winter Layering (Mesh/Knit)", "Winter Resort / Cruise Escape"]
+        avoid = ["Christmas / Santa / Xmas prints (trễ hạn ship)", "Halloween costumes"]
+    elif (m == 2 and d > 10) or m == 3:
+        window_name = "SPRING_BREAK_AND_EARLY_SPRING"
+        themes = ["Spring Break / Resort / Vacation", "St. Patrick's Day", "Coachella / Festival Prep", "Transitional Floral & Light Layers"]
+        avoid = ["Heavy Christmas/Velvet winter party", "Valentine heart-specific prints"]
+    elif m in (4, 5):
+        window_name = "PROM_WEDDING_GUEST_AND_GRADUATION"
+        themes = ["Prom & Graduation Dresses", "Spring Wedding Guest", "Summer Vacation Early Prep", "Pastel / Floral / Satin Midi"]
+        avoid = ["Heavy winter sweaters / faux fur"]
+    elif m in (6, 7):
+        window_name = "PEAK_SUMMER_VACATION_AND_FESTIVAL"
+        themes = ["Beach / Swimwear / Resort", "4th of July", "Summer Clubwear & Mini Dresses", "Lightweight Breathable Sets"]
+        avoid = ["Long sleeve heavy knits / velvet"]
+    elif m == 8 or (m == 9 and d <= 20):
+        window_name = "BACK_TO_CAMPUS_FALL_AND_EARLY_HALLOWEEN"
+        themes = ["Fall Transition Layering", "Homecoming Dresses", "Early Halloween Costume Prep (Oct 31)"]
+        avoid = ["Peak summer beach cover-ups"]
+    elif (m == 9 and d > 20) or (m == 10 and d <= 18):
+        window_name = "PEAK_HALLOWEEN_AND_FALL_PARTY"
+        themes = ["Halloween Costumes & Gothic/Dark", "Fall Going-Out Mesh/Leather", "Early Holiday Party Prep"]
+        avoid = ["Summer resort swimwear"]
+    else:
+        window_name = "BLACK_FRIDAY_HOLIDAY_PARTY_AND_NYE"
+        themes = ["Thanksgiving / Black Friday", "Christmas & Holiday Sequin Party", "NYE Clubwear", "Winter Velvet / Plush / Satin"]
+        avoid = ["Halloween costumes (đã qua mùa)", "Summer beachwear"]
+
+    return {
+        "as_of": as_of.isoformat(),
+        "lead_time_days": lead_days,
+        "target_wear_start": wear_start.isoformat(),
+        "target_wear_end": wear_end.isoformat(),
+        "window_code": window_name,
+        "active_themes": themes,
+        "avoid_themes": avoid,
+    }
+
+
+# ---------------------------------------------------------------- 2. Snapchat Multi-Scale Burst + GTM 52w YoY + StreetStyle Entropy
+def compute_6_trend_metrics(weekly_series: list[float], lead_weeks: int = 2, lam: float = 0.08) -> dict[str, Any]:
+    """Compress a 52-week weekly series into 6 compact, leak-free metrics (KeyTrend + GTM + Snapchat + StreetStyle)."""
+    arr = np.array([max(0.0, float(x)) for x in weekly_series], dtype=float)
+    n = len(arr)
+    if n < 8 or float(arr.max()) <= 0.0:
+        return {
+            "gt_recent_4w": 0.0,
+            "gt_yoy_lead": 0.0,
+            "gt_yoy_ratio": 1.0,
+            "gt_wow_growth_pct": 0.0,
+            "gt_multiscale_burst": 1.0,
+            "gt_entropy": 1.0,
+            "lifecycle": "CLASSIC_EVERGREEN",
+        }
+
+    recent_4w = float(arr[-4:].mean())
+    prev_4w = float(arr[-8:-4].mean()) if n >= 8 else recent_4w
+    wow_pct = ((arr[-1] - arr[-2]) / max(5.0, arr[-2])) * 100.0 if n >= 2 else 0.0
+
+    # GTM-Transformer YoY Lead Window: same target wear window 1 year ago (~44-52w ago, shifted by lead_weeks)
+    if n >= 48:
+        # Target wear window is `lead_weeks` ahead -> 1 year ago corresponds to indices [lead_weeks : lead_weeks+5]
+        yoy_slice = arr[lead_weeks : min(n, lead_weeks + 5)]
+        same_4w_last_yr = float(arr[:4].mean())
+        yoy_lead = float(yoy_slice.mean()) if len(yoy_slice) else same_4w_last_yr
+    else:
+        same_4w_last_yr = prev_4w
+        yoy_lead = recent_4w
+    yoy_ratio = (recent_4w + 5.0) / (same_4w_last_yr + 5.0)
+
+    # Snapchat Eq. 1-4: Multi-Scale Burst Detection (Weighted Harmonic Mean across N in {4, 8, 16} weeks)
+    u_smooth = np.convolve(arr, np.ones(2) / 2.0, mode="same")
+    u_now = float(u_smooth[-1])
+    lifts = []
+    weights = []
+    for win_n in (4, 8, 16):
+        if n <= win_n + 2:
+            continue
+        # Moving max of window win_n ending at each historical step i before t-1
+        moving_maxes = [float(u_smooth[max(0, i - win_n + 1) : i + 1].max()) for i in range(n - win_n - 1, n - 1)]
+        base_max_avg = float(np.mean(moving_maxes)) if moving_maxes else max(1.0, u_now)
+        lift_n = (u_now + 2.0) / (base_max_avg + 2.0)
+        lifts.append(max(0.15, lift_n))
+        weights.append(math.exp(-lam * win_n))
+    if lifts:
+        burst_score = float(sum(weights) / sum(w / l for w, l in zip(weights, lifts)))
+    else:
+        burst_score = 1.0
+
+    # StreetStyle Normalized 12-Month Shannon Entropy in [0, 1]
+    bins_12 = np.array_split(arr, min(12, n))
+    b_sums = np.array([b.sum() for b in bins_12], dtype=float)
+    tot_b = float(b_sums.sum())
+    if tot_b > 0 and len(b_sums) > 1:
+        probs = b_sums / tot_b
+        probs = probs[probs > 0]
+        ent = float(-np.sum(probs * np.log(probs)) / math.log(len(b_sums)))
+    else:
+        ent = 1.0
+
+    # Fashion-Forward Style Lifecycle Classification (robust to single-week Black Friday/Xmas spikes)
+    if (burst_score >= 1.25 and (recent_4w >= 6.0 or yoy_ratio >= 1.45)) or (burst_score >= 1.18 and recent_4w >= 20.0):
+        lifecycle = "BREAKOUT_TRENDING"
+    elif (burst_score >= 1.04 or yoy_ratio >= 1.25 or yoy_lead >= 50.0) and recent_4w >= 3.5:
+        lifecycle = "RISING_SEASONAL"
+    elif recent_4w < 15.0 and yoy_lead < 20.0 and burst_score < 0.85:
+        lifecycle = "OFF_SEASON"
+    elif burst_score < 0.85 and wow_pct < 0.0:
+        lifecycle = "FADING_STALE"
+    elif ent >= 0.85 and recent_4w >= 10.0:
+        lifecycle = "CLASSIC_EVERGREEN"
+    else:
+        lifecycle = "CLASSIC_EVERGREEN"
+
+    return {
+        "gt_recent_4w": round(recent_4w, 1),
+        "gt_yoy_lead": round(yoy_lead, 1),
+        "gt_yoy_ratio": round(yoy_ratio, 2),
+        "gt_wow_growth_pct": round(wow_pct, 1),
+        "gt_multiscale_burst": round(burst_score, 3),
+        "gt_entropy": round(ent, 3),
+        "lifecycle": lifecycle,
+    }
+
+
+# ---------------------------------------------------------------- 3. Source 1 Fetcher: Google Trends 52w (SerpApi / PyTrends / Fallback)
+def fetch_gt_batch_serpapi(keywords: list[str], api_key: str, geo: str = "US") -> dict[str, list[float]]:
+    """Fetch 52w Google Trends via SerpApi in batches of 5 keywords (only ~6 calls for 26 keywords)."""
+    out: dict[str, list[float]] = {}
+    for i in range(0, len(keywords), 5):
+        chunk = keywords[i : i + 5]
+        params = urllib.parse.urlencode({
+            "engine": "google_trends",
+            "q": ",".join(chunk),
+            "geo": geo,
+            "date": "today 12-m",
+            "data_type": "TIMESERIES",
+            "api_key": api_key,
+        })
+        url = f"https://serpapi.com/search.json?{params}"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        try:
+            with urllib.request.urlopen(req, context=get_ssl_context(), timeout=20) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            pts = data.get("interest_over_time", {}).get("timeline_data", [])
+            per_kw: dict[str, list[float]] = {k: [] for k in chunk}
+            for p in pts:
+                for v in p.get("values", []):
+                    q_name = str(v.get("query") or "").strip()
+                    val = float(v.get("extracted_value") or 0.0)
+                    if q_name in per_kw:
+                        per_kw[q_name].append(val)
+            for k, vals in per_kw.items():
+                if len(vals) >= 12:
+                    mx = max(vals)
+                    # Re-normalize each keyword's own 52w series to 0..100 so Burst/YoY/Entropy are scale-invariant
+                    out[k] = [round(x / mx * 100.0, 2) for x in vals] if mx > 0 else vals
+        except Exception:
+            continue
+    return out
+
+
+def fetch_gt_via_serpapi(keyword: str, api_key: str, geo: str = "US") -> list[float] | None:
+    params = urllib.parse.urlencode({
+        "engine": "google_trends",
+        "q": keyword,
+        "geo": geo,
+        "date": "today 12-m",
+        "data_type": "TIMESERIES",
+        "api_key": api_key,
+    })
+    url = f"https://serpapi.com/search.json?{params}"
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    try:
+        with urllib.request.urlopen(req, context=get_ssl_context(), timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        pts = data.get("interest_over_time", {}).get("timeline_data", [])
+        vals = [float(p["values"][0]["extracted_value"]) for p in pts if p.get("values")]
+        return vals if len(vals) >= 12 else None
+    except Exception:
+        return None
+
+
+def fetch_gt_batch_pytrends(keywords: list[str], geo: str = "US", samples: int = 2) -> dict[str, list[float]]:
+    """Fetch 52w weekly Google Trends via pytrends with certifi TLS & multi-sample averaging (GTM-Transformer)."""
+    results: dict[str, list[list[float]]] = {k: [] for k in keywords}
+    try:
+        import certifi
+        from pytrends.request import TrendReq
+    except Exception:
+        return {}
+
+    # Batch in groups of 5 (Google Trends API limit)
+    for s_idx in range(samples):
+        try:
+            pytr = TrendReq(
+                hl="en-US",
+                tz=300,
+                timeout=(8, 18),
+                requests_args={"verify": certifi.where()},
+            )
+            for i in range(0, len(keywords), 5):
+                chunk = keywords[i : i + 5]
+                try:
+                    pytr.build_payload(chunk, cat=185, timeframe="today 12-m", geo=geo)  # cat=185 Fashion & Style
+                    df = pytr.interest_over_time()
+                    if df is not None and not df.empty:
+                        for kw in chunk:
+                            if kw in df.columns:
+                                results[kw].append([float(v) for v in df[kw].values])
+                    time.sleep(1.8)
+                except Exception as exc:
+                    if "429" in str(exc):
+                        # Stop politely if Google Trends rate-limits this IP
+                        return {k: list(np.mean(v, axis=0)) for k, v in results.items() if v}
+                    time.sleep(1.2)
+        except Exception:
+            break
+
+    averaged: dict[str, list[float]] = {}
+    for kw, runs in results.items():
+        if runs:
+            min_len = min(len(r) for r in runs)
+            trimmed = [r[-min_len:] for r in runs]
+            averaged[kw] = [round(float(x), 1) for x in np.mean(trimmed, axis=0)]
+    return averaged
+
+
+def fallback_seasonal_series(season_type: str, target_month: int) -> list[float]:
+    """Deterministic US fashion seasonal baseline curve (52 weeks) ONLY used if live GT API is rate-limited (HTTP 429)."""
+    # Peak months by season_type in US women's fashion
+    peak_map = {
+        "valentine_peak": (1, 2),
+        "evergreen_valentine": (1, 2, 11, 12),
+        "winter_spring": (1, 2, 3, 11, 12),
+        "valentine_spring": (2, 3, 4, 5),
+        "valentine_winter": (1, 2, 11, 12),
+        "holiday_party": (11, 12, 1),
+        "fall_winter": (9, 10, 11, 12, 1),
+        "spring_summer": (3, 4, 5, 6, 7),
+        "summer_spring": (4, 5, 6, 7, 8),
+        "formal_prom": (3, 4, 5, 6),
+        "halloween_only": (9, 10),
+        "evergreen_roleplay": (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12),
+        "evergreen_party": (1, 2, 5, 6, 10, 11, 12),
+        "evergreen_gift": (1, 2, 11, 12),
+        "evergreen": (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12),
+    }
+    peaks = peak_map.get(season_type, (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12))
+    # Build 52-week synthetic seasonality curve ending at target_month
+    vals = []
+    for w in range(52):
+        # Map week index 0..51 to calendar month ending at target_month
+        m_est = ((target_month - 1 - (51 - w) // 4.33) % 12) + 1
+        dist = min(min(abs(m_est - pm), 12 - abs(m_est - pm)) for pm in peaks)
+        if len(peaks) >= 10:
+            v = 62.0 + 6.0 * math.sin(w / 8.0)
+        elif season_type == "halloween_only":
+            v = 88.0 * math.exp(-0.7 * dist * dist) + 4.0
+        else:
+            v = 72.0 * math.exp(-0.28 * dist * dist) + 18.0
+        vals.append(round(v, 1))
+    return vals
+
+
+# ---------------------------------------------------------------- 4. Source 2 Fetcher: Knowledge Base + Reddit Public JSON + Tavily/Serper
+def read_knowledge_base_files() -> list[dict[str, str]]:
+    KB_DIR.mkdir(parents=True, exist_ok=True)
+    docs = []
+    for p in sorted(KB_DIR.glob("*")):
+        if p.is_file() and p.suffix.lower() in (".md", ".txt"):
+            txt = p.read_text(encoding="utf-8", errors="replace").strip()
+            if txt:
+                docs.append({"source": f"knowledge_base/{p.name}", "content": txt[:6000]})
+    return docs
+
+
+def fetch_reddit_us_fashion_snippets(subreddits: tuple[str, ...] = ("femalefashionadvice", "MidsizeFashion")) -> list[dict[str, str]]:
+    """Zero-key public Reddit JSON fetcher for real US women's fashion discussions & pain points."""
+    snippets: list[dict[str, str]] = []
+    for sub in subreddits:
+        url = f"https://www.reddit.com/r/{sub}/top.json?t=month&limit=10"
+        req = urllib.request.Request(url, headers={"User-Agent": "KBT-TrendPulse/1.0 (fashion research)"})
+        try:
+            with urllib.request.urlopen(req, context=get_ssl_context(), timeout=10) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            for child in data.get("data", {}).get("children", []):
+                post = child.get("data", {})
+                title = str(post.get("title") or "").strip()
+                body = str(post.get("selftext") or "").strip()[:300]
+                if title and not post.get("stickied"):
+                    snippets.append({
+                        "source": f"reddit/r/{sub}",
+                        "title": title,
+                        "snippet": body,
+                        "score": int(post.get("score") or 0),
+                    })
+        except Exception:
+            continue
+    return snippets[:16]
+
+
+def fetch_web_search_articles(queries: list[str], env: dict[str, str]) -> list[dict[str, str]]:
+    """Fetch clean web articles/discussions via Tavily or Serper if API keys exist in `.env`."""
+    tavily_key = env.get("TAVILY_API_KEY")
+    serper_key = env.get("SERPER_API_KEY")
+    results: list[dict[str, str]] = []
+
+    if tavily_key:
+        for q in queries:
+            body = json.dumps({"api_key": tavily_key, "query": q, "search_depth": "basic", "max_results": 4}).encode("utf-8")
+            req = urllib.request.Request("https://api.tavily.com/search", data=body, headers={"Content-Type": "application/json"}, method="POST")
+            try:
+                with urllib.request.urlopen(req, context=get_ssl_context(), timeout=15) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                for it in data.get("results", []):
+                    results.append({
+                        "source": it.get("url", "tavily"),
+                        "title": str(it.get("title") or ""),
+                        "snippet": str(it.get("content") or "")[:450],
+                    })
+            except Exception:
+                continue
+    elif serper_key:
+        for q in queries:
+            body = json.dumps({"q": q, "gl": "us", "num": 4}).encode("utf-8")
+            req = urllib.request.Request(
+                "https://google.serper.dev/search",
+                data=body,
+                headers={"Content-Type": "application/json", "X-API-KEY": serper_key},
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req, context=get_ssl_context(), timeout=15) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                for it in data.get("organic", []):
+                    results.append({
+                        "source": it.get("link", "serper"),
+                        "title": str(it.get("title") or ""),
+                        "snippet": str(it.get("snippet") or "")[:400],
+                    })
+            except Exception:
+                continue
+    return results
+
+
+# ---------------------------------------------------------------- 4b. Source 4: KBT Live MCP Intelligence (`kbt-du-doan` + `kbt-danh-gia-shop`)
+def load_kbt_mcp_source4() -> dict[str, Any]:
+    """Load Source 4 from exported KBT MCP datasets (`data/kbt_mcp_export/`)."""
+    if not MCP_EXPORT_DIR.exists():
+        return {"available": False}
+
+    def _r(fn: str) -> dict[str, Any]:
+        p = MCP_EXPORT_DIR / fn
+        if p.exists():
+            try:
+                return json.loads(p.read_text(encoding="utf-8"))
+            except Exception:
+                return {}
+        return {}
+
+    gy = _r("trend_goi_y_kbt_all.json")
+    sp = _r("trend_san_pham_nen_nhap_all.json")
+    dip = _r("trend_du_bao_theo_dip_overview.json")
+    ldh = _r("shop_ly_do_hoan.json")
+    cbs = _r("shop_canh_bao_som.json")
+    tm = _r("shop_tra_ma_all.json")
+    stt = _r("shop_thay_the.json")
+
+    kbt_kws = [
+        {
+            "tu_khoa": x.get("tu_khoa"),
+            "nhom_hang": x.get("nhom_hang"),
+            "trang_thai": x.get("trang_thai"),
+            "xac_suat_7d": x.get("xac_suat_co_ban_7_ngay"),
+            "du_bao_ban_7d": x.get("du_bao_ban_7_ngay"),
+            "du_bao_dt_7d_usd": x.get("du_bao_doanh_thu_7_ngay_usd"),
+            "da_ban_1d": x.get("da_ban_1_ngay"),
+            "da_ban_7d": x.get("da_ban_7_ngay"),
+            "da_ban_15d": x.get("da_ban_15_ngay"),
+            "gia_de_tiep_can": x.get("gia_khach_kbt_de_tiep_can"),
+        }
+        for x in (gy.get("tu_khoa") or [])
+    ]
+
+    shein_top = [
+        {
+            "ma_shein": str(x.get("ma_shein") or ""),
+            "ten": x.get("ten"),
+            "gia_usd": x.get("gia_usd"),
+            "ban_7d": x.get("ban_7_ngay"),
+            "ban_30d": x.get("ban_30_ngay"),
+            "diem_goi_y": x.get("diem_goi_y"),
+            "nhom_hang": x.get("nhom_hang"),
+            "dip": x.get("dip"),
+            "kho": x.get("kho"),
+            "link": x.get("link"),
+        }
+        for x in (sp.get("san_pham") or [])
+    ]
+
+    holidays = [
+        {
+            "ma_dip": d.get("ma_dip"),
+            "ten": d.get("ten"),
+            "ngay": d.get("ngay"),
+            "han_dat_hang": d.get("han_dat_hang"),
+            "con_ngay_toi_han": d.get("con_ngay_toi_han"),
+            "nhom_dan_dau": d.get("nhom_dan_dau") or [],
+        }
+        for d in (dip.get("dip") or [])
+    ]
+
+    top_return_reasons = (ldh.get("ly_do_goc") or [])[:10]
+    trach_nhiem = (ldh.get("trach_nhiem") or [])[:6]
+    early_warnings = {
+        str(x.get("ma_shein")): {
+            "muc": x.get("muc"),
+            "dang_ban": x.get("dang_ban"),
+            "don_60n": x.get("don_60n"),
+            "hoan_60n": x.get("hoan_60n"),
+            "don_14n": x.get("don_14n"),
+        }
+        for x in (cbs.get("ma") or []) if x.get("ma_shein")
+    }
+    sku_scores = {
+        str(x.get("ma_shein")): {
+            "diem": x.get("diem"),
+            "hang": x.get("hang"),
+            "tick_xau": x.get("tick_xau"),
+            "hoan_lam_muot_pct": x.get("hoan_lam_muot_%"),
+            "lai_gop_ky_vong": x.get("lai_gop_ky_vong"),
+            "viec_can_lam": x.get("viec_can_lam"),
+        }
+        for x in (tm.get("ma") or tm.get("san_pham") or tm.get("danh_sach") or []) if x.get("ma_shein")
+    }
+    alt_shops = {
+        str(x.get("ma_goc")): {
+            "hien_tai": x.get("hien_tai"),
+            "thay_the_tot_nhat": (x.get("thay_the") or [None])[0],
+        }
+        for x in (stt.get("ma") or []) if x.get("ma_goc")
+    }
+
+    if not kbt_kws and not shein_top and not top_return_reasons:
+        return {"available": False}
+
+    return {
+        "available": True,
+        "kbt_chot_den": gy.get("kbt_chot_den") or sp.get("kbt_chot_den"),
+        "du_bao_tuan": f"{gy.get('du_bao_tu', '')} → {gy.get('du_bao_den', '')}".strip(" →"),
+        "tikcrm_so_don": ldh.get("so_don_tikcrm") or tm.get("so_don_tikcrm"),
+        "tikcrm_den": ldh.get("don_tikcrm_den") or tm.get("don_tikcrm_den"),
+        "kbt_keywords_count": len(kbt_kws),
+        "shein_products_count": len(shein_top),
+        "holidays_count": len(holidays),
+        "early_warnings_count": len(early_warnings),
+        "top_kbt_keywords": kbt_kws,
+        "top_shein_us_products": shein_top,
+        "upcoming_holidays": holidays,
+        "tikcrm_top_return_reasons": top_return_reasons,
+        "tikcrm_responsibility": trach_nhiem,
+        "early_warning_by_id": early_warnings,
+        "sku_score_by_id": sku_scores,
+        "alt_shop_by_id": alt_shops,
+    }
+
+
+# ---------------------------------------------------------------- 5. LLM Trend & Pain-Point Compiler Agent (Zero-Noise Compression)
+COMPILER_RUBRIC_VI = """Bạn là Trend & Pain-Point Compiler Agent của KBT (thời trang nữ SHEIN US bán trên TikTok Shop US).
+Nhiệm vụ: Nén dữ liệu từ (1) Lịch bán lẻ Mỹ có trừ hao ship, (2) Điểm Google Trends 52 tuần, (3) Tài liệu knowledge_base & thảo luận Reddit/Web Mỹ thành gói tri thức SIÊU GỌN cho từng danh mục để các Agent chấm mẫu sử dụng (tuyệt đối không viết dài lan man).
+
+Trả về ĐÚNG 1 ĐỐI TƯỢNG JSON HỢP LỆ theo cấu trúc:
+{
+  "by_category": {
+    "Áo": {
+      "hot_micro_trends_now": ["3-4 micro-trend đang lên tại Mỹ cho cửa sổ mục tiêu"],
+      "fading_or_saturated": ["2-3 kiểu đã nguội hoặc bão hòa"],
+      "pain_point_triplets": [
+        {"aspect": "tên chi tiết thiết kế", "pain_point_vi": "nỗi đau thật của khách nữ Mỹ", "visual_check_and_hook_vi": "cần soi gì trên ảnh & hook tiếng Anh hóa giải"}
+      ],
+      "seasonal_seo_seeds": ["5 cụm từ khóa SEO tiếng Anh bản địa khách Mỹ đang tìm"]
+    },
+    "Váy liền": { ... },
+    "Bộ đồ (set)": { ... },
+    "Nội y / đồ ngủ": { ... },
+    "Hóa trang": { ... },
+    "Jumpsuit / romper": { ... },
+    "Bodysuit": { ... }
+  }
+}"""
+
+
+def compile_category_packs_with_llm(
+    window_info: dict[str, Any],
+    kw_metrics: list[dict[str, Any]],
+    kb_docs: list[dict[str, str]],
+    reddit_posts: list[dict[str, str]],
+    web_articles: list[dict[str, str]],
+    env: dict[str, str],
+    mcp_source4: dict[str, Any] | None = None,
+) -> tuple[dict[str, Any], str]:
+    api_key = env.get("FPT_API_KEY") or env.get("OPENAI_API_KEY")
+    if not api_key:
+        return build_deterministic_category_packs(window_info, kw_metrics), "deterministic_compiler"
+
+    base_url = env.get("FPT_BASE_URL") if env.get("FPT_API_KEY") else env.get("OPENAI_BASE_URL")
+    endpoint = normalize_chat_endpoint(base_url or "https://token-api.fpt.ai/v1/chat/completions")
+    req_model = env.get("FPT_MODEL") or env.get("KBT_VLM_MODEL") or "DeepSeek-V4.1-Flash"
+    resolved_model, _ = resolve_model_id(req_model, endpoint, api_key)
+
+    compact_input = {
+        "target_wear_window": window_info,
+        "google_trends_top_signals": [
+            {
+                "keyword": k["keyword"],
+                "category": k["category"],
+                "lifecycle": k["metrics"]["lifecycle"],
+                "burst": k["metrics"]["gt_multiscale_burst"],
+                "yoy_lead": k["metrics"]["gt_yoy_lead"],
+                "recent_4w": k["metrics"]["gt_recent_4w"],
+            }
+            for k in kw_metrics
+        ],
+        "knowledge_base_excerpts": kb_docs,
+        "reddit_us_fashion_discussions": reddit_posts[:12],
+        "web_trend_articles": web_articles[:10],
+        "kbt_mcp_source4_digest": (
+            None if not (mcp_source4 and mcp_source4.get("available")) else {
+                "du_bao_tuan": mcp_source4.get("du_bao_tuan"),
+                "top_15_kbt_keywords_7d": (mcp_source4.get("top_kbt_keywords") or [])[:15],
+                "upcoming_holidays": [h for h in (mcp_source4.get("upcoming_holidays") or []) if (h.get("con_ngay_toi_han") or -99) >= -3][:5],
+                "tikcrm_top_return_reasons": (mcp_source4.get("tikcrm_top_return_reasons") or [])[:8],
+                "tikcrm_responsibility": mcp_source4.get("tikcrm_responsibility") or [],
+            }
+        ),
+    }
+
+    payload: dict[str, Any] = {
+        "model": resolved_model,
+        "temperature": 0.15,
+        "response_format": {"type": "json_object"},
+        "messages": [
+            {"role": "system", "content": COMPILER_RUBRIC_VI},
+            {"role": "user", "content": json.dumps(compact_input, ensure_ascii=False, indent=2)},
+        ],
+    }
+    headers = {"Content-Type": "application/json", "Authorization": f"Bearer {api_key}", "User-Agent": "Mozilla/5.0"}
+    try:
+        req = urllib.request.Request(endpoint, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
+        with urllib.request.urlopen(req, context=get_ssl_context(), timeout=75) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        parsed = extract_json_object(data["choices"][0]["message"]["content"])
+        if isinstance(parsed.get("by_category"), dict) and len(parsed["by_category"]) >= 4:
+            return parsed["by_category"], f"llm_compiler ({resolved_model})"
+    except Exception as exc:
+        print(f"[TrendPulse] LLM compiler fallback ({exc})")
+    return build_deterministic_category_packs(window_info, kw_metrics), "deterministic_compiler_fallback"
+
+
+def build_deterministic_category_packs(window_info: dict[str, Any], kw_metrics: list[dict[str, Any]]) -> dict[str, Any]:
+    """Structured offline fallback extracted directly from our curated US Women's Fashion knowledge base."""
+    return {
+        "Áo": {
+            "hot_micro_trends_now": ["Floral/Jacquard Mesh Mock-Neck Layering Tops", "Burgundy/Black Satin Lace Trim Going-Out Tops", "Corset/Bustier Date-Night Tops"],
+            "fading_or_saturated": ["Basic plain cotton tees", "Heavy Christmas graphic sweaters"],
+            "pain_point_triplets": [
+                {"aspect": "Chất liệu: Satin / Ren (lace)", "pain_point_vi": "Satin mỏng dễ dính điện tĩnh, nhăn khi ship xa và lộ nội y nếu không có 2 lớp ngực.", "visual_check_and_hook_vi": "Soi ảnh xem có lót ngực/dây tăng đơ; dùng hook 'double-lined silky satin, bra-friendly'."},
+                {"aspect": "Chất liệu: Lưới / xuyên thấu + Cổ cao", "pain_point_vi": "Cổ lưới cứng gây ngứa, nách chật form châu Á và quá xuyên thấu khi mặc ban ngày.", "visual_check_and_hook_vi": "Ưu tiên hoa jacquard/bèo che ngực; dùng hook 'soft stretchy non-itchy floral mesh'."},
+            ],
+            "seasonal_seo_seeds": ["date night satin lace top", "floral mesh layering top", "valentine going out blouse", "draped asymmetrical top", "stretchy mock neck mesh"],
+        },
+        "Váy liền": {
+            "hot_micro_trends_now": ["Ruched Bodycon Mini Dresses (Burgundy/Black)", "Satin Lace Trim Slip Midi for Valentine's", "Long-Sleeve Mesh/Velvet Going-Out Dresses"],
+            "fading_or_saturated": ["Plain sleeveless solid mini dresses priced >$38", "Christmas-specific prints"],
+            "pain_point_triplets": [
+                {"aspect": "Độ dài: Mini / ngắn + Dáng ôm", "pain_point_vi": "Khách Mỹ cao 1m63-1m68 sợ váy mini quá ngắn khi ngồi và vải mỏng lộ bụng dưới.", "visual_check_and_hook_vi": "Ưu tiên nhún eo che bụng (`ruched waist`); bắt buộc ghi chiều dài inch + số đo người mẫu."},
+                {"aspect": "Độ dài: Maxi / Xẻ tà / Dự tiệc", "pain_point_vi": "Hoàn 43%-51% do mặc 1 lần đi tiệc rồi trả hoặc dài quệt đất với khách Petite.", "visual_check_and_hook_vi": "Tránh nhập ôm tồn kho; ghi rõ chiều cao phù hợp (Petite vs Regular)."},
+            ],
+            "seasonal_seo_seeds": ["valentine date night dress", "ruched tummy flattering mini dress", "burgundy satin slip midi", "winter clubbing bodycon dress", "stretchy cocktail mini dress"],
+        },
+        "Bộ đồ (set)": {
+            "hot_micro_trends_now": ["Matching Clubwear Two-Piece Sets ($25-$40)", "Soft Knit Lounge/Travel Two-Piece Sets"],
+            "fading_or_saturated": ["Plain minimalist basic skirt sets priced $45-$60 (Veto 0/20)"],
+            "pain_point_triplets": [
+                {"aspect": "Bộ 2 món Top + Mini Skirt", "pain_point_vi": "Lệch tỷ lệ trên-dưới (áo vừa nhưng váy chật hông/quá ngắn với dáng khách Mỹ).", "visual_check_and_hook_vi": "Bắt buộc tách bảng size inch riêng cho Top và Skirt; ưu tiên cạp chun co giãn."},
+            ],
+            "seasonal_seo_seeds": ["matching two piece going out set", "cozy knit travel set", "date night skirt set", "stretchy waist two piece outfit", "petite friendly matching set"],
+        },
+        "Nội y / đồ ngủ": {
+            "hot_micro_trends_now": ["Burgundy & Red Satin/Lace Babydoll Sets (Valentine Peak)", "Soft Lace Trim Pajama Gift Sets"],
+            "fading_or_saturated": ["Ultra-cheap <$9 thin mesh pieces with poor stitching"],
+            "pain_point_triplets": [
+                {"aspect": "Cúp ngực & Ren nội y", "pain_point_vi": "Chật vòng ngực/cúp cứng không khớp cup C/D Mỹ và ren thô gây ngứa.", "visual_check_and_hook_vi": "Kiểm tra dây tăng đơ lưng; ghi rõ quy đổi cup A/B/C/D Mỹ."},
+            ],
+            "seasonal_seo_seeds": ["valentine satin lace lingerie", "romantic burgundy babydoll set", "adjustable strap lace nightgown", "silky bridal pajama set", "plus friendly stretch lace"],
+        },
+        "Hóa trang": {
+            "hot_micro_trends_now": ["Evergreen Roleplay Zipper Outfits (Police/Nurse/Maid)", "Clubwear Cosplay Bodysuits"],
+            "fading_or_saturated": ["Pure Halloween pumpkin/witch/skeleton costumes (off-season)"],
+            "pain_point_triplets": [
+                {"aspect": "Khóa kéo & Độ dài thân (Torso)", "pain_point_vi": "Kẹt khóa kéo ngực và thân bodysuit bị ngắn với người cao >5'6\".", "visual_check_and_hook_vi": "Ghi rõ chiều dài vai-đáy (torso inches) và liệt kê phụ kiện đi kèm."},
+            ],
+            "seasonal_seo_seeds": ["zipper roleplay party outfit", "stretchy cosplay bodysuit set", "clubwear costume with belt", "valentine roleplay lingerie", "true to US size cosplay"],
+        },
+        "Jumpsuit / romper": {
+            "hot_micro_trends_now": ["Zipper Bodycon Going-Out Jumpsuits", "Sequin/Sparkle Party Jumpsuits"],
+            "fading_or_saturated": ["Summer floral beach rompers"],
+            "pain_point_triplets": [
+                {"aspect": "Chiều dài thân Jumpsuit", "pain_point_vi": "Dễ bị căng đáy (camel toe / short torso) ở khách Mỹ cao.", "visual_check_and_hook_vi": "Ghi rõ inseam + torso length (inch), khuyên lên 1 size nếu lưng dài."},
+            ],
+            "seasonal_seo_seeds": ["zipper snatched party jumpsuit", "tall friendly bodycon catsuit", "date night club jumpsuit", "stretchy sculpted romper", "winter going out jumpsuit"],
+        },
+        "Bodysuit": {
+            "hot_micro_trends_now": ["Snatched Double-Lined Sculpting Bodysuits"],
+            "fading_or_saturated": ["Basic long-sleeve ribbed bodysuits (Veto 0/19)", "Generic low-price lace bodysuits (0/18)"],
+            "pain_point_triplets": [
+                {"aspect": "Khuy bấm đáy & Độ xuyên thấu", "pain_point_vi": "Khuy bấm đáy dễ bung và vải mỏng nhìn xuyên thấu.", "visual_check_and_hook_vi": "Chỉ chọn nếu có ảnh cận 2 lớp vải dày dặn & khuy kim loại chắc chắn."},
+            ],
+            "seasonal_seo_seeds": ["double lined sculpting bodysuit", "snatched waist going out bodysuit", "square neck seamless bodysuit", "tummy control shaping bodysuit", "non-sheer layering bodysuit"],
+        },
+    }
+
+
+# ---------------------------------------------------------------- 6. Step 2.5 Adaptive On-Demand Micro-Search (for Novel OOD Items)
+def run_adaptive_micro_search(title: str, visual_keywords: str, category: str) -> dict[str, Any]:
+    """On-demand lightweight micro-search triggered ONLY when KNN similarity < 22% (novel niche)."""
+    env = load_dotenv_vars()
+    q_seed = (visual_keywords or title).strip()
+    short_q = " ".join(q_seed.split()[:6])
+    queries = [
+        f"{short_q} women fashion review fit issues reddit",
+        f"{short_q} TikTok Shop US trend",
+    ]
+    articles = fetch_web_search_articles(queries, env)
+    return {
+        "triggered": True,
+        "queries_used": queries,
+        "articles_found": len(articles),
+        "snippets": articles[:4],
+        "note_vi": (
+            f"Đã tự kích hoạt Adaptive Search tìm thêm {len(articles)} bài viết/thảo luận cho ngách mới."
+            if articles
+            else "Đã sinh query tìm kiếm cho ngách mới (cần thêm TAVILY_API_KEY hoặc SERPER_API_KEY vào .env để kéo bài viết web tự động)."
+        ),
+    }
+
+
+# ---------------------------------------------------------------- 7. Main Orchestrator (`update_trend_packs`)
+def update_trend_packs(as_of: str = "2026-12-24", skip_live_gt: bool = False, use_llm_compiler: bool = True) -> dict[str, Any]:
+    t0 = time.time()
+    env = load_dotenv_vars()
+    window_info = compute_us_target_wear_window(as_of, lead_days=16)
+    target_month = date.fromisoformat(window_info["target_wear_start"]).month
+
+    registry = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
+    kw_defs = registry.get("keywords", [])
+    kw_list = [k["keyword"] for k in kw_defs]
+
+    # Source 1: Google Trends 52w US (SerpApi -> PyTrends -> Seasonal Baseline Fallback)
+    serpapi_key = env.get("SERPAPI_API_KEY")
+    gt_raw_map: dict[str, list[float]] = {}
+    gt_source_used = "seasonal_prior_fallback"
+
+    if not skip_live_gt:
+        if serpapi_key:
+            gt_raw_map = fetch_gt_batch_serpapi(kw_list, serpapi_key, geo="US")
+            if gt_raw_map:
+                gt_source_used = f"serpapi_google_trends_us_batch5 ({len(gt_raw_map)}/{len(kw_list)} live)"
+        else:
+            gt_raw_map = fetch_gt_batch_pytrends(kw_list, geo="US", samples=1)
+            if gt_raw_map:
+                gt_source_used = f"pytrends_google_trends_us ({len(gt_raw_map)}/{len(kw_list)} live)"
+
+    kw_metrics_list: list[dict[str, Any]] = []
+    for kdef in kw_defs:
+        kw = kdef["keyword"]
+        live_series = gt_raw_map.get(kw)
+        is_live = bool(live_series and len(live_series) >= 12)
+        series_52w = live_series if is_live else fallback_seasonal_series(kdef.get("season_type", "evergreen"), target_month)
+        m6 = compute_6_trend_metrics(series_52w, lead_weeks=2)
+        kw_metrics_list.append({
+            "keyword": kw,
+            "category": kdef["category"],
+            "attributes": kdef.get("attributes", []),
+            "season_type": kdef.get("season_type", "evergreen"),
+            "data_origin": "live_google_trends_us_52w" if is_live else "us_retail_seasonal_prior_52w",
+            "metrics": m6,
+        })
+
+    # Source 2: Knowledge Base + Reddit Public JSON + Optional Tavily/Serper Web Search
+    kb_docs = read_knowledge_base_files()
+    reddit_posts = fetch_reddit_us_fashion_snippets()
+    web_queries = [
+        f"US women fashion trends TikTok Shop {window_info['target_wear_start'][:7]}",
+        f"Valentine date night dresses tops trends US women fashion",
+    ]
+    web_articles = fetch_web_search_articles(web_queries, env)
+
+    # Source 3: Internal KBT 5-week Category Momentum from engine_data.js
+    internal_cat_shift: dict[str, Any] = {}
+    eng_path = PROTO_DIR / "engine_data.js"
+    if eng_path.exists():
+        raw_e = eng_path.read_text(encoding="utf-8").strip()
+        if raw_e.startswith("window.ENGINE_DATA ="):
+            raw_e = raw_e[len("window.ENGINE_DATA ="):].strip()
+        if raw_e.endswith(";"):
+            raw_e = raw_e[:-1].strip()
+        eng_data = json.loads(raw_e)
+        for c in eng_data.get("trends", {}).get("cat_shift", []):
+            internal_cat_shift[str(c["category"])] = c
+
+    # Source 4: KBT Live MCP Intelligence (`kbt-du-doan` + `kbt-danh-gia-shop`)
+    mcp_source4 = load_kbt_mcp_source4()
+
+    # Compile zero-noise Category Packs via LLM Compiler Agent
+    if use_llm_compiler:
+        by_category, compiler_used = compile_category_packs_with_llm(
+            window_info, kw_metrics_list, kb_docs, reddit_posts, web_articles, env, mcp_source4=mcp_source4
+        )
+    else:
+        by_category, compiler_used = build_deterministic_category_packs(window_info, kw_metrics_list), "deterministic_compiler"
+
+    # Attach top trending pivot keywords per category directly from computed GT Burst scores!
+    for cat_name, pack in by_category.items():
+        cat_kws = [k for k in kw_metrics_list if k["category"] == cat_name]
+        cat_kws.sort(key=lambda x: (x["metrics"]["gt_multiscale_burst"], x["metrics"]["gt_yoy_lead"]), reverse=True)
+        pack["top_gt_keywords"] = [
+            {
+                "keyword": k["keyword"],
+                "burst": k["metrics"]["gt_multiscale_burst"],
+                "yoy_lead": k["metrics"]["gt_yoy_lead"],
+                "recent_4w": k["metrics"]["gt_recent_4w"],
+                "lifecycle": k["metrics"]["lifecycle"],
+                "origin": k["data_origin"],
+            }
+            for k in cat_kws[:4]
+        ]
+        pack["internal_kbt_momentum"] = internal_cat_shift.get(cat_name)
+
+    result_pack = {
+        "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "as_of": as_of,
+        "duration_sec": round(time.time() - t0, 2),
+        "target_wear_window": window_info,
+        "sources_summary": {
+            "google_trends": gt_source_used,
+            "knowledge_base_files": [d["source"] for d in kb_docs],
+            "reddit_discussions_fetched": len(reddit_posts),
+            "web_articles_fetched": len(web_articles),
+            "kbt_mcp_source4": (
+                f"kbt_mcp_live ({mcp_source4.get('kbt_keywords_count', 0)} KBT kw · {mcp_source4.get('shein_products_count', 0)} SHEIN US · {mcp_source4.get('tikcrm_so_don', 0)} TikCRM)"
+                if mcp_source4.get("available") else "unavailable"
+            ),
+            "compiler_backend": compiler_used,
+        },
+        "keyword_signals": kw_metrics_list,
+        "by_category": by_category,
+        "kbt_mcp_intelligence": mcp_source4,
+    }
+
+    PACK_PATH.write_text(json.dumps(result_pack, ensure_ascii=False, indent=2), encoding="utf-8")
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    (OUT_DIR / "trend_update_log.json").write_text(
+        json.dumps(result_pack["sources_summary"] | {"updated_at": result_pack["updated_at"], "as_of": as_of}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    print(f"[TrendPulse] Updated {PACK_PATH.name} in {result_pack['duration_sec']}s | GT: {gt_source_used} | Reddit: {len(reddit_posts)} | KB: {len(kb_docs)} | Compiler: {compiler_used}")
+    return result_pack
+
+
+def load_trend_pack() -> dict[str, Any] | None:
+    if PACK_PATH.exists():
+        try:
+            return json.loads(PACK_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            return None
+    return None
+
+
+def match_trend_pulse_for_item(
+    category: str,
+    extracted_flags: list[str],
+    title: str,
+    as_of: str,
+    trend_pack: dict[str, Any] | None = None,
+    product_code: str | None = None,
+) -> dict[str, Any]:
+    """Compute MuQAR-style QAR [A + X] trend alignment & retrieve matching US pain points (<1ms)."""
+    pack = trend_pack or load_trend_pack()
+    if not pack:
+        return {
+            "available": False,
+            "note_vi": "Chưa chạy cập nhật TrendPulse — bấm nút 'Cập nhật Trend' trên Tab 7 hoặc chạy python Agent/trend_updater.py.",
+        }
+
+    flags_set = {f.replace(": ", "::") if "::" not in f else f for f in extracted_flags}
+    all_kws = pack.get("keyword_signals", [])
+    cat_kws = [k for k in all_kws if k["category"] == category]
+
+    # Score each canonical keyword in this category by attribute overlap + title token overlap -> QAR [A] vs [X]
+    low_t = str(title or "").lower()
+    scored_a = []
+    exog_x = []
+    for k in cat_kws:
+        k_attrs = set(k.get("attributes") or [])
+        overlap = len(flags_set & k_attrs)
+        tok_hits = sum(1 for tok in k["keyword"].split() if len(tok) >= 3 and tok in low_t)
+        match_w = overlap * 2.0 + tok_hits * 0.8
+        if match_w > 0:
+            scored_a.append((match_w, k))
+        else:
+            exog_x.append(k)
+
+    scored_a.sort(key=lambda x: -x[0])
+    if not scored_a and cat_kws:
+        scored_a = [(1.0, k) for k in cat_kws[:2]]
+
+    if scored_a:
+        w_sum = sum(w for w, _ in scored_a[:3])
+        item_burst = sum(w * k["metrics"]["gt_multiscale_burst"] for w, k in scored_a[:3]) / w_sum
+        item_yoy_lead = sum(w * k["metrics"]["gt_yoy_lead"] for w, k in scored_a[:3]) / w_sum
+        item_yoy_ratio = sum(w * k["metrics"]["gt_yoy_ratio"] for w, k in scored_a[:3]) / w_sum
+        item_recent = sum(w * k["metrics"]["gt_recent_4w"] for w, k in scored_a[:3]) / w_sum
+        item_entropy = sum(w * k["metrics"]["gt_entropy"] for w, k in scored_a[:3]) / w_sum
+        top_kw_obj = scored_a[0][1]
+        lifecycle = top_kw_obj["metrics"]["lifecycle"]
+    else:
+        item_burst, item_yoy_lead, item_yoy_ratio, item_recent, item_entropy, lifecycle = 1.0, 45.0, 1.0, 45.0, 0.9, "CLASSIC_EVERGREEN"
+        top_kw_obj = None
+
+    # Exogenous [X] average burst in same category (excluding matched [A] to prevent leakage — MuQAR principle)
+    exog_burst = float(np.mean([k["metrics"]["gt_multiscale_burst"] for k in exog_x])) if exog_x else 1.0
+    rel_burst_vs_cat = round(item_burst - exog_burst, 3)
+
+    # Bounded Trend Alignment Score Bonus in [-8.0, +6.0] (safe additive adjustment without corrupting V2 ML)
+    trend_bonus = 0.0
+    if lifecycle == "BREAKOUT_TRENDING":
+        trend_bonus += 4.5
+    elif lifecycle == "RISING_SEASONAL":
+        trend_bonus += 2.5
+    elif lifecycle == "OFF_SEASON":
+        trend_bonus -= 6.5
+    elif lifecycle == "FADING_STALE":
+        trend_bonus -= 3.5
+    trend_bonus += float(np.clip(rel_burst_vs_cat * 4.0, -2.0, 2.0))
+    trend_bonus = round(float(np.clip(trend_bonus, -8.0, 6.0)), 2)
+
+    cat_pack = (pack.get("by_category") or {}).get(category) or {}
+    # Pivot sourcing keywords from highest-burst keywords in the same category
+    pivot_candidates = [k["keyword"] for k in (cat_pack.get("top_gt_keywords") or []) if k.get("lifecycle") in ("BREAKOUT_TRENDING", "RISING_SEASONAL", "CLASSIC_EVERGREEN")][:3]
+
+    # Source 4: KBT Live MCP Intelligence matching (`goi_y_kbt`, `san_pham_nen_nhap`, `du_bao_theo_dip`, `kbt-danh-gia-shop`)
+    mcp4 = pack.get("kbt_mcp_intelligence") or {}
+    mcp_signals = None
+    if mcp4.get("available"):
+        t_toks = {w for w in re.findall(r"[a-z]{3,}", low_t) if w not in {"women", "womens", "with", "for", "and", "the", "new", "hot"}}
+        matched_kbt_kws = []
+        for kw_obj in (mcp4.get("top_kbt_keywords") or []):
+            kw_s = str(kw_obj.get("tu_khoa") or "").lower()
+            kw_toks = {w for w in re.findall(r"[a-z]{3,}", kw_s)}
+            ov = len(t_toks & kw_toks)
+            if ov > 0 or (kw_s and kw_s in low_t):
+                matched_kbt_kws.append((ov + (2 if kw_s in low_t else 0), kw_obj))
+        matched_kbt_kws.sort(key=lambda x: (-x[0], -(x[1].get("du_bao_dt_7d_usd") or 0)))
+
+        matched_shein_us = []
+        for sp_obj in (mcp4.get("top_shein_us_products") or []):
+            sp_toks = {w for w in re.findall(r"[a-z]{3,}", str(sp_obj.get("ten") or "").lower()) if len(w) >= 3}
+            ov = len(t_toks & sp_toks)
+            if ov >= 2:
+                matched_shein_us.append((ov, sp_obj))
+        matched_shein_us.sort(key=lambda x: (-x[0], -(x[1].get("diem_goi_y") or 0)))
+
+        pid = str(product_code or "").strip()
+        shop_audit = None
+        if pid and pid.isdigit():
+            sc_hit = (mcp4.get("sku_score_by_id") or {}).get(pid)
+            ew_hit = (mcp4.get("early_warning_by_id") or {}).get(pid)
+            alt_hit = (mcp4.get("alt_shop_by_id") or {}).get(pid)
+            if sc_hit or ew_hit or alt_hit:
+                shop_audit = {"ma_shein": pid, "sku_score": sc_hit, "early_warning": ew_hit, "alt_shop": alt_hit}
+
+        upcoming_ok = [h for h in (mcp4.get("upcoming_holidays") or []) if (h.get("con_ngay_toi_han") or -99) >= 0][:3]
+        mcp_signals = {
+            "du_bao_tuan": mcp4.get("du_bao_tuan"),
+            "tikcrm_so_don": mcp4.get("tikcrm_so_don"),
+            "matched_kbt_7d_keywords": [x[1] for x in matched_kbt_kws[:3]],
+            "matched_shein_us_trending": [x[1] for x in matched_shein_us[:3]],
+            "upcoming_us_holidays": upcoming_ok,
+            "tikcrm_top_return_reasons": (mcp4.get("tikcrm_top_return_reasons") or [])[:5],
+            "kbt_shop_audit_hit": shop_audit,
+        }
+
+    return {
+        "available": True,
+        "pack_updated_at": pack.get("updated_at"),
+        "target_wear_window": pack.get("target_wear_window"),
+        "matched_trend_keyword": top_kw_obj["keyword"] if top_kw_obj else None,
+        "matched_data_origin": top_kw_obj["data_origin"] if top_kw_obj else None,
+        "qar_metrics": {
+            "item_gt_burst_score": round(item_burst, 3),
+            "item_gt_yoy_lead_score": round(item_yoy_lead, 1),
+            "item_gt_yoy_ratio": round(item_yoy_ratio, 2),
+            "item_gt_recent_4w": round(item_recent, 1),
+            "item_gt_entropy": round(item_entropy, 3),
+            "exog_category_burst_avg": round(exog_burst, 3),
+            "relative_burst_vs_category": rel_burst_vs_cat,
+            "trend_lifecycle": lifecycle,
+            "trend_alignment_bonus": trend_bonus,
+        },
+        "hot_micro_trends_now": cat_pack.get("hot_micro_trends_now") or [],
+        "fading_or_saturated": cat_pack.get("fading_or_saturated") or [],
+        "us_customer_pain_points": (cat_pack.get("pain_point_triplets") or [])[:3],
+        "seasonal_seo_seeds": cat_pack.get("seasonal_seo_seeds") or [],
+        "top_category_pivot_keywords": pivot_candidates,
+        "kbt_mcp_live_signals": mcp_signals,
+    }
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="KBT-TrendPulse Weekly 3-Source Trend Updater")
+    ap.add_argument("--as-of", default=date.today().isoformat(), help="Decision date YYYY-MM-DD")
+    ap.add_argument("--skip-live-gt", action="store_true", help="Skip live Google Trends network calls (fast test)")
+    ap.add_argument("--no-llm", action="store_true", help="Use deterministic compiler instead of LLM")
+    args = ap.parse_args()
+    update_trend_packs(as_of=args.as_of, skip_live_gt=args.skip_live_gt, use_llm_compiler=not args.no_llm)
+
+
+if __name__ == "__main__":
+    main()

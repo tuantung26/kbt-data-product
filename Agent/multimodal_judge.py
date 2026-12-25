@@ -61,7 +61,15 @@ NGUYÊN TẮC CỨNG (BẮT BUỘC TUÂN THỦ):
    - `bear_case_vi`: bắt buộc đóng vai người phản biện chỉ ra 2 rủi ro lớn nhất (đặc biệt đối chiếu `neighborhood_return_post_mortem` — các lý do khách Mỹ từng trả hàng ở 15 mẫu tương tự, `negative_rules_matched`, `stage1_veto`, `novelty_assessment` và `episodic_category_lessons`).
 4. TỐI ƯU KHUNG GIÁ (`price_sensitivity_sweep` & `unit_economics`):
    - Đối chiếu các mốc giá trong `price_sensitivity_sweep`: nếu mức giá hiện tại dính Veto hoặc điểm thấp hơn hẳn mốc `optimal_price_point`, phải chỉ rõ mức giá tối ưu nên đặt trong `optimal_price_note_vi`, kèm trần giá nhập an toàn từ `unit_economics`.
-5. QUY TẮC QUYẾT ĐỊNH:
+5. PHÂN TÍCH TREND THỜI ĐIỂM, NGUỒN 4 KBT MCP & PAIN POINTS KHÁCH MỸ (`external_trend_pulse`):
+   - Đối chiếu `external_trend_pulse` (Google Trends 52 tuần tại Mỹ: `gt_yoy_ratio`, `gt_multiscale_burst` kiểu Snapchat, `relative_burst_vs_category` kiểu MuQAR `[A+X]`, `trend_lifecycle`), **Nguồn 4 KBT MCP (`kbt_mcp_live_signals`: số bán 1/7/15 ngày & dự báo doanh thu 7 ngày của từ khóa KBT, mẫu SHEIN US tương tự đang bán mạnh 7d/30d, và `kbt_shop_audit_hit` nếu mã dính cảnh báo hoàn sớm)**, `hot_micro_trends_now`, và **Pain Points thật của khách Mỹ** (`us_customer_pain_points`).
+   - Nếu sản phẩm thuộc `FADING_STALE` hoặc `OFF_SEASON` hoặc ảnh sản phẩm để lộ đúng pain-point khách Mỹ hay phàn nàn (vd: xuyên thấu/thiếu lót, dễ tuột dây, form chật eo), bắt buộc đưa vào `bear_case_vi`.
+6. XUẤT BỘ KEYWORD HÀNH ĐỘNG 3 CHIỀU (`keyword_strategy`):
+   - `tiktok_us_seo_keywords`: 5–6 cụm từ khóa tiếng Anh tự nhiên chuẩn SEO TikTok Shop US khớp sản phẩm & đúng cửa sổ mặc hàng (`target_wear_window`).
+   - `pain_point_video_hooks`: 2–3 câu hook video/bullet ngắn (tiếng Anh kèm chú thích tiếng Việt) giải quyết thẳng pain-point khách Mỹ từ `us_customer_pain_points` và `neighborhood_return_post_mortem`.
+   - `pivot_sourcing_keywords`: nếu quyết định là `SKIP_RISK` hoặc `HOLD_OFF_SEASON`, đề xuất 3 từ khóa sản phẩm thay thế đang có đà tăng mạnh (`top_category_pivot_keywords` / `hot_micro_trends_now`) trong cùng danh mục để team sourcing xoay trục; nếu sản phẩm nên bán, có thể gợi ý 1–2 biến thể mở rộng hoặc để mảng rỗng `[]`.
+   - `research_queries`: nếu `novelty_assessment.level == "NOVEL_NICHE_LOW_PRECEDENT"`, gợi ý 2 truy vấn Google Trends / TikTok để team kiểm chứng thêm; ngược lại để `[]`.
+7. QUY TẮC QUYẾT ĐỊNH:
    - Nếu `stage1_veto.vetoed = true` ở mọi mức giá khả thi hoặc rủi ro chất liệu/luật âm áp đảo: chọn `SKIP_RISK`.
    - Nếu mẫu lễ hội trễ hạn ship US (~10 ngày) hoặc trái mùa cứng: chọn `HOLD_OFF_SEASON`.
    - Nếu sức bán/điểm V2 tốt nhưng rủi ro hoàn đến từ lệch size/form ôm (`is_tight_or_cup_fit = true` hoặc `neighborhood_return_post_mortem` báo lỗi Size nhỏ/Size to cao): chọn `TEST_WITH_SIZE_GUARD` kèm hướng dẫn bảng size inch US sát đúng lỗi của mẫu đàn anh.
@@ -70,7 +78,7 @@ NGUYÊN TẮC CỨNG (BẮT BUỘC TUÂN THỦ):
 Trả về ĐÚNG 1 ĐỐI TƯỢNG JSON HỢP LỆ (không kèm markdown thừa):
 {
   "bull_case_vi": ["luận điểm thuận 1 có số liệu", "luận điểm thuận 2 có số liệu"],
-  "bear_case_vi": ["rủi ro phản biện 1 (nêu rõ bệnh án hoàn mẫu tương tự / luật âm / Veto)", "rủi ro phản biện 2"],
+  "bear_case_vi": ["rủi ro phản biện 1 (nêu rõ bệnh án hoàn mẫu tương tự / luật âm / Veto / TrendPulse)", "rủi ro phản biện 2"],
   "optimal_price_note_vi": "khuyến nghị mức giá bán tối ưu từ bảng quét giá & trần giá nhập an toàn",
   "decision": "PRIORITY_TEST | TEST_WITH_SIZE_GUARD | TEST_SMALL | HOLD_OFF_SEASON | SKIP_RISK",
   "agent_delta": 0.0,
@@ -78,8 +86,14 @@ Trả về ĐÚNG 1 ĐỐI TƯỢNG JSON HỢP LỆ (không kèm markdown thừa
   "visual_verdict": "strong_tiktok_fit | acceptable | high_expectation_gap | unavailable_no_image",
   "visual_notes": "nhận xét chi tiết về ảnh thật (chất vải, phom, nguy cơ khác ảnh) hoặc ghi rõ chưa có ảnh",
   "size_guard_note": "hướng dẫn bảng size US (inch) / mô tả listing khắc phục đúng lỗi hoàn của các mẫu tương tự, hoặc null",
+  "keyword_strategy": {
+    "tiktok_us_seo_keywords": ["keyword 1", "keyword 2", "keyword 3", "keyword 4", "keyword 5"],
+    "pain_point_video_hooks": ["hook 1 giải quyết pain-point khách Mỹ", "hook 2"],
+    "pivot_sourcing_keywords": ["từ khóa xoay trục 1 nếu SKIP/HOLD"],
+    "research_queries": []
+  },
   "recommended_action_vi": "1 câu hành động thực thi cụ thể cho team vận hành",
-  "reasoning_vi": "3-4 câu tổng hợp sắc bén kết nối điểm V2, bệnh án hoàn KNN, độ nhạy giá, mùa vụ và thị giác để đi tới quyết định cuối"
+  "reasoning_vi": "3-4 câu tổng hợp sắc bén kết nối điểm V2, xác suất hiệu chuẩn, bệnh án hoàn KNN, độ nhạy giá, tín hiệu TrendPulse 52w và thị giác để đi tới quyết định cuối"
 }"""
 
 _KNOWN_FPT_MODEL_ALIASES: dict[str, str] = {
@@ -307,6 +321,7 @@ def build_vlm_user_prompt(dossier: dict[str, Any]) -> dict[str, Any]:
         "quantitative_signals", "neighborhood_return_post_mortem", "price_sensitivity_sweep",
         "category_and_color_benchmark", "novelty_assessment", "unit_economics",
         "episodic_category_lessons", "statistical_evidence", "seasonality_and_timing",
+        "external_trend_pulse", "adaptive_niche_search",
     ]
     out = {k: dossier.get(k) for k in keys_order if dossier.get(k) is not None}
     out["multimodal_visual"] = vis
@@ -395,6 +410,9 @@ def structured_evidence_judge(dossier: dict[str, Any]) -> dict[str, Any]:
     pm = dossier.get("neighborhood_return_post_mortem") or {}
     ps = dossier.get("price_sensitivity_sweep") or {}
     ue = dossier.get("unit_economics") or {}
+    tp = dossier.get("external_trend_pulse") or {}
+    nov = dossier.get("novelty_assessment") or {}
+    prov = dossier.get("attribute_provenance") or {}
 
     pos_rules = ev["positive_rules_matched"]
     neg_rules = ev["negative_rules_matched"]
@@ -461,6 +479,21 @@ def structured_evidence_judge(dossier: dict[str, Any]) -> dict[str, Any]:
         delta -= 4.5
         bears.append(f"Giá bán ${dossier['price_usd']:.2f} quá thấp trên TikTok US — biên gộp mỏng")
 
+    # KBT-TrendPulse bounded adjustment & Bull/Bear signals
+    qm = tp.get("qar_metrics") or {}
+    tp_bonus = float(qm.get("trend_alignment_bonus") or 0.0)
+    if tp_bonus != 0.0:
+        delta += max(-6.0, min(5.0, tp_bonus))
+    tp_lc = str(qm.get("trend_lifecycle") or "")
+    tp_burst = qm.get("item_gt_burst_score")
+    tp_yoy = qm.get("item_gt_yoy_ratio")
+    tw = tp.get("target_wear_window") or {}
+    tw_lbl = f"{tw.get('target_wear_start', '')}→{tw.get('target_wear_end', '')}" if isinstance(tw, dict) else str(tw)
+    if tp_lc in ("BREAKOUT_TRENDING", "RISING_SEASONAL") and tp_burst is not None:
+        bulls.append(f"TrendPulse Mỹ ({tp_lc}): Burst {tp_burst} (YoY {tp_yoy}×) khớp cửa sổ mặc {tw_lbl}")
+    elif tp_lc in ("FADING_STALE", "OFF_SEASON"):
+        bears.append(f"TrendPulse Mỹ cảnh báo {tp_lc}: đà tìm kiếm yếu/trái mùa trong cửa sổ {tw_lbl}")
+
     delta = round(max(-18.0, min(10.0, delta)), 2)
     base_v2 = float(q.get("v2_cascade_score_100") or 0.0)
     adj_score = round(max(0.0, min(100.0, base_v2 + delta)), 1)
@@ -496,6 +529,47 @@ def structured_evidence_judge(dossier: dict[str, Any]) -> dict[str, Any]:
     if not bears:
         bears.append(f"Rủi ro hoàn dự báo {pred_ret:.1f}% cần theo dõi sát 14 ngày đầu.")
 
+    # Synthesize deterministic 3-Way Keyword Strategy (SEO · Pain-Point Hooks · Pivot Sourcing)
+    seo_seeds = list(tp.get("seasonal_seo_seeds") or [])
+    vis_kw = str(prov.get("visual_search_keywords") or "").strip()
+    matched_kw = str(tp.get("matched_trend_keyword") or "").strip()
+    seo_out: list[str] = []
+    for kw in ([matched_kw] if matched_kw else []) + ([vis_kw] if vis_kw else []) + seo_seeds:
+        k_c = str(kw).strip()
+        if k_c and k_c.lower() not in {x.lower() for x in seo_out}:
+            seo_out.append(k_c)
+        if len(seo_out) >= 6:
+            break
+
+    hooks_out: list[str] = []
+    for pp in (tp.get("us_customer_pain_points") or [])[:2]:
+        if isinstance(pp, dict):
+            hook_txt = pp.get("visual_check_and_hook_vi") or pp.get("fix")
+            asp_txt = pp.get("aspect") or pp.get("issue") or "Fit/Fabric"
+            if hook_txt:
+                hooks_out.append(f"{asp_txt}: {hook_txt}")
+    if size_guard_note and len(hooks_out) < 3:
+        hooks_out.append("True-to-US-size inch guide: đo vòng ngực/eo thực tế để tránh hoàn lệch size.")
+    if not hooks_out:
+        hooks_out.append("Show real lighting fabric close-up & stretch test in first 3 seconds of TikTok video.")
+
+    pivot_kws: list[str] = []
+    if decision in ("SKIP_RISK", "HOLD_OFF_SEASON"):
+        for pk in (tp.get("top_category_pivot_keywords") or []):
+            if isinstance(pk, str) and pk.strip():
+                pivot_kws.append(pk.strip())
+            elif isinstance(pk, dict) and pk.get("keyword"):
+                pivot_kws.append(str(pk["keyword"]))
+        for hm in (tp.get("hot_micro_trends_now") or []):
+            if len(pivot_kws) < 3:
+                pivot_kws.append(str(hm))
+        pivot_kws = pivot_kws[:3]
+
+    research_qs: list[str] = []
+    if nov.get("level") == "NOVEL_NICHE_LOW_PRECEDENT":
+        base_q = vis_kw or str(dossier.get("name") or "")[:45]
+        research_qs = [f"{base_q} tiktok shop us viral", f"{base_q} review fit sizing"]
+
     return {
         "bull_case_vi": bulls[:2],
         "bear_case_vi": bears[:2],
@@ -506,6 +580,12 @@ def structured_evidence_judge(dossier: dict[str, Any]) -> dict[str, Any]:
         "visual_verdict": "acceptable" if vis.get("has_image") else "unavailable_no_image",
         "visual_notes": vis.get("visual_hint"),
         "size_guard_note": size_guard_note,
+        "keyword_strategy": {
+            "tiktok_us_seo_keywords": seo_out[:6],
+            "pain_point_video_hooks": hooks_out[:3],
+            "pivot_sourcing_keywords": pivot_kws,
+            "research_queries": research_qs,
+        },
         "recommended_action_vi": rec_act,
         "reasoning_vi": " · ".join((bulls[:2] + bears[:1])),
         "judge_backend": "structured_evidence_agent",
@@ -578,6 +658,15 @@ def judge_single_live_dossier(
     step3_ms = int(round((time.time() - t0) * 1000))
     step0_ms = int((dossier.get("attribute_provenance") or {}).get("vlm_step0_latency_ms") or 0)
 
+    raw_kw = verdict.get("keyword_strategy") if isinstance(verdict.get("keyword_strategy"), dict) else {}
+    ref_kw = structured_ref.get("keyword_strategy") or {}
+    merged_kw = {
+        "tiktok_us_seo_keywords": raw_kw.get("tiktok_us_seo_keywords") or ref_kw.get("tiktok_us_seo_keywords") or [],
+        "pain_point_video_hooks": raw_kw.get("pain_point_video_hooks") or ref_kw.get("pain_point_video_hooks") or [],
+        "pivot_sourcing_keywords": raw_kw.get("pivot_sourcing_keywords") if raw_kw.get("pivot_sourcing_keywords") is not None else (ref_kw.get("pivot_sourcing_keywords") or []),
+        "research_queries": raw_kw.get("research_queries") if raw_kw.get("research_queries") is not None else (ref_kw.get("research_queries") or []),
+    }
+
     clean_dossier = build_vlm_user_prompt(dossier)
     return {
         **clean_dossier,
@@ -592,6 +681,7 @@ def judge_single_live_dossier(
             "visual_verdict": verdict.get("visual_verdict", "unavailable_no_image"),
             "visual_notes": verdict.get("visual_notes") or dossier["multimodal_visual"].get("visual_hint"),
             "size_guard_note": verdict.get("size_guard_note") or structured_ref.get("size_guard_note"),
+            "keyword_strategy": merged_kw,
             "recommended_action_vi": verdict.get("recommended_action_vi") or structured_ref.get("recommended_action_vi"),
             "reasoning_vi": verdict.get("reasoning_vi") or structured_ref["reasoning_vi"],
             "judge_backend": verdict.get("judge_backend", "structured_evidence_agent"),

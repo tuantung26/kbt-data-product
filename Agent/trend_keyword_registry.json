@@ -1,0 +1,32 @@
+{
+  "version": "2026-12-24",
+  "description": "KeyTrend Intermediate-Specificity Canonical Keyword Registry mapped to KBT categories & attributes.",
+  "keywords": [
+    {"keyword": "satin lace cami top", "category": "Áo", "attributes": ["Chất liệu::Satin", "Chất liệu::Ren (lace)", "Tay / cổ áo::Hai dây"], "season_type": "evergreen_valentine"},
+    {"keyword": "floral mesh mock neck top", "category": "Áo", "attributes": ["Chất liệu::Lưới / xuyên thấu", "Tay / cổ áo::Cổ cao"], "season_type": "winter_spring"},
+    {"keyword": "asymmetrical satin blouse", "category": "Áo", "attributes": ["Chất liệu::Satin", "Tay / cổ áo::Trễ vai"], "season_type": "evergreen_party"},
+    {"keyword": "corset bustier going out top", "category": "Áo", "attributes": ["Phong cách::Sexy", "Dịp sử dụng::Tiệc / đi chơi đêm"], "season_type": "evergreen_party"},
+    {"keyword": "sheer mesh long sleeve top", "category": "Áo", "attributes": ["Chất liệu::Lưới / xuyên thấu", "Tay / cổ áo::Tay dài"], "season_type": "fall_winter"},
+    {"keyword": "ruched bodycon mini dress", "category": "Váy liền", "attributes": ["Dáng / chi tiết::Nhún / ruched", "Dáng / chi tiết::Ôm (bodycon / fitted)", "Độ dài::Mini / ngắn"], "season_type": "evergreen_party"},
+    {"keyword": "sequin party mini dress", "category": "Váy liền", "attributes": ["Chất liệu::Kim sa / sequin", "Dịp sử dụng::Tiệc / đi chơi đêm", "Độ dài::Mini / ngắn"], "season_type": "holiday_party"},
+    {"keyword": "satin slip midi dress", "category": "Váy liền", "attributes": ["Chất liệu::Satin", "Độ dài::Midi"], "season_type": "valentine_spring"},
+    {"keyword": "burgundy lace mini dress", "category": "Váy liền", "attributes": ["Chất liệu::Ren (lace)", "Độ dài::Mini / ngắn"], "season_type": "valentine_winter"},
+    {"keyword": "sleeveless basic mini dress", "category": "Váy liền", "attributes": ["Tay / cổ áo::Không tay", "Phong cách::Tối giản", "Độ dài::Mini / ngắn"], "season_type": "summer_spring"},
+    {"keyword": "slit satin evening gown", "category": "Váy liền", "attributes": ["Chất liệu::Satin", "Dáng / chi tiết::Xẻ tà", "Dịp sử dụng::Trang trọng / cưới"], "season_type": "formal_prom"},
+    {"keyword": "two piece mini skirt set", "category": "Bộ đồ (set)", "attributes": ["Độ dài::Mini / ngắn"], "season_type": "spring_summer"},
+    {"keyword": "knit two piece lounge set", "category": "Bộ đồ (set)", "attributes": ["Chất liệu::Len / dệt kim"], "season_type": "fall_winter"},
+    {"keyword": "matching clubwear two piece set", "category": "Bộ đồ (set)", "attributes": ["Dịp sử dụng::Tiệc / đi chơi đêm", "Phong cách::Sexy"], "season_type": "evergreen_party"},
+    {"keyword": "satin lace babydoll lingerie", "category": "Nội y / đồ ngủ", "attributes": ["Chất liệu::Satin", "Chất liệu::Ren (lace)", "Dịp sử dụng::Hẹn hò"], "season_type": "valentine_peak"},
+    {"keyword": "sexy lace lingerie set", "category": "Nội y / đồ ngủ", "attributes": ["Chất liệu::Ren (lace)", "Phong cách::Sexy"], "season_type": "valentine_peak"},
+    {"keyword": "silk satin pajama set women", "category": "Nội y / đồ ngủ", "attributes": ["Chất liệu::Satin"], "season_type": "evergreen_gift"},
+    {"keyword": "zipper cosplay bodysuit costume", "category": "Hóa trang", "attributes": ["Dáng / chi tiết::Khóa kéo", "Dịp sử dụng::Hóa trang / role play"], "season_type": "evergreen_roleplay"},
+    {"keyword": "sexy roleplay outfit women", "category": "Hóa trang", "attributes": ["Phong cách::Sexy", "Dịp sử dụng::Hóa trang / role play"], "season_type": "evergreen_roleplay"},
+    {"keyword": "halloween witch costume women", "category": "Hóa trang", "attributes": ["Dịp sử dụng::Halloween"], "season_type": "halloween_only"},
+    {"keyword": "party sequin jumpsuit women", "category": "Jumpsuit / romper", "attributes": ["Chất liệu::Kim sa / sequin", "Dịp sử dụng::Tiệc / đi chơi đêm"], "season_type": "holiday_party"},
+    {"keyword": "zipper bodycon catsuit jumpsuit", "category": "Jumpsuit / romper", "attributes": ["Dáng / chi tiết::Khóa kéo", "Dáng / chi tiết::Ôm (bodycon / fitted)"], "season_type": "evergreen_party"},
+    {"keyword": "lace bodysuit women", "category": "Bodysuit", "attributes": ["Chất liệu::Ren (lace)"], "season_type": "evergreen"},
+    {"keyword": "long sleeve ribbed bodysuit", "category": "Bodysuit", "attributes": ["Chất liệu::Len / dệt kim", "Tay / cổ áo::Tay dài"], "season_type": "fall_winter"},
+    {"keyword": "pleated mini skirt y2k", "category": "Chân váy", "attributes": ["Phong cách::Y2K", "Độ dài::Mini / ngắn"], "season_type": "evergreen"},
+    {"keyword": "shapewear tummy control bodysuit", "category": "Định hình (shapewear)", "attributes": ["Dáng / chi tiết::Ôm (bodycon / fitted)"], "season_type": "evergreen"}
+  ]
+}
