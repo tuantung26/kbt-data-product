@@ -51,6 +51,7 @@ AGENT_DIR = ROOT / "Agent"
 KB_DIR = ROOT / "knowledge_base"
 PROTO_DIR = ROOT / "prototype_results"
 OUT_DIR = AGENT_DIR / "outputs"
+MCP_EXPORT_DIR = ROOT / "data" / "kbt_mcp_export"
 REGISTRY_PATH = AGENT_DIR / "trend_keyword_registry.json"
 PACK_PATH = AGENT_DIR / "seasonal_trend_packs.json"
 
@@ -179,14 +180,12 @@ def compute_6_trend_metrics(weekly_series: list[float], lead_weeks: int = 2, lam
     else:
         ent = 1.0
 
-    # Fashion-Forward Style Lifecycle Classification
-    if burst_score >= 1.18 and recent_4w >= 25.0:
+    # Fashion-Forward Style Lifecycle Classification (robust to single-week Black Friday/Xmas spikes)
+    if (burst_score >= 1.25 and (recent_4w >= 6.0 or yoy_ratio >= 1.45)) or (burst_score >= 1.18 and recent_4w >= 20.0):
         lifecycle = "BREAKOUT_TRENDING"
-    elif (burst_score >= 1.04 or yoy_lead >= 55.0) and recent_4w >= 20.0:
+    elif (burst_score >= 1.04 or yoy_ratio >= 1.25 or yoy_lead >= 50.0) and recent_4w >= 3.5:
         lifecycle = "RISING_SEASONAL"
-    elif ent >= 0.88 and recent_4w >= 25.0:
-        lifecycle = "CLASSIC_EVERGREEN"
-    elif recent_4w < 15.0 and yoy_lead < 20.0:
+    elif recent_4w < 15.0 and yoy_lead < 20.0 and burst_score < 0.85:
         lifecycle = "OFF_SEASON"
     elif burst_score < 0.85 and wow_pct < 0.0:
         lifecycle = "FADING_STALE"
@@ -204,7 +203,42 @@ def compute_6_trend_metrics(weekly_series: list[float], lead_weeks: int = 2, lam
     }
 
 
-# ---------------------------------------------------------------- 3. Source 1 Fetcher: Google Trends 52w (SerpApi / PyTrends / Fallback)
+# ---------------------------------------------------------------- 3. Source 1 Fetcher: Google Trends 52w (SerpApi Batch-5 / PyTrends / Fallback)
+def fetch_gt_batch_serpapi(keywords: list[str], api_key: str, geo: str = "US") -> dict[str, list[float]]:
+    """Fetch 52w Google Trends via SerpApi in batches of 5 keywords (~6 calls for 26 keywords)."""
+    out: dict[str, list[float]] = {}
+    for i in range(0, len(keywords), 5):
+        chunk = keywords[i : i + 5]
+        params = urllib.parse.urlencode({
+            "engine": "google_trends",
+            "q": ",".join(chunk),
+            "geo": geo,
+            "date": "today 12-m",
+            "data_type": "TIMESERIES",
+            "api_key": api_key,
+        })
+        url = f"https://serpapi.com/search.json?{params}"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        try:
+            with urllib.request.urlopen(req, context=get_ssl_context(), timeout=20) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            pts = data.get("interest_over_time", {}).get("timeline_data", [])
+            per_kw: dict[str, list[float]] = {k: [] for k in chunk}
+            for p in pts:
+                for v in p.get("values", []):
+                    q_name = str(v.get("query") or "").strip()
+                    val = float(v.get("extracted_value") or 0.0)
+                    if q_name in per_kw:
+                        per_kw[q_name].append(val)
+            for k, vals in per_kw.items():
+                if len(vals) >= 12:
+                    mx = max(vals)
+                    out[k] = [round(x / mx * 100.0, 2) for x in vals] if mx > 0 else vals
+        except Exception:
+            continue
+    return out
+
+
 def fetch_gt_via_serpapi(keyword: str, api_key: str, geo: str = "US") -> list[float] | None:
     params = urllib.parse.urlencode({
         "engine": "google_trends",
@@ -387,6 +421,177 @@ def fetch_web_search_articles(queries: list[str], env: dict[str, str]) -> list[d
             except Exception:
                 continue
     return results
+
+
+# ---------------------------------------------------------------- 4b. Source 4: KBT Live MCP Intelligence (Sprint 3B — Safe Anchor Masks + Stitched 174 Shops)
+MCP_CAT_BRIDGE: dict[tuple[str, str], float] = {
+    ("Nội y / đồ ngủ", "Nội y"): 0.65,
+    ("Nội y / đồ ngủ", "Đồ ngủ"): 0.65,
+    ("Váy liền", "Đầm"): 0.65,
+    ("Áo", "Áo"): 0.60,
+    ("Bộ đồ (set)", "Set đồ"): 0.65,
+    ("Jumpsuit / romper", "Jumpsuit"): 0.65,
+    ("Bodysuit", "Bodysuit"): 0.60,
+    ("Hóa trang", "Costume"): 0.65,
+}
+MCP_MISTAG_PAT = re.compile(r"christmas|xmas|santa|grinch|halloween|witch|pumpkin|skeleton", re.IGNORECASE)
+
+
+def load_kbt_mcp_source4() -> dict[str, Any]:
+    """Load Source 4 from `data/kbt_mcp_export/` with 5 Safe Anchor Masks & stitched 174+ shops."""
+    if not MCP_EXPORT_DIR.exists():
+        return {"available": False}
+
+    def _r(fn: str) -> dict[str, Any]:
+        p = MCP_EXPORT_DIR / fn
+        if p.exists():
+            try:
+                return json.loads(p.read_text(encoding="utf-8"))
+            except Exception:
+                return {}
+        return {}
+
+    gy = _r("trend_goi_y_kbt_all.json")
+    sp = _r("trend_san_pham_nen_nhap_all.json")
+    dip = _r("trend_du_bao_theo_dip_overview.json")
+    ldh = _r("shop_ly_do_hoan.json")
+    cbs = _r("shop_canh_bao_som.json")
+    tm = _r("shop_tra_ma_all.json")
+
+    # Stitch all shops across grades A/B/C/D (fixes top=100 truncation -> captures all 174+ shops!)
+    shop_by_id: dict[str, dict[str, Any]] = {}
+    st_file = _r("shop_diem_shop_stitched.json")
+    if st_file.get("shop"):
+        for s_row in st_file["shop"]:
+            mid = str(s_row.get("mall_id") or "").strip()
+            if mid:
+                shop_by_id[mid] = {"diem": s_row.get("diem"), "hang": s_row.get("hang"), "tick_xau": s_row.get("tick_xau")}
+    else:
+        for gr in ("A", "B", "C", "D"):
+            gd = _r(f"shop_diem_shop_hang_{gr}.json")
+            for s_row in (gd.get("shop") or gd.get("danh_sach") or gd.get("ket_qua") or []):
+                mid = str(s_row.get("mall_id") or "").strip()
+                if mid:
+                    shop_by_id[mid] = {"diem": s_row.get("diem"), "hang": s_row.get("hang"), "tick_xau": s_row.get("tick_xau")}
+
+    # Safe Mask on goi_y_kbt: drop "Ít dữ liệu", "Có xu hướng giảm", and da_ban_7_ngay < 3
+    kbt_kws = []
+    for x in (gy.get("tu_khoa") or []):
+        st = str(x.get("trang_thai") or "")
+        b7 = int(x.get("da_ban_7_ngay") or 0)
+        if st in ("Ít dữ liệu", "Có xu hướng giảm") or b7 < 3:
+            continue
+        kbt_kws.append({
+            "tu_khoa": x.get("tu_khoa"),
+            "nhom_hang": x.get("nhom_hang"),
+            "trang_thai": st,
+            "da_ban_7d": b7,
+            "du_bao_dt_7d_usd": float(x.get("du_bao_doanh_thu_7_ngay_usd") or 0.0),
+        })
+
+    # Safe Mask on san_pham_nen_nhap: drop gia_usd < $15.0 (socks/tights), drop Red warnings & Grade D shops, drop mistagged Xmas/Halloween
+    ew_ids = {str(x.get("ma_shein")): x for x in (cbs.get("ma") or []) if x.get("ma_shein")}
+    shein_safe = []
+    for x in (sp.get("san_pham") or []):
+        pid = str(x.get("ma_shein") or "")
+        mid = str(x.get("mall_id") or "")
+        price_f = float(x.get("gia_usd") or 0.0)
+        ten_s = str(x.get("ten") or "")
+        if price_f < 15.0:
+            continue
+        if pid in ew_ids and "Đỏ" in str(ew_ids[pid].get("muc") or ""):
+            continue
+        sh_info = shop_by_id.get(mid) or {}
+        if str(sh_info.get("hang") or "").startswith("D"):
+            continue
+        if MCP_MISTAG_PAT.search(ten_s) and str(x.get("dip") or "") in ("Valentine", "Đợt lạnh giữa đông"):
+            continue
+        shein_safe.append({
+            "ma_shein": pid,
+            "mall_id": mid,
+            "ten": ten_s,
+            "gia_usd": price_f,
+            "ban_7d": int(x.get("ban_7_ngay") or 0),
+            "ban_30d": int(x.get("ban_30_ngay") or 0),
+            "nhom_hang": x.get("nhom_hang"),
+            "shop_grade": sh_info.get("hang"),
+        })
+
+    if not kbt_kws and not shein_safe and not shop_by_id:
+        return {"available": False}
+
+    return {
+        "available": True,
+        "as_of": gy.get("kbt_chot_den") or ldh.get("don_tikcrm_den") or "2026-12-24",
+        "du_bao_tuan": f"{gy.get('du_bao_tu', '')} → {gy.get('du_bao_den', '')}".strip(" →"),
+        "tikcrm_so_don": ldh.get("so_don_tikcrm") or tm.get("so_don_tikcrm"),
+        "stitched_shops_count": len(shop_by_id),
+        "safe_kbt_keywords_count": len(kbt_kws),
+        "safe_shein_products_count": len(shein_safe),
+        "early_warnings_count": len(ew_ids),
+        "safe_kbt_keywords": kbt_kws,
+        "safe_shein_products": shein_safe,
+        "upcoming_holidays": [
+            {"ma_dip": d.get("ma_dip"), "ten": d.get("ten"), "con_ngay_toi_han": d.get("con_ngay_toi_han")}
+            for d in (dip.get("dip") or [])
+        ],
+        "shop_by_id": shop_by_id,
+        "early_warning_by_id": {k: {"muc": v.get("muc"), "hoan_60n": v.get("hoan_60n"), "don_60n": v.get("don_60n")} for k, v in ew_ids.items()},
+    }
+
+
+def compute_vel_mcp_safe(
+    category: str,
+    title: str,
+    price_usd: float,
+    mcp4: dict[str, Any] | None,
+    c_vel: float = 3.0,
+) -> dict[str, Any]:
+    """Discovery-only Vel_MCP_safe in [0.0, 3.0] using 5 Safe Anchor Masks & nhom_hang bridge."""
+    if not (mcp4 and mcp4.get("available")) or os.environ.get("KBT_ENABLE_MCP_VEL", "1") == "0":
+        return {"mcp_discovery_bonus": 0.0, "matched_kbt_kw": None, "matched_shein_id": None}
+
+    low_t = str(title or "").lower()
+    t_toks = {w for w in re.findall(r"[a-z]{3,}", low_t) if w not in STRUCTURAL_STOPWORDS}
+
+    # Component 1: safe SHEIN US products (>= $15, price-band close, non-mistagged)
+    best_s_val, best_s_id = 0.0, None
+    lp_x = math.log1p(max(1.0, float(price_usd or 25.0)))
+    for sp in (mcp4.get("safe_shein_products") or []):
+        if abs(lp_x - math.log1p(max(1.0, float(sp["gia_usd"])))) > 0.65:
+            continue
+        sp_toks = {w for w in re.findall(r"[a-z]{3,}", sp["ten"].lower()) if w not in STRUCTURAL_STOPWORDS}
+        if not (t_toks & sp_toks):
+            continue
+        cos_sim = len(t_toks & sp_toks) / math.sqrt(max(1, len(t_toks)) * max(1, len(sp_toks)))
+        if cos_sim < 0.16:
+            continue
+        b7, b30 = float(sp.get("ban_7d") or 0), float(sp.get("ban_30d") or 0)
+        accel = float(np.clip((b7 / max(1.0, b30 / 4.28)) - 1.0, 0.0, 2.0))
+        rho_shop = 0.6 if str(sp.get("shop_grade") or "").startswith("C") else 1.0
+        val = rho_shop * cos_sim * math.log1p(b7) / math.log1p(500.0) * (0.5 + 0.5 * accel)
+        if val > best_s_val:
+            best_s_val, best_s_id = val, sp["ma_shein"]
+
+    # Component 2: safe KBT 7d keywords (using nhom_hang bridge)
+    best_k_val, best_k_kw = 0.0, None
+    for kw_o in (mcp4.get("safe_kbt_keywords") or []):
+        kw_s = str(kw_o.get("tu_khoa") or "").lower()
+        kw_toks = {w for w in re.findall(r"[a-z]{3,}", kw_s) if w not in STRUCTURAL_STOPWORDS}
+        tok_sim = (len(t_toks & kw_toks) / math.sqrt(max(1, len(t_toks)) * max(1, len(kw_toks)))) if (t_toks and kw_toks) else 0.0
+        bridge_sim = MCP_CAT_BRIDGE.get((category, str(kw_o.get("nhom_hang") or "")), 0.0)
+        sim_k = max(tok_sim, bridge_sim * 0.5)
+        if sim_k <= 0.0:
+            continue
+        hot_mult = 1.35 if kw_o.get("trang_thai") in ("Hot", "Tăng mạnh") else 1.0
+        v_kbt = float(np.clip(math.log1p(kw_o["da_ban_7d"]) / math.log1p(50.0), 0.0, 1.0)) * hot_mult
+        val = sim_k * v_kbt
+        if val > best_k_val:
+            best_k_val, best_k_kw = val, kw_o["tu_khoa"]
+
+    raw_vel = 0.6 * best_s_val + 0.4 * best_k_val
+    bonus = round(float(np.clip(c_vel * raw_vel, 0.0, 3.0)), 2)
+    return {"mcp_discovery_bonus": bonus, "matched_kbt_kw": best_k_kw, "matched_shein_id": best_s_id}
 
 
 # ---------------------------------------------------------------- 5. LLM Trend & Pain-Point Compiler Agent (Zero-Noise Compression)
@@ -575,14 +780,11 @@ def update_trend_packs(as_of: str = "2026-12-24", skip_live_gt: bool = False, us
     gt_raw_map: dict[str, list[float]] = {}
     gt_source_used = "seasonal_prior_fallback"
 
-    if not skip_live_gt:
+    if not skip_live_gt and os.environ.get("KBT_ENABLE_LIVE_GT", "1") != "0":
         if serpapi_key:
-            for kw in kw_list:
-                s = fetch_gt_via_serpapi(kw, serpapi_key, geo="US")
-                if s:
-                    gt_raw_map[kw] = s
+            gt_raw_map = fetch_gt_batch_serpapi(kw_list, serpapi_key, geo="US")
             if gt_raw_map:
-                gt_source_used = f"serpapi_google_trends_us ({len(gt_raw_map)}/{len(kw_list)} live)"
+                gt_source_used = f"serpapi_google_trends_us_batch5 ({len(gt_raw_map)}/{len(kw_list)} live)"
         else:
             gt_raw_map = fetch_gt_batch_pytrends(kw_list, geo="US", samples=1)
             if gt_raw_map:
@@ -651,6 +853,8 @@ def update_trend_packs(as_of: str = "2026-12-24", skip_live_gt: bool = False, us
         ]
         pack["internal_kbt_momentum"] = internal_cat_shift.get(cat_name)
 
+    mcp_source4 = load_kbt_mcp_source4()
+
     result_pack = {
         "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "as_of": as_of,
@@ -661,10 +865,15 @@ def update_trend_packs(as_of: str = "2026-12-24", skip_live_gt: bool = False, us
             "knowledge_base_files": [d["source"] for d in kb_docs],
             "reddit_discussions_fetched": len(reddit_posts),
             "web_articles_fetched": len(web_articles),
+            "kbt_mcp_source4": (
+                f"kbt_mcp_safe ({mcp_source4.get('stitched_shops_count', 0)} shops · {mcp_source4.get('safe_kbt_keywords_count', 0)} safe kw · {mcp_source4.get('safe_shein_products_count', 0)} safe SHEIN)"
+                if mcp_source4.get("available") else "unavailable"
+            ),
             "compiler_backend": compiler_used,
         },
         "keyword_signals": kw_metrics_list,
         "by_category": by_category,
+        "kbt_mcp_intelligence": mcp_source4,
     }
 
     PACK_PATH.write_text(json.dumps(result_pack, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -780,6 +989,8 @@ def match_trend_pulse_for_item(
     as_of: str,
     trend_pack: dict[str, Any] | None = None,
     tau_match: float = 0.16,
+    price_usd: float = 28.0,
+    enable_mcp_vel: bool = False,
 ) -> dict[str, Any]:
     """Compute G_core-gated MuQAR QAR [A + X] trend alignment & source-level provenance (<1ms)."""
     pack = trend_pack or load_trend_pack()
@@ -852,7 +1063,7 @@ def match_trend_pulse_for_item(
     if top_kw_obj is None:
         trend_disc_bonus = 0.0
         trend_bonus = 0.0
-    elif gt_origin != "live":
+    elif gt_origin != "live" or os.environ.get("KBT_ENABLE_LIVE_GT", "1") == "0":
         trend_disc_bonus = 0.0
         # Keep only negative off-season signal if clearly off-season; never grant positive boost from fallback prior
         trend_bonus = -4.0 if lifecycle == "OFF_SEASON" else 0.0
@@ -870,6 +1081,16 @@ def match_trend_pulse_for_item(
         trend_bonus = round(float(np.clip(raw_b, -8.0, 6.0)), 2)
         trend_disc_bonus = round(max(0.0, trend_bonus), 2)
 
+    mcp4 = pack.get("kbt_mcp_intelligence") or {}
+    mcp_vel_res = compute_vel_mcp_safe(category, title, price_usd, mcp4) if enable_mcp_vel else {"mcp_discovery_bonus": 0.0, "matched_kbt_kw": None, "matched_shein_id": None}
+    mcp_prov = {
+        "origin": "snapshot" if mcp4.get("available") else "missing",
+        "as_of": str(mcp4.get("as_of") or as_of),
+        "coverage": 1.0 if mcp4.get("available") else 0.0,
+        "freshness_days": 0 if mcp4.get("available") else None,
+        "version": "signal-v1",
+    }
+
     cat_pack = (pack.get("by_category") or {}).get(category) or {}
     pivot_candidates = [k["keyword"] for k in (cat_pack.get("top_gt_keywords") or []) if k.get("lifecycle") in ("BREAKOUT_TRENDING", "RISING_SEASONAL", "CLASSIC_EVERGREEN")][:3]
 
@@ -877,6 +1098,7 @@ def match_trend_pulse_for_item(
         "available": True,
         "pack_updated_at": pack.get("updated_at"),
         "source_provenance": source_prov,
+        "mcp_provenance": mcp_prov,
         "target_wear_window": pack.get("target_wear_window"),
         "matched_trend_keyword": top_kw_obj["keyword"] if top_kw_obj else None,
         "matched_data_origin": top_kw_obj["data_origin"] if top_kw_obj else "unmatched_neutral",
@@ -891,8 +1113,10 @@ def match_trend_pulse_for_item(
             "relative_burst_vs_category": rel_burst_vs_cat,
             "trend_lifecycle": lifecycle,
             "trend_discovery_bonus": trend_disc_bonus,
+            "mcp_discovery_bonus": mcp_vel_res["mcp_discovery_bonus"],
             "trend_alignment_bonus": trend_bonus,
         },
+        "mcp_discovery_match": mcp_vel_res,
         "hot_micro_trends_now": cat_pack.get("hot_micro_trends_now") or [],
         "fading_or_saturated": cat_pack.get("fading_or_saturated") or [],
         "us_customer_pain_points": (cat_pack.get("pain_point_triplets") or [])[:3],

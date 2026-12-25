@@ -215,7 +215,7 @@ def main() -> None:
     ap.add_argument("--trend-pack", default=str(PACK_PATH))
     ap.add_argument("--use-llm", action="store_true", help="Call live LLM (default False = fast deterministic $0 gate)")
     ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--ablation", choices=["A0", "A1", "A2"], default="A1")
+    ap.add_argument("--ablation", choices=["A0", "A1", "A2", "A3"], default="A1")
     ap.add_argument("--run-id", default=None)
     ap.add_argument("--m-oof", type=int, default=60)
     ap.add_argument("--k-core", type=int, default=18)
@@ -241,12 +241,19 @@ def main() -> None:
     tp_path = Path(args.trend_pack)
     trend_pack = json.loads(tp_path.read_text(encoding="utf-8")) if tp_path.exists() else load_trend_pack()
 
-    # Ablation settings
-    enable_t15 = args.ablation in ("A1", "A2")
-    if args.ablation == "A0":
-        trend_pack_used = None
-    else:
-        trend_pack_used = trend_pack
+    # Ablation settings:
+    # A0: Pure V2 + OOF Isotonic + Dossier Parity (no Tier 1.5, no TrendPulse)
+    # A1: Tier 1.5 2-Bucket + G_core + 3-Tier Policy (force KBT_ENABLE_LIVE_GT=0, no MCP vel)
+    # A2: A1 + Live Google Trends 52w (SerpApi 26/26)
+    # A3: A2 + Vel_MCP_safe (discovery-only)
+    enable_t15 = args.ablation in ("A1", "A2", "A3")
+    enable_mcp_vel = (args.ablation == "A3")
+    prev_live_gt_env = os.environ.get("KBT_ENABLE_LIVE_GT")
+    if args.ablation == "A1":
+        os.environ["KBT_ENABLE_LIVE_GT"] = "0"
+    elif args.ablation in ("A2", "A3"):
+        os.environ["KBT_ENABLE_LIVE_GT"] = "1"
+    trend_pack_used = None if args.ablation == "A0" else trend_pack
 
     oof_cv_report = None
     if args.oof_cv:
@@ -272,6 +279,7 @@ def main() -> None:
         k_core=args.k_core,
         extract_flags_fn=extract_title_flags,
         match_trend_fn=match_trend_pulse_for_item if trend_pack_used is not None else None,
+        enable_mcp_vel=enable_mcp_vel,
     )
 
     # Hard Sprint 0 Leakage Assertion BEFORE Stage 3!

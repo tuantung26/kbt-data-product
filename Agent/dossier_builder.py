@@ -511,6 +511,7 @@ def build_shortlist_dossiers(
     k_core: int = 18,
     extract_flags_fn: Any = None,
     match_trend_fn: Any = None,
+    enable_mcp_vel: bool = False,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, int]]:
     """Run Funnel Stage 1 + optional Tier 1.5 (2-Bucket Core/Discovery) -> Full-Parity 360° Dossiers (0% outcome leakage)."""
     use_legacy = os.environ.get("KBT_USE_LEGACY_DOSSIER", "0") == "1"
@@ -568,6 +569,8 @@ def build_shortlist_dossiers(
                 title=title_s,
                 as_of=as_of,
                 trend_pack=trend_pack,
+                price_usd=price_f,
+                enable_mcp_vel=enable_mcp_vel,
             )
 
         policy_eval = evaluate_policy_tier(
@@ -691,7 +694,8 @@ def build_shortlist_dossiers(
             sea_h = max(0.0, float((d_i.get("seasonality_and_timing") or {}).get("seasonal_adjustment_hint") or 0.0))
             qm = ((d_i.get("external_trend_pulse") or {}).get("qar_metrics") or {})
             tr_disc = max(0.0, float(qm.get("trend_discovery_bonus") or 0.0))
-            disc_score = tr_disc + sea_h
+            mcp_disc = max(0.0, float(qm.get("mcp_discovery_bonus") or 0.0)) if enable_mcp_vel else 0.0
+            disc_score = tr_disc + mcp_disc + sea_h
             if disc_score > 0.0:
                 disc_cands.append((disc_score, float(d_i["quantitative_signals"]["v2_cascade_score_100"]), d_i, o_i, p_i))
 

@@ -12,6 +12,7 @@ Two-Pass Multimodal Sandwich Architecture:
     Episodic Category Lessons) using a Dialectical Bull-vs-Bear rubric.
 """
 from __future__ import annotations
+import hashlib
 import json
 import os
 import re
@@ -236,12 +237,29 @@ def extract_visual_features_vlm(
     model_override: str | None = None,
 ) -> dict[str, Any] | None:
     """Pass 0: Inspect Image + Title via Multimodal VLM to fill Closed-Schema ML attributes before running CatBoost/RuleFit/KNN."""
+    if os.environ.get("KBT_STEP0_VLM", "1") == "0":
+        return None
     if not image_data_url or not image_data_url.startswith("data:image/"):
         return None
     m_img = re.match(r"^data:(image/[a-zA-Z0-9.+-]+);base64,(.+)$", image_data_url.strip(), re.DOTALL)
     if not m_img:
         return None
     mime, b64 = m_img.group(1), m_img.group(2).strip()
+
+    # Sprint 4: Lightweight sha256 cache for Step-0 VLM visual feature extraction
+    cache_key = hashlib.sha256(f"{title.strip().lower()}|{b64[:4096]}|{len(b64)}".encode("utf-8")).hexdigest()[:20]
+    cache_path = ROOT / "Agent" / "cache" / "step0_vlm_cache.json"
+    cache_db: dict[str, Any] = {}
+    if cache_path.exists():
+        try:
+            cache_db = json.loads(cache_path.read_text(encoding="utf-8"))
+            if cache_key in cache_db:
+                hit = dict(cache_db[cache_key])
+                hit["cache_hit"] = True
+                hit["latency_ms"] = 0
+                return hit
+        except Exception:
+            cache_db = {}
 
     env = load_dotenv_vars()
     api_key = env.get("FPT_API_KEY") or env.get("OPENAI_API_KEY")
@@ -287,6 +305,12 @@ def extract_visual_features_vlm(
             parsed = extract_json_object(data["choices"][0]["message"]["content"])
             parsed["latency_ms"] = int(round((time.time() - t0) * 1000))
             parsed["extractor_model"] = resolved_model
+            try:
+                cache_path.parent.mkdir(parents=True, exist_ok=True)
+                cache_db[cache_key] = parsed
+                cache_path.write_text(json.dumps(cache_db, ensure_ascii=False, indent=2), encoding="utf-8")
+            except Exception:
+                pass
             return parsed
         elif gemini_key:
             gm = model_override or env.get("KBT_VLM_MODEL") or "gemini-2.5-flash"
