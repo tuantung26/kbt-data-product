@@ -650,6 +650,92 @@ def compute_vel_mcp_safe(
     }
 
 
+def compute_vel_fashion_vault_safe(
+    category: str,
+    title: str,
+    price_usd: float,
+    fv_pack: dict[str, Any] | None,
+    c_fv: float = 3.0,
+    as_of: str | None = None,
+    max_stale_days: int = 7,
+    min_coverage: float = 0.5,
+) -> dict[str, Any]:
+    """
+    Hot SHEIN US Velocity (từ `data_crawl/` Fashion-Vault, Discovery-only in [0.0, 3.0]):
+      - Lọc Safe Mask (price >= $15, non-apparel excluded).
+      - Kiểm tra nghiêm ngặt freshness_days <= 7 và coverage >= 0.5 (gop_y.md §5.2).
+      - So khớp cùng danh mục + biên độ giá + non-structural token cosine + sold_7d & accel_7d_vs_30d.
+    """
+    if not (fv_pack and fv_pack.get("available")) or os.environ.get("KBT_ENABLE_FASHION_VAULT_VEL", "1") == "0":
+        return {
+            "fv_discovery_bonus": 0.0,
+            "matched_fv_shein_id": None,
+            "matched_fv_sold_7d": 0,
+            "matched_fv_accel": 0.0,
+            "freshness_days": None,
+            "coverage": 0.0,
+            "fallback_reason": "disabled_or_missing",
+        }
+
+    safe_prods = fv_pack.get("safe_shein_products") or []
+    coverage = float(fv_pack.get("coverage") if fv_pack.get("coverage") is not None else min(1.0, len(safe_prods) / 50.0))
+    freshness_days: int | None = None
+    fv_as_of = str(fv_pack.get("as_of") or "")
+    if as_of and fv_as_of:
+        try:
+            freshness_days = abs((date.fromisoformat(as_of[:10]) - date.fromisoformat(fv_as_of[:10])).days)
+        except Exception:
+            freshness_days = None
+
+    if (freshness_days is not None and freshness_days > max_stale_days) or coverage < min_coverage:
+        return {
+            "fv_discovery_bonus": 0.0,
+            "matched_fv_shein_id": None,
+            "matched_fv_sold_7d": 0,
+            "matched_fv_accel": 0.0,
+            "freshness_days": freshness_days,
+            "coverage": coverage,
+            "fallback_reason": "stale_or_low_coverage",
+        }
+
+    low_t = str(title or "").lower()
+    t_toks = {w for w in re.findall(r"[a-z]{3,}", low_t) if w not in STRUCTURAL_STOPWORDS}
+    lp_x = math.log1p(max(1.0, float(price_usd or 25.0)))
+
+    best_val, best_id, best_s7, best_acc = 0.0, None, 0, 0.0
+    for sp in safe_prods:
+        if sp.get("category") and category and sp.get("category") != category:
+            continue
+        sp_price = float(sp.get("price_usd") or 0.0)
+        if sp_price < 15.0 or abs(lp_x - math.log1p(max(1.0, sp_price))) > 0.65:
+            continue
+        sp_toks = {w for w in re.findall(r"[a-z]{3,}", str(sp.get("title") or "").lower()) if w not in STRUCTURAL_STOPWORDS}
+        if not (t_toks & sp_toks):
+            continue
+        cos_sim = len(t_toks & sp_toks) / math.sqrt(max(1, len(t_toks)) * max(1, len(sp_toks)))
+        if cos_sim < 0.22:
+            continue
+        b7 = float(sp.get("sold_7d") or 0.0)
+        acc = float(np.clip(float(sp.get("accel_7d_vs_30d") or 0.0), -0.5, 2.0))
+        val = cos_sim * (math.log1p(b7) / math.log1p(800.0)) * (0.65 + 0.35 * max(0.0, acc))
+        if val > best_val:
+            best_val = val
+            best_id = str(sp.get("code") or "")
+            best_s7 = int(b7)
+            best_acc = round(acc, 3)
+
+    bonus = round(float(np.clip(c_fv * best_val, 0.0, 3.0)), 2)
+    return {
+        "fv_discovery_bonus": bonus,
+        "matched_fv_shein_id": best_id,
+        "matched_fv_sold_7d": best_s7,
+        "matched_fv_accel": best_acc,
+        "freshness_days": freshness_days if freshness_days is not None else 0,
+        "coverage": coverage,
+        "fallback_reason": None,
+    }
+
+
 # ---------------------------------------------------------------- 5. LLM Trend & Pain-Point Compiler Agent (Zero-Noise Compression)
 COMPILER_RUBRIC_VI = """Bạn là Trend & Pain-Point Compiler Agent của KBT (thời trang nữ SHEIN US bán trên TikTok Shop US).
 Nhiệm vụ: Nén dữ liệu từ (1) Lịch bán lẻ Mỹ có trừ hao ship, (2) Điểm Google Trends 52 tuần, (3) Tài liệu knowledge_base & thảo luận Reddit/Web Mỹ thành gói tri thức SIÊU GỌN cho từng danh mục để các Agent chấm mẫu sử dụng (tuyệt đối không viết dài lan man).
@@ -1226,6 +1312,29 @@ def match_trend_pulse_for_item(
         "version": "signal-schema-v1",
     }
 
+    # Source 5: Fashion-Vault Hot SHEIN US Velocity (from data_crawl/)
+    try:
+        from fashion_vault_ingestor import load_fashion_vault_cache
+        fv_pack = load_fashion_vault_cache()
+    except Exception:
+        fv_pack = None
+    fv_vel_res = compute_vel_fashion_vault_safe(category, title, price_usd, fv_pack, as_of=as_of)
+    fv_as_of = str((fv_pack or {}).get("as_of") or as_of)
+    fv_fresh = fv_vel_res.get("freshness_days")
+    fv_cov = float(fv_vel_res.get("coverage") or 0.0)
+    fv_live_ok = bool(fv_pack and fv_pack.get("available") and fv_vel_res.get("fallback_reason") is None)
+    fv_prov = {
+        "source": "fashion_vault_shein_us",
+        "data_origin": "live_fashion_vault_shein_us" if fv_live_ok else "missing_or_stale",
+        "origin": "live" if fv_live_ok else "missing",
+        "observed_at": str((fv_pack or {}).get("updated_at") or fv_as_of),
+        "as_of": fv_as_of,
+        "coverage": fv_cov,
+        "freshness_days": fv_fresh,
+        "confidence": "high" if (fv_live_ok and (fv_fresh is None or fv_fresh <= 3)) else ("medium" if fv_live_ok else "low"),
+        "version": "signal-schema-v1",
+    }
+
     cat_pack = (pack.get("by_category") or {}).get(category) or {}
     pivot_candidates = [k["keyword"] for k in (cat_pack.get("top_gt_keywords") or []) if k.get("lifecycle") in ("BREAKOUT_TRENDING", "RISING_SEASONAL", "CLASSIC_EVERGREEN")][:3]
 
@@ -1234,6 +1343,7 @@ def match_trend_pulse_for_item(
         "pack_updated_at": pack.get("updated_at"),
         "source_provenance": source_prov,
         "mcp_provenance": mcp_prov,
+        "fashion_vault_provenance": fv_prov,
         "target_wear_window": pack.get("target_wear_window"),
         "matched_trend_keyword": top_kw_obj["keyword"] if top_kw_obj else None,
         "matched_data_origin": top_kw_obj["data_origin"] if top_kw_obj else "unmatched_neutral",
@@ -1255,9 +1365,11 @@ def match_trend_pulse_for_item(
             "trend_lifecycle": lifecycle,
             "trend_discovery_bonus": trend_disc_bonus,
             "mcp_discovery_bonus": mcp_vel_res["mcp_discovery_bonus"],
+            "fv_discovery_bonus": fv_vel_res["fv_discovery_bonus"],
             "trend_alignment_bonus": trend_bonus,
         },
         "mcp_discovery_match": mcp_vel_res,
+        "fashion_vault_match": fv_vel_res,
         "hot_micro_trends_now": cat_pack.get("hot_micro_trends_now") or [],
         "fading_or_saturated": cat_pack.get("fading_or_saturated") or [],
         "us_customer_pain_points": (cat_pack.get("pain_point_triplets") or [])[:3],

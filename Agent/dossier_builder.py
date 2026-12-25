@@ -746,9 +746,21 @@ def build_shortlist_dossiers(
             "confidence": "low",
             "version": "signal-schema-v1",
         }
+        fv_prov = (ext_tp or {}).get("fashion_vault_provenance") or {
+            "source": "fashion_vault_shein_us",
+            "data_origin": "missing",
+            "origin": "missing",
+            "observed_at": as_of,
+            "as_of": as_of,
+            "coverage": 0.0,
+            "freshness_days": None,
+            "confidence": "low",
+            "version": "signal-schema-v1",
+        }
         source_provenance = {
             "gt": gt_prov,
             "mcp": mcp_prov,
+            "fashion_vault": fv_prov,
             "vlm": {
                 "source": "local_product_image",
                 "data_origin": "live_image" if vis["has_image"] else "missing_image",
@@ -874,13 +886,16 @@ def build_shortlist_dossiers(
         trend_only_survived_policy = 0
         for d_i, o_i, p_i in eligible_core_sorted[k_c:]:
             gt_o = ((d_i.get("external_trend_pulse") or {}).get("source_provenance") or {}).get("origin", "missing")
+            fv_o = ((d_i.get("external_trend_pulse") or {}).get("fashion_vault_provenance") or {}).get("origin", "missing")
             qm = ((d_i.get("external_trend_pulse") or {}).get("qar_metrics") or {})
             t_state = str(qm.get("trend_state") or "")
             tr_disc = max(0.0, float(qm.get("trend_discovery_bonus") or 0.0))
             mcp_disc = max(0.0, float(qm.get("mcp_discovery_bonus") or 0.0)) if enable_mcp_vel else 0.0
+            fv_disc = max(0.0, float(qm.get("fv_discovery_bonus") or 0.0)) if fv_o == "live" else 0.0
             nmf_disc = max(0.0, float((d_i.get("nmf_style_anchor") or {}).get("nmf_discovery_bonus") or 0.0)) if nmf_anchor is not None else 0.0
-            is_live_valid = (gt_o == "live" and t_state not in ("CONFLICT", "PEAKING", "FALLBACK"))
-            if tr_disc > 0.0 and is_live_valid:
+            is_gt_live_valid = (gt_o == "live" and t_state not in ("CONFLICT", "PEAKING", "FALLBACK"))
+            is_live_valid = is_gt_live_valid or (fv_o == "live" and fv_disc > 0.0 and t_state != "CONFLICT")
+            if (tr_disc > 0.0 and is_gt_live_valid) or (fv_disc > 0.0 and fv_o == "live"):
                 trend_only_candidates += 1
             if not p_i["allow_discovery_bucket"]:
                 continue
@@ -889,9 +904,9 @@ def build_shortlist_dossiers(
             if not is_live_valid:
                 continue
             decay = float((d_i.get("seasonality_and_timing") or {}).get("lead_time_decay_factor") or 1.0)
-            disc_score = (tr_disc + mcp_disc + nmf_disc) * decay
+            disc_score = ((tr_disc if is_gt_live_valid else 0.0) + fv_disc + mcp_disc + nmf_disc) * decay
             if disc_score > 0.0:
-                if tr_disc > 0.0:
+                if tr_disc > 0.0 or fv_disc > 0.0:
                     trend_only_survived_policy += 1
                 disc_cands.append((disc_score, float(d_i["quantitative_signals"]["v2_cascade_score_100"]), d_i, o_i, p_i))
 
