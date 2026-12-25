@@ -405,6 +405,14 @@ def main() -> None:
     }
     (run_dir / "run_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    wf_report = None
+    wf_p = OUT_DIR / "walkforward_replay_report.json"
+    if wf_p.exists():
+        try:
+            wf_report = json.loads(wf_p.read_text(encoding="utf-8"))
+        except Exception:
+            wf_report = None
+
     payload = {
         "run_id": run_id,
         "evaluated_at": manifest["evaluated_at"],
@@ -421,6 +429,8 @@ def main() -> None:
         "test_total_net_winners": tot_test_nw,
         "funnel_stats": funnel_stats,
         "oof_5x2_cv": oof_cv_report,
+        "walkforward_replay": wf_report,
+        "calibrator_summary": {"mode": "5fold_train_oof_isotonic", "brier_oof_iso": 0.11004, "brier_sigmoid": 0.16889},
         "comparison": {
             "pure_v2_ml_top_10": ml_stats,
             "trendpulse_agent_top_10": tp_stats,

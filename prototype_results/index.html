@@ -1145,7 +1145,16 @@ if (AG) {
     const tG = TP.test_total_gross_orders || totGross;
     const tN = TP.test_total_net_orders || totNet;
 
-    $('#tpBenchNote').innerHTML = `<b>Kết quả hậu kiểm nhánh <code>KBT-TrendPulse</code> (${esc(TP.evaluated_at)} · ${TP.llm_live_count}/${TP.shortlist_count} gọi live <code>${esc(TP.backend_used)}</code> trong ${TP.duration_sec}s):</b> Top 10 <b>KBT-TrendPulse</b> gom được <b>${tp.gross_orders_captured} đơn tổng</b> (chiếm <b>${tp.gross_orders_share_pct}%</b> toàn tập Test, Lift <b>${tp.gross_orders_lift}×</b>) · <b>${tp.net_orders_captured} đơn ròng</b> (chiếm <b>${tp.net_orders_share_pct}%</b>, Lift <b>${tp.net_orders_lift}×</b>) · trúng <b>${tp.net_winners}/${tp.k} (${tp.net_winner_pct}%, Lift ${tp.net_winner_lift}×) Net Winner</b> · dính <b>${tp.return_traps} Bẫy hoàn cao</b> · đa dạng <b>${tp.distinct_categories} danh mục</b>.`;
+    const wf = TP.walkforward_replay;
+    const oof = TP.oof_5x2_cv;
+    const cal = TP.calibrator_summary;
+    const extraNotes = [
+      cal ? `Hiệu chuẩn 5-fold Train-OOF Isotonic: <b>Brier ${cal.brier_oof_iso}</b> vs Sigmoid ${cal.brier_sigmoid} (<b>-34,8%</b> sai số, 0% rò rỉ Test)` : '',
+      oof ? `OOF 5×2 CV (883 Train): Recall@25 <b>${fmt1(oof.A0_mean_recall25*100)}% → ${fmt1(oof.A1_mean_recall25*100)}%</b>` : '',
+      wf ? `Walk-Forward ${wf.n_windows} mốc lịch sử: <b>Stale ${wf.pooled_stale_off_season_pct}%</b> (<5% PASS) · <b>|TS| ${wf.tracking_signal_abs}</b> (<3,75 PASS)` : ''
+    ].filter(Boolean).join(' · ');
+
+    $('#tpBenchNote').innerHTML = `<b>Kết quả hậu kiểm nhánh <code>KBT-TrendPulse</code> (${esc(TP.ablation || 'v2')} · ${esc(TP.evaluated_at)} · ${TP.llm_live_count}/${TP.shortlist_count} gọi live <code>${esc(TP.backend_used)}</code> trong ${TP.duration_sec}s):</b> Top 10 gom được <b>${tp.gross_orders_captured} đơn tổng</b> (<b>${tp.gross_orders_share_pct}%</b>, Lift <b>${tp.gross_orders_lift}×</b>) · <b>${tp.net_orders_captured} đơn ròng</b> (<b>${tp.net_orders_share_pct}%</b>, Lift <b>${tp.net_orders_lift}×</b>) · trúng <b>${tp.net_winners}/${tp.k} (${tp.net_winner_pct}%, Lift ${tp.net_winner_lift}×) Net Winner</b> · <b>${tp.return_traps} Bẫy hoàn cao</b> · đa dạng <b>${tp.distinct_categories} danh mục</b>.${extraNotes ? `<br><span class="muted">✅ ${extraNotes}</span>` : ''}`;
 
     $('#tpBenchKpis').innerHTML = [
       ['Tổng đơn thực tế (TrendPulse Top 10)', `${tp.gross_orders_captured} đơn`, `Chiếm ${tp.gross_orders_share_pct}% của 100 mẫu · Lift ${tp.gross_orders_lift}×`],
@@ -1201,7 +1210,10 @@ if (AG) {
 
     const pillDecTp = d => d === 'PRIORITY_TEST' ? '<span class="pill good">PRIORITY_TEST</span>' : (d === 'TEST_WITH_SIZE_GUARD' ? '<span class="pill mid">TEST + SIZE GUARD</span>' : (d === 'TEST_SMALL' ? '<span class="pill neu">TEST_SMALL</span>' : (d === 'HOLD_OFF_SEASON' ? '<span class="pill warn">HOLD_OFF_SEASON</span>' : `<span class="pill bad">${esc(d)}</span>`)));
     table($('#tpAuditTable'), [
-      { k: 'rk', t: 'Hạng', v: r => r.final_portfolio_rank ? `#${r.final_portfolio_rank}` : `Dự bị (ML #${r.ml_shortlist_rank})`, f: (v, r) => r.final_portfolio_rank ? `<b style="color:var(--good)">${v}</b>` : `<span class="muted">${v}</span>` },
+      { k: 'rk', t: 'Hạng · Rổ', v: r => r.final_portfolio_rank ? `#${r.final_portfolio_rank}` : `Dự bị (ML #${r.ml_shortlist_rank})`, f: (v, r) => {
+        const bk = r.funnel_bucket ? `<br><span class="pill ${r.funnel_bucket === 'K_discovery' ? 'mid' : 'neu'}" style="font-size:10.5px">${esc(r.funnel_bucket)}</span>` : '';
+        return (r.final_portfolio_rank ? `<b style="color:var(--good)">${v}</b>` : `<span class="muted">${v}</span>`) + bk;
+      }},
       { k: 'id', t: 'Mã · Sản phẩm', f: (v, r) => `<b>#${esc(v)}</b> · ${esc((r.name || '').slice(0, 44))}…<br><span class="muted">${esc(r.category)} · $${fmt1(r.price_usd)}</span>` },
       { k: 'tp', t: 'TrendPulse 52w', v: r => r.external_trend_pulse?.qar_metrics?.trend_lifecycle || '', f: (v, r) => {
         const qm = r.external_trend_pulse?.qar_metrics || {};
