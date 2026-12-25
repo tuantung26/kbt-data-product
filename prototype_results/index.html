@@ -316,6 +316,37 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
     </div>
     <div class="note" id="agSummaryBar" style="border-left-color:var(--good)"></div>
     <div class="card" id="agTable"></div>
+
+    <div id="tpBenchWrap" style="display:none;margin-top:26px">
+      <h2>🌐 Kiểm chứng Thực nghiệm Nhánh <code>KBT-TrendPulse</code> (100 mẫu Test · 100% Blind Live VLM)</h2>
+      <p class="lead">Đánh giá độc lập nhánh <b>KBT-TrendPulse</b> trên đúng <b>100 mẫu thiết kế Test (0% rò rỉ đáp án)</b>: mỗi ứng viên trong Top 25 được gắn thêm tín hiệu <b>Google Trends 52w (Snapchat Burst + GTM YoY + MuQAR [A+X])</b> &amp; <b>Pain Points khách Mỹ</b> rồi chấm trực tiếp bằng <b>DeepSeek-V4.1-Flash</b> và xuất Bộ Keyword 3 chiều.</p>
+      <div class="note" id="tpBenchNote" style="border-left-color:var(--s1)"></div>
+      <div class="kpis" id="tpBenchKpis"></div>
+
+      <div class="grid" style="margin-bottom:16px">
+        <div class="card">
+          <h3>Top 10 <code>KBT-TrendPulse</code> Recommend (100 mẫu Test) &amp; Số đơn thực tế</h3>
+          <div class="sub" id="tpChartSub"></div>
+          <div class="legend">
+            <span><i style="background:var(--good)"></i>Net Winner (Bán tốt · Hoàn ổn)</span>
+            <span><i style="background:var(--warn)"></i>Bẫy hoàn cao (Đơn ≥ 3 · Hoàn cao)</span>
+            <span><i style="background:#94a3b8"></i>Không nên bán (1–2 đơn)</span>
+          </div>
+          <div id="tpTopChart"></div>
+        </div>
+        <div class="card">
+          <h3>So sánh 4 Phương án trên 100 mẫu Test (Mù đáp án 100%)</h3>
+          <div class="sub">Đối chiếu trực tiếp: Ngẫu nhiên vs V2 ML thuần vs Hybrid Agent V2 (cũ) vs <b>KBT-TrendPulse + DeepSeek-V4.1-Flash</b>.</div>
+          <div id="tpCompTable"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Bảng Hậu kiểm Chi tiết Top 10 &amp; 15 mẫu Dự bị của <code>KBT-TrendPulse</code> (kèm Lifecycle &amp; SEO Keywords)</h3>
+        <div class="sub">Mọi quyết định &amp; bộ keyword dưới đây đều được sinh ra khi <b>che hoàn toàn số đơn thực tế</b>, chỉ mở đối chiếu hậu kiểm sau khi hoàn tất.</div>
+        <div id="tpAuditTable"></div>
+      </div>
+    </div>
   </div>
 
   <!-- TAB 7: LIVE PRODUCT INFERENCE V3 (2-PASS VLM + POST-MORTEM RAG + PRICE SWEEP) -->
@@ -493,6 +524,7 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 <script src="engine_data.js?v=20261222_v4"></script>
 <script src="rule_data.js?v=20261222_v4"></script>
 <script src="agent_data.js?v=20261222_v4"></script>
+<script src="trendpulse_eval.js?v=20261225_v1"></script>
 <script>
 (() => {
 const $ = (s, el = document) => el.querySelector(s);
@@ -1101,6 +1133,89 @@ if (AG) {
   $('#agSearch').addEventListener('input', renderAgTable);
   renderAgChart();
   renderAgTable();
+
+  /* --- KBT-TrendPulse 100-Test Live Blind Benchmark Panel --- */
+  const TP = window.TRENDPULSE_EVAL;
+  if (TP && TP.selected_top_10 && TP.selected_top_10.length) {
+    $('#tpBenchWrap').style.display = 'block';
+    const c = TP.comparison || {};
+    const ml = c.pure_v2_ml_top_10 || mlK;
+    const v2a = c.hybrid_v2_agent_top_10 || agK;
+    const tp = c.trendpulse_agent_top_10 || {};
+    const tG = TP.test_total_gross_orders || totGross;
+    const tN = TP.test_total_net_orders || totNet;
+
+    $('#tpBenchNote').innerHTML = `<b>Kết quả hậu kiểm nhánh <code>KBT-TrendPulse</code> (${esc(TP.evaluated_at)} · ${TP.llm_live_count}/${TP.shortlist_count} gọi live <code>${esc(TP.backend_used)}</code> trong ${TP.duration_sec}s):</b> Top 10 <b>KBT-TrendPulse</b> gom được <b>${tp.gross_orders_captured} đơn tổng</b> (chiếm <b>${tp.gross_orders_share_pct}%</b> toàn tập Test, Lift <b>${tp.gross_orders_lift}×</b>) · <b>${tp.net_orders_captured} đơn ròng</b> (chiếm <b>${tp.net_orders_share_pct}%</b>, Lift <b>${tp.net_orders_lift}×</b>) · trúng <b>${tp.net_winners}/${tp.k} (${tp.net_winner_pct}%, Lift ${tp.net_winner_lift}×) Net Winner</b> · dính <b>${tp.return_traps} Bẫy hoàn cao</b> · đa dạng <b>${tp.distinct_categories} danh mục</b>.`;
+
+    $('#tpBenchKpis').innerHTML = [
+      ['Tổng đơn thực tế (TrendPulse Top 10)', `${tp.gross_orders_captured} đơn`, `Chiếm ${tp.gross_orders_share_pct}% của 100 mẫu · Lift ${tp.gross_orders_lift}×`],
+      ['Tổng đơn ròng (đã trừ hoàn)', `${tp.net_orders_captured} đ.ròng`, `Chiếm ${tp.net_orders_share_pct}% tổng ${tN} đ.ròng · Lift ${tp.net_orders_lift}×`],
+      ['Trúng Net Winner (Top 10)', `${tp.net_winners}/${tp.k} (${tp.net_winner_pct}%)`, `Lift ${tp.net_winner_lift}× (ML thuần: ${ml.net_winners}/10 · V2 Agent: ${v2a.net_winners}/10)`],
+      ['Dính Bẫy hoàn cao', `${tp.return_traps}/10 mẫu`, `ML thuần dính ${ml.return_traps} mẫu · Đa dạng ${tp.distinct_categories} danh mục`],
+      ['Tỷ lệ gọi Live VLM thành công', `${TP.llm_live_count}/${TP.shortlist_count}`, `Thời gian chấm 25 mẫu: ${TP.duration_sec}s (4 luồng song song)`]
+    ].map(([l, v, n]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="n">${n}</div></div>`).join('');
+
+    const fmtCompRow = (label, o) => ({
+      mode: label,
+      gross: `${o.gross_orders_captured} / ${tG} (${fmt1(o.gross_orders_captured / tG * 100)}% · Lift ${fmt2((o.gross_orders_captured / Math.max(1, o.k)) / (tG / 100))}×)`,
+      net: `${o.net_orders_captured} / ${tN} (${o.net_orders_share_pct}% · Lift ${o.net_orders_lift}×)`,
+      nw: `${o.net_winners}/${o.k} (${o.net_winner_pct}% · Lift ${o.net_winner_lift}×)`,
+      trap: `${o.return_traps} mẫu`
+    });
+    table($('#tpCompTable'), [
+      { k: 'mode', t: 'Phương án (Top 10 trên 100 mẫu Test)' },
+      { k: 'gross', t: 'Đơn tổng thực tế', num: 1 },
+      { k: 'net', t: 'Đơn ròng thực tế', num: 1 },
+      { k: 'nw', t: 'Net Winner', num: 1 },
+      { k: 'trap', t: 'Bẫy hoàn', num: 1 }
+    ], [
+      { mode: '0. Chọn ngẫu nhiên 10 mẫu', gross: `${fmt1(tG * 0.1)} / ${tG} (10,0% · 1,00×)`, net: `${fmt1(tN * 0.1)} / ${tN} (10,0% · 1,00×)`, nw: '1,3/10 (13,0%)', trap: '0,7 mẫu' },
+      fmtCompRow('1. Thuần V2 ML Top 10', ml),
+      fmtCompRow('2. Hybrid Agent V2 (cũ)', v2a),
+      fmtCompRow('3. KBT-TrendPulse + DeepSeek-V4.1-Flash', tp)
+    ]);
+
+    const origRenderAg = renderAgChart;
+    renderAgChart = function() {
+      origRenderAg();
+      const top10Tp = TP.selected_top_10;
+      $('#tpChartSub').textContent = `Tổng 10 mẫu KBT-TrendPulse: ${tp.gross_orders_captured} đơn thực tế · ${tp.net_orders_captured} đơn ròng · Trúng ${tp.net_winners}/${tp.k} Net Winner · ${tp.return_traps} Bẫy hoàn cao.`;
+      hbar($('#tpTopChart'), top10Tp.map(r => {
+        const au = r.post_hoc_audit_only || {};
+        const cls = au.actual_class || '';
+        const col = cls.startsWith('Net Winner') ? 'var(--good)' : (cls.startsWith('Bẫy') ? 'var(--warn)' : '#94a3b8');
+        const sc = r.agent_verdict?.final_hybrid_score || 0;
+        const gr = au.actual_orders ?? 0;
+        const nt = au.actual_net_orders ?? 0;
+        const qm = r.external_trend_pulse?.qar_metrics || {};
+        return {
+          label: `#${r.final_portfolio_rank} · ${r.id}`,
+          value: gr,
+          valText: `${gr}đ (${nt} ròng) · Đ:${fmt1(sc)}`,
+          color: col,
+          tip: `<b>#${r.final_portfolio_rank} · Mã ${esc(r.id)}</b> (ML #${r.ml_shortlist_rank})<br>${esc(r.name)}<br>${esc(r.category)} · $${fmt1(r.price_usd)}<br>TrendPulse: <b>${esc(qm.trend_lifecycle || '–')}</b> (Burst ${fmt2(qm.item_gt_burst_score)}, Bonus ${qm.trend_alignment_bonus >= 0 ? '+' : ''}${fmt1(qm.trend_alignment_bonus)})<br>Điểm Hybrid: <b>${fmt1(sc)}</b> (${esc(r.agent_verdict?.decision)})<br>Thực tế: <b>${gr} đơn / ${nt} đơn ròng</b> · <b>${esc(cls)}</b>`
+        };
+      }), { labW: 112, valW: 145, tick: fmt0 });
+    };
+    renderAgChart();
+
+    const pillDecTp = d => d === 'PRIORITY_TEST' ? '<span class="pill good">PRIORITY_TEST</span>' : (d === 'TEST_WITH_SIZE_GUARD' ? '<span class="pill mid">TEST + SIZE GUARD</span>' : (d === 'TEST_SMALL' ? '<span class="pill neu">TEST_SMALL</span>' : (d === 'HOLD_OFF_SEASON' ? '<span class="pill warn">HOLD_OFF_SEASON</span>' : `<span class="pill bad">${esc(d)}</span>`)));
+    table($('#tpAuditTable'), [
+      { k: 'rk', t: 'Hạng', v: r => r.final_portfolio_rank ? `#${r.final_portfolio_rank}` : `Dự bị (ML #${r.ml_shortlist_rank})`, f: (v, r) => r.final_portfolio_rank ? `<b style="color:var(--good)">${v}</b>` : `<span class="muted">${v}</span>` },
+      { k: 'id', t: 'Mã · Sản phẩm', f: (v, r) => `<b>#${esc(v)}</b> · ${esc((r.name || '').slice(0, 44))}…<br><span class="muted">${esc(r.category)} · $${fmt1(r.price_usd)}</span>` },
+      { k: 'tp', t: 'TrendPulse 52w', v: r => r.external_trend_pulse?.qar_metrics?.trend_lifecycle || '', f: (v, r) => {
+        const qm = r.external_trend_pulse?.qar_metrics || {};
+        const c = (v === 'BREAKOUT_TRENDING' || v === 'RISING_SEASONAL') ? 'good' : ((v === 'FADING_STALE' || v === 'OFF_SEASON') ? 'bad' : 'neu');
+        return `<span class="pill ${c}">${esc(v || '–')}</span><br><span class="muted">Burst ${fmt2(qm.item_gt_burst_score)} · Bonus ${qm.trend_alignment_bonus >= 0 ? '+' : ''}${fmt1(qm.trend_alignment_bonus)}</span>`;
+      }},
+      { k: 'ord', t: 'Đơn thực tế', num: 1, v: r => r.post_hoc_audit_only?.actual_orders ?? 0, f: (v, r) => `<b>${fmt0(v)}đ</b> <span class="muted">(${fmt0(r.post_hoc_audit_only?.actual_net_orders)} ròng)</span><br>${pillCls(r.post_hoc_audit_only?.actual_class)}` },
+      { k: 'hyb', t: 'Hybrid · Quyết định', num: 1, v: r => r.agent_verdict?.final_hybrid_score || 0, f: (v, r) => `<b>${fmt1(v)}</b> <span class="muted">(${r.agent_verdict?.agent_delta >= 0 ? '+' : ''}${fmt1(r.agent_verdict?.agent_delta)})</span><br>${pillDecTp(r.agent_verdict?.decision)}` },
+      { k: 'kw', t: 'SEO TikTok US & Lý luận (Mù đáp án)', f: (_, r) => {
+        const kws = (r.agent_verdict?.keyword_strategy?.tiktok_us_seo_keywords || []).slice(0, 3);
+        return `<div>${esc(r.agent_verdict?.reasoning_vi || '')}</div>` + (kws.length ? `<div class="muted" style="margin-top:3px">🔑 ${kws.map(k => `<code>${esc(k)}</code>`).join(' · ')}</div>` : '');
+      }}
+    ], [...TP.selected_top_10, ...(TP.deferred_15 || [])], { per: 15 });
+  }
 } else {
   $('#agNote').innerHTML = '<b>Chưa nạp được <code>agent_data.js</code>:</b> Hãy nhấn <b>Ctrl + F5</b> để tải lại trang hoặc chạy <code>python Agent/agent_pipeline.py --backend llm_blind_cache</code>.';
 }
