@@ -322,6 +322,7 @@ def build_vlm_user_prompt(dossier: dict[str, Any]) -> dict[str, Any]:
         "category_and_color_benchmark", "novelty_assessment", "unit_economics",
         "episodic_category_lessons", "statistical_evidence", "seasonality_and_timing",
         "external_trend_pulse", "adaptive_niche_search",
+        "policy_guard", "source_provenance", "missing_evidence",
     ]
     out = {k: dossier.get(k) for k in keys_order if dossier.get(k) is not None}
     out["multimodal_visual"] = vis
@@ -371,9 +372,10 @@ def call_openai_vlm(
     else:
         user_content = prompt_text
 
+    temp_val = float(os.environ.get("KBT_LLM_TEMPERATURE", "0.0"))
     payload_dict: dict[str, Any] = {
         "model": resolved_model,
-        "temperature": 0.12,
+        "temperature": temp_val,
         "response_format": {"type": "json_object"},
         "messages": [
             {"role": "system", "content": SYSTEM_RUBRIC_VI},
@@ -479,11 +481,21 @@ def structured_evidence_judge(dossier: dict[str, Any]) -> dict[str, Any]:
         delta -= 4.5
         bears.append(f"Giá bán ${dossier['price_usd']:.2f} quá thấp trên TikTok US — biên gộp mỏng")
 
-    # KBT-TrendPulse bounded adjustment & Bull/Bear signals
+    # KBT-TrendPulse bounded adjustment & Bull/Bear signals (respects Structural Negative Lock & non-live fallback!)
     qm = tp.get("qar_metrics") or {}
+    pol = dossier.get("policy_guard") or {}
+    neg_locked = bool(pol.get("structural_negative_lock"))
     tp_bonus = float(qm.get("trend_alignment_bonus") or 0.0)
+    if neg_locked and tp_bonus > 0.0:
+        tp_bonus = 0.0
     if tp_bonus != 0.0:
         delta += max(-6.0, min(5.0, tp_bonus))
+    if pol.get("policy_tier") == "HARD_BLOCK":
+        delta = min(delta, -10.0)
+        bears.insert(0, "HARD_BLOCK: " + "; ".join(pol.get("hard_block_reasons") or []))
+    elif pol.get("policy_tier") == "RISK_PENALTY":
+        delta -= 5.0
+        bears.insert(0, "RISK_PENALTY: " + "; ".join(pol.get("risk_penalty_reasons") or []))
     tp_lc = str(qm.get("trend_lifecycle") or "")
     tp_burst = qm.get("item_gt_burst_score")
     tp_yoy = qm.get("item_gt_yoy_ratio")
@@ -653,6 +665,27 @@ def judge_single_live_dossier(
         dec = structured_ref["decision"]
 
     delta = max(-18.0, min(10.0, float(verdict.get("agent_delta") or 0.0)))
+
+    # Deterministic LLM Policy Guard (LLM can NEVER override HARD_BLOCK or grant PRIORITY_TEST on MANUAL_REVIEW)
+    pol = dossier.get("policy_guard") or {}
+    pol_tier = str(pol.get("policy_tier") or "CLEAR")
+    policy_override_applied: str | None = None
+    if pol_tier == "HARD_BLOCK":
+        h_tag = str((dossier.get("seasonality_and_timing") or {}).get("holiday_tag") or "")
+        forced_dec = "HOLD_OFF_SEASON" if h_tag in ("EXPIRED_XMAS_LEADTIME", "OFF_SEASON_HALLOWEEN") else "SKIP_RISK"
+        if dec != forced_dec or delta > 0.0:
+            policy_override_applied = f"HARD_BLOCK_ENFORCED({dec}->{forced_dec})"
+        dec = forced_dec
+        delta = min(delta, -8.0)
+    else:
+        max_d = float(pol.get("max_llm_delta") if pol.get("max_llm_delta") is not None else 10.0)
+        if delta > max_d:
+            policy_override_applied = f"DELTA_CAPPED({delta:.1f}->{max_d:.1f})"
+            delta = max_d
+        if not bool(pol.get("allow_priority_test", True)) and dec == "PRIORITY_TEST":
+            dec = "TEST_WITH_SIZE_GUARD" if dossier.get("quantitative_signals", {}).get("is_tight_or_cup_fit") else "TEST_SMALL"
+            policy_override_applied = (policy_override_applied + "; " if policy_override_applied else "") + f"NO_PRIORITY_ON_{pol_tier}"
+
     v2_100 = float(dossier["quantitative_signals"]["v2_cascade_score_100"])
     final_hybrid = round(max(0.0, min(100.0, v2_100 + delta)), 1)
     step3_ms = int(round((time.time() - t0) * 1000))
@@ -685,6 +718,7 @@ def judge_single_live_dossier(
             "recommended_action_vi": verdict.get("recommended_action_vi") or structured_ref.get("recommended_action_vi"),
             "reasoning_vi": verdict.get("reasoning_vi") or structured_ref["reasoning_vi"],
             "judge_backend": verdict.get("judge_backend", "structured_evidence_agent"),
+            "policy_override_applied": policy_override_applied,
             "latency_ms": step0_ms + step3_ms,
             "step0_latency_ms": step0_ms,
             "step3_latency_ms": step3_ms,

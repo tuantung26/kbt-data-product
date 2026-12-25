@@ -1,25 +1,30 @@
-"""100% Blind Holdout Test Benchmark for KBT-TrendPulse (100 unseen canonical Test designs).
+"""Sprint 0 + Sprint 2 Measurement-Locked Benchmark & Ablation Harness for KBT-TrendPulse.
 
-Strictly leak-free evaluation:
-  1. Loads the 100 unseen canonical Test designs (`is_test == 1`) from `prototype_results/coldstart_ranking.csv`.
-  2. Runs Stage 1 (Veto Gate + Brand-Stripped Fuzzy Dedup) & Stage 2 (Top-25 unclipped V2 shortlist).
-  3. Enriches each of the 25 blind dossiers with KBT-TrendPulse (`match_trend_pulse_for_item`:
-     Google Trends 52w Snapchat Multi-Scale Burst + GTM YoY + MuQAR [A+X] + US Customer Pain Points)
-     WITHOUT exposing any post-sale outcome (`don`, `hoan`, `huy`, `actual_class`, `y_net_winner`).
-  4. Runs live `DeepSeek-V4.1-Flash` (from `.env`) concurrently on the 25 blind dossiers.
-  5. Selects the Final Diversified Top-10 Portfolio (`max_per_category=4`, `max_per_brand=2`).
-  6. ONLY AFTER verdicts are finalized, joins ground-truth outcomes for post-hoc audit and exports
-     `prototype_results/trendpulse_eval.js` + `Agent/outputs/trendpulse_holdout_eval.json`.
+Supports:
+  - CLI flags: --as-of, --trend-pack, --use-llm, --seed, --ablation (A0|A1|A2), --run-id, --m-oof, --k-core, --oof-cv
+  - Zero-leakage assertions (verifies no post-sale keys exist in any dossier before Stage 3)
+  - Lightweight run_manifest.json at `Agent/outputs/runs/<run_id>/run_manifest.json`
+  - 5x2 Repeated Stratified OOF CV + 1,000x Paired Bootstrap 95% CI on the 883 Train rows (`--oof-cv`)
+  - Locked 100-item Holdout Test verification (strictly post-hoc audit after Stage 3 finishes)
 """
 from __future__ import annotations
+import argparse
 import concurrent.futures
 import csv
+import hashlib
 import json
+import os
+import re
+import subprocess
 import sys
 import time
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+
+import numpy as np
+from sklearn.metrics import average_precision_score
+from sklearn.model_selection import RepeatedStratifiedKFold
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -36,7 +41,45 @@ if str(AGENT_DIR) not in sys.path:
 from dossier_builder import build_shortlist_dossiers
 from live_infer_engine import MULTI
 from multimodal_judge import judge_single_live_dossier, select_diverse_portfolio
-from trend_updater import load_trend_pack, match_trend_pulse_for_item
+from trend_updater import PACK_PATH, load_trend_pack, match_trend_pulse_for_item
+
+FORBIDDEN_LEAKAGE_KEYS = {
+    "actual_orders", "actual_net_orders", "actual_ret_eb_pct", "actual_label",
+    "actual_class", "y_net_winner", "y_return_trap", "y_hit3", "post_hoc_audit_only",
+}
+
+
+def sha256_file(path: Path) -> str | None:
+    if not path.exists():
+        return None
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+
+
+def get_git_sha() -> str:
+    try:
+        git_exe = r"C:\Program Files\Git\cmd\git.exe"
+        cmd = [git_exe if Path(git_exe).exists() else "git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"]
+        return subprocess.check_output(cmd, text=True, timeout=5).strip()
+    except Exception:
+        return "unknown"
+
+
+def assert_zero_leakage(dossiers: list[dict[str, Any]]) -> None:
+    """Recursively verify that zero post-sale ground-truth keys exist in any pre-sale dossier."""
+    def _walk(obj: Any, path_str: str) -> None:
+        if isinstance(obj, dict):
+            for k, v in obj.items():
+                if k in FORBIDDEN_LEAKAGE_KEYS and not path_str.endswith("knn_historical_twins"):
+                    raise AssertionError(f"LEAKAGE DETECTED: forbidden key '{k}' at {path_str}.{k}")
+                if k == "knn_historical_twins":
+                    continue
+                _walk(v, f"{path_str}.{k}")
+        elif isinstance(obj, list):
+            for idx, item in enumerate(obj):
+                _walk(item, f"{path_str}[{idx}]")
+
+    for i, d in enumerate(dossiers):
+        _walk(d, f"dossier[{i}]")
 
 
 def load_engine_payload(js_path: Path) -> dict[str, Any]:
@@ -49,7 +92,6 @@ def load_engine_payload(js_path: Path) -> dict[str, Any]:
 
 
 def extract_title_flags(title: str) -> list[str]:
-    import re
     low = str(title or "").lower()
     out = []
     for grp, d in MULTI.items():
@@ -59,11 +101,11 @@ def extract_title_flags(title: str) -> list[str]:
     return out
 
 
-def summarize_top_k(id_list: list[str], outcomes_map: dict[str, dict[str, Any]], all_test_rows: list[dict[str, Any]]) -> dict[str, Any]:
-    tot_test = len(all_test_rows)
-    tot_net = sum(int(r.get("actual_net_orders") or 0) for r in all_test_rows)
-    tot_gross = sum(int(r.get("actual_orders") or 0) for r in all_test_rows)
-    tot_nw = sum(int(r.get("y_net_winner") or 0) for r in all_test_rows)
+def summarize_top_k(id_list: list[str], outcomes_map: dict[str, dict[str, Any]], all_rows: list[dict[str, Any]]) -> dict[str, Any]:
+    tot_n = len(all_rows)
+    tot_net = sum(int(r.get("actual_net_orders") or 0) for r in all_rows)
+    tot_gross = sum(int(r.get("actual_orders") or 0) for r in all_rows)
+    tot_nw = sum(int(r.get("y_net_winner") or 0) for r in all_rows)
     k = max(1, len(id_list))
     outs = [outcomes_map[i] for i in id_list if i in outcomes_map]
     nw = sum(o["y_net_winner"] for o in outs)
@@ -71,9 +113,9 @@ def summarize_top_k(id_list: list[str], outcomes_map: dict[str, dict[str, Any]],
     hit3 = sum(o["y_hit3"] for o in outs)
     net_ord = sum(o["actual_net_orders"] for o in outs)
     gross_ord = sum(o["actual_orders"] for o in outs)
-    base_nw = tot_nw / max(1, tot_test)
-    base_net = tot_net / max(1, tot_test)
-    base_gross = tot_gross / max(1, tot_test)
+    base_nw = tot_nw / max(1, tot_n)
+    base_net = tot_net / max(1, tot_n)
+    base_gross = tot_gross / max(1, tot_n)
     return {
         "k": len(outs),
         "net_winners": nw,
@@ -91,58 +133,168 @@ def summarize_top_k(id_list: list[str], outcomes_map: dict[str, dict[str, Any]],
     }
 
 
+def run_oof_5x2_cv(
+    train_rows: list[dict[str, Any]],
+    extracted_rules: list[dict[str, Any]],
+    formulas: list[dict[str, Any]],
+    cat_shift: list[dict[str, Any]],
+    trend_pack: dict[str, Any] | None,
+    as_of: str,
+    seed: int = 42,
+    m_oof: int = 60,
+    k_core: int = 18,
+) -> dict[str, Any]:
+    """Run 5x2 Repeated Stratified OOF CV on the 883 Train rows comparing A0 vs A1 with 1,000x Paired Bootstrap 95% CI."""
+    ys = np.array([int(r.get("y_net_winner") or 0) for r in train_rows], dtype=int)
+    rskf = RepeatedStratifiedKFold(n_splits=5, n_repeats=2, random_state=seed)
+
+    a0_rec25, a1_rec25 = [], []
+    a0_trap25, a1_trap25 = [], []
+    a0_top10_nw, a1_top10_nw = [], []
+    a0_top10_net, a1_top10_net = [], []
+
+    for _, val_idx in rskf.split(np.zeros(len(train_rows)), ys):
+        fold_rows = [train_rows[i] for i in val_idx]
+        tot_fold_nw = max(1, sum(int(r.get("y_net_winner") or 0) for r in fold_rows))
+
+        for ab_id, en_t15, rec_arr, tr_arr, nw10_arr, net10_arr in [
+            ("A0", False, a0_rec25, a0_trap25, a0_top10_nw, a0_top10_net),
+            ("A1", True, a1_rec25, a1_trap25, a1_top10_nw, a1_top10_net),
+        ]:
+            dos, outs, _ = build_shortlist_dossiers(
+                pool_rows=fold_rows, extracted_rules=extracted_rules, formulas=formulas,
+                cat_shift_list=cat_shift, images_dir=IMAGES_DIR, as_of=as_of,
+                shortlist_k=25, trend_pack=trend_pack, enable_tier15_reranker=en_t15,
+                m_oof=m_oof, k_core=k_core, extract_flags_fn=extract_title_flags,
+                match_trend_fn=match_trend_pulse_for_item,
+            )
+            assert_zero_leakage(dos)
+            omap = {o["id"]: o for o in outs}
+            rec_arr.append(sum(o["y_net_winner"] for o in outs) / tot_fold_nw)
+            tr_arr.append(sum(o["y_return_trap"] for o in outs))
+
+            judged = []
+            for d in dos:
+                r = judge_single_live_dossier(d, use_llm=False)
+                av = r["agent_verdict"]
+                v2_100 = float(d["quantitative_signals"]["v2_cascade_score_100"])
+                av["_final_rank_key"] = round(v2_100 + float(av["agent_delta"]), 3)
+                judged.append(r)
+            sel, _ = select_diverse_portfolio(judged, final_k=10, max_per_category=4, max_per_brand=2)
+            nw10_arr.append(sum(omap[it["id"]]["y_net_winner"] for it in sel if it["id"] in omap))
+            net10_arr.append(sum(omap[it["id"]]["actual_net_orders"] for it in sel if it["id"] in omap))
+
+    rng = np.random.default_rng(seed)
+    diffs_rec = np.array(a1_rec25) - np.array(a0_rec25)
+    diffs_nw10 = np.array(a1_top10_nw) - np.array(a0_top10_nw)
+    diffs_net10 = np.array(a1_top10_net) - np.array(a0_top10_net)
+    boot_rec = [float(np.mean(rng.choice(diffs_rec, size=len(diffs_rec), replace=True))) for _ in range(1000)]
+    boot_nw10 = [float(np.mean(rng.choice(diffs_nw10, size=len(diffs_nw10), replace=True))) for _ in range(1000)]
+    boot_net10 = [float(np.mean(rng.choice(diffs_net10, size=len(diffs_net10), replace=True))) for _ in range(1000)]
+
+    return {
+        "n_train_rows": len(train_rows),
+        "n_folds": len(a0_rec25),
+        "A0_mean_recall25": round(float(np.mean(a0_rec25)), 4),
+        "A1_mean_recall25": round(float(np.mean(a1_rec25)), 4),
+        "delta_recall25_ci95": [round(float(np.quantile(boot_rec, 0.025)), 4), round(float(np.quantile(boot_rec, 0.975)), 4)],
+        "A0_mean_trap25": round(float(np.mean(a0_trap25)), 2),
+        "A1_mean_trap25": round(float(np.mean(a1_trap25)), 2),
+        "A0_mean_top10_nw": round(float(np.mean(a0_top10_nw)), 2),
+        "A1_mean_top10_nw": round(float(np.mean(a1_top10_nw)), 2),
+        "delta_top10_nw_ci95": [round(float(np.quantile(boot_nw10, 0.025)), 2), round(float(np.quantile(boot_nw10, 0.975)), 2)],
+        "A0_mean_top10_net_orders": round(float(np.mean(a0_top10_net)), 1),
+        "A1_mean_top10_net_orders": round(float(np.mean(a1_top10_net)), 1),
+        "delta_top10_net_ci95": [round(float(np.quantile(boot_net10, 0.025)), 1), round(float(np.quantile(boot_net10, 0.975)), 1)],
+    }
+
+
 def main() -> None:
+    ap = argparse.ArgumentParser(description="KBT-TrendPulse Measurement-Locked Benchmark & Ablation Harness")
+    ap.add_argument("--as-of", default="2026-12-24")
+    ap.add_argument("--trend-pack", default=str(PACK_PATH))
+    ap.add_argument("--use-llm", action="store_true", help="Call live LLM (default False = fast deterministic $0 gate)")
+    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--ablation", choices=["A0", "A1", "A2"], default="A1")
+    ap.add_argument("--run-id", default=None)
+    ap.add_argument("--m-oof", type=int, default=60)
+    ap.add_argument("--k-core", type=int, default=18)
+    ap.add_argument("--oof-cv", action="store_true", help="Also run 5x2 Repeated Stratified OOF CV on 883 Train rows")
+    ap.add_argument("--write-dashboard-js", action="store_true", help="Overwrite prototype_results/trendpulse_eval.js")
+    args = ap.parse_args()
+
     t0 = time.time()
-    as_of = "2026-12-24"
+    run_id = args.run_id or f"{args.ablation}_{args.as_of}_{datetime.now().strftime('%H%M%S')}"
+    run_dir = OUT_DIR / "runs" / run_id
+    run_dir.mkdir(parents=True, exist_ok=True)
+
     engine_data = load_engine_payload(PROTO_DIR / "engine_data.js")
     with (PROTO_DIR / "extracted_rules.csv").open(encoding="utf-8-sig", newline="") as f:
         extracted_rules = list(csv.DictReader(f))
 
-    test_rows = [r for r in engine_data["coldstart"] if bool(r.get("is_test"))]
+    cold_all = engine_data["coldstart"]
+    train_rows = [r for r in cold_all if not bool(r.get("is_test"))]
+    test_rows = [r for r in cold_all if bool(r.get("is_test"))]
     formulas = engine_data.get("formulas", [])
     cat_shift = engine_data.get("trends", {}).get("cat_shift", [])
-    trend_pack = load_trend_pack()
 
-    print(f"[TrendPulse-Eval] Building 100% blind Top-25 shortlist from {len(test_rows)} unseen Test designs...")
+    tp_path = Path(args.trend_pack)
+    trend_pack = json.loads(tp_path.read_text(encoding="utf-8")) if tp_path.exists() else load_trend_pack()
+
+    # Ablation settings
+    enable_t15 = args.ablation in ("A1", "A2")
+    if args.ablation == "A0":
+        trend_pack_used = None
+    else:
+        trend_pack_used = trend_pack
+
+    oof_cv_report = None
+    if args.oof_cv:
+        print(f"[TrendPulse-Eval] Running 5x2 Repeated Stratified OOF CV on {len(train_rows)} Train rows (A0 vs A1)...")
+        oof_cv_report = run_oof_5x2_cv(
+            train_rows, extracted_rules, formulas, cat_shift, trend_pack,
+            as_of=args.as_of, seed=args.seed, m_oof=args.m_oof, k_core=args.k_core,
+        )
+        print("  OOF CV Result:", json.dumps(oof_cv_report, ensure_ascii=False))
+
+    print(f"[TrendPulse-Eval] Run {run_id} | Ablation={args.ablation} | Tier1.5={enable_t15} | use_llm={args.use_llm} | Test={len(test_rows)}")
     dossiers, eval_outcomes, funnel_stats = build_shortlist_dossiers(
         pool_rows=test_rows,
         extracted_rules=extracted_rules,
         formulas=formulas,
         cat_shift_list=cat_shift,
         images_dir=IMAGES_DIR,
-        as_of=as_of,
+        as_of=args.as_of,
         shortlist_k=25,
+        trend_pack=trend_pack_used,
+        enable_tier15_reranker=enable_t15,
+        m_oof=args.m_oof,
+        k_core=args.k_core,
+        extract_flags_fn=extract_title_flags,
+        match_trend_fn=match_trend_pulse_for_item if trend_pack_used is not None else None,
     )
+
+    # Hard Sprint 0 Leakage Assertion BEFORE Stage 3!
+    assert_zero_leakage(dossiers)
     outcomes_map = {o["id"]: o for o in eval_outcomes}
-
-    # Attach KBT-TrendPulse (QAR [A+X] + Pain Points) strictly from pre-sale attributes (0% leakage!)
-    for d in dossiers:
-        flags = extract_title_flags(d["name"])
-        d["extracted_attributes"] = flags
-        d["external_trend_pulse"] = match_trend_pulse_for_item(
-            category=d["category"],
-            extracted_flags=flags,
-            title=d["name"],
-            as_of=as_of,
-            trend_pack=trend_pack,
-        )
-
-    print(f"[TrendPulse-Eval] Running 100% blind live VLM (DeepSeek-V4.1-Flash) on {len(dossiers)} Test candidates (4 workers)...")
 
     def _eval_one(idx_d: tuple[int, dict[str, Any]]) -> tuple[int, dict[str, Any]]:
         idx, dos = idx_d
-        res = judge_single_live_dossier(dos, use_llm=True)
+        res = judge_single_live_dossier(dos, use_llm=args.use_llm)
         av = res["agent_verdict"]
         unclipped = float(dos["quantitative_signals"]["unclipped_rank_score"])
         v2_100 = float(dos["quantitative_signals"]["v2_cascade_score_100"])
         av["_final_rank_key"] = round(v2_100 + float(av["agent_delta"]) + 0.05 * unclipped, 3)
-        print(f"  [{idx+1:02d}/25] #{dos['id']} ({dos['category']}) -> {av['decision']} | Hybrid {av['final_hybrid_score']} (ML {v2_100} {av['agent_delta']:+.1f}) | {av['judge_backend']}")
         return idx, res
 
     judged_indexed: list[tuple[int, dict[str, Any]]] = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
-        for item in ex.map(_eval_one, enumerate(dossiers)):
-            judged_indexed.append(item)
+    if args.use_llm:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+            for item in ex.map(_eval_one, enumerate(dossiers)):
+                judged_indexed.append(item)
+    else:
+        for idx_d in enumerate(dossiers):
+            judged_indexed.append(_eval_one(idx_d))
     judged_indexed.sort(key=lambda x: x[0])
     judged = [x[1] for x in judged_indexed]
 
@@ -168,61 +320,86 @@ def main() -> None:
     sel_aud = _audit(selected)
     def_aud = _audit(deferred)
 
-    ml_top10_ids = [d["id"] for d in dossiers[:10]]
-    tp_top10_ids = [it["id"] for it in sel_aud[:10]]
-    ml_stats = summarize_top_k(ml_top10_ids, outcomes_map, test_rows)
-    ml_stats["distinct_categories"] = len({d["category"] for d in dossiers[:10]})
-    tp_stats = summarize_top_k(tp_top10_ids, outcomes_map, test_rows)
+    # Recall@25 on shortlist & Top-10 metrics
+    tot_test_nw = sum(int(r.get("y_net_winner") or 0) for r in test_rows)
+    shortlist_nw = sum(o["y_net_winner"] for o in eval_outcomes)
+    shortlist_traps = sum(o["y_return_trap"] for o in eval_outcomes)
+    tp_stats = summarize_top_k([it["id"] for it in sel_aud[:10]], outcomes_map, test_rows)
     tp_stats["distinct_categories"] = len({it["category"] for it in sel_aud[:10]})
+    tp_stats["shortlist_recall25_nw"] = f"{shortlist_nw}/{tot_test_nw}"
+    tp_stats["shortlist_traps25"] = shortlist_traps
 
-    # Also read previous Hybrid V2 Agent stats from agent_data.js if available for 4-way comparison
-    prev_v2_agent = None
-    ag_js = PROTO_DIR / "agent_data.js"
-    if ag_js.exists():
-        raw_ag = ag_js.read_text(encoding="utf-8").strip()
-        if raw_ag.startswith("window.AGENT_DATA ="):
-            raw_ag = raw_ag[len("window.AGENT_DATA ="):].strip()
-        if raw_ag.endswith(";"):
-            raw_ag = raw_ag[:-1].strip()
-        prev_v2_agent = json.loads(raw_ag).get("holdout_benchmark", {}).get("comparison", {}).get("hybrid_agent_top_k")
+    # Pure V2 ML Top 10 baseline for comparison
+    v2_dos, v2_outs, _ = build_shortlist_dossiers(
+        pool_rows=test_rows, extracted_rules=extracted_rules, formulas=formulas,
+        cat_shift_list=cat_shift, images_dir=IMAGES_DIR, as_of=args.as_of,
+        shortlist_k=25, enable_tier15_reranker=False,
+    )
+    v2_omap = {o["id"]: o for o in v2_outs}
+    ml_stats = summarize_top_k([d["id"] for d in v2_dos[:10]], v2_omap, test_rows)
+    ml_stats["distinct_categories"] = len({d["category"] for d in v2_dos[:10]})
+    ml_stats["shortlist_recall25_nw"] = f"{sum(o['y_net_winner'] for o in v2_outs)}/{tot_test_nw}"
 
-    llm_ok_cnt = sum(1 for x in judged if not x["agent_verdict"].get("llm_error") and "fallback" not in str(x["agent_verdict"].get("judge_backend")))
-    payload = {
+    # Lightweight run_manifest.json (Sprint 0)
+    gt_src = (trend_pack or {}).get("sources_summary", {}).get("google_trends", "missing")
+    manifest = {
+        "run_id": run_id,
         "evaluated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "git_sha": get_git_sha(),
+        "ablation_id": args.ablation,
+        "as_of": args.as_of,
+        "seed": args.seed,
+        "use_llm": args.use_llm,
+        "m_oof": args.m_oof,
+        "k_core": args.k_core,
+        "trend_pack_path": str(tp_path),
+        "trend_pack_sha256": sha256_file(tp_path),
+        "gt_source_status": gt_src,
+        "leakage_assertion_passed": True,
+        "duration_sec": round(time.time() - t0, 2),
+        "metrics_summary": {
+            "pure_v2_ml_top_10": ml_stats,
+            "run_top_10": tp_stats,
+            "oof_5x2_cv": oof_cv_report,
+        },
+    }
+    (run_dir / "run_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    payload = {
+        "run_id": run_id,
+        "evaluated_at": manifest["evaluated_at"],
         "branch": "KBT-TrendPulse",
-        "as_of": as_of,
-        "duration_sec": round(time.time() - t0, 1),
-        "llm_live_count": llm_ok_cnt,
+        "ablation": args.ablation,
+        "as_of": args.as_of,
+        "duration_sec": manifest["duration_sec"],
+        "llm_live_count": sum(1 for x in judged if args.use_llm and not x["agent_verdict"].get("llm_error")),
         "shortlist_count": len(judged),
         "backend_used": judged[0]["agent_verdict"]["judge_backend"] if judged else "unknown",
-        "trend_pack_updated_at": (trend_pack or {}).get("updated_at"),
         "test_pool_size": len(test_rows),
         "test_total_gross_orders": sum(int(r.get("actual_orders") or 0) for r in test_rows),
         "test_total_net_orders": sum(int(r.get("actual_net_orders") or 0) for r in test_rows),
-        "test_total_net_winners": sum(int(r.get("y_net_winner") or 0) for r in test_rows),
+        "test_total_net_winners": tot_test_nw,
         "funnel_stats": funnel_stats,
+        "oof_5x2_cv": oof_cv_report,
         "comparison": {
             "pure_v2_ml_top_10": ml_stats,
-            "hybrid_v2_agent_top_10": prev_v2_agent,
             "trendpulse_agent_top_10": tp_stats,
         },
         "selected_top_10": sel_aud,
         "deferred_15": def_aud,
     }
+    (run_dir / "eval_result.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    if args.write_dashboard_js:
+        (PROTO_DIR / "trendpulse_eval.js").write_text(
+            "window.TRENDPULSE_EVAL = " + json.dumps(payload, ensure_ascii=False) + ";\n",
+            encoding="utf-8",
+        )
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    (OUT_DIR / "trendpulse_holdout_eval.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    (PROTO_DIR / "trendpulse_eval.js").write_text(
-        "window.TRENDPULSE_EVAL = " + json.dumps(payload, ensure_ascii=False) + ";\n",
-        encoding="utf-8",
-    )
-
-    print("\n=== KBT-TRENDPULSE 100-TEST BLIND BENCHMARK SUMMARY ===")
-    print(f"Duration: {payload['duration_sec']}s | Live VLM OK: {llm_ok_cnt}/{len(judged)}")
-    print(f"Pure V2 ML Top 10       : {ml_stats['gross_orders_captured']} gross / {ml_stats['net_orders_captured']} net | NW {ml_stats['net_winners']}/10 ({ml_stats['net_winner_pct']}%, Lift {ml_stats['net_winner_lift']}x) | Traps {ml_stats['return_traps']}")
-    if prev_v2_agent:
-        print(f"Hybrid Agent V2 Top 10  : {prev_v2_agent['gross_orders_captured']} gross / {prev_v2_agent['net_orders_captured']} net | NW {prev_v2_agent['net_winners']}/10 ({prev_v2_agent['net_winner_pct']}%, Lift {prev_v2_agent['net_winner_lift']}x) | Traps {prev_v2_agent['return_traps']}")
-    print(f"KBT-TrendPulse Top 10   : {tp_stats['gross_orders_captured']} gross / {tp_stats['net_orders_captured']} net | NW {tp_stats['net_winners']}/10 ({tp_stats['net_winner_pct']}%, Lift {tp_stats['net_winner_lift']}x) | Traps {tp_stats['return_traps']} | Cats {tp_stats['distinct_categories']}")
+    print(f"\n=== [{args.ablation}] RUN {run_id} ({manifest['duration_sec']}s | Leakage=0%) ===")
+    print(f"  Manifest       : {run_dir / 'run_manifest.json'}")
+    print(f"  Funnel Stats   : {funnel_stats}")
+    print(f"  Pure V2 ML     : Recall@25={ml_stats['shortlist_recall25_nw']} | Top10={ml_stats['gross_orders_captured']}g/{ml_stats['net_orders_captured']}n | NW={ml_stats['net_winners']}/10 | Traps={ml_stats['return_traps']}")
+    print(f"  [{args.ablation}] Result   : Recall@25={tp_stats['shortlist_recall25_nw']} (Traps25={shortlist_traps}) | Top10={tp_stats['gross_orders_captured']}g/{tp_stats['net_orders_captured']}n | NW={tp_stats['net_winners']}/10 ({tp_stats['net_winner_pct']}%, Lift {tp_stats['net_winner_lift']}x) | Traps={tp_stats['return_traps']} | Cats={tp_stats['distinct_categories']}")
 
 
 if __name__ == "__main__":

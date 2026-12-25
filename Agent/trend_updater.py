@@ -686,18 +686,107 @@ def load_trend_pack() -> dict[str, Any] | None:
     return None
 
 
+STRUCTURAL_STOPWORDS = {
+    "women", "womens", "woman", "top", "tops", "dress", "dresses", "jumpsuit", "jumpsuits",
+    "romper", "sleeve", "sleeves", "long", "short", "set", "piece", "two", "for", "with",
+    "and", "the", "new", "casual", "party", "winter", "summer", "spring", "fall", "outfit",
+}
+FOCAL_FABRIC_ATTRS = {
+    "Chất liệu::Lưới / xuyên thấu",
+    "Chất liệu::Kim sa / sequin",
+    "Chất liệu::Nhung",
+    "Chất liệu::Da / PU",
+    "Chất liệu::Len / dệt kim",
+    "Chất liệu::Lông / plush",
+    "Chất liệu::Denim",
+}
+DIRECT_GARMENT_NOUNS = {
+    "babydoll", "lingerie", "corset", "bustier", "pajama", "bodysuit", "leggings",
+    "cardigan", "maxi", "midi", "cami", "camisole", "blouse", "slip", "shapewear",
+    "catsuit", "skirt", "skort", "sweater", "nightgown", "bralette", "costume", "cosplay",
+}
+
+
+def evaluate_g_core_match(
+    category: str,
+    item_flags_set: set[str],
+    title: str,
+    kw_obj: dict[str, Any],
+    tau_match: float = 0.16,
+) -> dict[str, Any]:
+    """Canonical G_core Focal-Conflict Guard + Attribute/Token Similarity (blocks false structural matches)."""
+    conflicts: list[str] = []
+    kw_cat = str(kw_obj.get("category") or "")
+    if kw_cat != category:
+        conflicts.append(f"category_mismatch:{category}!={kw_cat}")
+        return {
+            "ok": False, "score": 0.0, "matched_core_attributes": [],
+            "conflicts": conflicts, "similarity_components": {"attr_jaccard": 0.0, "token_cos": 0.0},
+            "match_rule_version": "gcore-v1",
+        }
+
+    k_attrs = set(kw_obj.get("attributes") or [])
+    low_t = str(title or "").lower()
+    # 1. Focal-Fabric/Motif Conflict Guard
+    req_focal = k_attrs & FOCAL_FABRIC_ATTRS
+    for fa in req_focal:
+        if fa not in item_flags_set:
+            conflicts.append(f"missing_focal_fabric:{fa}")
+
+    if conflicts:
+        return {
+            "ok": False, "score": 0.0, "matched_core_attributes": [],
+            "conflicts": conflicts, "similarity_components": {"attr_jaccard": 0.0, "token_cos": 0.0},
+            "match_rule_version": "gcore-v1",
+        }
+
+    # 2. Require >= 1 core attribute overlap OR >= 1 direct garment noun overlap
+    matched_attrs = sorted(item_flags_set & k_attrs)
+    t_toks = {w for w in re.findall(r"[a-z]{3,}", low_t) if w not in STRUCTURAL_STOPWORDS}
+    k_toks = {w for w in re.findall(r"[a-z]{3,}", str(kw_obj.get("keyword") or "").lower()) if w not in STRUCTURAL_STOPWORDS}
+    direct_noun_hits = sorted((t_toks & k_toks) & DIRECT_GARMENT_NOUNS)
+
+    if not matched_attrs and not direct_noun_hits:
+        conflicts.append("no_core_attribute_or_garment_noun")
+        return {
+            "ok": False, "score": 0.0, "matched_core_attributes": [],
+            "conflicts": conflicts, "similarity_components": {"attr_jaccard": 0.0, "token_cos": 0.0},
+            "match_rule_version": "gcore-v1",
+        }
+
+    # 3. Compute Jaccard(attr) + Cosine(non-structural tokens)
+    attr_jacc = len(matched_attrs) / max(1, len(item_flags_set | k_attrs)) if (item_flags_set or k_attrs) else 0.0
+    tok_cos = len(t_toks & k_toks) / max(1e-9, math.sqrt(max(1, len(t_toks)) * max(1, len(k_toks)))) if (t_toks and k_toks) else 0.0
+    sim_score = round(0.55 * attr_jacc + 0.45 * tok_cos, 4)
+
+    ok = sim_score >= tau_match
+    if not ok:
+        conflicts.append(f"below_tau_match:{sim_score}<{tau_match}")
+
+    return {
+        "ok": ok,
+        "score": sim_score,
+        "matched_core_attributes": matched_attrs + [f"noun:{n}" for n in direct_noun_hits],
+        "conflicts": conflicts,
+        "similarity_components": {"attr_jaccard": round(attr_jacc, 3), "token_cos": round(tok_cos, 3)},
+        "match_rule_version": "gcore-v1",
+    }
+
+
 def match_trend_pulse_for_item(
     category: str,
     extracted_flags: list[str],
     title: str,
     as_of: str,
     trend_pack: dict[str, Any] | None = None,
+    tau_match: float = 0.16,
 ) -> dict[str, Any]:
-    """Compute MuQAR-style QAR [A + X] trend alignment & retrieve matching US pain points (<1ms)."""
+    """Compute G_core-gated MuQAR QAR [A + X] trend alignment & source-level provenance (<1ms)."""
     pack = trend_pack or load_trend_pack()
     if not pack:
         return {
             "available": False,
+            "source_provenance": {"origin": "missing", "as_of": as_of, "coverage": 0.0, "freshness_days": None, "version": "signal-v1"},
             "note_vi": "Chưa chạy cập nhật TrendPulse — bấm nút 'Cập nhật Trend' trên Tab 7 hoặc chạy python Agent/trend_updater.py.",
         }
 
@@ -705,64 +794,93 @@ def match_trend_pulse_for_item(
     all_kws = pack.get("keyword_signals", [])
     cat_kws = [k for k in all_kws if k["category"] == category]
 
-    # Score each canonical keyword in this category by attribute overlap + title token overlap -> QAR [A] vs [X]
-    low_t = str(title or "").lower()
-    scored_a = []
-    exog_x = []
+    # Source-level provenance for Google Trends
+    gt_live_cnt = sum(1 for k in all_kws if str(k.get("data_origin") or "") == "live_google_trends_us_52w")
+    gt_cov = round(gt_live_cnt / max(1, len(all_kws)), 3)
+    gt_origin = "live" if gt_cov >= 0.5 else "seasonal_prior"
+    pack_as_of = str(pack.get("as_of") or as_of)
+    try:
+        fresh_days = abs((date.fromisoformat(as_of) - date.fromisoformat(pack_as_of)).days)
+    except Exception:
+        fresh_days = None
+
+    source_prov = {
+        "origin": gt_origin,
+        "as_of": pack_as_of,
+        "coverage": gt_cov,
+        "freshness_days": fresh_days,
+        "version": "signal-v1",
+    }
+
+    # G_core-gated matching -> strictly separates matched [A] vs exogenous [X]
+    scored_a: list[tuple[float, dict[str, Any], dict[str, Any]]] = []
+    exog_x: list[dict[str, Any]] = []
+    rejected_conflicts: list[str] = []
     for k in cat_kws:
-        k_attrs = set(k.get("attributes") or [])
-        overlap = len(flags_set & k_attrs)
-        tok_hits = sum(1 for tok in k["keyword"].split() if len(tok) >= 3 and tok in low_t)
-        match_w = overlap * 2.0 + tok_hits * 0.8
-        if match_w > 0:
-            scored_a.append((match_w, k))
+        g_res = evaluate_g_core_match(category, flags_set, title, k, tau_match=tau_match)
+        if g_res["ok"]:
+            scored_a.append((g_res["score"], k, g_res))
         else:
             exog_x.append(k)
+            if g_res["conflicts"]:
+                rejected_conflicts.append(f"{k['keyword']}:{g_res['conflicts'][0]}")
 
     scored_a.sort(key=lambda x: -x[0])
-    if not scored_a and cat_kws:
-        scored_a = [(1.0, k) for k in cat_kws[:2]]
 
     if scored_a:
-        w_sum = sum(w for w, _ in scored_a[:3])
-        item_burst = sum(w * k["metrics"]["gt_multiscale_burst"] for w, k in scored_a[:3]) / w_sum
-        item_yoy_lead = sum(w * k["metrics"]["gt_yoy_lead"] for w, k in scored_a[:3]) / w_sum
-        item_yoy_ratio = sum(w * k["metrics"]["gt_yoy_ratio"] for w, k in scored_a[:3]) / w_sum
-        item_recent = sum(w * k["metrics"]["gt_recent_4w"] for w, k in scored_a[:3]) / w_sum
-        item_entropy = sum(w * k["metrics"]["gt_entropy"] for w, k in scored_a[:3]) / w_sum
+        w_sum = sum(w for w, _, _ in scored_a[:3])
+        item_burst = sum(w * k["metrics"]["gt_multiscale_burst"] for w, k, _ in scored_a[:3]) / w_sum
+        item_yoy_lead = sum(w * k["metrics"]["gt_yoy_lead"] for w, k, _ in scored_a[:3]) / w_sum
+        item_yoy_ratio = sum(w * k["metrics"]["gt_yoy_ratio"] for w, k, _ in scored_a[:3]) / w_sum
+        item_recent = sum(w * k["metrics"]["gt_recent_4w"] for w, k, _ in scored_a[:3]) / w_sum
+        item_entropy = sum(w * k["metrics"]["gt_entropy"] for w, k, _ in scored_a[:3]) / w_sum
         top_kw_obj = scored_a[0][1]
+        top_g_res = scored_a[0][2]
         lifecycle = top_kw_obj["metrics"]["lifecycle"]
     else:
-        item_burst, item_yoy_lead, item_yoy_ratio, item_recent, item_entropy, lifecycle = 1.0, 45.0, 1.0, 45.0, 0.9, "CLASSIC_EVERGREEN"
+        item_burst, item_yoy_lead, item_yoy_ratio, item_recent, item_entropy = 1.0, 45.0, 1.0, 45.0, 0.9
+        lifecycle = "EVERGREEN_NEUTRAL"
         top_kw_obj = None
+        top_g_res = {"ok": False, "score": 0.0, "matched_core_attributes": [], "conflicts": rejected_conflicts[:3], "similarity_components": {"attr_jaccard": 0.0, "token_cos": 0.0}, "match_rule_version": "gcore-v1"}
 
-    # Exogenous [X] average burst in same category (excluding matched [A] to prevent leakage — MuQAR principle)
+    # Exogenous [X] average burst in same category (strictly excluding matched [A])
     exog_burst = float(np.mean([k["metrics"]["gt_multiscale_burst"] for k in exog_x])) if exog_x else 1.0
     rel_burst_vs_cat = round(item_burst - exog_burst, 3)
 
-    # Bounded Trend Alignment Score Bonus in [-8.0, +6.0] (safe additive adjustment without corrupting V2 ML)
-    trend_bonus = 0.0
-    if lifecycle == "BREAKOUT_TRENDING":
-        trend_bonus += 4.5
-    elif lifecycle == "RISING_SEASONAL":
-        trend_bonus += 2.5
-    elif lifecycle == "OFF_SEASON":
-        trend_bonus -= 6.5
-    elif lifecycle == "FADING_STALE":
-        trend_bonus -= 3.5
-    trend_bonus += float(np.clip(rel_burst_vs_cat * 4.0, -2.0, 2.0))
-    trend_bonus = round(float(np.clip(trend_bonus, -8.0, 6.0)), 2)
+    # Hard rule from evaluate.md + ML Architect:
+    # Positive Trend_Discovery bonus MUST be 0.0 when GT origin is seasonal_prior/fallback/missing!
+    if top_kw_obj is None:
+        trend_disc_bonus = 0.0
+        trend_bonus = 0.0
+    elif gt_origin != "live":
+        trend_disc_bonus = 0.0
+        # Keep only negative off-season signal if clearly off-season; never grant positive boost from fallback prior
+        trend_bonus = -4.0 if lifecycle == "OFF_SEASON" else 0.0
+    else:
+        raw_b = 0.0
+        if lifecycle == "BREAKOUT_TRENDING":
+            raw_b += 4.5
+        elif lifecycle == "RISING_SEASONAL":
+            raw_b += 2.5
+        elif lifecycle == "OFF_SEASON":
+            raw_b -= 6.5
+        elif lifecycle == "FADING_STALE":
+            raw_b -= 3.5
+        raw_b += float(np.clip(rel_burst_vs_cat * 4.0, -2.0, 2.0))
+        trend_bonus = round(float(np.clip(raw_b, -8.0, 6.0)), 2)
+        trend_disc_bonus = round(max(0.0, trend_bonus), 2)
 
     cat_pack = (pack.get("by_category") or {}).get(category) or {}
-    # Pivot sourcing keywords from highest-burst keywords in the same category
     pivot_candidates = [k["keyword"] for k in (cat_pack.get("top_gt_keywords") or []) if k.get("lifecycle") in ("BREAKOUT_TRENDING", "RISING_SEASONAL", "CLASSIC_EVERGREEN")][:3]
 
     return {
         "available": True,
         "pack_updated_at": pack.get("updated_at"),
+        "source_provenance": source_prov,
         "target_wear_window": pack.get("target_wear_window"),
         "matched_trend_keyword": top_kw_obj["keyword"] if top_kw_obj else None,
-        "matched_data_origin": top_kw_obj["data_origin"] if top_kw_obj else None,
+        "matched_data_origin": top_kw_obj["data_origin"] if top_kw_obj else "unmatched_neutral",
+        "g_core_match": top_g_res,
         "qar_metrics": {
             "item_gt_burst_score": round(item_burst, 3),
             "item_gt_yoy_lead_score": round(item_yoy_lead, 1),
@@ -772,6 +890,7 @@ def match_trend_pulse_for_item(
             "exog_category_burst_avg": round(exog_burst, 3),
             "relative_burst_vs_category": rel_burst_vs_cat,
             "trend_lifecycle": lifecycle,
+            "trend_discovery_bonus": trend_disc_bonus,
             "trend_alignment_bonus": trend_bonus,
         },
         "hot_micro_trends_now": cat_pack.get("hot_micro_trends_now") or [],

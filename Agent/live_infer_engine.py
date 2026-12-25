@@ -50,6 +50,9 @@ if str(AGENT_DIR) not in os.sys.path:
 
 from dossier_builder import (
     assess_seasonality,
+    compute_unit_economics_guard,
+    detect_tight_or_cup_fit,
+    evaluate_policy_tier,
     match_formulas_for_row,
     match_rules_for_row,
     strip_brand_tokens,
@@ -251,7 +254,8 @@ class LiveProductInferEngine:
         self.context_rag: dict[str, Any] = {}
         self.engine_js: dict[str, Any] = {}
         self.extracted_rules: list[dict[str, Any]] = []
-        self.iso_calibrator: IsotonicRegression | None = None
+        self.iso_calibrator: list[IsotonicRegression] | None = None
+        self.calibrator_meta: dict[str, Any] = {}
         self._load_or_fit()
 
     def _load_or_fit(self) -> None:
@@ -294,43 +298,77 @@ class LiveProductInferEngine:
             OUT_DIR.mkdir(parents=True, exist_ok=True)
             CONTEXT_CACHE_PATH.write_bytes(pickle.dumps(self.context_rag))
 
-        # Fit lightweight Isotonic Regression Probability Calibrator (StreetStyle) on out-of-sample test scores (< 10ms)
-        self.iso_calibrator = self._fit_isotonic_calibrator()
+        # Fit 5-fold Cross-Fitted Train-OOF Isotonic Regression Calibrator (StreetStyle, 0% Test leakage!)
+        if os.environ.get("KBT_USE_OOF_ISOTONIC", "1") != "0":
+            self.iso_calibrator, self.calibrator_meta = self._fit_isotonic_calibrator()
+        else:
+            self.iso_calibrator, self.calibrator_meta = None, {"mode": "sigmoid_rollback_flag"}
 
-        print(f"[LiveInferEngine] Ready in {time.time() - t0:.2f}s (983 canonical designs + Post-Mortem RAG + Price Sweep + TrendPulse + Isotonic).")
+        print(
+            f"[LiveInferEngine] Ready in {time.time() - t0:.2f}s "
+            f"(983 designs + Post-Mortem RAG + Price Sweep + TrendPulse + Calibrator={self.calibrator_meta.get('mode')})."
+        )
 
-    def _fit_isotonic_calibrator(self) -> IsotonicRegression | None:
-        """Fit monotonic Isotonic Regression mapping V2 Cascade Score (0..100) -> Calibrated P(Net Winner)."""
-        try:
-            cs = self.engine_js.get("coldstart") or {}
-            items = cs.get("test_rows") or cs.get("test_items") or cs.get("top_test") or []
-            xs, ys = [], []
-            for r in items:
-                sc = r.get("score_v2") if r.get("score_v2") is not None else r.get("score")
-                if sc is None:
-                    continue
-                y_val = r.get("y_nw")
-                if y_val is None:
-                    cls_s = str(r.get("actual_class") or r.get("cls") or "")
-                    y_val = 1 if ("Net Winner" in cls_s or "Bán chạy" in cls_s) else 0
-                xs.append(float(sc))
-                ys.append(float(y_val))
-            if len(xs) >= 20 and len(set(ys)) >= 2:
-                iso = IsotonicRegression(y_min=0.02, y_max=0.92, out_of_bounds="clip")
-                iso.fit(np.array(xs, dtype=float), np.array(ys, dtype=float))
-                return iso
-        except Exception:
-            pass
-        return None
+    def _fit_isotonic_calibrator(self) -> tuple[list[IsotonicRegression], dict[str, Any]]:
+        """Fit 5-fold Cross-Fitted Isotonic Regression strictly on Train OOF rows (`not is_test`, 0% Test leakage).
+
+        Fail-fast: raises ValueError on schema mismatch instead of silently swallowing exceptions.
+        """
+        cs = self.engine_js.get("coldstart")
+        if not isinstance(cs, list) or len(cs) < 100:
+            raise ValueError(f"Expected engine_js['coldstart'] to be a list of >=100 rows, got {type(cs).__name__}")
+
+        train_rows = [r for r in cs if not bool(r.get("is_test"))]
+        test_ids = {str(r.get("id")) for r in cs if bool(r.get("is_test"))}
+        train_ids = {str(r.get("id")) for r in train_rows}
+        if train_ids & test_ids:
+            raise ValueError(f"Data leakage detected: {len(train_ids & test_ids)} overlapping IDs between train and test!")
+        if len(train_rows) < 500:
+            raise ValueError(f"Insufficient Train OOF rows for Isotonic calibration: {len(train_rows)}")
+
+        xs_list, ys_list = [], []
+        for r in train_rows:
+            sc = r.get("lgb_score")
+            y_val = r.get("y_net_winner")
+            if sc is None or y_val is None:
+                raise ValueError(f"Missing lgb_score/y_net_winner in coldstart Train row id={r.get('id')}")
+            xs_list.append(float(sc))
+            ys_list.append(float(int(y_val)))
+
+        xs = np.array(xs_list, dtype=float)
+        ys = np.array(ys_list, dtype=float)
+        if len(set(ys.tolist())) < 2:
+            raise ValueError("Train OOF labels have < 2 classes for Isotonic calibration.")
+
+        skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+        models: list[IsotonicRegression] = []
+        oof_preds = np.zeros(len(xs), dtype=float)
+        for tr_i, va_i in skf.split(xs, ys.astype(int)):
+            iso = IsotonicRegression(y_min=0.02, y_max=0.92, out_of_bounds="clip")
+            iso.fit(xs[tr_i], ys[tr_i])
+            oof_preds[va_i] = iso.predict(xs[va_i])
+            models.append(iso)
+
+        sig_preds = 1.0 / (1.0 + np.exp(-0.075 * (xs - 62.0)))
+        brier_iso = float(np.mean((oof_preds - ys) ** 2))
+        brier_sig = float(np.mean((sig_preds - ys) ** 2))
+        meta = {
+            "mode": "5fold_train_oof_isotonic",
+            "n_train_oof": len(xs),
+            "n_test_excluded": len(test_ids),
+            "brier_oof_iso": round(brier_iso, 5),
+            "brier_sigmoid": round(brier_sig, 5),
+            "brier_improved": brier_iso < brier_sig,
+        }
+        return models, meta
 
     def calibrate_net_winner_prob(self, v2_score_100: float, raw_cb_prob: float, raw_rf_prob: float) -> float:
-        """Return calibrated P(Net Winner) in % combining StreetStyle Isotonic Regression + smooth empirical prior."""
+        """Return calibrated P(Net Winner) in % using 5-fold Train-OOF Isotonic Ensemble."""
         base_blend = 0.50 * raw_cb_prob + 0.50 * raw_rf_prob
-        if self.iso_calibrator is not None:
-            iso_p = float(self.iso_calibrator.predict([float(v2_score_100)])[0])
-            cal_p = 0.72 * iso_p + 0.28 * float(np.clip(base_blend, 0.02, 0.90))
+        if self.iso_calibrator:
+            iso_p = float(np.mean([m.predict([float(v2_score_100)])[0] for m in self.iso_calibrator]))
+            cal_p = 0.78 * iso_p + 0.22 * float(np.clip(base_blend, 0.02, 0.90))
         else:
-            # Smooth sigmoid fallback centered at V2=60
             cal_p = 1.0 / (1.0 + np.exp(-0.075 * (float(v2_score_100) - 62.0)))
             cal_p = 0.65 * cal_p + 0.35 * float(np.clip(base_blend, 0.02, 0.90))
         return round(float(np.clip(cal_p, 0.02, 0.92)) * 100.0, 1)
@@ -1138,14 +1176,9 @@ class LiveProductInferEngine:
                     clone_match = {"type": f"FUZZY_CLONE ({int(jacc*100)}%)", **hr}
                     break
 
-        # 6. Size-issue share & Rule/Formula matching (now using VLM-enriched attributes too!)
+        # 6. Size-issue share & Rule/Formula matching (shared taxonomy with maternity/loungewear exemption)
         size_share = float(np.clip(b["rg_size"].predict(X_text_q)[0], 0.05, 0.90) * 100.0)
-        is_tight_fit = bool(
-            flags_dict.get("Dáng / chi tiết::Ôm (bodycon / fitted)", 0) > 0
-            or flags_dict.get("Tay / cổ áo::Quây / cúp ngực", 0) > 0
-            or flags_dict.get("Dáng / chi tiết::Khóa kéo", 0) > 0
-            or re.search(r"bodycon|corset|bustier|shapewear|fitted|tight|underwire|\bmini\b|jumpsuit|bodysuit", clean_text)
-        )
+        is_tight_fit = detect_tight_or_cup_fit(clean_text, flags_dict)
         if is_tight_fit:
             size_share = max(size_share, 52.0)
 
@@ -1169,38 +1202,13 @@ class LiveProductInferEngine:
         cat_shift_map = {str(c.get("category")): c for c in self.engine_js.get("trends", {}).get("cat_shift", [])}
         season = assess_seasonality(synth_rule_text, danh_muc, as_of, cat_shift_map)
 
-        # 7. Unit Economics & Break-Even Return Rate Guard
-        fee_rate = 0.10  # ~10% TikTok Shop US referral + payment fee
-        ret_loss_usd = 7.50  # average US return shipping + restocking/writeoff loss
-        pred_ret_prob = main_sc["pred_ret_pct"] / 100.0
-        net_rev_if_kept = price * (1.0 - fee_rate)
-        if cost_usd is not None and float(cost_usd) > 0:
-            c_val = float(cost_usd)
-            gross_margin_kept = net_rev_if_kept - c_val
-            # Expected profit = (1 - r) * (net_rev - cost) - r * (ret_loss + 0.35 * cost)
-            loss_if_returned = ret_loss_usd + 0.35 * c_val
-            breakeven_ret_pct = round(max(0.0, min(95.0, gross_margin_kept / max(0.01, gross_margin_kept + loss_if_returned) * 100.0)), 1)
-            exp_profit_per_ord = round((1.0 - pred_ret_prob) * gross_margin_kept - pred_ret_prob * loss_if_returned, 2)
-            unit_econ = {
-                "mode": "exact_with_source_cost",
-                "source_cost_usd": round(c_val, 2),
-                "assumed_platform_fee_pct": 10.0,
-                "gross_margin_if_kept_usd": round(gross_margin_kept, 2),
-                "breakeven_return_rate_pct": breakeven_ret_pct,
-                "expected_net_profit_per_order_usd": exp_profit_per_ord,
-                "is_margin_safe_at_predicted_return": exp_profit_per_ord >= 3.0,
-            }
-        else:
-            # Solve for max safe SHEIN cost to still yield >= $5.00 expected profit/order at pred_ret_prob
-            target_profit = 5.00
-            max_cost = ((1.0 - pred_ret_prob) * net_rev_if_kept - pred_ret_prob * ret_loss_usd - target_profit) / max(0.1, (1.0 - 0.65 * pred_ret_prob))
-            unit_econ = {
-                "mode": "target_cost_ceiling_estimate",
-                "assumed_platform_fee_pct": 10.0,
-                "assumed_return_handling_loss_usd": ret_loss_usd,
-                "max_safe_shein_cost_usd_for_5usd_profit": round(max(0.0, max_cost), 2),
-                "note_vi": f"Để lãi ròng ≥ $5/đơn ở giá bán ${price:.2f} (với hoàn dự báo {main_sc['pred_ret_pct']:.1f}%), giá nhập SHEIN cần ≤ ${max(0.0, max_cost):.2f}.",
-            }
+        # 7. Unit Economics & Break-Even Return Rate Guard (shared with batch dossier_builder for 100% parity)
+        unit_econ = compute_unit_economics_guard(
+            price_usd=price,
+            pred_ret_pct=main_sc["pred_ret_pct"],
+            cost_usd=cost_usd,
+            piece_count=int(so_mon),
+        )
 
         # 8. Category, Color & Episodic Memory Context
         cat_bench = rag["cat_benchmarks"].get(danh_muc, {})
@@ -1229,7 +1237,7 @@ class LiveProductInferEngine:
             raw_rf_prob=main_sc["p_rf_cls"],
         )
 
-        # Parse image data URL
+        # Parse image data URL before policy evaluation
         has_image, mime_type, b64_data, img_kb = False, None, None, 0.0
         if image_data_url and image_data_url.startswith("data:image/"):
             m_img = re.match(r"^data:(image/[a-zA-Z0-9.+-]+);base64,(.+)$", image_data_url.strip(), re.DOTALL)
@@ -1237,6 +1245,35 @@ class LiveProductInferEngine:
                 mime_type, b64_data = m_img.group(1), m_img.group(2).strip()
                 has_image = True
                 img_kb = round(len(b64_data) * 3 / 4 / 1024.0, 1)
+
+        policy_eval = evaluate_policy_tier(
+            title=title_clean,
+            category=danh_muc,
+            price_usd=price,
+            piece_count=int(so_mon),
+            vetoed=main_sc["vetoed"],
+            veto_reasons=main_sc["veto_reasons"],
+            unit_economics=unit_econ,
+            seasonality=season,
+            neg_rules=neg_rules,
+            matched_formulas=matched_formulas,
+            has_image=has_image,
+            external_trend_pulse=external_trend_pulse,
+        )
+        gt_origin = (external_trend_pulse.get("source_provenance") or {}).get("origin", "missing")
+        source_provenance = {
+            "gt": external_trend_pulse.get("source_provenance") or {"origin": "missing", "as_of": as_of, "coverage": 0.0, "freshness_days": None, "version": "signal-v1"},
+            "vlm": {"origin": "live" if has_image else "missing", "as_of": as_of, "coverage": 1.0 if has_image else 0.0, "freshness_days": 0, "version": "signal-v1"},
+            "economics": {"origin": "live" if (cost_usd is not None and float(cost_usd) > 0) else "fallback", "as_of": as_of, "coverage": 1.0 if (cost_usd is not None and float(cost_usd) > 0) else 0.5, "freshness_days": 0, "version": "kbt-us-tiktok-v1"},
+            "calibrator": self.calibrator_meta,
+        }
+        missing_evidence: list[str] = []
+        if not has_image:
+            missing_evidence.append("MANUAL_VISUAL_CHECK_REQUIRED")
+        if unit_econ.get("economics_status") == "ECONOMICS_UNKNOWN":
+            missing_evidence.append("ECONOMICS_UNKNOWN")
+        if gt_origin in ("seasonal_prior", "fallback", "missing"):
+            missing_evidence.append(f"GT_{gt_origin.upper()}")
 
         pid = str(product_code or "").strip() or "LIVE_NEW"
         geekbi_url = f"https://www.geekbi.com/shein/goods/detail?goodsId={pid}&siteId=2" if pid.isdigit() else None
@@ -1333,6 +1370,9 @@ class LiveProductInferEngine:
             "seasonality_and_timing": season,
             "external_trend_pulse": external_trend_pulse,
             "adaptive_niche_search": adaptive_niche_search,
+            "policy_guard": policy_eval,
+            "source_provenance": source_provenance,
+            "missing_evidence": missing_evidence,
             "multimodal_visual": {
                 "has_image": has_image,
                 "visual_status": "image_uploaded" if has_image else "no_image_uploaded",
