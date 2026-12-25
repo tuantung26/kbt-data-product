@@ -5,39 +5,49 @@
 
 ---
 
-## 0. Luồng Hệ Thống Này Làm Được Gì? (Tóm Tắt Chức Năng & Đầu Vào / Đầu Ra)
+## 0. Luồng hệ thống
 
-**`KBT-TrendPulse` là một pipeline lọc, chấm điểm và xếp hạng sản phẩm mới trước khi nhập bán (Pre-Sale Product Selection & Demand Timing)** cho mảng thời trang nữ (nguồn SHEIN US → bán trên TikTok Shop US).
+`KBT-TrendPulse` giúp chọn sản phẩm thời trang nữ nên thử bán trên TikTok Shop US.
 
-Thay vì phải rà thủ công hàng trăm đến hàng nghìn mẫu ứng viên mỗi đợt, hệ thống tự động thực hiện trọn vẹn 4 tác vụ:
-1. **Lọc & xếp hạng `N` sản phẩm mới về Top-K mẫu đáng ưu tiên test nhất** (quy mô `N → Shortlist M → Top-K` cấu hình linh hoạt, ví dụ `1.000 → 100 → 30` hoặc `50 → 25 → 10`), tối ưu theo **khả năng tạo đơn ròng sau hoàn** thay vì chỉ đơn gộp.
-2. **Chặn sớm rủi ro tài chính & thời điểm:** tự động loại hàng dưới sàn hòa vốn, hàng trái mùa/trễ hạn giao sang Mỹ, mẫu trùng lặp khác tên shop, và cảnh báo sớm các mẫu có nguy cơ hoàn cao (lệch size, vải mỏng/xuyên thấu).
-3. **Bắt sóng xu hướng theo mốc thời gian muốn bán:** đối chiếu với chuỗi tìm kiếm Mỹ 52 tuần + tốc độ bán thực tế trên SHEIN US để cứu các mẫu đang vào pha tăng trưởng và chặn các mẫu đang ở đỉnh sắp rơi.
-4. **Xuất hồ sơ giải thích 360° & gợi ý thực thi:** trả về lý do ủng hộ/phản biện, trần giá nhập tối đa để có lãi, hạn chót đặt hàng và bộ từ khóa SEO / hook video TikTok US cho từng SKU.
+```text
+Sản phẩm ứng viên
+      ↓
+Lọc trùng, lỗi, rủi ro và hàng trái mùa
+      ↓
+ML chấm điểm nhu cầu và nguy cơ hoàn
+      ↓
+Bổ sung Google Trends, mùa vụ và tốc độ bán SHEIN US
+      ↓
+Tạo hồ sơ giải thích cho từng sản phẩm
+      ↓
+Chọn Top-K đa dạng theo danh mục và thương hiệu
+```
 
-### Đầu vào (Input) → Đầu ra (Output) cụ thể
+Hệ thống ưu tiên **đơn ròng sau hoàn**, không chỉ tổng số đơn. Đầu vào chính là tên và giá sản phẩm; có thể thêm mã sản phẩm, danh mục, ảnh, giá vốn và ngày dự kiến bán. Đầu ra là danh sách Top-K kèm điểm số, rủi ro hoàn, thời điểm bán, cảnh báo và lý do đề xuất.
 
-| Thành phần | Nội dung cụ thể | Ví dụ thực tế |
-|---|---|---|
-| **Đầu vào — Danh sách sản phẩm (`N` SKU)** | Bắt buộc: `title` (tên sản phẩm), `price_usd` (giá bán dự kiến).<br/>Tùy chọn: `product_code` (mã SHEIN), `category`, `brand`, `image` (ảnh sản phẩm), `source_cost_usd` (giá nhập gốc). | 500 hoặc 1.000 mẫu thời trang nữ mới lấy từ SHEIN US *(hoặc chấm lẻ 1 mẫu trực tiếp trên Dashboard Tab 7)*. |
-| **Đầu vào — Mốc thời gian** | `as_of` (ngày ra quyết định) và/hoặc `target_sell_date` (ngày dự kiến mở bán trên sàn — tùy chọn; nếu bỏ trống hệ thống tự cộng `+16 ngày` lead-time). | `as_of = 2026-12-25`, `target_sell_date = 2027-02-01` (nhắm sóng Valentine). |
-| **Đầu ra — Danh sách xếp hạng (`Top-K`)** | Danh mục `Top-K` sản phẩm đã đa dạng hóa theo danh mục & thương hiệu (kèm danh sách ứng viên dự bị & danh sách bị loại kèm lý do). | Top 10 / 30 / 50 mẫu ưu tiên nhập test cho đợt bán `2027-02-01`. |
-| **Đầu ra — Hồ sơ JSON chi tiết cho từng SKU** | • `decision`: `PRIORITY_TEST` / `TEST_WITH_SIZE_GUARD` / `TEST_SMALL` / `HOLD_OFF_SEASON` / `SKIP_RISK`<br/>• `v2_score`, `final_hybrid_score`, `predicted_return_risk_pct`<br/>• `unit_economics`: trần giá nhập tối đa (`max_safe_shein_cost_usd`) hoặc lãi ròng/đơn (`net_profit_per_order`)<br/>• `seasonality_and_timing`: `target_sell_start`, `order_deadline`, trạng thái pha xu hướng (`EMERGING`/`PEAKING`/`CONFLICT`)<br/>• `reasoning_vi` (Bull vs. Bear) & `keyword_strategy` (SEO + video hooks) | Ví dụ: SKU `#522987402` → `v2_score: 86.4`, `pred_return: 18.2%`, `order_deadline: 2027-01-16`, `max_safe_cost: $12.40`, kèm 2 mẫu lịch sử tương đồng và bộ từ khóa TikTok US. |
-
----
-
-## 1. Bốn Thách Thức Kỹ Thuật Cốt Lõi Của Bài Toán
-
-1. **Cold-Start (Thiếu lịch sử bán ở cấp SKU):** Sản phẩm ứng viên mới hoàn toàn chưa có dữ liệu bán hàng trên kênh TikTok Shop US; mô hình chỉ có thể khai thác metadata tiền bán hàng (tên sản phẩm, danh mục, thương hiệu, giá bán dự kiến, ảnh sản phẩm nếu có).
-2. **Tối ưu theo Đơn ròng thay vì Đơn gộp (Net-Order & Return-Risk Objective):** Tỷ lệ hoàn hàng thời trang nữ trên US thường cao (20–45%). Một SKU có lượng đơn gộp lớn nhưng tỷ lệ hoàn cao sẽ âm biên lợi nhuận sau khi trừ phí sàn và chi phí xử lý hoàn.
-3. **Độ trễ chuỗi cung ứng (Lead-Time Shift):** Chu kỳ từ lúc chốt nhập đến khi hàng sẵn sàng bán & có hiệu ứng video kéo dài khoảng `14–21 ngày`. Do đó bài toán là **dự báo cầu tại cửa sổ tương lai `t_target = [t + 16d, t + 46d]`**, không phải đo mức độ phổ biến tại ngày hiện tại `t`.
-4. **Chống nhiễu tín hiệu ngoại sinh (Exogenous Signal Noise):** Tín hiệu xu hướng bên ngoài (Google Trends, dữ liệu crawl thị trường) có độ nhiễu cao và dễ lệch phân phối với tệp khách của KBT; cần cơ chế cách ly để không làm suy giảm mô hình lõi.
+> Pipeline hiện tại không crawl hoặc phân tích video. Dữ liệu Fashion-Vault được crawl riêng vào `data_crawl/`, sau đó ingestor mới nạp vào TrendPulse.
 
 ---
 
-## 2. Kiến Trúc Pipeline 3 Tầng (Multi-Stage Hybrid Architecture)
+## 1. Ba bước xử lý chính
 
-Hệ thống tách bạch rõ **tầng tất định (Deterministic Guards)**, **tầng học máy thống kê & chuỗi thời gian (Statistical ML & Time-Series)**, và **tầng suy luận ngữ cảnh đa phương thức (Multimodal LLM + Portfolio Optimization)**.
+### Bước 1 — Lọc an toàn
+
+Chuẩn hóa tên và thuộc tính, gộp sản phẩm trùng, loại mẫu dưới ngưỡng kinh tế, rủi ro cao hoặc không còn đúng mùa bán.
+
+### Bước 2 — Chấm điểm
+
+Các mô hình ML dự đoán khả năng tạo đơn ròng và rủi ro hoàn. Google Trends, mùa vụ và tốc độ bán SHEIN US chỉ đóng vai trò tín hiệu bổ sung, có kiểm tra độ mới và độ phủ.
+
+### Bước 3 — Chọn danh sách cuối
+
+Hệ thống tạo hồ sơ bằng chứng, áp dụng policy guard, rồi chọn Top-K có điểm tốt và không bị tập trung quá nhiều vào một danh mục hoặc thương hiệu.
+
+---
+
+## 2. Kiến trúc kỹ thuật
+
+Ba tầng tương ứng là **lọc an toàn**, **chấm điểm ML và trend**, và **ra quyết định cuối**. Chi tiết module và thuật toán nằm ở các mục sau.
 
 ```mermaid
 flowchart TD
@@ -151,63 +161,3 @@ Chịu trách nhiệm cứu các SKU nằm ngoài `K_core` nhưng có tín hiệ
 
 ---
 
-## 3. Kiểm Chứng Thực Nghiệm (Evaluation Harness & Benchmark Results)
-
-Hệ thống có bộ test tự động và hai giao thức đánh giá tách biệt tập Test (mục tiêu 0% data leakage). Các con số benchmark bên dưới là **benchmark snapshot** của một lần chạy trước; cần đối chiếu `git commit`, input snapshot và run log tương ứng trước khi dùng làm claim hiện trạng. Không nên hiểu các số liệu này là kết quả tự động được cập nhật sau mỗi lần crawl:
-
-1. **Causal Walk-Forward Replay** ([Agent/walkforward_replay.py](file:///c:/dataproduct/Agent/walkforward_replay.py)) trên 9 mốc lịch sử (`110` bản ghi):
-   - Tỷ lệ lọt hàng trái mùa (`Stale_Off_Season_Rate`): **`0.0%`** *(Gate: `< 5.0%` — PASS)*.
-   - Tracking Signal (`|TS|`): **`1.93`** *(Gate: `< 3.75` — PASS)*.
-   - Vượt baseline naive ở `5/9` cửa sổ.
-
-2. **5-Seed Rotated Benchmark** ([Agent/multi_seed_benchmark.py](file:///c:/dataproduct/Agent/multi_seed_benchmark.py)):
-   - *Cấu hình benchmark:* Xoay 5 random seeds (`42, 101, 2026, 777, 999`), mỗi seed giữ 50 mẫu holdout → rút gọn Shortlist 25 → chốt Top 10 *(chỉ là tham số của bài test đối chứng; trong production quy mô `N → M → K` thay đổi linh hoạt)*.
-   - Báo cáo **Dual-View** song song cả **Full Pool** và **Ex-Hero** (loại trừ SKU ngoại lai `#522987402`) để đánh giá chính xác mức cải thiện thực chất:
-
-| Metric (Trung bình 5 Seeds) | Random Baseline | Frozen V2 ML (`A0`) | **TrendPulse v3 (`A2` + `data_crawl`)** | Delta (`v3` vs `A0`) |
-|---|---:|---:|---:|---|
-| `Recall@Shortlist` (Net Winners) | 50.0% | 54.3% | **60.0%** | **+5.7 pp** |
-| `net_winners_rescued_from_rank_26_plus` (tổng 5 runs) | 0 | 0 | **5** | **+5 NW** |
-| Net Order Share (Full Pool) | 20.0% (`1.00×`) | 44.4% (`2.22×`) | **45.1% (`2.26×`)** | **+0.7 pp** |
-| Net Revenue (Full Pool, avg/run) | ~\$949 | \$1,656.69 | **\$1,684.68** | **+\$27.99/run** |
-| **Ex-Hero Net Orders** (bỏ `#522987402`) | — | 16.2 | **17.0** | **+0.8/run** |
-| **Ex-Hero Net Revenue** (bỏ `#522987402`) | ~\$360 | \$435.69 | **\$463.68** | **+6.4% (+\$27.99/run)** |
-| Total Return Traps (5 runs) | ~10 | 5 | **4** | **-20%** |
-| Distinct Categories (avg/run) | — | 4.6 | **5.2** | **+0.6** |
-
-> *Ghi chú ablation:* Nhánh `NMF Style Anchor (A4)` đã được hạ cấp về `research-only` (`KBT_ENABLE_NMF_ANCHOR=0` mặc định) vì không mang lại uplift vượt `A2` trên OOF CV.
-
----
-
-## 4. Ranh Giới Triển Khai (GO / NO-GO) & Data Gaps
-
-### Hiện trạng triển khai
-- **GO (Sẵn sàng dùng ngay):**
-  - Chạy như lớp **Candidate Shortlisting, Timing/Risk Guard & Decision Support** (Human-in-the-loop) qua Dashboard API (`live_infer_server.py`, port `8765`) hoặc batch CLI (`eval_trendpulse_test.py`).
-  - Logging & audit trail đầy đủ cho mọi lần chạy tại `logs/run_history.jsonl` và endpoint `/api/logs`.
-- **NO-GO (Chưa tự động hóa hoàn toàn):**
-  - Không dùng để auto-purchasing / auto-scaling ngân sách quảng cáo khi chưa lấp đủ 3 khoảng trống dữ liệu dưới đây.
-
-### 3 Data Gaps cần bổ sung ở giai đoạn tiếp theo
-1. **Product Image Coverage (`data/product_images/`):** Hạ tầng `visual_feature_extractor.py` đã sẵn sàng. Ingestor có thể tải ảnh từ URL sản phẩm Fashion-Vault và copy các mã overlap vào `data/product_images/`; lần crawl hiện tại đã tạo 354 ảnh Hot SHEIN US và 33 ảnh trong `data/product_images/` (con số overlap có thể thay đổi theo snapshot). Cần đạt `>= 200` ảnh Train và vượt ablation gate trước khi kích hoạt `KBT_USE_VISUAL_FEATURES=1`.
-2. **Actual Source Cost (`source_cost_usd`):** Schema `unit_economics` đã hỗ trợ đủ 6 trường chi phí/lợi nhuận; khi có giá vốn nhập thực tế sẽ chuyển từ chế độ `cost_ceiling_estimate` sang tối ưu trực tiếp theo `Return-Adjusted Expected Profit`.
-3. **Weekly/Daily Panel Data (`product × time_bucket`):** Hiện tập 983 mẫu là snapshot cộng dồn ~6 tháng. `data_crawl/` hiện được cập nhật thủ công; scheduler/crawler định kỳ chưa được triển khai trong repository. Nếu duy trì crawl có timestamp theo tuần/ngày trong 4–6 tuần, có thể mở khóa Time Analysis Tầng B (*Direct Multi-Horizon Forecasting `y(i, t+h)`* cho `h ∈ {2w, 4w, 6w}` + STL Decomposition + `Cauchy Q90`).
-
----
-
-## 5. Tham Chiếu Nhanh Vận Hành Cho Dev
-
-- **Môi trường:** `C:\dataproduct\.venv` (Python 3.12, danh sách dependency tại [requirements.txt](file:///c:/dataproduct/requirements.txt)).
-- **Chạy Unit Tests (CI Tier A):**
-  ```powershell
-  .\.venv\Scripts\python.exe Agent/tests/test_v3_visual_time_policy.py
-  .\.venv\Scripts\python.exe Agent/tests/test_trendpulse_v2.py
-  ```
-- **Chạy Evaluation & Benchmark:**
-  ```powershell
-  .\.venv\Scripts\python.exe Agent/eval_trendpulse_test.py --as-of 2026-12-25 --target-sell-date 2027-02-01
-  .\.venv\Scripts\python.exe Agent/walkforward_replay.py
-  .\.venv\Scripts\python.exe Agent/multi_seed_benchmark.py
-  ```
-- **Nạp dữ liệu crawl mới & ảnh:** `.\.venv\Scripts\python.exe Agent/fashion_vault_ingestor.py`
-- **Khởi chạy Dashboard & Live API:** Xem chi tiết trong [run.md](file:///c:/dataproduct/run.md).
