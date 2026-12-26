@@ -298,6 +298,32 @@ def test_forward_time_features_12_months() -> None:
     assert traj["slope_4w"] > 0
 
 
+def test_crawlora_sold_out_hard_block_and_price_parse() -> None:
+    from crawlora_backfill import parse_usd_price
+
+    assert parse_usd_price("$23.48") == 23.48
+    assert parse_usd_price("HK$119.00") == 119.0
+    assert parse_usd_price(None) is None
+
+    ue = compute_unit_economics_guard(30.0, 20.0, cost_usd=None)
+    pol = evaluate_policy_tier(
+        title="Women Satin Midi Dress",
+        category="Váy liền",
+        price_usd=30.0,
+        piece_count=1,
+        vetoed=False,
+        veto_reasons=[],
+        unit_economics=ue,
+        seasonality={"holiday_tag": "EVERGREEN", "window_status": "EVERGREEN_OR_NORMAL"},
+        neg_rules=[],
+        matched_formulas=[],
+        has_image=True,
+        shein_crawlora={"sold_out": True, "shein_us_retail_price_usd": 23.48},
+    )
+    assert pol["policy_tier"] == "HARD_BLOCK"
+    assert any("SHEIN_SOLD_OUT" in r for r in pol["hard_block_reasons"])
+
+
 if __name__ == "__main__":
     tests = [
         test_zero_images_missingness_safe_nan,
@@ -309,6 +335,7 @@ if __name__ == "__main__":
         test_mcp_stale_or_low_coverage_zero_bonus,
         test_unit_economics_schema_and_unknown_guard,
         test_forward_time_features_12_months,
+        test_crawlora_sold_out_hard_block_and_price_parse,
     ]
     for fn in tests:
         fn()

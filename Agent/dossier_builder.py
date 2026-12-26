@@ -230,6 +230,7 @@ def evaluate_policy_tier(
     matched_formulas: list[dict[str, Any]],
     has_image: bool,
     external_trend_pulse: dict[str, Any] | None = None,
+    shein_crawlora: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """3-Tier Deterministic Policy Matrix (HARD_BLOCK / RISK_PENALTY / MANUAL_REVIEW / CLEAR). LLM cannot override."""
     hard_reasons: list[str] = []
@@ -238,6 +239,8 @@ def evaluate_policy_tier(
 
     if vetoed:
         hard_reasons.extend(veto_reasons or ["Vi phạm Chốt 1 Veto Gate"])
+    if (shein_crawlora or {}).get("sold_out") is True:
+        hard_reasons.append("SHEIN_SOLD_OUT (hết hàng trên SHEIN US theo Crawlora)")
     if category == "Trang trí / quà" or NON_APPAREL_PAT.search(str(title or "")):
         hard_reasons.append("Non-apparel / Trang trí quà tặng (loại khỏi phễu thời trang)")
     h_tag = str((seasonality or {}).get("holiday_tag") or "EVERGREEN")
@@ -672,6 +675,12 @@ def build_shortlist_dossiers(
     cat_shift_map = {str(c.get("category")): c for c in cat_shift_list}
 
     # Build lightweight pre-sale candidate records for pool[:M_oof] (or [:shortlist_k] in legacy mode)
+    try:
+        from crawlora_backfill import load_crawlora_catalog
+        crawlora_map = load_crawlora_catalog()
+    except Exception:
+        crawlora_map = {}
+
     eval_window = deduped[: max(shortlist_k, m_oof)] if enable_tier15_reranker else deduped[:shortlist_k]
     enriched_pool: list[tuple[dict[str, Any], dict[str, Any], dict[str, Any]]] = []
     hard_blocked_tier1 = 0
@@ -709,6 +718,21 @@ def build_shortlist_dossiers(
                 enable_mcp_vel=enable_mcp_vel,
             )
 
+        crawl_rec = crawlora_map.get(pid)
+        shein_crawlora = None
+        if crawl_rec and crawl_rec.get("status") == "found":
+            shein_crawlora = {
+                "shein_us_retail_price_usd": crawl_rec.get("usd_price"),
+                "comment_avg": crawl_rec.get("comment_avg"),
+                "comment_count": crawl_rec.get("comment_count"),
+                "sold_out": crawl_rec.get("sold_out"),
+                "on_sale": crawl_rec.get("on_sale"),
+                "category_name": crawl_rec.get("category_name"),
+                "store_code": crawl_rec.get("store_code"),
+                "detail_images_count": crawl_rec.get("detail_images_count"),
+                "fetched_at": crawl_rec.get("fetched_at"),
+            }
+
         policy_eval = evaluate_policy_tier(
             title=title_s,
             category=cat_s,
@@ -722,6 +746,7 @@ def build_shortlist_dossiers(
             matched_formulas=matched_formulas,
             has_image=vis["has_image"],
             external_trend_pulse=ext_tp,
+            shein_crawlora=shein_crawlora,
         )
 
         gt_prov = (ext_tp or {}).get("source_provenance") or {
@@ -839,6 +864,8 @@ def build_shortlist_dossiers(
             dossier_obj["missing_evidence"] = missing_ev
             if ext_tp is not None:
                 dossier_obj["external_trend_pulse"] = ext_tp
+            if shein_crawlora is not None:
+                dossier_obj["shein_crawlora_evidence"] = shein_crawlora
             if nmf_anchor is not None:
                 dossier_obj["nmf_style_anchor"] = nmf_anchor.score_item(title_s)
 
