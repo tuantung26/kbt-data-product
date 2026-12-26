@@ -12,6 +12,7 @@ Two-Pass Multimodal Sandwich Architecture:
     Episodic Category Lessons) using a Dialectical Bull-vs-Bear rubric.
 """
 from __future__ import annotations
+import hashlib
 import json
 import os
 import re
@@ -61,7 +62,15 @@ NGUYÊN TẮC CỨNG (BẮT BUỘC TUÂN THỦ):
    - `bear_case_vi`: bắt buộc đóng vai người phản biện chỉ ra 2 rủi ro lớn nhất (đặc biệt đối chiếu `neighborhood_return_post_mortem` — các lý do khách Mỹ từng trả hàng ở 15 mẫu tương tự, `negative_rules_matched`, `stage1_veto`, `novelty_assessment` và `episodic_category_lessons`).
 4. TỐI ƯU KHUNG GIÁ (`price_sensitivity_sweep` & `unit_economics`):
    - Đối chiếu các mốc giá trong `price_sensitivity_sweep`: nếu mức giá hiện tại dính Veto hoặc điểm thấp hơn hẳn mốc `optimal_price_point`, phải chỉ rõ mức giá tối ưu nên đặt trong `optimal_price_note_vi`, kèm trần giá nhập an toàn từ `unit_economics`.
-5. QUY TẮC QUYẾT ĐỊNH:
+5. PHÂN TÍCH TREND THỜI ĐIỂM & PAIN POINTS KHÁCH MỸ (`external_trend_pulse`):
+   - Đối chiếu `external_trend_pulse` (Google Trends 52 tuần tại Mỹ: `gt_yoy_ratio`, `gt_multiscale_burst` kiểu Snapchat, `relative_burst_vs_category` kiểu MuQAR `[A+X]`, `trend_lifecycle`), `hot_micro_trends_now`, và **Pain Points thật của khách Mỹ** (`us_customer_pain_points`).
+   - Nếu sản phẩm thuộc `FADING_STALE` hoặc `OFF_SEASON` hoặc ảnh sản phẩm để lộ đúng pain-point khách Mỹ hay phàn nàn (vd: xuyên thấu/thiếu lót, dễ tuột dây, form chật eo), bắt buộc đưa vào `bear_case_vi`.
+6. XUẤT BỘ KEYWORD HÀNH ĐỘNG 3 CHIỀU (`keyword_strategy`):
+   - `tiktok_us_seo_keywords`: 5–6 cụm từ khóa tiếng Anh tự nhiên chuẩn SEO TikTok Shop US khớp sản phẩm & đúng cửa sổ mặc hàng (`target_wear_window`).
+   - `pain_point_video_hooks`: 2–3 câu hook video/bullet ngắn (tiếng Anh kèm chú thích tiếng Việt) giải quyết thẳng pain-point khách Mỹ từ `us_customer_pain_points` và `neighborhood_return_post_mortem`.
+   - `pivot_sourcing_keywords`: nếu quyết định là `SKIP_RISK` hoặc `HOLD_OFF_SEASON`, đề xuất 3 từ khóa sản phẩm thay thế đang có đà tăng mạnh (`top_category_pivot_keywords` / `hot_micro_trends_now`) trong cùng danh mục để team sourcing xoay trục; nếu sản phẩm nên bán, có thể gợi ý 1–2 biến thể mở rộng hoặc để mảng rỗng `[]`.
+   - `research_queries`: nếu `novelty_assessment.level == "NOVEL_NICHE_LOW_PRECEDENT"`, gợi ý 2 truy vấn Google Trends / TikTok để team kiểm chứng thêm; ngược lại để `[]`.
+7. QUY TẮC QUYẾT ĐỊNH:
    - Nếu `stage1_veto.vetoed = true` ở mọi mức giá khả thi hoặc rủi ro chất liệu/luật âm áp đảo: chọn `SKIP_RISK`.
    - Nếu mẫu lễ hội trễ hạn ship US (~10 ngày) hoặc trái mùa cứng: chọn `HOLD_OFF_SEASON`.
    - Nếu sức bán/điểm V2 tốt nhưng rủi ro hoàn đến từ lệch size/form ôm (`is_tight_or_cup_fit = true` hoặc `neighborhood_return_post_mortem` báo lỗi Size nhỏ/Size to cao): chọn `TEST_WITH_SIZE_GUARD` kèm hướng dẫn bảng size inch US sát đúng lỗi của mẫu đàn anh.
@@ -70,7 +79,7 @@ NGUYÊN TẮC CỨNG (BẮT BUỘC TUÂN THỦ):
 Trả về ĐÚNG 1 ĐỐI TƯỢNG JSON HỢP LỆ (không kèm markdown thừa):
 {
   "bull_case_vi": ["luận điểm thuận 1 có số liệu", "luận điểm thuận 2 có số liệu"],
-  "bear_case_vi": ["rủi ro phản biện 1 (nêu rõ bệnh án hoàn mẫu tương tự / luật âm / Veto)", "rủi ro phản biện 2"],
+  "bear_case_vi": ["rủi ro phản biện 1 (nêu rõ bệnh án hoàn mẫu tương tự / luật âm / Veto / TrendPulse)", "rủi ro phản biện 2"],
   "optimal_price_note_vi": "khuyến nghị mức giá bán tối ưu từ bảng quét giá & trần giá nhập an toàn",
   "decision": "PRIORITY_TEST | TEST_WITH_SIZE_GUARD | TEST_SMALL | HOLD_OFF_SEASON | SKIP_RISK",
   "agent_delta": 0.0,
@@ -78,8 +87,14 @@ Trả về ĐÚNG 1 ĐỐI TƯỢNG JSON HỢP LỆ (không kèm markdown thừa
   "visual_verdict": "strong_tiktok_fit | acceptable | high_expectation_gap | unavailable_no_image",
   "visual_notes": "nhận xét chi tiết về ảnh thật (chất vải, phom, nguy cơ khác ảnh) hoặc ghi rõ chưa có ảnh",
   "size_guard_note": "hướng dẫn bảng size US (inch) / mô tả listing khắc phục đúng lỗi hoàn của các mẫu tương tự, hoặc null",
+  "keyword_strategy": {
+    "tiktok_us_seo_keywords": ["keyword 1", "keyword 2", "keyword 3", "keyword 4", "keyword 5"],
+    "pain_point_video_hooks": ["hook 1 giải quyết pain-point khách Mỹ", "hook 2"],
+    "pivot_sourcing_keywords": ["từ khóa xoay trục 1 nếu SKIP/HOLD"],
+    "research_queries": []
+  },
   "recommended_action_vi": "1 câu hành động thực thi cụ thể cho team vận hành",
-  "reasoning_vi": "3-4 câu tổng hợp sắc bén kết nối điểm V2, bệnh án hoàn KNN, độ nhạy giá, mùa vụ và thị giác để đi tới quyết định cuối"
+  "reasoning_vi": "3-4 câu tổng hợp sắc bén kết nối điểm V2, xác suất hiệu chuẩn, bệnh án hoàn KNN, độ nhạy giá, tín hiệu TrendPulse 52w và thị giác để đi tới quyết định cuối"
 }"""
 
 _KNOWN_FPT_MODEL_ALIASES: dict[str, str] = {
@@ -222,12 +237,29 @@ def extract_visual_features_vlm(
     model_override: str | None = None,
 ) -> dict[str, Any] | None:
     """Pass 0: Inspect Image + Title via Multimodal VLM to fill Closed-Schema ML attributes before running CatBoost/RuleFit/KNN."""
+    if os.environ.get("KBT_STEP0_VLM", "1") == "0":
+        return None
     if not image_data_url or not image_data_url.startswith("data:image/"):
         return None
     m_img = re.match(r"^data:(image/[a-zA-Z0-9.+-]+);base64,(.+)$", image_data_url.strip(), re.DOTALL)
     if not m_img:
         return None
     mime, b64 = m_img.group(1), m_img.group(2).strip()
+
+    # Sprint 4: Lightweight sha256 cache for Step-0 VLM visual feature extraction
+    cache_key = hashlib.sha256(f"{title.strip().lower()}|{b64[:4096]}|{len(b64)}".encode("utf-8")).hexdigest()[:20]
+    cache_path = ROOT / "Agent" / "cache" / "step0_vlm_cache.json"
+    cache_db: dict[str, Any] = {}
+    if cache_path.exists():
+        try:
+            cache_db = json.loads(cache_path.read_text(encoding="utf-8"))
+            if cache_key in cache_db:
+                hit = dict(cache_db[cache_key])
+                hit["cache_hit"] = True
+                hit["latency_ms"] = 0
+                return hit
+        except Exception:
+            cache_db = {}
 
     env = load_dotenv_vars()
     api_key = env.get("FPT_API_KEY") or env.get("OPENAI_API_KEY")
@@ -273,6 +305,12 @@ def extract_visual_features_vlm(
             parsed = extract_json_object(data["choices"][0]["message"]["content"])
             parsed["latency_ms"] = int(round((time.time() - t0) * 1000))
             parsed["extractor_model"] = resolved_model
+            try:
+                cache_path.parent.mkdir(parents=True, exist_ok=True)
+                cache_db[cache_key] = parsed
+                cache_path.write_text(json.dumps(cache_db, ensure_ascii=False, indent=2), encoding="utf-8")
+            except Exception:
+                pass
             return parsed
         elif gemini_key:
             gm = model_override or env.get("KBT_VLM_MODEL") or "gemini-2.5-flash"
@@ -307,6 +345,8 @@ def build_vlm_user_prompt(dossier: dict[str, Any]) -> dict[str, Any]:
         "quantitative_signals", "neighborhood_return_post_mortem", "price_sensitivity_sweep",
         "category_and_color_benchmark", "novelty_assessment", "unit_economics",
         "episodic_category_lessons", "statistical_evidence", "seasonality_and_timing",
+        "external_trend_pulse", "adaptive_niche_search",
+        "policy_guard", "source_provenance", "missing_evidence",
     ]
     out = {k: dossier.get(k) for k in keys_order if dossier.get(k) is not None}
     out["multimodal_visual"] = vis
@@ -356,9 +396,10 @@ def call_openai_vlm(
     else:
         user_content = prompt_text
 
+    temp_val = float(os.environ.get("KBT_LLM_TEMPERATURE", "0.0"))
     payload_dict: dict[str, Any] = {
         "model": resolved_model,
-        "temperature": 0.12,
+        "temperature": temp_val,
         "response_format": {"type": "json_object"},
         "messages": [
             {"role": "system", "content": SYSTEM_RUBRIC_VI},
@@ -395,6 +436,9 @@ def structured_evidence_judge(dossier: dict[str, Any]) -> dict[str, Any]:
     pm = dossier.get("neighborhood_return_post_mortem") or {}
     ps = dossier.get("price_sensitivity_sweep") or {}
     ue = dossier.get("unit_economics") or {}
+    tp = dossier.get("external_trend_pulse") or {}
+    nov = dossier.get("novelty_assessment") or {}
+    prov = dossier.get("attribute_provenance") or {}
 
     pos_rules = ev["positive_rules_matched"]
     neg_rules = ev["negative_rules_matched"]
@@ -461,6 +505,31 @@ def structured_evidence_judge(dossier: dict[str, Any]) -> dict[str, Any]:
         delta -= 4.5
         bears.append(f"Giá bán ${dossier['price_usd']:.2f} quá thấp trên TikTok US — biên gộp mỏng")
 
+    # KBT-TrendPulse bounded adjustment & Bull/Bear signals (respects Structural Negative Lock & non-live fallback!)
+    qm = tp.get("qar_metrics") or {}
+    pol = dossier.get("policy_guard") or {}
+    neg_locked = bool(pol.get("structural_negative_lock"))
+    tp_bonus = float(qm.get("trend_alignment_bonus") or 0.0)
+    if neg_locked and tp_bonus > 0.0:
+        tp_bonus = 0.0
+    if tp_bonus != 0.0:
+        delta += max(-6.0, min(5.0, tp_bonus))
+    if pol.get("policy_tier") == "HARD_BLOCK":
+        delta = min(delta, -10.0)
+        bears.insert(0, "HARD_BLOCK: " + "; ".join(pol.get("hard_block_reasons") or []))
+    elif pol.get("policy_tier") == "RISK_PENALTY":
+        delta -= 5.0
+        bears.insert(0, "RISK_PENALTY: " + "; ".join(pol.get("risk_penalty_reasons") or []))
+    tp_lc = str(qm.get("trend_lifecycle") or "")
+    tp_burst = qm.get("item_gt_burst_score")
+    tp_yoy = qm.get("item_gt_yoy_ratio")
+    tw = tp.get("target_wear_window") or {}
+    tw_lbl = f"{tw.get('target_wear_start', '')}→{tw.get('target_wear_end', '')}" if isinstance(tw, dict) else str(tw)
+    if tp_lc in ("BREAKOUT_TRENDING", "RISING_SEASONAL") and tp_burst is not None:
+        bulls.append(f"TrendPulse Mỹ ({tp_lc}): Burst {tp_burst} (YoY {tp_yoy}×) khớp cửa sổ mặc {tw_lbl}")
+    elif tp_lc in ("FADING_STALE", "OFF_SEASON"):
+        bears.append(f"TrendPulse Mỹ cảnh báo {tp_lc}: đà tìm kiếm yếu/trái mùa trong cửa sổ {tw_lbl}")
+
     delta = round(max(-18.0, min(10.0, delta)), 2)
     base_v2 = float(q.get("v2_cascade_score_100") or 0.0)
     adj_score = round(max(0.0, min(100.0, base_v2 + delta)), 1)
@@ -496,6 +565,47 @@ def structured_evidence_judge(dossier: dict[str, Any]) -> dict[str, Any]:
     if not bears:
         bears.append(f"Rủi ro hoàn dự báo {pred_ret:.1f}% cần theo dõi sát 14 ngày đầu.")
 
+    # Synthesize deterministic 3-Way Keyword Strategy (SEO · Pain-Point Hooks · Pivot Sourcing)
+    seo_seeds = list(tp.get("seasonal_seo_seeds") or [])
+    vis_kw = str(prov.get("visual_search_keywords") or "").strip()
+    matched_kw = str(tp.get("matched_trend_keyword") or "").strip()
+    seo_out: list[str] = []
+    for kw in ([matched_kw] if matched_kw else []) + ([vis_kw] if vis_kw else []) + seo_seeds:
+        k_c = str(kw).strip()
+        if k_c and k_c.lower() not in {x.lower() for x in seo_out}:
+            seo_out.append(k_c)
+        if len(seo_out) >= 6:
+            break
+
+    hooks_out: list[str] = []
+    for pp in (tp.get("us_customer_pain_points") or [])[:2]:
+        if isinstance(pp, dict):
+            hook_txt = pp.get("visual_check_and_hook_vi") or pp.get("fix")
+            asp_txt = pp.get("aspect") or pp.get("issue") or "Fit/Fabric"
+            if hook_txt:
+                hooks_out.append(f"{asp_txt}: {hook_txt}")
+    if size_guard_note and len(hooks_out) < 3:
+        hooks_out.append("True-to-US-size inch guide: đo vòng ngực/eo thực tế để tránh hoàn lệch size.")
+    if not hooks_out:
+        hooks_out.append("Show real lighting fabric close-up & stretch test in first 3 seconds of TikTok video.")
+
+    pivot_kws: list[str] = []
+    if decision in ("SKIP_RISK", "HOLD_OFF_SEASON"):
+        for pk in (tp.get("top_category_pivot_keywords") or []):
+            if isinstance(pk, str) and pk.strip():
+                pivot_kws.append(pk.strip())
+            elif isinstance(pk, dict) and pk.get("keyword"):
+                pivot_kws.append(str(pk["keyword"]))
+        for hm in (tp.get("hot_micro_trends_now") or []):
+            if len(pivot_kws) < 3:
+                pivot_kws.append(str(hm))
+        pivot_kws = pivot_kws[:3]
+
+    research_qs: list[str] = []
+    if nov.get("level") == "NOVEL_NICHE_LOW_PRECEDENT":
+        base_q = vis_kw or str(dossier.get("name") or "")[:45]
+        research_qs = [f"{base_q} tiktok shop us viral", f"{base_q} review fit sizing"]
+
     return {
         "bull_case_vi": bulls[:2],
         "bear_case_vi": bears[:2],
@@ -506,6 +616,12 @@ def structured_evidence_judge(dossier: dict[str, Any]) -> dict[str, Any]:
         "visual_verdict": "acceptable" if vis.get("has_image") else "unavailable_no_image",
         "visual_notes": vis.get("visual_hint"),
         "size_guard_note": size_guard_note,
+        "keyword_strategy": {
+            "tiktok_us_seo_keywords": seo_out[:6],
+            "pain_point_video_hooks": hooks_out[:3],
+            "pivot_sourcing_keywords": pivot_kws,
+            "research_queries": research_qs,
+        },
         "recommended_action_vi": rec_act,
         "reasoning_vi": " · ".join((bulls[:2] + bears[:1])),
         "judge_backend": "structured_evidence_agent",
@@ -531,40 +647,64 @@ def judge_single_live_dossier(
     verdict: dict[str, Any]
     llm_error: str | None = None
 
+    has_img = bool((dossier.get("multimodal_visual") or {}).get("has_image"))
+
     if not use_llm:
-        verdict = structured_ref
+        verdict = dict(structured_ref)
+        verdict["judge_backend"] = (
+            "structured_evidence_judge"
+            if has_img
+            else "structured_evidence_judge_without_image"
+        )
     elif fpt_key:
         try:
             raw_v, resolved_m = call_openai_vlm(dossier, api_key=fpt_key, model=fpt_model, base_url=fpt_url)
-            raw_v["judge_backend"] = f"fpt_vlm ({resolved_m})"
+            raw_v["judge_backend"] = (
+                f"live_vlm_with_image ({resolved_m})"
+                if has_img
+                else f"live_evidence_judge_without_image ({resolved_m})"
+            )
             verdict = raw_v
         except Exception as exc:
             llm_error = str(exc)
             verdict = dict(structured_ref)
-            verdict["judge_backend"] = f"structured_fallback (fpt_error: {exc})"
+            verdict["judge_backend"] = f"structured_fallback_without_image (fpt_error: {exc})" if not has_img else f"structured_fallback (fpt_error: {exc})"
     elif openai_key:
         try:
             raw_v, resolved_m = call_openai_vlm(dossier, api_key=openai_key, model=model_override or env.get("KBT_VLM_MODEL") or "gpt-4o-mini", base_url=openai_url)
-            raw_v["judge_backend"] = f"openai_vlm ({resolved_m})"
+            raw_v["judge_backend"] = (
+                f"live_vlm_with_image ({resolved_m})"
+                if has_img
+                else f"live_evidence_judge_without_image ({resolved_m})"
+            )
             verdict = raw_v
         except Exception as exc:
             llm_error = str(exc)
             verdict = dict(structured_ref)
-            verdict["judge_backend"] = f"structured_fallback (openai_error: {exc})"
+            verdict["judge_backend"] = f"structured_fallback_without_image (openai_error: {exc})" if not has_img else f"structured_fallback (openai_error: {exc})"
     elif gemini_key:
         try:
             gm = model_override or env.get("KBT_VLM_MODEL") or "gemini-2.5-flash"
             raw_v = call_gemini_vlm(dossier, api_key=gemini_key, model=gm)
-            raw_v["judge_backend"] = f"gemini_vlm ({gm})"
+            raw_v["judge_backend"] = (
+                f"live_vlm_with_image ({gm})"
+                if has_img
+                else f"live_evidence_judge_without_image ({gm})"
+            )
             verdict = raw_v
         except Exception as exc:
             llm_error = str(exc)
             verdict = dict(structured_ref)
-            verdict["judge_backend"] = f"structured_fallback (gemini_error: {exc})"
+            verdict["judge_backend"] = f"structured_fallback_without_image (gemini_error: {exc})" if not has_img else f"structured_fallback (gemini_error: {exc})"
     else:
-        verdict = structured_ref
+        verdict = dict(structured_ref)
+        verdict["judge_backend"] = (
+            "structured_evidence_judge"
+            if has_img
+            else "structured_evidence_judge_without_image"
+        )
 
-    if not dossier["multimodal_visual"].get("has_image"):
+    if not has_img:
         verdict["visual_verdict"] = "unavailable_no_image"
 
     valid_decisions = {"PRIORITY_TEST", "TEST_WITH_SIZE_GUARD", "TEST_SMALL", "HOLD_OFF_SEASON", "SKIP_RISK"}
@@ -573,10 +713,49 @@ def judge_single_live_dossier(
         dec = structured_ref["decision"]
 
     delta = max(-18.0, min(10.0, float(verdict.get("agent_delta") or 0.0)))
+
+    # Deterministic LLM Policy Guard (LLM can NEVER override HARD_BLOCK or grant PRIORITY_TEST on MANUAL_REVIEW)
+    pol = dossier.get("policy_guard") or {}
+    pol_tier = str(pol.get("policy_tier") or "CLEAR")
+    policy_override_applied: str | None = None
+    if pol_tier == "HARD_BLOCK":
+        h_tag = str((dossier.get("seasonality_and_timing") or {}).get("holiday_tag") or "")
+        forced_dec = "HOLD_OFF_SEASON" if h_tag in ("EXPIRED_XMAS_LEADTIME", "OFF_SEASON_HALLOWEEN") else "SKIP_RISK"
+        if dec != forced_dec or delta > 0.0:
+            policy_override_applied = f"HARD_BLOCK_ENFORCED({dec}->{forced_dec})"
+        dec = forced_dec
+        delta = min(delta, -8.0)
+    else:
+        max_d = float(pol.get("max_llm_delta") if pol.get("max_llm_delta") is not None else 10.0)
+        if delta > max_d:
+            policy_override_applied = f"DELTA_CAPPED({delta:.1f}->{max_d:.1f})"
+            delta = max_d
+        if not bool(pol.get("allow_priority_test", True)) and dec == "PRIORITY_TEST":
+            dec = "TEST_WITH_SIZE_GUARD" if dossier.get("quantitative_signals", {}).get("is_tight_or_cup_fit") else "TEST_SMALL"
+            policy_override_applied = (policy_override_applied + "; " if policy_override_applied else "") + f"NO_PRIORITY_ON_{pol_tier}"
+
     v2_100 = float(dossier["quantitative_signals"]["v2_cascade_score_100"])
     final_hybrid = round(max(0.0, min(100.0, v2_100 + delta)), 1)
     step3_ms = int(round((time.time() - t0) * 1000))
     step0_ms = int((dossier.get("attribute_provenance") or {}).get("vlm_step0_latency_ms") or 0)
+
+    raw_kw = verdict.get("keyword_strategy") if isinstance(verdict.get("keyword_strategy"), dict) else {}
+    ref_kw = structured_ref.get("keyword_strategy") or {}
+    merged_kw = {
+        "tiktok_us_seo_keywords": raw_kw.get("tiktok_us_seo_keywords") or ref_kw.get("tiktok_us_seo_keywords") or [],
+        "pain_point_video_hooks": raw_kw.get("pain_point_video_hooks") or ref_kw.get("pain_point_video_hooks") or [],
+        "pivot_sourcing_keywords": raw_kw.get("pivot_sourcing_keywords") if raw_kw.get("pivot_sourcing_keywords") is not None else (ref_kw.get("pivot_sourcing_keywords") or []),
+        "research_queries": raw_kw.get("research_queries") if raw_kw.get("research_queries") is not None else (ref_kw.get("research_queries") or []),
+    }
+
+    # Cap confidence when image/economics missing or trend conflict (gop_y.md §4.1, §4.3, §4.4)
+    conf = str(verdict.get("confidence") or "medium").strip().lower()
+    ec_stat = str((dossier.get("unit_economics") or {}).get("economics_status") or "")
+    tp_conflict = bool(((dossier.get("external_trend_pulse") or {}).get("trend_phase_eval") or {}).get("is_conflict"))
+    if (not has_img or ec_stat == "ECONOMICS_UNKNOWN" or tp_conflict) and conf == "high":
+        conf = "low" if (tp_conflict and not has_img) else "medium"
+    if tp_conflict and conf == "medium" and not has_img:
+        conf = "low"
 
     clean_dossier = build_vlm_user_prompt(dossier)
     return {
@@ -588,13 +767,15 @@ def judge_single_live_dossier(
             "decision": dec,
             "agent_delta": round(delta, 2),
             "final_hybrid_score": final_hybrid,
-            "confidence": verdict.get("confidence", "medium"),
+            "confidence": conf,
             "visual_verdict": verdict.get("visual_verdict", "unavailable_no_image"),
             "visual_notes": verdict.get("visual_notes") or dossier["multimodal_visual"].get("visual_hint"),
             "size_guard_note": verdict.get("size_guard_note") or structured_ref.get("size_guard_note"),
+            "keyword_strategy": merged_kw,
             "recommended_action_vi": verdict.get("recommended_action_vi") or structured_ref.get("recommended_action_vi"),
             "reasoning_vi": verdict.get("reasoning_vi") or structured_ref["reasoning_vi"],
             "judge_backend": verdict.get("judge_backend", "structured_evidence_agent"),
+            "policy_override_applied": policy_override_applied,
             "latency_ms": step0_ms + step3_ms,
             "step0_latency_ms": step0_ms,
             "step3_latency_ms": step3_ms,
@@ -648,32 +829,38 @@ def judge_shortlist(
             "geekbi_reference_url": d["multimodal_visual"].get("geekbi_reference_url"),
         })
 
+        has_img_d = bool((d.get("multimodal_visual") or {}).get("has_image"))
         if used_backend.startswith("llm_blind_subagent") and cached_llm_map and d["id"] in cached_llm_map:
             verdict = dict(cached_llm_map[d["id"]])
             verdict["judge_backend"] = used_backend
         elif used_backend.startswith("fpt_vlm") and fpt_key:
             try:
                 verdict, res_m = call_openai_vlm(d, fpt_key, model=fpt_model, base_url=fpt_url)
-                verdict["judge_backend"] = f"fpt_vlm ({res_m})"
+                verdict["judge_backend"] = f"live_vlm_with_image ({res_m})" if has_img_d else f"live_evidence_judge_without_image ({res_m})"
             except Exception as exc:
                 verdict = structured_evidence_judge(d)
-                verdict["judge_backend"] = f"structured_fallback (fpt_error: {type(exc).__name__})"
+                verdict["judge_backend"] = f"structured_fallback_without_image (fpt_error: {type(exc).__name__})" if not has_img_d else f"structured_fallback (fpt_error: {type(exc).__name__})"
         elif used_backend.startswith("gemini_vlm") and gemini_key:
             try:
-                verdict = call_gemini_vlm(d, gemini_key, model=vlm_model or "gemini-2.5-flash")
-                verdict["judge_backend"] = used_backend
+                gm_s = vlm_model or "gemini-2.5-flash"
+                verdict = call_gemini_vlm(d, gemini_key, model=gm_s)
+                verdict["judge_backend"] = f"live_vlm_with_image ({gm_s})" if has_img_d else f"live_evidence_judge_without_image ({gm_s})"
             except Exception as exc:
                 verdict = structured_evidence_judge(d)
-                verdict["judge_backend"] = f"structured_fallback (gemini_error: {type(exc).__name__})"
+                verdict["judge_backend"] = f"structured_fallback_without_image (gemini_error: {type(exc).__name__})" if not has_img_d else f"structured_fallback (gemini_error: {type(exc).__name__})"
         elif used_backend.startswith("openai_vlm") and openai_key:
             try:
                 verdict, res_m = call_openai_vlm(d, openai_key, model=vlm_model or "gpt-4o-mini")
-                verdict["judge_backend"] = f"openai_vlm ({res_m})"
+                verdict["judge_backend"] = f"live_vlm_with_image ({res_m})" if has_img_d else f"live_evidence_judge_without_image ({res_m})"
             except Exception as exc:
                 verdict = structured_evidence_judge(d)
-                verdict["judge_backend"] = f"structured_fallback (openai_error: {type(exc).__name__})"
+                verdict["judge_backend"] = f"structured_fallback_without_image (openai_error: {type(exc).__name__})" if not has_img_d else f"structured_fallback (openai_error: {type(exc).__name__})"
         else:
             verdict = structured_evidence_judge(d)
+            verdict["judge_backend"] = "structured_evidence_judge" if has_img_d else "structured_evidence_judge_without_image"
+
+        if not has_img_d:
+            verdict["visual_verdict"] = "unavailable_no_image"
 
         delta = max(-18.0, min(10.0, float(verdict.get("agent_delta") or 0.0)))
         unclipped_base = float(d["quantitative_signals"]["unclipped_rank_score"])

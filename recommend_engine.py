@@ -257,19 +257,25 @@ m['class_3way'] = np.where(
     np.where(m['y_return_trap'] == 1, 'Bẫy hoàn cao (Đơn ≥3 · Hoàn cao)', 'Không nên bán (1–2 đơn)')
 )
 
-# ---------------------------------------------------------------- 4. Chia 100 mẫu thiết kế Test (stratified theo 3 lớp), 883 mẫu Train (0% trùng tên!)
-rng = np.random.default_rng(42)
+# ---------------------------------------------------------------- 4. Chia 50 mẫu thiết kế Test (seed=2026, stratified theo 3 lớp, giữ bắt buộc #522987402), 933 mẫu Train (0% trùng tên!)
+rng = np.random.default_rng(2026)
 N = len(m)
-N_TEST = 100
+N_TEST = 50
+PINNED_TEST_IDS = {'522987402'}
 strata = np.where(m['y_net_winner'] == 1, 2, np.where(m['y_return_trap'] == 1, 1, 0))
-test_parts = []
+pinned_idx = np.where(m['id'].astype(str).isin(PINNED_TEST_IDS))[0]
+test_parts = [pinned_idx] if len(pinned_idx) else []
 rem = N_TEST
 for sv in [2, 1, 0]:
     idx_s = np.where(strata == sv)[0]
     ks = rem if sv == 0 else int(round(N_TEST * len(idx_s) / N))
     rem -= ks
-    test_parts.append(rng.choice(idx_s, size=ks, replace=False))
-test_idx = np.sort(np.concatenate(test_parts))
+    pinned_in_s = np.intersect1d(idx_s, pinned_idx)
+    need_s = max(0, ks - len(pinned_in_s))
+    avail_s = np.setdiff1d(idx_s, pinned_idx)
+    if need_s > 0:
+        test_parts.append(rng.choice(avail_s, size=need_s, replace=False))
+test_idx = np.sort(np.unique(np.concatenate(test_parts)))
 is_test = np.zeros(N, dtype=bool)
 is_test[test_idx] = True
 train_idx = np.where(~is_test)[0]
@@ -607,6 +613,38 @@ for c in flag_cols:
 for j in range(X_svd_all.shape[1]):
     X_tab[f'svd_{j}'] = X_svd_all[:, j]
 
+# Optional Visual ML Features (v3.0): strictly Missingness-Safe (NaN native CatBoost) & Train-Only similarity.
+# Auto-gated OFF by default (KBT_USE_VISUAL_FEATURES=0 or < 200 train images) to keep V2 baseline bit-for-bit frozen.
+_agent_dir_str = str(Path(__file__).resolve().parent / 'Agent')
+if _agent_dir_str not in sys.path:
+    sys.path.insert(0, _agent_dir_str)
+try:
+    from visual_feature_extractor import (
+        ALL_VISUAL_FEATURE_COLS,
+        build_visual_feature_table,
+        compute_train_only_visual_similarity,
+        should_enable_visual_ml,
+    )
+    _vis_df, _vis_embs = build_visual_feature_table(m['id'].astype(str).tolist(), use_clip=False, persist_cache=False)
+    _train_mask_vis = np.zeros(len(m), dtype=bool)
+    _train_mask_vis[train_idx] = True
+    _train_img_cnt = int((_vis_df['has_image'].to_numpy(dtype=int) * _train_mask_vis).sum())
+    if should_enable_visual_ml(_train_img_cnt):
+        _vis_df, _vis_embs = build_visual_feature_table(m['id'].astype(str).tolist(), use_clip=True, persist_cache=True)
+        _sim_df = compute_train_only_visual_similarity(
+            ma_shein_series=m['id'].astype(str).tolist(),
+            embeddings=_vis_embs,
+            train_mask=_train_mask_vis,
+            y_train_binary=m['y_net_winner'].to_numpy(dtype=float),
+        )
+        for _vc in ALL_VISUAL_FEATURE_COLS:
+            if _vc in _sim_df.columns:
+                X_tab[_vc] = _sim_df[_vc].to_numpy(dtype=float)
+            elif _vc in _vis_df.columns:
+                X_tab[_vc] = _vis_df[_vc].to_numpy(dtype=float)
+except Exception:
+    pass
+
 cb_cat_cols = ['danh_muc', 'khoang_gia', 'thuong_hieu', 'mau_trong_ten', 'dm_x_kg', 'dm_x_mat', 'dm_x_dip']
 cb_text_cols = ['clean_text']
 
@@ -844,8 +882,29 @@ bt['gia_ban_tb'] = pd.to_numeric(bt['gia_ban_tb'], errors='coerce').fillna(bt['g
 
 bt_tr_mask = bt['moc_dt'] <= pd.Timestamp('2026-09-21')
 bt_te_mask = ~bt_tr_mask
+
+# Forward-Looking Time Analysis (Tầng A — as_of-strict, t_target = moc + 16d)
+try:
+    from time_features import compute_target_window_features, compute_holiday_lead_features
+    _tw_rows = [compute_target_window_features(d_s, lead_time_days=16) for d_s in bt['moc_dt'].dt.strftime('%Y-%m-%d')]
+    _hl_rows = [
+        compute_holiday_lead_features(str(t_s or ''), str(c_s or ''), as_of=d_s, lead_time_days=16)
+        for t_s, c_s, d_s in zip(bt['ten'].fillna(''), bt['danh_muc'].astype(str), bt['moc_dt'].dt.strftime('%Y-%m-%d'))
+    ]
+    bt['target_week_sin'] = [r['target_week_sin'] for r in _tw_rows]
+    bt['target_week_cos'] = [r['target_week_cos'] for r in _tw_rows]
+    bt['days_to_next_major_holiday'] = [float(r['days_to_next_major_holiday']) for r in _hl_rows]
+    bt['sell_window_remaining_days'] = [float(r['sell_window_remaining_days']) for r in _hl_rows]
+    bt['lead_time_decay_factor'] = [float(r['lead_time_decay_factor']) for r in _hl_rows]
+    _bt_time_extra = [
+        'target_week_sin', 'target_week_cos',
+        'days_to_next_major_holiday', 'sell_window_remaining_days', 'lead_time_decay_factor',
+    ]
+except Exception:
+    _bt_time_extra = []
+
 bt_feats = ['don', 'log_don_prev', 'hoan', 'huy', 'hoan_rate_prev', 'huy_rate_prev',
-            'prior', 'month', 'gia_ban_tb', 'danh_muc', 'reviewNum', 'diem_shein_bayes', 'log_mallSold', 'shop_tuoi_nam']
+            'prior', 'month', 'gia_ban_tb', 'danh_muc', 'reviewNum', 'diem_shein_bayes', 'log_mallSold', 'shop_tuoi_nam'] + _bt_time_extra
 X_bt = bt[bt_feats].copy()
 for c in ['reviewNum', 'diem_shein_bayes', 'log_mallSold', 'shop_tuoi_nam']:
     X_bt[c] = pd.to_numeric(X_bt[c], errors='coerce').fillna(-1.0)

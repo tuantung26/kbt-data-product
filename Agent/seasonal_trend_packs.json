@@ -1,0 +1,2602 @@
+{
+  "updated_at": "2026-12-25 10:36:30",
+  "as_of": "2026-12-25",
+  "duration_sec": 80.74,
+  "target_wear_window": {
+    "as_of": "2026-12-25",
+    "lead_time_days": 16,
+    "target_wear_start": "2027-01-10",
+    "target_wear_end": "2027-02-09",
+    "window_code": "VALENTINE_PREP_AND_WINTER_LAYERING",
+    "active_themes": [
+      "Valentine's Day / Date Night (Feb 14)",
+      "Galentine's Party",
+      "Winter Layering (Mesh/Knit)",
+      "Winter Resort / Cruise Escape"
+    ],
+    "avoid_themes": [
+      "Christmas / Santa / Xmas prints (trễ hạn ship)",
+      "Halloween costumes"
+    ]
+  },
+  "sources_summary": {
+    "google_trends": "serpapi_google_trends_us_batch5 (26/26 live)",
+    "knowledge_base_files": [
+      "knowledge_base/us_womens_fashion_painpoints.md"
+    ],
+    "reddit_discussions_fetched": 0,
+    "web_articles_fetched": 8,
+    "kbt_mcp_source4": "kbt_mcp_safe (132 shops · 53 safe kw · 37 safe SHEIN)",
+    "compiler_backend": "llm_compiler (DeepSeek-V4.1-Flash)"
+  },
+  "keyword_signals": [
+    {
+      "keyword": "satin lace cami top",
+      "category": "Áo",
+      "attributes": [
+        "Chất liệu::Satin",
+        "Chất liệu::Ren (lace)",
+        "Tay / cổ áo::Hai dây"
+      ],
+      "season_type": "evergreen_valentine",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 4.5,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.9,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 0.879,
+        "gt_entropy": 0.653,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    },
+    {
+      "keyword": "floral mesh mock neck top",
+      "category": "Áo",
+      "attributes": [
+        "Chất liệu::Lưới / xuyên thấu",
+        "Tay / cổ áo::Cổ cao"
+      ],
+      "season_type": "winter_spring",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 25.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 6.0,
+        "gt_wow_growth_pct": -100.0,
+        "gt_multiscale_burst": 4.884,
+        "gt_entropy": -0.0,
+        "lifecycle": "BREAKOUT_TRENDING"
+      }
+    },
+    {
+      "keyword": "asymmetrical satin blouse",
+      "category": "Áo",
+      "attributes": [
+        "Chất liệu::Satin",
+        "Tay / cổ áo::Trễ vai"
+      ],
+      "season_type": "evergreen_party",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 4.8,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.96,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 2.329,
+        "gt_entropy": 0.329,
+        "lifecycle": "BREAKOUT_TRENDING"
+      }
+    },
+    {
+      "keyword": "corset bustier going out top",
+      "category": "Áo",
+      "attributes": [
+        "Phong cách::Sexy",
+        "Dịp sử dụng::Tiệc / đi chơi đêm"
+      ],
+      "season_type": "evergreen_party",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.0,
+        "gt_entropy": 1.0,
+        "lifecycle": "CLASSIC_EVERGREEN"
+      }
+    },
+    {
+      "keyword": "sheer mesh long sleeve top",
+      "category": "Áo",
+      "attributes": [
+        "Chất liệu::Lưới / xuyên thấu",
+        "Tay / cổ áo::Tay dài"
+      ],
+      "season_type": "fall_winter",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 21.0,
+        "gt_yoy_lead": 8.6,
+        "gt_yoy_ratio": 1.86,
+        "gt_wow_growth_pct": 7.7,
+        "gt_multiscale_burst": 0.577,
+        "gt_entropy": 0.868,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    },
+    {
+      "keyword": "ruched bodycon mini dress",
+      "category": "Váy liền",
+      "attributes": [
+        "Dáng / chi tiết::Nhún / ruched",
+        "Dáng / chi tiết::Ôm (bodycon / fitted)",
+        "Độ dài::Mini / ngắn"
+      ],
+      "season_type": "evergreen_party",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 0.9,
+        "gt_yoy_lead": 1.4,
+        "gt_yoy_ratio": 1.17,
+        "gt_wow_growth_pct": 23.4,
+        "gt_multiscale_burst": 0.381,
+        "gt_entropy": 0.671,
+        "lifecycle": "OFF_SEASON"
+      }
+    },
+    {
+      "keyword": "sequin party mini dress",
+      "category": "Váy liền",
+      "attributes": [
+        "Chất liệu::Kim sa / sequin",
+        "Dịp sử dụng::Tiệc / đi chơi đêm",
+        "Độ dài::Mini / ngắn"
+      ],
+      "season_type": "holiday_party",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 12.0,
+        "gt_yoy_lead": 5.2,
+        "gt_yoy_ratio": 3.39,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 0.575,
+        "gt_entropy": 0.832,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    },
+    {
+      "keyword": "satin slip midi dress",
+      "category": "Váy liền",
+      "attributes": [
+        "Chất liệu::Satin",
+        "Độ dài::Midi"
+      ],
+      "season_type": "valentine_spring",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 2.0,
+        "gt_yoy_lead": 2.4,
+        "gt_yoy_ratio": 1.4,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 0.418,
+        "gt_entropy": 0.667,
+        "lifecycle": "OFF_SEASON"
+      }
+    },
+    {
+      "keyword": "burgundy lace mini dress",
+      "category": "Váy liền",
+      "attributes": [
+        "Chất liệu::Ren (lace)",
+        "Độ dài::Mini / ngắn"
+      ],
+      "season_type": "valentine_winter",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 25.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 6.0,
+        "gt_wow_growth_pct": -50.0,
+        "gt_multiscale_burst": 0.557,
+        "gt_entropy": 0.714,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    },
+    {
+      "keyword": "sleeveless basic mini dress",
+      "category": "Váy liền",
+      "attributes": [
+        "Tay / cổ áo::Không tay",
+        "Phong cách::Tối giản",
+        "Độ dài::Mini / ngắn"
+      ],
+      "season_type": "summer_spring",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 0.52,
+        "gt_entropy": 0.441,
+        "lifecycle": "OFF_SEASON"
+      }
+    },
+    {
+      "keyword": "slit satin evening gown",
+      "category": "Váy liền",
+      "attributes": [
+        "Chất liệu::Satin",
+        "Dáng / chi tiết::Xẻ tà",
+        "Dịp sử dụng::Trang trọng / cưới"
+      ],
+      "season_type": "formal_prom",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 0.8,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.17,
+        "gt_wow_growth_pct": -66.6,
+        "gt_multiscale_burst": 1.602,
+        "gt_entropy": 0.222,
+        "lifecycle": "CLASSIC_EVERGREEN"
+      }
+    },
+    {
+      "keyword": "two piece mini skirt set",
+      "category": "Bộ đồ (set)",
+      "attributes": [
+        "Độ dài::Mini / ngắn"
+      ],
+      "season_type": "spring_summer",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 4.2,
+        "gt_yoy_lead": 8.0,
+        "gt_yoy_ratio": 1.06,
+        "gt_wow_growth_pct": -12.5,
+        "gt_multiscale_burst": 0.484,
+        "gt_entropy": 0.829,
+        "lifecycle": "OFF_SEASON"
+      }
+    },
+    {
+      "keyword": "knit two piece lounge set",
+      "category": "Bộ đồ (set)",
+      "attributes": [
+        "Chất liệu::Len / dệt kim"
+      ],
+      "season_type": "fall_winter",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 3.3,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.67,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 3.365,
+        "gt_entropy": 0.096,
+        "lifecycle": "BREAKOUT_TRENDING"
+      }
+    },
+    {
+      "keyword": "matching clubwear two piece set",
+      "category": "Bộ đồ (set)",
+      "attributes": [
+        "Dịp sử dụng::Tiệc / đi chơi đêm",
+        "Phong cách::Sexy"
+      ],
+      "season_type": "evergreen_party",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.0,
+        "gt_entropy": 1.0,
+        "lifecycle": "CLASSIC_EVERGREEN"
+      }
+    },
+    {
+      "keyword": "satin lace babydoll lingerie",
+      "category": "Nội y / đồ ngủ",
+      "attributes": [
+        "Chất liệu::Satin",
+        "Chất liệu::Ren (lace)",
+        "Dịp sử dụng::Hẹn hò"
+      ],
+      "season_type": "valentine_peak",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.0,
+        "gt_entropy": 1.0,
+        "lifecycle": "CLASSIC_EVERGREEN"
+      }
+    },
+    {
+      "keyword": "sexy lace lingerie set",
+      "category": "Nội y / đồ ngủ",
+      "attributes": [
+        "Chất liệu::Ren (lace)",
+        "Phong cách::Sexy"
+      ],
+      "season_type": "valentine_peak",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 3.0,
+        "gt_yoy_lead": 4.0,
+        "gt_yoy_ratio": 1.6,
+        "gt_wow_growth_pct": -33.3,
+        "gt_multiscale_burst": 1.418,
+        "gt_entropy": 0.589,
+        "lifecycle": "BREAKOUT_TRENDING"
+      }
+    },
+    {
+      "keyword": "silk satin pajama set women",
+      "category": "Nội y / đồ ngủ",
+      "attributes": [
+        "Chất liệu::Satin"
+      ],
+      "season_type": "evergreen_gift",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 7.8,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 2.55,
+        "gt_wow_growth_pct": -40.0,
+        "gt_multiscale_burst": 3.526,
+        "gt_entropy": 0.404,
+        "lifecycle": "BREAKOUT_TRENDING"
+      }
+    },
+    {
+      "keyword": "zipper cosplay bodysuit costume",
+      "category": "Hóa trang",
+      "attributes": [
+        "Dáng / chi tiết::Khóa kéo",
+        "Dịp sử dụng::Hóa trang / role play"
+      ],
+      "season_type": "evergreen_roleplay",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.0,
+        "gt_entropy": 1.0,
+        "lifecycle": "CLASSIC_EVERGREEN"
+      }
+    },
+    {
+      "keyword": "sexy roleplay outfit women",
+      "category": "Hóa trang",
+      "attributes": [
+        "Phong cách::Sexy",
+        "Dịp sử dụng::Hóa trang / role play"
+      ],
+      "season_type": "evergreen_roleplay",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.0,
+        "gt_entropy": 1.0,
+        "lifecycle": "CLASSIC_EVERGREEN"
+      }
+    },
+    {
+      "keyword": "halloween witch costume women",
+      "category": "Hóa trang",
+      "attributes": [
+        "Dịp sử dụng::Halloween"
+      ],
+      "season_type": "halloween_only",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 0.15,
+        "gt_entropy": 0.419,
+        "lifecycle": "OFF_SEASON"
+      }
+    },
+    {
+      "keyword": "party sequin jumpsuit women",
+      "category": "Jumpsuit / romper",
+      "attributes": [
+        "Chất liệu::Kim sa / sequin",
+        "Dịp sử dụng::Tiệc / đi chơi đêm"
+      ],
+      "season_type": "holiday_party",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.0,
+        "gt_entropy": 1.0,
+        "lifecycle": "CLASSIC_EVERGREEN"
+      }
+    },
+    {
+      "keyword": "zipper bodycon catsuit jumpsuit",
+      "category": "Jumpsuit / romper",
+      "attributes": [
+        "Dáng / chi tiết::Khóa kéo",
+        "Dáng / chi tiết::Ôm (bodycon / fitted)"
+      ],
+      "season_type": "evergreen_party",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 0.0,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.0,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 1.0,
+        "gt_entropy": 1.0,
+        "lifecycle": "CLASSIC_EVERGREEN"
+      }
+    },
+    {
+      "keyword": "lace bodysuit women",
+      "category": "Bodysuit",
+      "attributes": [
+        "Chất liệu::Ren (lace)"
+      ],
+      "season_type": "evergreen",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 9.2,
+        "gt_yoy_lead": 9.6,
+        "gt_yoy_ratio": 1.21,
+        "gt_wow_growth_pct": 0.0,
+        "gt_multiscale_burst": 0.601,
+        "gt_entropy": 0.847,
+        "lifecycle": "OFF_SEASON"
+      }
+    },
+    {
+      "keyword": "long sleeve ribbed bodysuit",
+      "category": "Bodysuit",
+      "attributes": [
+        "Chất liệu::Len / dệt kim",
+        "Tay / cổ áo::Tay dài"
+      ],
+      "season_type": "fall_winter",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 3.7,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.74,
+        "gt_wow_growth_pct": -33.3,
+        "gt_multiscale_burst": 1.02,
+        "gt_entropy": 0.553,
+        "lifecycle": "RISING_SEASONAL"
+      }
+    },
+    {
+      "keyword": "pleated mini skirt y2k",
+      "category": "Chân váy",
+      "attributes": [
+        "Phong cách::Y2K",
+        "Độ dài::Mini / ngắn"
+      ],
+      "season_type": "evergreen",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 0.8,
+        "gt_yoy_lead": 0.0,
+        "gt_yoy_ratio": 1.16,
+        "gt_wow_growth_pct": -64.6,
+        "gt_multiscale_burst": 0.644,
+        "gt_entropy": 0.392,
+        "lifecycle": "OFF_SEASON"
+      }
+    },
+    {
+      "keyword": "shapewear tummy control bodysuit",
+      "category": "Định hình (shapewear)",
+      "attributes": [
+        "Dáng / chi tiết::Ôm (bodycon / fitted)"
+      ],
+      "season_type": "evergreen",
+      "data_origin": "live_google_trends_us_52w",
+      "metrics": {
+        "gt_recent_4w": 2.0,
+        "gt_yoy_lead": 3.2,
+        "gt_yoy_ratio": 1.4,
+        "gt_wow_growth_pct": -20.0,
+        "gt_multiscale_burst": 0.354,
+        "gt_entropy": 0.709,
+        "lifecycle": "OFF_SEASON"
+      }
+    }
+  ],
+  "by_category": {
+    "Áo": {
+      "hot_micro_trends_now": [
+        "floral mesh mock neck top (breakout, recent 4w +25%)",
+        "asymmetrical satin blouse (breakout)",
+        "satin lace cami top (rising seasonal)",
+        "sheer mesh long sleeve top (rising, recent 4w +21%)"
+      ],
+      "fading_or_saturated": [
+        "plain basic cami không chi tiết",
+        "oversized graphic tee",
+        "chunky cable-knit sweater"
+      ],
+      "pain_point_triplets": [
+        {
+          "aspect": "Satin/lace cami top",
+          "pain_point_vi": "Satin rẻ tích điện dính người, ngực mỏng 1 lớp lộ nội y, dây không tăng đơ dễ tuột và không bra-friendly.",
+          "visual_check_and_hook_vi": "Soi ảnh có double-lined bust + adjustable straps; hook: \"bra-friendly lace trim satin cami\"."
+        },
+        {
+          "aspect": "Floral mesh mock neck top",
+          "pain_point_vi": "Cổ lưới đứng cứng/ngứa, nách chật form châu Á, quá xuyên thấu nếu thiếu lớp lót thân.",
+          "visual_check_and_hook_vi": "Soi họa tiết jacquard dày, viền cổ mềm, có lớp lót thân; hook: \"soft non-itchy mesh layering top under blazer\"."
+        },
+        {
+          "aspect": "Asymmetrical satin blouse",
+          "pain_point_vi": "Đường xéo lệch vai dễ tụt khi cử động tay nếu không có viền silicon chống trượt.",
+          "visual_check_and_hook_vi": "Soi viền silicon chống trượt ở vai/ngực; hook: \"stay-put one shoulder satin top\"."
+        }
+      ],
+      "seasonal_seo_seeds": [
+        "satin lace cami top",
+        "floral mesh mock neck top",
+        "sheer mesh long sleeve top",
+        "asymmetrical satin blouse",
+        "corset bustier going out top"
+      ],
+      "top_gt_keywords": [
+        {
+          "keyword": "floral mesh mock neck top",
+          "burst": 4.884,
+          "yoy_lead": 0.0,
+          "recent_4w": 25.0,
+          "lifecycle": "BREAKOUT_TRENDING",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "asymmetrical satin blouse",
+          "burst": 2.329,
+          "yoy_lead": 0.0,
+          "recent_4w": 4.8,
+          "lifecycle": "BREAKOUT_TRENDING",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "corset bustier going out top",
+          "burst": 1.0,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
+          "lifecycle": "CLASSIC_EVERGREEN",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "satin lace cami top",
+          "burst": 0.879,
+          "yoy_lead": 0.0,
+          "recent_4w": 4.5,
+          "lifecycle": "RISING_SEASONAL",
+          "origin": "live_google_trends_us_52w"
+        }
+      ],
+      "internal_kbt_momentum": {
+        "category": "Áo",
+        "total_events": 65,
+        "early_events": 26,
+        "late_events": 39,
+        "early_share_pct": 6.4,
+        "late_share_pct": 15.1,
+        "diff_pp": 8.7,
+        "status": "Đang lên ↑"
+      }
+    },
+    "Váy liền": {
+      "hot_micro_trends_now": [
+        "burgundy lace mini dress (rising, recent 4w +25%)",
+        "sequin party mini dress (rising seasonal)",
+        "slit satin evening gown (evergreen)",
+        "red/heart-print date night dress (Valentine search tăng mạnh)"
+      ],
+      "fading_or_saturated": [
+        "ruched bodycon mini dress (off-season)",
+        "sleeveless basic mini dress (off-season)",
+        "satin slip midi dress (off-season)"
+      ],
+      "pain_point_triplets": [
+        {
+          "aspect": "Ruched bodycon mini dress",
+          "pain_point_vi": "Mini ngắn cũn lộ vòng 3 khi ngồi, vải mỏng lộ bụng dưới, khóa kim loại cấn da hoặc rỉ sau giặt.",
+          "visual_check_and_hook_vi": "Ghi length theo inch + chiều cao model, soi ruched waist co giãn; hook: \"tummy-flattering ruched mini, 33-inch length\"."
+        },
+        {
+          "aspect": "Sleeveless basic mini dress",
+          "pain_point_vi": "Đơn điệu khó giữ chân 3 giây đầu trên TikTok, vải mỏng nhìn rẻ hơn ảnh mẫu.",
+          "visual_check_and_hook_vi": "Soi độ dày/lớp lót và điểm nhấn eo; hook: \"not-sheer lined mini dress\"."
+        },
+        {
+          "aspect": "Maxi/slit formal dress",
+          "pain_point_vi": "Tỷ lệ hoàn 43–51% do mua mặc 1 lần đi tiệc/cưới, dài quệt đất với khách Petite dưới 5'4\".",
+          "visual_check_and_hook_vi": "Soi length theo chiều cao, có size Petite; hook: \"petite-friendly slit maxi, 5'4 model\"."
+        }
+      ],
+      "seasonal_seo_seeds": [
+        "burgundy lace mini dress",
+        "sequin party mini dress",
+        "slit satin evening gown",
+        "red heart print date night dress",
+        "valentine's day mini dress"
+      ],
+      "top_gt_keywords": [
+        {
+          "keyword": "slit satin evening gown",
+          "burst": 1.602,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.8,
+          "lifecycle": "CLASSIC_EVERGREEN",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "sequin party mini dress",
+          "burst": 0.575,
+          "yoy_lead": 5.2,
+          "recent_4w": 12.0,
+          "lifecycle": "RISING_SEASONAL",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "burgundy lace mini dress",
+          "burst": 0.557,
+          "yoy_lead": 0.0,
+          "recent_4w": 25.0,
+          "lifecycle": "RISING_SEASONAL",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "sleeveless basic mini dress",
+          "burst": 0.52,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
+        }
+      ],
+      "internal_kbt_momentum": {
+        "category": "Váy liền",
+        "total_events": 337,
+        "early_events": 181,
+        "late_events": 156,
+        "early_share_pct": 44.7,
+        "late_share_pct": 60.5,
+        "diff_pp": 15.8,
+        "status": "Đang lên ↑"
+      }
+    },
+    "Bộ đồ (set)": {
+      "hot_micro_trends_now": [
+        "knit two piece lounge set (breakout 3.365)",
+        "matching clubwear two piece set (evergreen)",
+        "satin two-piece date night set",
+        "cozy knit cardigan set"
+      ],
+      "fading_or_saturated": [
+        "two piece mini skirt set (off-season)",
+        "plain basic two-piece set",
+        "summer linen set"
+      ],
+      "pain_point_triplets": [
+        {
+          "aspect": "Two-piece mini skirt set",
+          "pain_point_vi": "Lệch tỷ lệ top–skirt: top vừa size M nhưng skirt chật hông hoặc quá ngắn; set trơn khó chốt giá $45–60 trên TikTok Shop.",
+          "visual_check_and_hook_vi": "Tách bảng số đo inch riêng cho Top và Skirt, ưu tiên cạp chun sau; hook: \"separate top & skirt size chart\"."
+        },
+        {
+          "aspect": "Knit two piece lounge set",
+          "pain_point_vi": "Dễ xù lông, giãn sag, lộ nội y khi mặc lâu.",
+          "visual_check_and_hook_vi": "Soi độ dày knit, rib waist, test opacity; hook: \"non-pilling thick knit lounge set\"."
+        },
+        {
+          "aspect": "Matching clubwear two piece set",
+          "pain_point_vi": "Vải mỏng, không lót ngực, thiếu phụ kiện/bra đi kèm.",
+          "visual_check_and_hook_vi": "Soi lining ngực và độ co giãn; hook: \"lined going-out two piece set\"."
+        }
+      ],
+      "seasonal_seo_seeds": [
+        "knit two piece lounge set",
+        "matching clubwear two piece set",
+        "satin two piece set women",
+        "valentine two piece skirt set",
+        "cozy knit set"
+      ],
+      "top_gt_keywords": [
+        {
+          "keyword": "knit two piece lounge set",
+          "burst": 3.365,
+          "yoy_lead": 0.0,
+          "recent_4w": 3.3,
+          "lifecycle": "BREAKOUT_TRENDING",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "matching clubwear two piece set",
+          "burst": 1.0,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
+          "lifecycle": "CLASSIC_EVERGREEN",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "two piece mini skirt set",
+          "burst": 0.484,
+          "yoy_lead": 8.0,
+          "recent_4w": 4.2,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
+        }
+      ],
+      "internal_kbt_momentum": {
+        "category": "Bộ đồ (set)",
+        "total_events": 16,
+        "early_events": 10,
+        "late_events": 6,
+        "early_share_pct": 2.5,
+        "late_share_pct": 2.3,
+        "diff_pp": -0.1,
+        "status": "Ổn định →"
+      }
+    },
+    "Nội y / đồ ngủ": {
+      "hot_micro_trends_now": [
+        "silk satin pajama set women (breakout 3.526)",
+        "sexy lace lingerie set (breakout 1.418)",
+        "satin lace babydoll lingerie (evergreen)",
+        "red/heart-print Valentine lingerie set"
+      ],
+      "fading_or_saturated": [
+        "basic cotton pajama set",
+        "flannel plaid pajama set",
+        "plain seamless bralette"
+      ],
+      "pain_point_triplets": [
+        {
+          "aspect": "Lace/satin babydoll lingerie",
+          "pain_point_vi": "Lệch cúp ngực A/B vs C/D, ren thô gây ngứa.",
+          "visual_check_and_hook_vi": "Ghi size theo vòng ngực US, ren mềm co giãn; hook: \"true-to-cup soft lace babydoll, A-D\"."
+        },
+        {
+          "aspect": "Silk satin pajama set",
+          "pain_point_vi": "Tích điện dính người, vải mỏng, cúc bị hở.",
+          "visual_check_and_hook_vi": "Soi mật độ cúc và độ dày satin; hook: \"no-gap button satin pajama set\"."
+        },
+        {
+          "aspect": "Sexy lace lingerie set",
+          "pain_point_vi": "Ren ngứa, dây không co giãn, dễ lệch size.",
+          "visual_check_and_hook_vi": "Soi ren mềm và dây tăng đơ; hook: \"soft non-itchy lace lingerie set\"."
+        }
+      ],
+      "seasonal_seo_seeds": [
+        "silk satin pajama set women",
+        "sexy lace lingerie set",
+        "satin lace babydoll lingerie",
+        "valentine lingerie set",
+        "red lace lingerie"
+      ],
+      "top_gt_keywords": [
+        {
+          "keyword": "silk satin pajama set women",
+          "burst": 3.526,
+          "yoy_lead": 0.0,
+          "recent_4w": 7.8,
+          "lifecycle": "BREAKOUT_TRENDING",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "sexy lace lingerie set",
+          "burst": 1.418,
+          "yoy_lead": 4.0,
+          "recent_4w": 3.0,
+          "lifecycle": "BREAKOUT_TRENDING",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "satin lace babydoll lingerie",
+          "burst": 1.0,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
+          "lifecycle": "CLASSIC_EVERGREEN",
+          "origin": "live_google_trends_us_52w"
+        }
+      ],
+      "internal_kbt_momentum": {
+        "category": "Nội y / đồ ngủ",
+        "total_events": 46,
+        "early_events": 27,
+        "late_events": 19,
+        "early_share_pct": 6.7,
+        "late_share_pct": 7.4,
+        "diff_pp": 0.7,
+        "status": "Ổn định →"
+      }
+    },
+    "Hóa trang": {
+      "hot_micro_trends_now": [
+        "zipper cosplay bodysuit costume (evergreen)",
+        "sexy roleplay outfit women (evergreen)",
+        "Valentine angel/heart roleplay costume",
+        "couples matching roleplay outfit"
+      ],
+      "fading_or_saturated": [
+        "halloween witch costume women (off-season)",
+        "Santa/Xmas costume (trễ ship)",
+        "generic animal costume"
+      ],
+      "pain_point_triplets": [
+        {
+          "aspect": "Zipper cosplay bodysuit costume",
+          "pain_point_vi": "Kẹt khóa kéo ở ngực/eo, torso length ngắn với người cao trên 5'6\".",
+          "visual_check_and_hook_vi": "Ghi torso length theo inch, soi chất lượng khóa kéo; hook: \"28-inch torso zipper cosplay bodysuit\"."
+        },
+        {
+          "aspect": "Sexy roleplay outfit women",
+          "pain_point_vi": "Vải rẻ, thiếu phụ kiện kèm theo, size lệch.",
+          "visual_check_and_hook_vi": "Soi bộ phụ kiện kèm theo và độ co giãn; hook: \"complete roleplay set with belt\"."
+        },
+        {
+          "aspect": "Cosplay bodysuit",
+          "pain_point_vi": "Xuyên thấu, không có lớp lót.",
+          "visual_check_and_hook_vi": "Soi lớp lót và độ opaque; hook: \"lined opaque cosplay bodysuit\"."
+        }
+      ],
+      "seasonal_seo_seeds": [
+        "zipper cosplay bodysuit costume",
+        "sexy roleplay outfit women",
+        "valentine roleplay costume",
+        "cosplay bodysuit women",
+        "couples roleplay costume"
+      ],
+      "top_gt_keywords": [
+        {
+          "keyword": "zipper cosplay bodysuit costume",
+          "burst": 1.0,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
+          "lifecycle": "CLASSIC_EVERGREEN",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "sexy roleplay outfit women",
+          "burst": 1.0,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
+          "lifecycle": "CLASSIC_EVERGREEN",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "halloween witch costume women",
+          "burst": 0.15,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
+        }
+      ],
+      "internal_kbt_momentum": {
+        "category": "Hóa trang",
+        "total_events": 51,
+        "early_events": 51,
+        "late_events": 0,
+        "early_share_pct": 12.6,
+        "late_share_pct": 0.0,
+        "diff_pp": -12.6,
+        "status": "Đang giảm ↓"
+      }
+    },
+    "Jumpsuit / romper": {
+      "hot_micro_trends_now": [
+        "party sequin jumpsuit women (evergreen)",
+        "zipper bodycon catsuit jumpsuit (evergreen)",
+        "satin wide-leg jumpsuit",
+        "resort romper"
+      ],
+      "fading_or_saturated": [
+        "summer denim romper",
+        "basic cotton romper",
+        "halloween jumpsuit"
+      ],
+      "pain_point_triplets": [
+        {
+          "aspect": "Zipper bodycon catsuit jumpsuit",
+          "pain_point_vi": "Torso ngắn, kẹt khóa kéo, chật đáy khi ngồi.",
+          "visual_check_and_hook_vi": "Ghi torso length và soi độ co giãn; hook: \"long-torso friendly zipper catsuit\"."
+        },
+        {
+          "aspect": "Party sequin jumpsuit women",
+          "pain_point_vi": "Sequin cào da/rụng, không lót gây ngứa.",
+          "visual_check_and_hook_vi": "Soi sequin mềm và lớp lining; hook: \"non-scratch lined sequin jumpsuit\"."
+        },
+        {
+          "aspect": "Romper",
+          "pain_point_vi": "Ngắn, trượt khi ngồi, lộ vòng 3.",
+          "visual_check_and_hook_vi": "Ghi inseam theo inch; hook: \"romper with 3-inch inseam\"."
+        }
+      ],
+      "seasonal_seo_seeds": [
+        "party sequin jumpsuit women",
+        "zipper bodycon catsuit jumpsuit",
+        "satin jumpsuit women",
+        "valentine jumpsuit",
+        "resort romper women"
+      ],
+      "top_gt_keywords": [
+        {
+          "keyword": "party sequin jumpsuit women",
+          "burst": 1.0,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
+          "lifecycle": "CLASSIC_EVERGREEN",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "zipper bodycon catsuit jumpsuit",
+          "burst": 1.0,
+          "yoy_lead": 0.0,
+          "recent_4w": 0.0,
+          "lifecycle": "CLASSIC_EVERGREEN",
+          "origin": "live_google_trends_us_52w"
+        }
+      ],
+      "internal_kbt_momentum": {
+        "category": "Jumpsuit / romper",
+        "total_events": 42,
+        "early_events": 21,
+        "late_events": 21,
+        "early_share_pct": 5.2,
+        "late_share_pct": 8.1,
+        "diff_pp": 3.0,
+        "status": "Đang lên ↑"
+      }
+    },
+    "Bodysuit": {
+      "hot_micro_trends_now": [
+        "long sleeve ribbed bodysuit (rising seasonal)",
+        "lace bodysuit women (recent 4w +9.2%)",
+        "satin corset bodysuit",
+        "mesh long sleeve bodysuit"
+      ],
+      "fading_or_saturated": [
+        "basic cotton bodysuit",
+        "sleeveless tank bodysuit",
+        "shapewear tummy control bodysuit (off-season)"
+      ],
+      "pain_point_triplets": [
+        {
+          "aspect": "Long sleeve ribbed bodysuit",
+          "pain_point_vi": "Nút snap đáy cấn, nách chật, khó đi vệ sinh.",
+          "visual_check_and_hook_vi": "Soi snap closure và độ co giãn; hook: \"comfortable snap closure ribbed bodysuit\"."
+        },
+        {
+          "aspect": "Lace bodysuit women",
+          "pain_point_vi": "Ren ngứa, xuyên thấu, lệch cúp ngực.",
+          "visual_check_and_hook_vi": "Soi ren mềm và lớp lót ngực; hook: \"soft lined lace bodysuit\"."
+        },
+        {
+          "aspect": "Satin corset bodysuit",
+          "pain_point_vi": "Boning cấn da, tích điện dính người.",
+          "visual_check_and_hook_vi": "Soi boning mềm và lining; hook: \"soft-boned satin corset bodysuit\"."
+        }
+      ],
+      "seasonal_seo_seeds": [
+        "long sleeve ribbed bodysuit",
+        "lace bodysuit women",
+        "satin corset bodysuit",
+        "mesh bodysuit women",
+        "valentine bodysuit"
+      ],
+      "top_gt_keywords": [
+        {
+          "keyword": "long sleeve ribbed bodysuit",
+          "burst": 1.02,
+          "yoy_lead": 0.0,
+          "recent_4w": 3.7,
+          "lifecycle": "RISING_SEASONAL",
+          "origin": "live_google_trends_us_52w"
+        },
+        {
+          "keyword": "lace bodysuit women",
+          "burst": 0.601,
+          "yoy_lead": 9.6,
+          "recent_4w": 9.2,
+          "lifecycle": "OFF_SEASON",
+          "origin": "live_google_trends_us_52w"
+        }
+      ],
+      "internal_kbt_momentum": {
+        "category": "Bodysuit",
+        "total_events": 28,
+        "early_events": 19,
+        "late_events": 9,
+        "early_share_pct": 4.7,
+        "late_share_pct": 3.5,
+        "diff_pp": -1.2,
+        "status": "Ổn định →"
+      }
+    }
+  },
+  "kbt_mcp_intelligence": {
+    "available": true,
+    "as_of": "2026-12-23",
+    "du_bao_tuan": "2026-12-24 → 2026-12-30",
+    "tikcrm_so_don": 2568,
+    "stitched_shops_count": 132,
+    "safe_kbt_keywords_count": 53,
+    "safe_shein_products_count": 37,
+    "early_warnings_count": 19,
+    "safe_kbt_keywords": [
+      {
+        "tu_khoa": "mini dress",
+        "nhom_hang": "Đầm",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 149,
+        "du_bao_dt_7d_usd": 3940.0
+      },
+      {
+        "tu_khoa": "lingerie set",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 96,
+        "du_bao_dt_7d_usd": 1513.0
+      },
+      {
+        "tu_khoa": "lingerie",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 44,
+        "du_bao_dt_7d_usd": 927.0
+      },
+      {
+        "tu_khoa": "blouse",
+        "nhom_hang": "Áo",
+        "trang_thai": "Hot",
+        "da_ban_7d": 52,
+        "du_bao_dt_7d_usd": 1154.0
+      },
+      {
+        "tu_khoa": "jumpsuit",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 28,
+        "du_bao_dt_7d_usd": 998.0
+      },
+      {
+        "tu_khoa": "fitted jumpsuit",
+        "nhom_hang": "Đồ liền",
+        "trang_thai": "Siêu hot",
+        "da_ban_7d": 31,
+        "du_bao_dt_7d_usd": 987.0
+      },
+      {
+        "tu_khoa": "knit top",
+        "nhom_hang": "Áo",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 31,
+        "du_bao_dt_7d_usd": 790.0
+      },
+      {
+        "tu_khoa": "bodycon dress",
+        "nhom_hang": "Đầm",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 28,
+        "du_bao_dt_7d_usd": 712.0
+      },
+      {
+        "tu_khoa": "jumpsuit",
+        "nhom_hang": "Đồ liền",
+        "trang_thai": "Hot",
+        "da_ban_7d": 31,
+        "du_bao_dt_7d_usd": 671.0
+      },
+      {
+        "tu_khoa": "t shirt",
+        "nhom_hang": "Áo",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 25,
+        "du_bao_dt_7d_usd": 537.0
+      },
+      {
+        "tu_khoa": "bra",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Hot",
+        "da_ban_7d": 21,
+        "du_bao_dt_7d_usd": 381.0
+      },
+      {
+        "tu_khoa": "tank top",
+        "nhom_hang": "Áo",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 25,
+        "du_bao_dt_7d_usd": 335.0
+      },
+      {
+        "tu_khoa": "crop top",
+        "nhom_hang": "Áo",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 19,
+        "du_bao_dt_7d_usd": 351.0
+      },
+      {
+        "tu_khoa": "corset",
+        "nhom_hang": "Đồ liền",
+        "trang_thai": "Tăng mạnh",
+        "da_ban_7d": 11,
+        "du_bao_dt_7d_usd": 324.0
+      },
+      {
+        "tu_khoa": "jacket",
+        "nhom_hang": "Áo khoác",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 16,
+        "du_bao_dt_7d_usd": 365.0
+      },
+      {
+        "tu_khoa": "shorts",
+        "nhom_hang": "Quần và váy",
+        "trang_thai": "Hot",
+        "da_ban_7d": 13,
+        "du_bao_dt_7d_usd": 305.0
+      },
+      {
+        "tu_khoa": "sweatshirt",
+        "nhom_hang": "Áo",
+        "trang_thai": "Tăng mạnh",
+        "da_ban_7d": 9,
+        "du_bao_dt_7d_usd": 469.0
+      },
+      {
+        "tu_khoa": "decor",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 11,
+        "du_bao_dt_7d_usd": 206.0
+      },
+      {
+        "tu_khoa": "party dress",
+        "nhom_hang": "Đầm",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 4,
+        "du_bao_dt_7d_usd": 270.0
+      },
+      {
+        "tu_khoa": "mini skirt",
+        "nhom_hang": "Quần và váy",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 13,
+        "du_bao_dt_7d_usd": 239.0
+      },
+      {
+        "tu_khoa": "mesh jumpsuit",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Tăng mạnh",
+        "da_ban_7d": 5,
+        "du_bao_dt_7d_usd": 129.0
+      },
+      {
+        "tu_khoa": "shirt",
+        "nhom_hang": "Áo khoác",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 6,
+        "du_bao_dt_7d_usd": 164.0
+      },
+      {
+        "tu_khoa": "lace blouse",
+        "nhom_hang": "Áo",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 4,
+        "du_bao_dt_7d_usd": 164.0
+      },
+      {
+        "tu_khoa": "pleated dress",
+        "nhom_hang": "Đầm",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 4,
+        "du_bao_dt_7d_usd": 157.0
+      },
+      {
+        "tu_khoa": "decor",
+        "nhom_hang": "Đầm",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 4,
+        "du_bao_dt_7d_usd": 158.0
+      },
+      {
+        "tu_khoa": "halter top",
+        "nhom_hang": "Áo",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 6,
+        "du_bao_dt_7d_usd": 131.0
+      },
+      {
+        "tu_khoa": "cami top",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 3,
+        "du_bao_dt_7d_usd": 93.0
+      },
+      {
+        "tu_khoa": "sweater",
+        "nhom_hang": "Áo",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 6,
+        "du_bao_dt_7d_usd": 131.0
+      },
+      {
+        "tu_khoa": "romper",
+        "nhom_hang": "Đồ liền",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 7,
+        "du_bao_dt_7d_usd": 123.0
+      },
+      {
+        "tu_khoa": "wrap top",
+        "nhom_hang": "Áo",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 3,
+        "du_bao_dt_7d_usd": 142.0
+      },
+      {
+        "tu_khoa": "knit sweater",
+        "nhom_hang": "Đầm",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 4,
+        "du_bao_dt_7d_usd": 137.0
+      },
+      {
+        "tu_khoa": "sleeveless top",
+        "nhom_hang": "Áo",
+        "trang_thai": "Tăng mạnh",
+        "da_ban_7d": 4,
+        "du_bao_dt_7d_usd": 113.0
+      },
+      {
+        "tu_khoa": "lingerie set",
+        "nhom_hang": "Đồ mặc nhà",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 3,
+        "du_bao_dt_7d_usd": 111.0
+      },
+      {
+        "tu_khoa": "tee",
+        "nhom_hang": "Đồ liền",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 4,
+        "du_bao_dt_7d_usd": 90.0
+      },
+      {
+        "tu_khoa": "fitted jacket",
+        "nhom_hang": "Áo khoác",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 3,
+        "du_bao_dt_7d_usd": 111.0
+      },
+      {
+        "tu_khoa": "pajama set",
+        "nhom_hang": "Đồ mặc nhà",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 4,
+        "du_bao_dt_7d_usd": 86.0
+      },
+      {
+        "tu_khoa": "fitted tee",
+        "nhom_hang": "Áo",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 3,
+        "du_bao_dt_7d_usd": 91.0
+      },
+      {
+        "tu_khoa": "dress",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 3,
+        "du_bao_dt_7d_usd": 74.0
+      },
+      {
+        "tu_khoa": "casual dress",
+        "nhom_hang": "Đầm",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 5,
+        "du_bao_dt_7d_usd": 71.0
+      },
+      {
+        "tu_khoa": "shirt",
+        "nhom_hang": "Áo",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 3,
+        "du_bao_dt_7d_usd": 75.0
+      },
+      {
+        "tu_khoa": "decor",
+        "nhom_hang": "Đồ liền",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 4,
+        "du_bao_dt_7d_usd": 102.0
+      },
+      {
+        "tu_khoa": "dress",
+        "nhom_hang": "Đồ mặc nhà",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 3,
+        "du_bao_dt_7d_usd": 46.0
+      },
+      {
+        "tu_khoa": "sheer jumpsuit",
+        "nhom_hang": "Đồ liền",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 3,
+        "du_bao_dt_7d_usd": 78.0
+      },
+      {
+        "tu_khoa": "matching set",
+        "nhom_hang": "Set đồ",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 3,
+        "du_bao_dt_7d_usd": 57.0
+      },
+      {
+        "tu_khoa": "plaid shirt",
+        "nhom_hang": "Áo",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 3,
+        "du_bao_dt_7d_usd": 58.0
+      },
+      {
+        "tu_khoa": "mesh bra",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 6,
+        "du_bao_dt_7d_usd": 61.0
+      },
+      {
+        "tu_khoa": "santa hat",
+        "nhom_hang": "Phụ kiện",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 3,
+        "du_bao_dt_7d_usd": 45.0
+      },
+      {
+        "tu_khoa": "knit skirt",
+        "nhom_hang": "Quần và váy",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 3,
+        "du_bao_dt_7d_usd": 55.0
+      },
+      {
+        "tu_khoa": "briefs",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 5,
+        "du_bao_dt_7d_usd": 41.0
+      },
+      {
+        "tu_khoa": "seamless bra",
+        "nhom_hang": "Nội y",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 3,
+        "du_bao_dt_7d_usd": 37.0
+      },
+      {
+        "tu_khoa": "wrap dress",
+        "nhom_hang": "Đầm",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 3,
+        "du_bao_dt_7d_usd": 48.0
+      },
+      {
+        "tu_khoa": "t shirt",
+        "nhom_hang": "Đồ bầu",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 4,
+        "du_bao_dt_7d_usd": 36.0
+      },
+      {
+        "tu_khoa": "party coat",
+        "nhom_hang": "Áo khoác",
+        "trang_thai": "Chững lại",
+        "da_ban_7d": 3,
+        "du_bao_dt_7d_usd": 62.0
+      }
+    ],
+    "safe_shein_products": [
+      {
+        "ma_shein": "591454408",
+        "mall_id": "4167987156",
+        "ten": "INAWLY Solva Elegant Pleated Waist Long Sleeve Dress",
+        "gia_usd": 16.49,
+        "ban_7d": 255,
+        "ban_30d": 400,
+        "nhom_hang": "Đầm hẹn hò",
+        "shop_grade": "C - Hạn chế"
+      },
+      {
+        "ma_shein": "587880112",
+        "mall_id": "4819285124",
+        "ten": "Turnttoni Sequin Mini Bodycon Skirt For Holiday Party Clubbing Clothes Burgundy Fall Sexy",
+        "gia_usd": 22.04,
+        "ban_7d": 117,
+        "ban_30d": 400,
+        "nhom_hang": "Đồ sequin tím–vàng–xanh",
+        "shop_grade": null
+      },
+      {
+        "ma_shein": "592502580",
+        "mall_id": "2120156089",
+        "ten": "SHEIN Autumn New Fashion Women's Dress, High Neck Long Sleeve, Pleated Design, Waist-Cinching Cut, Asymmetrical Silhouette, Sexy Lace Trim",
+        "gia_usd": 20.59,
+        "ban_7d": 484,
+        "ban_30d": 2074,
+        "nhom_hang": "Đầm hẹn hò",
+        "shop_grade": "A - Ưu tiên"
+      },
+      {
+        "ma_shein": "588407754",
+        "mall_id": "4167987156",
+        "ten": "INAWLY Solva Women Black White Contrast Raglan Long Sleeve Mini Dress, Crew Neck Stretchy Bodycon Tight Dress, Casual Going Out Short Dress",
+        "gia_usd": 50.8,
+        "ban_7d": 121,
+        "ban_30d": 500,
+        "nhom_hang": "Đầm hẹn hò",
+        "shop_grade": "C - Hạn chế"
+      },
+      {
+        "ma_shein": "585713704",
+        "mall_id": "2627304179",
+        "ten": "Omancia Women's Off-Shoulder Brushed Fabric Twist Long Sleeve Fitted Solid Color Sexy Short Dress For Autumn/Winter Date",
+        "gia_usd": 15.53,
+        "ban_7d": 576,
+        "ban_30d": 2471,
+        "nhom_hang": "Đầm hẹn hò",
+        "shop_grade": null
+      },
+      {
+        "ma_shein": "577359849",
+        "mall_id": "3276656780",
+        "ten": "SHEIN LUNE Women's Autumn/Winter Elegant Fitted Contrast Lace Long Sleeve Dress For Banquet, Office Commute, Party, Afternoon Tea, Dating",
+        "gia_usd": 15.79,
+        "ban_7d": 84,
+        "ban_30d": 360,
+        "nhom_hang": "Đầm hẹn hò",
+        "shop_grade": null
+      },
+      {
+        "ma_shein": "551064175",
+        "mall_id": "8374330358",
+        "ten": "Dayanna Comas Women's Light Beige High Neck Knit Mini Dress,Elegant Casual Autumn Brunch Everyday Commute Dropped Shoulder Waist-Defining Clothes Day Time Date",
+        "gia_usd": 17.17,
+        "ban_7d": 477,
+        "ban_30d": 2044,
+        "nhom_hang": "Đầm hẹn hò",
+        "shop_grade": null
+      },
+      {
+        "ma_shein": "588969016",
+        "mall_id": "7945614031",
+        "ten": "Sweetra Women's Elegant Fashion Versatile Commute & Comfortable Double-Brushed Milk Silk Spliced Lace Design Mini Dress",
+        "gia_usd": 34.63,
+        "ban_7d": 519,
+        "ban_30d": 2222,
+        "nhom_hang": "Đầm hẹn hò",
+        "shop_grade": "C - Hạn chế"
+      },
+      {
+        "ma_shein": "584554798",
+        "mall_id": "2534990218",
+        "ten": "Women's Brown Leopard Print Plunging V Neck Long Sleeve Ruched High Slit Bodycon Dress For Cocktail Parties & Date Nights",
+        "gia_usd": 26.35,
+        "ban_7d": 100,
+        "ban_30d": 429,
+        "nhom_hang": "Đầm hẹn hò",
+        "shop_grade": null
+      },
+      {
+        "ma_shein": "527741774",
+        "mall_id": "2155858501",
+        "ten": "Women's Black Lace Bodysuit, Sexy Elegant Square Neck Long Sleeve Slim Fit, Flattering Silhouette, Suitable For Daily Commute, Date, Vacation, Autumn Street Style",
+        "gia_usd": 18.61,
+        "ban_7d": 519,
+        "ban_30d": 2222,
+        "nhom_hang": "Nội y ren & teddy",
+        "shop_grade": "C - Hạn chế"
+      },
+      {
+        "ma_shein": "558048562",
+        "mall_id": "8936503052",
+        "ten": "Autumn/Winter New Black Semi-High Neck Slim Fit Long Sleeve Dress, Minimalist Elegant Casual Vacation Office Daily Date Travel",
+        "gia_usd": 35.53,
+        "ban_7d": 303,
+        "ban_30d": 1298,
+        "nhom_hang": "Đầm hẹn hò",
+        "shop_grade": null
+      },
+      {
+        "ma_shein": "590202419",
+        "mall_id": "6233058984",
+        "ten": "ALO  Unisex 1/4 Zip Sweatsuit Set, Half-Zip Pullover Sweatshirt & Joggers 2-Piece Casual Outfit,Loose Fit / Relaxed Fit",
+        "gia_usd": 133.71,
+        "ban_7d": 37,
+        "ban_30d": 80,
+        "nhom_hang": "Đồ nỉ & giữ nhiệt",
+        "shop_grade": null
+      },
+      {
+        "ma_shein": "539515781",
+        "mall_id": "8204277141",
+        "ten": "Apperloth A Vintage Black Mesh Corset Top With Boning, Semi-Sheer Lace Floral Off-Shoulder Lace-Up Back Curved Hem Bustier Top, Women's Halloween Christmas New Year Party Outfit",
+        "gia_usd": 15.69,
+        "ban_7d": 223,
+        "ban_30d": 956,
+        "nhom_hang": "Costume & corset lễ hội",
+        "shop_grade": "C - Hạn chế"
+      },
+      {
+        "ma_shein": "559744010",
+        "mall_id": "7855536123",
+        "ten": "Denimoi Sexy Bustier Corset Top Lace Up Back Fashion Top GNO Date Night Dinner Clubwear",
+        "gia_usd": 21.74,
+        "ban_7d": 436,
+        "ban_30d": 1867,
+        "nhom_hang": "Costume & corset lễ hội",
+        "shop_grade": null
+      },
+      {
+        "ma_shein": "161905925",
+        "mall_id": "1057946717",
+        "ten": "SHEIN x IZA MUSERA Suede Hot Pants Micro Mini Shorts Only Summer Vacation Holiday Festival Club Rave Fall Autumn Winter Witch Gothic Horror Grunge Spooky",
+        "gia_usd": 19.71,
+        "ban_7d": 420,
+        "ban_30d": 1800,
+        "nhom_hang": "Short & crop top",
+        "shop_grade": "C - Hạn chế"
+      },
+      {
+        "ma_shein": "575803382",
+        "mall_id": "5923198517",
+        "ten": "4PCS Women Satin Slip Nightgown, Spaghetti Strap Butterfly Print Sleep Dress Ruffle Hem Nightdress Soft Home Loungewear For Bedroom",
+        "gia_usd": 16.92,
+        "ban_7d": 128,
+        "ban_30d": 550,
+        "nhom_hang": "Đầm hẹn hò",
+        "shop_grade": null
+      },
+      {
+        "ma_shein": "576750791",
+        "mall_id": "4058559264",
+        "ten": "Women's Quilted Thickened Straight Leg Pants, Fleece Lined High Waist Drawstring Zipper Pocket Winter Outdoor Long Pants",
+        "gia_usd": 16.89,
+        "ban_7d": 629,
+        "ban_30d": 2696,
+        "nhom_hang": "Đồ nỉ & giữ nhiệt",
+        "shop_grade": null
+      },
+      {
+        "ma_shein": "570352172",
+        "mall_id": "8615270845",
+        "ten": "DAZY Women's Black Long Sleeve Loose Sheer Sequin Feather & Faux Fur Patchwork Top, Sparkling Party Evening Date Top, Autumn/Winter New Years Outfit",
+        "gia_usd": 17.75,
+        "ban_7d": 211,
+        "ban_30d": 905,
+        "nhom_hang": "Đồ sequin tím–vàng–xanh",
+        "shop_grade": "C - Hạn chế"
+      },
+      {
+        "ma_shein": "578362327",
+        "mall_id": "1679153433",
+        "ten": "Women's Houndstooth Short Winter Thermal Lined Jacket, Faux Fur Lining, Stand Collar, Long Sleeve, Zipper And Drawstring Design, Fashionable Winter Outerwear Jacket, Suitable For Cold Weather",
+        "gia_usd": 59.07,
+        "ban_7d": 512,
+        "ban_30d": 2194,
+        "nhom_hang": "Đồ nỉ & giữ nhiệt",
+        "shop_grade": null
+      },
+      {
+        "ma_shein": "557173996",
+        "mall_id": "8279445847",
+        "ten": "Women's Solid Color Street Style Sexy Casual Shorts For Vacation",
+        "gia_usd": 16.95,
+        "ban_7d": 543,
+        "ban_30d": 2326,
+        "nhom_hang": "Short & crop top",
+        "shop_grade": null
+      },
+      {
+        "ma_shein": "363962369",
+        "mall_id": "8204277141",
+        "ten": "Apperloth A Women's High Waist Elastic Satin A-Line Mini Skirt, Elegant Classic Soft Comfortable Summer Holiday Party Halloween Costume",
+        "gia_usd": 15.86,
+        "ban_7d": 316,
+        "ban_30d": 1356,
+        "nhom_hang": "Costume & corset lễ hội",
+        "shop_grade": "C - Hạn chế"
+      },
+      {
+        "ma_shein": "586006951",
+        "mall_id": "6183103860",
+        "ten": "Lapel Style Sequin Fringe Midi Dress, Black Elegant Formal Evening Party Dress",
+        "gia_usd": 34.08,
+        "ban_7d": 45,
+        "ban_30d": 194,
+        "nhom_hang": "Đồ sequin tím–vàng–xanh",
+        "shop_grade": null
+      },
+      {
+        "ma_shein": "50127727",
+        "mall_id": "8964810354",
+        "ten": "SHEIN EZwear 3 Multi-Pack Set Women Versatile Casual Simple Long Sleeve T-Shirt, Valentine's Day Fall And Beach Everyday White Grey Black Autumn/Winter",
+        "gia_usd": 16.59,
+        "ban_7d": 519,
+        "ban_30d": 2222,
+        "nhom_hang": "Đồ chủ đề Valentine",
+        "shop_grade": "B - Dùng được"
+      },
+      {
+        "ma_shein": "575491027",
+        "mall_id": "3823806691",
+        "ten": "Women's Cardigan Sweater, Women's Cardigan Jacket, Autumn Women's Autumn Clothing, Casual Knitwear, Outerwear, Versatile Daily Winter Clothing Top",
+        "gia_usd": 19.49,
+        "ban_7d": 259,
+        "ban_30d": 1110,
+        "nhom_hang": "Áo khoác & lông",
+        "shop_grade": null
+      },
+      {
+        "ma_shein": "580867204",
+        "mall_id": "8883038630",
+        "ten": "SHEIN Clasi Christmas Red Sequin Pearl Adorned Knitted Top,Elegant Autumn Birthday Ribbed Hollow Cut Collarbone Pearl Bow Sparkling Party Robe Fall Winter",
+        "gia_usd": 24.16,
+        "ban_7d": 75,
+        "ban_30d": 321,
+        "nhom_hang": "Đồ sequin tím–vàng–xanh",
+        "shop_grade": null
+      },
+      {
+        "ma_shein": "562477791",
+        "mall_id": "8215335601",
+        "ten": "SHEIN Franclia European And American New Fashion Fabric Elegant French Preppy Design Split Anti-Exposure Skort Sexy Women's Skirt, Summer, Autumn Outfit, Vacation",
+        "gia_usd": 17.09,
+        "ban_7d": 519,
+        "ban_30d": 2222,
+        "nhom_hang": "Short & crop top",
+        "shop_grade": "C - Hạn chế"
+      },
+      {
+        "ma_shein": "559080399",
+        "mall_id": "7465985101",
+        "ten": "Avenya Halter Neck Tie Back Open Back Sexy Elegant Romantic Ruffle Mini Dress, Party Dinner Date Night, Wedding Guest Outfit, Birthday Dark Purple Summer",
+        "gia_usd": 24.44,
+        "ban_7d": 218,
+        "ban_30d": 933,
+        "nhom_hang": "Đồ sequin tím–vàng–xanh",
+        "shop_grade": null
+      },
+      {
+        "ma_shein": "583856060",
+        "mall_id": "1132101025",
+        "ten": "Women's High Neck Velvet Satin Long Sleeve Evening Gown, Formal Maxi Dress For Wedding Guest, Banquet, Dinner, Prom And Elegant Party Occasions",
+        "gia_usd": 147.42,
+        "ban_7d": 38,
+        "ban_30d": 162,
+        "nhom_hang": "Đầm hẹn hò",
+        "shop_grade": null
+      },
+      {
+        "ma_shein": "569640535",
+        "mall_id": "4534970445",
+        "ten": "Aloruh Women's Sexy Fall/Winter Knit Mini Sweater Dress – Solid Color, Casual, Bodycon, Warm – Perfect For Street Style, Daily Wear, Or Worthy Birthday Parti",
+        "gia_usd": 30.16,
+        "ban_7d": 135,
+        "ban_30d": 578,
+        "nhom_hang": "Đầm hẹn hò",
+        "shop_grade": "C - Hạn chế"
+      },
+      {
+        "ma_shein": "576253949",
+        "mall_id": "6132726939",
+        "ten": "Dulcita Spring Summer Autumn Winter French Elegant Old Money Style Knit & Woven Patchwork Shawl Design Birthday Party Dress Slim Fit Bodycon Mermaid Tail Women's Dress",
+        "gia_usd": 18.29,
+        "ban_7d": 124,
+        "ban_30d": 530,
+        "nhom_hang": "Đầm hẹn hò",
+        "shop_grade": null
+      },
+      {
+        "ma_shein": "579732548",
+        "mall_id": "2840231408",
+        "ten": "ALO Women's Accolade 1/4 Zip Pullover, Oversized Stand Collar Sweatshirt With Long Sleeves And Ribbed Cuffs, Casual Fall And Winter Lounge Top",
+        "gia_usd": 69.9,
+        "ban_7d": 341,
+        "ban_30d": 1462,
+        "nhom_hang": "Đồ nỉ & giữ nhiệt",
+        "shop_grade": null
+      },
+      {
+        "ma_shein": "589208773",
+        "mall_id": "3524769855",
+        "ten": "Winter Coats For Women, Cozy Lined Hooded Winter Jacket, Adjustable Waist Warm Parka, Casual Fall Winter Outfits",
+        "gia_usd": 37.02,
+        "ban_7d": 204,
+        "ban_30d": 700,
+        "nhom_hang": "Áo khoác & lông",
+        "shop_grade": null
+      },
+      {
+        "ma_shein": "72849523",
+        "mall_id": "9823829963",
+        "ten": "LuminousWealth Women's 2026 Autumn/Winter Elegant Pleated Mesh A-Line Skirt, Skirt, Suitable For Casual Or Office Wear, Minimalist And Elegant | Polyester Mesh Skirt, Suitable For All Seasons, Daily, Party Wear, Women's Halloween Costume, Christmas",
+        "gia_usd": 21.74,
+        "ban_7d": 197,
+        "ban_30d": 844,
+        "nhom_hang": "Costume & corset lễ hội",
+        "shop_grade": null
+      },
+      {
+        "ma_shein": "101445154",
+        "mall_id": "7151077043",
+        "ten": "Elegant Women's Blue Floral Embroidered Puff Sleeve Round Neck Smock Midi Dress With Ruffle Hem",
+        "gia_usd": 21.48,
+        "ban_7d": 1089,
+        "ban_30d": 4667,
+        "nhom_hang": "Đầm hoa & pastel",
+        "shop_grade": null
+      },
+      {
+        "ma_shein": "552815987",
+        "mall_id": "5344775561",
+        "ten": "Easowa Women's Casual Patchwork Contrast Color Long Sleeve Sweatshirt Valentine's Day Fall School Everyday Brown And White Stripe",
+        "gia_usd": 16.5,
+        "ban_7d": 373,
+        "ban_30d": 1600,
+        "nhom_hang": "Đồ chủ đề Valentine",
+        "shop_grade": null
+      },
+      {
+        "ma_shein": "575134826",
+        "mall_id": "2248715247",
+        "ten": "Women Y2K Camo Crewneck Sweatshirt, Leopard \"Jesus The Way Truth Life\" Slogan Print Pullover, Loose Long Sleeve Top For Fall Daily & Street Wear",
+        "gia_usd": 68.83,
+        "ban_7d": 317,
+        "ban_30d": 1358,
+        "nhom_hang": "Đồ nỉ & giữ nhiệt",
+        "shop_grade": "C - Hạn chế"
+      },
+      {
+        "ma_shein": "40996565",
+        "mall_id": "4534970445",
+        "ten": "Aloruh Low-Waist Mini Shorts For Young Women Versatile Festival Style Party Skirt Summer",
+        "gia_usd": 15.09,
+        "ban_7d": 519,
+        "ban_30d": 2222,
+        "nhom_hang": "Short & crop top",
+        "shop_grade": "C - Hạn chế"
+      }
+    ],
+    "upcoming_holidays": [
+      {
+        "ma_dip": "christmas",
+        "ten": "Giáng sinh",
+        "con_ngay_toi_han": -8
+      },
+      {
+        "ma_dip": "nye",
+        "ten": "Tiệc Giao thừa",
+        "con_ngay_toi_han": -2
+      },
+      {
+        "ma_dip": "winter",
+        "ten": "Đợt lạnh giữa đông",
+        "con_ngay_toi_han": 13
+      },
+      {
+        "ma_dip": "mardi",
+        "ten": "Mardi Gras",
+        "con_ngay_toi_han": 38
+      },
+      {
+        "ma_dip": "valentine",
+        "ten": "Valentine",
+        "con_ngay_toi_han": 43
+      },
+      {
+        "ma_dip": "springbreak",
+        "ten": "Spring Break",
+        "con_ngay_toi_han": 70
+      },
+      {
+        "ma_dip": "stpat",
+        "ten": "St. Patrick's Day",
+        "con_ngay_toi_han": 74
+      },
+      {
+        "ma_dip": "easter",
+        "ten": "Lễ Phục sinh",
+        "con_ngay_toi_han": 85
+      },
+      {
+        "ma_dip": "mothers",
+        "ten": "Ngày của Mẹ",
+        "con_ngay_toi_han": 127
+      }
+    ],
+    "shop_by_id": {
+      "2120156089": {
+        "diem": 86.1,
+        "hang": "A - Ưu tiên",
+        "tick_xau": null
+      },
+      "4324273496": {
+        "diem": 65.2,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "5365876819": {
+        "diem": 65.3,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "6905357600": {
+        "diem": 65.4,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "2482892725": {
+        "diem": 65.5,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "4102166487": {
+        "diem": 65.5,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "8475364300": {
+        "diem": 65.8,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "8466569773": {
+        "diem": 66.1,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "8964810354": {
+        "diem": 66.2,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "3835659559": {
+        "diem": 66.5,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "6102401619": {
+        "diem": 66.7,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "4305708939": {
+        "diem": 66.7,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "2653489114": {
+        "diem": 67.3,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "2540579042": {
+        "diem": 67.4,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "1696804064": {
+        "diem": 67.6,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "6613445754": {
+        "diem": 67.6,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "3298116671": {
+        "diem": 67.7,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "5463065056": {
+        "diem": 69.4,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "3143873479": {
+        "diem": 70.3,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "8758532632": {
+        "diem": 70.5,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "1471413514": {
+        "diem": 70.5,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "8673921964": {
+        "diem": 70.6,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "7512685756": {
+        "diem": 71.1,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "4407641981": {
+        "diem": 71.5,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "8748978013": {
+        "diem": 74.4,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "8903961424": {
+        "diem": 75,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "7530906485": {
+        "diem": 76.6,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "1835180356": {
+        "diem": 77.5,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "2644908789": {
+        "diem": 77.5,
+        "hang": "B - Dùng được",
+        "tick_xau": null
+      },
+      "9236661408": {
+        "diem": 50.3,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "2715692098": {
+        "diem": 50.5,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "4534970445": {
+        "diem": 50.6,
+        "hang": "C - Hạn chế",
+        "tick_xau": "Lỗi do shop nhiều"
+      },
+      "8903625097": {
+        "diem": 51.2,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "6700227564": {
+        "diem": 51.4,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "3556436566": {
+        "diem": 51.7,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "1577980400": {
+        "diem": 51.7,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "3005200198": {
+        "diem": 52,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "2975968542": {
+        "diem": 53,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "1558708052": {
+        "diem": 53.7,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "4909812191": {
+        "diem": 53.8,
+        "hang": "C - Hạn chế",
+        "tick_xau": "Lỗi do shop nhiều"
+      },
+      "5567303414": {
+        "diem": 54,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "8569638973": {
+        "diem": 54.2,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "3878085410": {
+        "diem": 54.3,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "4535246805": {
+        "diem": 54.4,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "3916084438": {
+        "diem": 55.2,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "6492943171": {
+        "diem": 55.5,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "3810969504": {
+        "diem": 55.6,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "1842641432": {
+        "diem": 55.6,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "2452103564": {
+        "diem": 55.7,
+        "hang": "C - Hạn chế",
+        "tick_xau": "Lỗi do shop nhiều"
+      },
+      "5609575990": {
+        "diem": 55.7,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "9661133967": {
+        "diem": 55.7,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "4298138675": {
+        "diem": 56.1,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "1029134021": {
+        "diem": 56.2,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "7945614031": {
+        "diem": 56.3,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "9483703639": {
+        "diem": 56.7,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "9990064393": {
+        "diem": 56.9,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "8204277141": {
+        "diem": 57.3,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "7614885631": {
+        "diem": 58.1,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "9915905730": {
+        "diem": 58.1,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "8215335601": {
+        "diem": 58.3,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "9228359027": {
+        "diem": 58.6,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "6817584060": {
+        "diem": 58.7,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "8994069787": {
+        "diem": 59,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "6959043149": {
+        "diem": 59.1,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "3764128785": {
+        "diem": 59.2,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "1057946717": {
+        "diem": 59.3,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "3882945106": {
+        "diem": 59.5,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "8057387994": {
+        "diem": 60.1,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "9282688766": {
+        "diem": 60.2,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "2248715247": {
+        "diem": 60.8,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "8666799352": {
+        "diem": 60.8,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "8260519994": {
+        "diem": 61,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "8286863439": {
+        "diem": 61.5,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "9257534666": {
+        "diem": 61.5,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "4888887177": {
+        "diem": 61.6,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "2155858501": {
+        "diem": 61.7,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "1865032038": {
+        "diem": 62.9,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "4430232915": {
+        "diem": 63.2,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "7539948825": {
+        "diem": 63.7,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "5040104647": {
+        "diem": 63.7,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "5647821268": {
+        "diem": 63.8,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "4477326342": {
+        "diem": 63.8,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "6022584949": {
+        "diem": 64,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "8069864865": {
+        "diem": 64.1,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "4967683986": {
+        "diem": 64.2,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "6817474474": {
+        "diem": 64.3,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "4167987156": {
+        "diem": 64.5,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "4144924937": {
+        "diem": 64.8,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "8615270845": {
+        "diem": 64.9,
+        "hang": "C - Hạn chế",
+        "tick_xau": null
+      },
+      "3214105549": {
+        "diem": 16,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao"
+      },
+      "4803270819": {
+        "diem": 20,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao, Lỗi do shop nhiều"
+      },
+      "1035907332": {
+        "diem": 20.7,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao"
+      },
+      "1": {
+        "diem": 22.9,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao, Lỗi do shop nhiều"
+      },
+      "8210139331": {
+        "diem": 23.8,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao, Lỗi do shop nhiều, Ship chậm (P90)"
+      },
+      "3323920542": {
+        "diem": 24.9,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao"
+      },
+      "1855722023": {
+        "diem": 25.1,
+        "hang": "D - Tránh",
+        "tick_xau": null
+      },
+      "6656211227": {
+        "diem": 28.2,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao"
+      },
+      "7469310895": {
+        "diem": 30.4,
+        "hang": "D - Tránh",
+        "tick_xau": null
+      },
+      "1911005880": {
+        "diem": 30.7,
+        "hang": "D - Tránh",
+        "tick_xau": "Lỗi do shop nhiều"
+      },
+      "1374743569": {
+        "diem": 32.7,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao"
+      },
+      "5264003104": {
+        "diem": 33.1,
+        "hang": "D - Tránh",
+        "tick_xau": "Lỗi do shop nhiều, Ship chậm (P90)"
+      },
+      "2568341864": {
+        "diem": 34.5,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao, Lỗi do shop nhiều"
+      },
+      "2313640263": {
+        "diem": 34.8,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao"
+      },
+      "8683974932": {
+        "diem": 35.2,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao"
+      },
+      "4664690603": {
+        "diem": 35.7,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao"
+      },
+      "4174202235": {
+        "diem": 35.7,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao"
+      },
+      "8660406369": {
+        "diem": 35.9,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao"
+      },
+      "9609705077": {
+        "diem": 36.7,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao"
+      },
+      "5299320201": {
+        "diem": 37.4,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao"
+      },
+      "6628225853": {
+        "diem": 37.4,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao"
+      },
+      "5270201073": {
+        "diem": 39,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao"
+      },
+      "4811698634": {
+        "diem": 40.3,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao"
+      },
+      "7144383899": {
+        "diem": 40.5,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao, Lỗi do shop nhiều"
+      },
+      "9233970277": {
+        "diem": 42.2,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao"
+      },
+      "2876793497": {
+        "diem": 42.5,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao, Lỗi do shop nhiều"
+      },
+      "5643646378": {
+        "diem": 42.8,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao"
+      },
+      "4370379425": {
+        "diem": 43.8,
+        "hang": "D - Tránh",
+        "tick_xau": null
+      },
+      "9633269201": {
+        "diem": 44.5,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao"
+      },
+      "9664499971": {
+        "diem": 44.6,
+        "hang": "D - Tránh",
+        "tick_xau": null
+      },
+      "4486059260": {
+        "diem": 45.5,
+        "hang": "D - Tránh",
+        "tick_xau": "Lỗi do shop nhiều"
+      },
+      "7739830051": {
+        "diem": 45.8,
+        "hang": "D - Tránh",
+        "tick_xau": null
+      },
+      "5429618527": {
+        "diem": 46,
+        "hang": "D - Tránh",
+        "tick_xau": "Lỗi do shop nhiều"
+      },
+      "3366344661": {
+        "diem": 46,
+        "hang": "D - Tránh",
+        "tick_xau": null
+      },
+      "9164308214": {
+        "diem": 46.9,
+        "hang": "D - Tránh",
+        "tick_xau": null
+      },
+      "6406485840": {
+        "diem": 48.1,
+        "hang": "D - Tránh",
+        "tick_xau": "Hoàn cao"
+      },
+      "3383073774": {
+        "diem": 49.2,
+        "hang": "D - Tránh",
+        "tick_xau": "Ship chậm (P90)"
+      },
+      "9047369355": {
+        "diem": 49.2,
+        "hang": "D - Tránh",
+        "tick_xau": null
+      },
+      "3007367797": {
+        "diem": 49.3,
+        "hang": "D - Tránh",
+        "tick_xau": null
+      },
+      "9026288256": {
+        "diem": 49.3,
+        "hang": "D - Tránh",
+        "tick_xau": null
+      },
+      "4335296573": {
+        "diem": 49.4,
+        "hang": "D - Tránh",
+        "tick_xau": null
+      },
+      "8481441787": {
+        "diem": 49.5,
+        "hang": "D - Tránh",
+        "tick_xau": null
+      },
+      "5522638320": {
+        "diem": 49.6,
+        "hang": "D - Tránh",
+        "tick_xau": null
+      }
+    },
+    "early_warning_by_id": {
+      "529222900": {
+        "muc": "Đỏ - dừng nhập",
+        "hoan_60n": 154,
+        "don_60n": 405
+      },
+      "569868832": {
+        "muc": "Đỏ - dừng nhập",
+        "hoan_60n": 11,
+        "don_60n": 25
+      },
+      "51912339": {
+        "muc": "Đỏ - dừng nhập",
+        "hoan_60n": 13,
+        "don_60n": 26
+      },
+      "580531197": {
+        "muc": "Đỏ - dừng nhập",
+        "hoan_60n": 13,
+        "don_60n": 34
+      },
+      "255685861": {
+        "muc": "Đỏ - dừng nhập",
+        "hoan_60n": 11,
+        "don_60n": 15
+      },
+      "551867029": {
+        "muc": "Đỏ - dừng nhập",
+        "hoan_60n": 13,
+        "don_60n": 20
+      },
+      "579089455": {
+        "muc": "Đỏ - dừng nhập",
+        "hoan_60n": 12,
+        "don_60n": 66
+      },
+      "568605528": {
+        "muc": "Đỏ - dừng nhập",
+        "hoan_60n": 8,
+        "don_60n": 8
+      },
+      "534292205": {
+        "muc": "Đỏ - dừng nhập",
+        "hoan_60n": 11,
+        "don_60n": 21
+      },
+      "534838296": {
+        "muc": "Đỏ - dừng nhập",
+        "hoan_60n": 9,
+        "don_60n": 15
+      },
+      "565599950": {
+        "muc": "Đỏ - dừng nhập",
+        "hoan_60n": 9,
+        "don_60n": 14
+      },
+      "570625709": {
+        "muc": "Cam - theo dõi",
+        "hoan_60n": 12,
+        "don_60n": 24
+      },
+      "573958785": {
+        "muc": "Cam - theo dõi",
+        "hoan_60n": 6,
+        "don_60n": 8
+      },
+      "575632315": {
+        "muc": "Cam - theo dõi",
+        "hoan_60n": 11,
+        "don_60n": 38
+      },
+      "450995040": {
+        "muc": "Cam - theo dõi",
+        "hoan_60n": 8,
+        "don_60n": 15
+      },
+      "503792015": {
+        "muc": "Cam - theo dõi",
+        "hoan_60n": 8,
+        "don_60n": 19
+      },
+      "444309027": {
+        "muc": "Cam - theo dõi",
+        "hoan_60n": 6,
+        "don_60n": 9
+      },
+      "546042429": {
+        "muc": "Cam - theo dõi",
+        "hoan_60n": 33,
+        "don_60n": 107
+      },
+      "569334546": {
+        "muc": "Cam - theo dõi",
+        "hoan_60n": 6,
+        "don_60n": 9
+      }
+    }
+  }
+}

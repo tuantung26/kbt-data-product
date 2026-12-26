@@ -1,0 +1,92 @@
+﻿{
+    "crawl_id":  "20261225_124532",
+    "created_at":  "2026-12-25T12:45:50.3070889+07:00",
+    "destination":  "C:\\dataproduct\\data_crawl",
+    "scope":  [
+                  "hot_trends_summary",
+                  "shein_us_products"
+              ],
+    "excluded_tools":  [
+                           "list_vault_videos",
+                           "get_video_product",
+                           "find_similar_shein_products"
+                       ],
+    "keywords":  [
+                     "women midi dress",
+                     "women satin dress",
+                     "women lace dress",
+                     "women bodycon dress",
+                     "women mini skirt",
+                     "women party dress",
+                     "women wedding guest dress",
+                     "women Halloween costume",
+                     "women mesh bodysuit",
+                     "women summer maxi dress"
+                 ],
+    "trend_files":  [
+                        "C:\\dataproduct\\data_crawl\\raw\\trends\\hot_trends_20261225_124443.json"
+                    ],
+    "product_requests":  [
+                             {
+                                 "keyword":  "women midi dress",
+                                 "status":  200,
+                                 "file":  "C:\\dataproduct\\data_crawl\\raw\\products\\women_midi_dress_20261225_124532.json",
+                                 "error":  null
+                             },
+                             {
+                                 "keyword":  "women satin dress",
+                                 "status":  200,
+                                 "file":  "C:\\dataproduct\\data_crawl\\raw\\products\\women_satin_dress_20261225_124532.json",
+                                 "error":  null
+                             },
+                             {
+                                 "keyword":  "women lace dress",
+                                 "status":  200,
+                                 "file":  "C:\\dataproduct\\data_crawl\\raw\\products\\women_lace_dress_20261225_124532.json",
+                                 "error":  null
+                             },
+                             {
+                                 "keyword":  "women bodycon dress",
+                                 "status":  200,
+                                 "file":  "C:\\dataproduct\\data_crawl\\raw\\products\\women_bodycon_dress_20261225_124532.json",
+                                 "error":  null
+                             },
+                             {
+                                 "keyword":  "women mini skirt",
+                                 "status":  200,
+                                 "file":  "C:\\dataproduct\\data_crawl\\raw\\products\\women_mini_skirt_20261225_124532.json",
+                                 "error":  null
+                             },
+                             {
+                                 "keyword":  "women party dress",
+                                 "status":  200,
+                                 "file":  "C:\\dataproduct\\data_crawl\\raw\\products\\women_party_dress_20261225_124532.json",
+                                 "error":  null
+                             },
+                             {
+                                 "keyword":  "women wedding guest dress",
+                                 "status":  200,
+                                 "file":  "C:\\dataproduct\\data_crawl\\raw\\products\\women_wedding_guest_dress_20261225_124532.json",
+                                 "error":  null
+                             },
+                             {
+                                 "keyword":  "women Halloween costume",
+                                 "status":  200,
+                                 "file":  "C:\\dataproduct\\data_crawl\\raw\\products\\women_halloween_costume_20261225_124532.json",
+                                 "error":  null
+                             },
+                             {
+                                 "keyword":  "women mesh bodysuit",
+                                 "status":  200,
+                                 "file":  "C:\\dataproduct\\data_crawl\\raw\\products\\women_mesh_bodysuit_20261225_124532.json",
+                                 "error":  null
+                             },
+                             {
+                                 "keyword":  "women summer maxi dress",
+                                 "status":  200,
+                                 "file":  "C:\\dataproduct\\data_crawl\\raw\\products\\women_summer_maxi_dress_20261225_124532.json",
+                                 "error":  null
+                             }
+                         ],
+    "normalized_file":  "C:\\dataproduct\\data_crawl\\normalized\\products_20261225_124532.json"
+}

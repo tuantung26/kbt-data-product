@@ -1,0 +1,137 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{primary}{HTML}{1E3A5F}
+\definecolor{muted}{HTML}{555555}
+\definecolor{accentbg}{HTML}{F4F7FA}
+
+\hypersetup{colorlinks=true, linkcolor=primary, urlcolor=primary}
+\titleformat{\section}{\large\bfseries\color{primary}}{}{0em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{primary}}{}{0em}{}
+\setlist[itemize]{leftmargin=1.4em, itemsep=2pt, topsep=3pt}
+\setlist[enumerate]{leftmargin=1.5em, itemsep=2pt, topsep=3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{muted}Báo cáo Kết quả Công việc --- Dự án KBT-TrendPulse}
+\rhead{\small\color{muted}26/12/2026}
+\cfoot{\small\color{muted}Trang \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{primary} BÁO CÁO KẾT QUẢ CÔNG VIỆC}\\[6pt]
+  {\large\bfseries Tìm hiểu Quy trình Vận hành \& Xây dựng Hệ thống Dự báo Chọn hàng (KBT-TrendPulse)}\\[8pt]
+  {\small\color{muted} Ngày báo cáo: 26/12/2026 \quad|\quad Phạm vi: Quy trình SHEIN US $\rightarrow$ TikTok Shop US, Hệ thống KBT-TrendPulse v3, Shop số 73 \& Shop số 89}
+\end{center}
+
+\vspace{4pt}
+\noindent\fcolorbox{primary}{accentbg}{%
+\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{\color{primary} Tóm tắt kết quả nổi bật}
+\begin{itemize}
+  \item \textbf{Nghiệp vụ \& Vận hành (Phần A):} Nắm rõ quy trình đầu-cuối từ chọn nguồn hàng SHEIN US $\rightarrow$ định giá $\rightarrow$ list hàng lên TikTok Shop US $\rightarrow$ vận hành shop \& xử lý hoàn hàng; hệ thống hóa 4 điểm nghẽn (pain points) cốt lõi làm cơ sở thiết kế giải pháp công nghệ.
+  \item \textbf{Dữ liệu \& Dashboard (Phần B):} Chuẩn hóa dữ liệu lịch sử (1.169 SKU $\rightarrow$ 983 mẫu thiết kế gốc + 9 mốc thời gian backtest), mở rộng 4 nguồn tín hiệu thị trường Mỹ (Google Trends 52 tuần, bài viết xu hướng/nỗi đau khách hàng, dữ liệu shop nội bộ và 354 sản phẩm đang bán chạy trên SHEIN US), xây dựng 2 hệ thống Dashboard độc lập.
+  \item \textbf{Kết quả qua các đợt kiểm thử mô hình (0\% rò rỉ đáp án):}
+  \begin{itemize}
+    \item \emph{Đợt test đầu tiên (chọn 10 trong 100 sản phẩm):} Chỉ chọn 10\% số lượng mẫu nhưng gom được \textbf{$\sim$40\% tổng doanh thu} toàn tập test, bắt trúng case win nổi bật là \textbf{bộ hóa trang cảnh sát}.
+    \item \emph{5 đợt test xoay vòng sau đó (chọn 10 trong 50 sản phẩm):} Cả \textbf{5/5 lần} đều chọn trúng case win bộ hóa trang cảnh sát; độ phủ mẫu bán chạy đạt \textbf{60,0\%}, thị phần đơn ròng gom được đạt \textbf{45,1\% (gấp 2,26 lần chọn ngẫu nhiên)}, cứu thêm \textbf{5 mẫu bán chạy} ngoài nhóm top ban đầu, giảm mạnh bẫy hoàn hàng và đạt \textbf{0,0\% tỷ lệ lọt hàng trái mùa} trên 9 mốc lịch sử.
+  \end{itemize}
+  \item \textbf{Ứng dụng thực tế:} Chạy dự báo trên 123 sản phẩm mới đầu vào (loại 54 mẫu rủi ro cao/trái mùa/âm biên, chọn ra \textbf{Top 25 mẫu tốt nhất} kèm lãi ròng kỳ vọng sau hoàn) và tiến hành list sản phẩm lên \textbf{Shop số 73} và \textbf{Shop số 89}.
+\end{itemize}
+}}
+
+\section*{PHẦN A. TÌM HIỂU QUY TRÌNH BÁN HÀNG, VẬN HÀNH SHOP \& PAIN POINT}
+
+\subsection*{A.1. Quy trình bán hàng từ SHEIN US qua TikTok Shop US}
+\begin{itemize}
+  \item \textbf{Tìm nguồn \& chọn mẫu (Sourcing):} Rà soát hàng trăm đến hàng nghìn mẫu thời trang nữ trên SHEIN US theo danh mục, mùa vụ và xu hướng thị trường Mỹ để lọc nhóm sản phẩm tiềm năng đưa lên test.
+  \item \textbf{Định giá \& tính biên lợi nhuận:} Xây dựng giá bán trên TikTok Shop US dựa trên giá gốc SHEIN US, tính đến phí sàn ($\sim$10\%), chi phí vận chuyển, chi phí nội dung/quảng cáo và dự phòng chi phí xử lý hoàn hàng.
+  \item \textbf{Vận chuyển \& độ trễ thời gian (Lead-Time):} Thời gian từ lúc chốt mẫu đến khi hàng tới tay khách và tạo hiệu ứng trên TikTok Shop US kéo dài khoảng \textbf{14--21 ngày}, đòi hỏi việc chọn mẫu đi trước xu hướng và lịch lễ Mỹ tối thiểu 2--3 tuần.
+  \item \textbf{Bán hàng \& hậu mãi:} Tối ưu hiển thị sản phẩm, theo dõi lượng đơn phát sinh, tỷ lệ hủy/hoàn hàng và phản hồi thực tế của khách hàng Mỹ (size, chất vải, phom dáng).
+\end{itemize}
+
+\subsection*{A.2. Cách vận hành các shop và quy trình list hàng lên shop}
+\begin{itemize}
+  \item \textbf{Vận hành đa shop:} Quản lý danh mục sản phẩm phân bổ trên nhiều shop TikTok Shop US khác nhau, theo dõi sức khỏe shop, tỷ lệ hoàn và hiệu suất từng nhóm hàng.
+  \item \textbf{Quy trình list hàng:} Chuẩn hóa tiêu đề tiếng Anh giàu từ khóa tìm kiếm, chọn danh mục chuẩn, kiểm tra giá bán/biến thể size--màu, chuẩn bị hình ảnh sản phẩm trực quan và đăng tải đồng bộ lên các shop được phân công (\textbf{Shop số 73} và \textbf{Shop số 89}).
+\end{itemize}
+
+\subsection*{A.3. Các điểm nghẽn (Pain Points) của toàn bộ quy trình}
+\begin{enumerate}
+  \item \textbf{Lọc mẫu thủ công tốn thời gian \& phụ thuộc cảm tính:} Số lượng sản phẩm ứng viên lên tới hàng nghìn mẫu nhưng chưa có lịch sử bán trước khi list (Cold-Start).
+  \item \textbf{Bẫy hoàn hàng (Return Trap) làm ăn mòn lợi nhuận:} Nhiều mẫu có đơn gộp cao nhưng tỷ lệ khách Mỹ trả hàng lên tới 30--50\% (phom ôm chật, cúp ngực khó vừa, vải mỏng xuyên thấu), khiến bán càng nhiều càng dễ lỗ ròng.
+  \item \textbf{Trễ pha thời điểm \& bẫy mua đúng đỉnh:} Với độ trễ 14--21 ngày, chọn hàng theo cảm giác ``hôm nay đang hot'' dễ dẫn tới hàng về kho đúng lúc xu hướng đã nguội hoặc qua mùa lễ.
+  \item \textbf{Dữ liệu phân mảnh, thiếu liên kết:} Thiếu dữ liệu tập trung về ảnh sản phẩm, giá vốn chuẩn, tồn kho biến thể và tín hiệu thị trường Mỹ theo thời gian thực.
+\end{enumerate}
+
+\section*{PHẦN B. XÂY DỰNG \& TRIỂN KHAI HỆ THỐNG DỰ BÁO CHỌN HÀNG (KBT-TrendPulse)}
+
+\subsection*{B.1. Thu thập Dữ liệu, Phân tích (EDA) \& Xây dựng Hệ thống Dashboard}
+\begin{itemize}
+  \item \textbf{Chuẩn hóa dữ liệu lịch sử nội bộ:} Hợp nhất 1.169 SKU thành 983 mẫu thiết kế gốc không trùng lặp và 110 bản ghi chuỗi thời gian trên 9 mốc lịch sử (06/2026--10/2026); xây dựng bộ bóc tách tự động $\sim$50 thuộc tính tiền bán hàng từ tên sản phẩm tiếng Anh.
+  \item \textbf{Mở rộng nguồn dữ liệu thị trường Mỹ:} Tích hợp Google Trends US 52 tuần (26/26 từ khóa live), 354 mã sản phẩm đang bán chạy thực tế trên SHEIN US (197 mẫu chuẩn giá $\ge \$15$ kèm tốc độ bán 7d/30d và 354 ảnh thật), dữ liệu đánh giá 130--170 shop SHEIN nội bộ cùng bài viết xu hướng và nỗi đau khách hàng Mỹ.
+  \item \textbf{EDA \& 2 Dashboard độc lập:} Phân tích phân bố mẫu thắng, tỷ lệ hoàn Empirical Bayes, dịch chuyển danh mục theo thời gian; xây dựng 2 Dashboard độc lập (Dashboard Phân tích dữ liệu gốc và Dashboard Dự báo tích hợp công cụ chấm điểm trực tiếp sản phẩm mới), kèm tài liệu kiến trúc và giao diện minh họa tương tác.
+\end{itemize}
+
+\subsection*{B.2. Xây dựng, Cải tiến \& Kiểm chứng Mô hình Dự báo (KBT-TrendPulse)}
+\noindent\textbf{Định nghĩa lại bài toán:} Chuẩn hóa về bài toán chọn hàng mới trước khi mở bán (Cold-Start, 0\% rò rỉ lượt bán), tối ưu theo \textbf{Đơn ròng sau hoàn (Net Winner)} và \textbf{Cắt giảm bẫy hoàn hàng (Return Trap)}.
+
+\vspace{4pt}
+\noindent\textbf{Kiến trúc Phễu 3 tầng (quy mô linh hoạt từ vài nghìn SKU $\rightarrow$ nhóm rút gọn $\rightarrow$ danh mục cuối):}
+\begin{enumerate}
+  \item \textbf{Tầng 1 --- Tiền xử lý \& Lọc rủi ro tất định:} Gộp mẫu trùng thiết kế khác tên shop (ngữ nghĩa tiêu đề + dấu vân tay hình ảnh), bộ lọc Veto học từ lịch sử, sàn hòa vốn giá bán ($<\$12$ đồ đơn / $<\$15$ bộ set) và chặn hàng mùa vụ đã trễ hạn giao sang Mỹ.
+  \item \textbf{Tầng 2 --- Hội đồng Học máy \& Phân tích Thời gian hướng tương lai:} Tách riêng \textbf{giỏ lõi nội tại} (đóng băng mô hình V2 gồm CatBoost, RuleFit, Ridge TF-IDF/SVD, KNN, dự báo tỷ lệ hoàn và hiệu chỉnh xác suất OOF Isotonic) với \textbf{giỏ săn xu hướng tương lai} (Google Trends 52 tuần, tốc độ bán SHEIN US, dịch cửa sổ thời điểm bán +16 ngày / tự nhập ngày muốn bán, lịch lễ Mỹ 12 tháng, khóa cứng khi tín hiệu xung đột hoặc sát đỉnh), kèm hạ tầng Thị giác máy tính sẵn sàng kích hoạt khi đủ ảnh.
+  \item \textbf{Tầng 3 --- Hồ sơ 360\textdegree, Khóa an toàn \& Tối ưu danh mục:} Tổng hợp bằng chứng định lượng, biên lợi nhuận và rủi ro lệch size; thẩm định 2 chiều có khóa cứng cấm vượt rào Tầng 1 và giới hạn điểm khi thiếu ảnh; chốt danh mục cuối đa dạng theo danh mục/thương hiệu kèm gợi ý từ khóa TikTok US.
+\end{enumerate}
+
+\vspace{4pt}
+\noindent\textbf{Kết quả kiểm chứng thực nghiệm:} Bộ kiểm thử tự động đạt \textbf{18/18 bài test pass}; kiểm chứng chuỗi thời gian trên 9 mốc lịch sử đạt \textbf{0,0\% tỷ lệ lọt hàng trái mùa} ($<5\%$) và chỉ số ổn định $|TS| = 1{,}93$ ($<3{,}75$).
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Chỉ số đánh giá (Trung bình 5 đợt đối chứng)} & \textbf{Chọn ngẫu nhiên} & \textbf{Hệ thống KBT-TrendPulse v3} \\
+\midrule
+Độ phủ mẫu bán chạy vào vòng rút gọn & 50,0\% & \textbf{60,0\%} \\
+Số mẫu bán chạy cứu được từ ngoài nhóm top (tổng 5 đợt) & 0 & \textbf{5 mẫu} \\
+Thị phần đơn ròng gom được (Toàn tập) & 20,0\% (1,00$\times$) & \textbf{45,1\% (2,26$\times$)} \\
+Doanh thu ròng trung bình/đợt (Toàn tập) & $\sim$\$949 & \textbf{\$1.684,68} \\
+\textbf{Doanh thu ròng ngoài mã ngoại lai (Ex-Hero)} & $\sim$\$360 & \textbf{\$463,68} \\
+Tổng số bẫy hoàn hàng dính phải (5 đợt) & $\sim$10 & \textbf{4} \\
+Độ đa dạng danh mục trung bình & --- & \textbf{5,2 danh mục} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{B.3. Test Với Dữ Liệu Thật \& Triển Khai List Sản Phẩm Lên Shop Được Giao}
+\begin{itemize}
+  \item \textbf{Kiểm thử suy luận trên tập sản phẩm mới thực tế:} Tiếp nhận 123 sản phẩm mới (tên + giá vốn gốc), áp dụng quy tắc \texttt{Giá bán = Giá gốc $\times$ 3} và tính lãi ròng kỳ vọng sau hoàn. Tầng 1 chặn cứng \textbf{54 mẫu} rủi ro cao/trái mùa/âm biên; 69 mẫu hợp lệ được xếp hạng để xuất \textbf{Top 25 mẫu tốt nhất} (lãi ròng kỳ vọng từ \$3,36 đến \$12,34/đơn).
+  \item \textbf{Triển khai lên các shop được giao:} Đã tiến hành list các sản phẩm đề xuất lên \textbf{Shop số 73} và \textbf{Shop số 89}.
+\end{itemize}
+
+\subsection*{B.4. Đánh giá Hiện trạng \& Kế hoạch Tiếp theo}
+\begin{itemize}
+  \item \textbf{Phạm vi sẵn sàng áp dụng ngay (GO):} Sẵn sàng vận hành như công cụ sàng lọc ứng viên quy mô lớn, cảnh báo rủi ro hoàn/trái mùa, tính toán biên lợi nhuận hòa vốn và hỗ trợ ra quyết định (có người duyệt cuối).
+  \item \textbf{Các hạng mục cần bổ sung ở giai đoạn tiếp theo:}
+  \begin{enumerate}
+    \item \textbf{Dữ liệu lịch sử bán hàng đầy đủ của KBT từ trước đó:} Mở rộng tập huấn luyện bằng toàn bộ dữ liệu bán hàng lịch sử trước đây của KBT (chỉ tuyển lọc dữ liệu sạch, đầy đủ thông tin và có ý nghĩa).
+    \item \textbf{Dự án crawl dữ liệu đầy đủ ở quy mô lớn trên SHEIN:} Triển khai hệ thống thu thập dữ liệu quy mô lớn và đồng bộ trên SHEIN (ảnh sản phẩm, giá bán/giá gốc, đánh giá, biến thể tồn kho và tốc độ bán theo thời gian).
+    \item \textbf{Chuẩn hóa dữ liệu giá vốn đầu vào:} Đưa giá nhập thực tế vào toàn bộ các đợt sàng lọc để tối ưu trực tiếp theo lợi nhuận ròng từng đơn hàng.
+  \end{enumerate}
+\end{itemize}
+
+\end{document}

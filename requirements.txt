@@ -1,0 +1,18 @@
+# KBT-TrendPulse v3.0 — Core ML, Time Analysis, Visual Pipeline (PIL/Parquet) & Dashboard Server
+# Python 3.12+ (Windows)
+pandas==3.1.2
+numpy==2.5.5
+catboost==1.2.10
+scikit-learn==1.10.0
+scipy==1.18.1
+openpyxl==3.1.5
+Pillow==13.0.0
+pyarrow==26.0.1
+requests==2.34.2
+certifi==2026.11.20
+pytrends==4.9.2
+
+# Optional: Full Visual ML (Zero-Shot Contrastive Probes + CLIP/FashionSigLIP embeddings)
+# Máy dùng GPU Maxwell CC 5.0 (Quadro K2200) -> cài bản CPU-only:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   pip install open-clip-torch

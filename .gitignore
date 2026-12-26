@@ -16,6 +16,8 @@ infer_sample/*
 !infer_sample/.gitkeep
 Agent/outputs/
 Agent/images/
+Agent/cache/
+logs/
 prototype_results/*.js
 prototype_results/*.csv
 prototype_results/*.json
@@ -37,6 +39,7 @@ venv/
 # Nested Git repositories / unrelated worktrees
 KBT-SKILL/
 dataproduct/
+cralw-shein-optimizer/
 
 # Local Claude state
 .claude/

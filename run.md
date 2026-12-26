@@ -83,4 +83,57 @@ Sau khi chạy xong chỉ cần refresh trình duyệt.
 - **Tab 7 — Đánh giá Sản phẩm Mới V3 (Live Infer & Batch CSV)**:
   - **Bước 0 (VLM Multimodal Feature Extractor)**: khi có ảnh sản phẩm, VLM (`FPT_MODEL` từ `.env`) đọc `Ảnh + Tên` để tự điền các thuộc tính thiết kế bị thiếu (`Chất liệu`, `Dáng/chi tiết`, `Độ dài`, `Tay/cổ áo`, `Màu sắc`) theo đúng từ điển cố định 50 cờ của Model ML + sinh từ khóa thị giác cho KNN trước khi chạy ML.
   - **Bước 1 & 2 (Context 360° mở rộng)**: Chốt 1 Veto + CatBoost/RuleFit + **Quét Độ Nhạy Khoảng Giá 5 mốc (What-If Price Sweep)** + **Bệnh án hoàn/hủy thực tế từ `Sổ đối chiếu` & `Sheet 6b` của 15 mẫu KNN tương đồng** + **Benchmark Ngành/Màu (`Sheet 6c`)** + **Cảnh báo Ngách mới OOD** + **Điểm Hòa vốn Hoàn hàng / Trần Giá vốn SHEIN (`Unit Economics`)** + **Bộ nhớ Bài học (`Agent/lessons_memory.json`)**.
-  - **Bước 3 (Phản biện 2 mặt Bull vs Bear)**: Agent đối chiếu luận điểm ủng hộ vs rủi ro phản biện để chốt quyết định. Hỗ trợ chấm từng mẫu trực tiếp hoặc bấm **Chấm Batch file `infer_sample\infer_samples.csv`** (hoặc chạy CLI `python -I -W ignore .\Agent\batch_infer_csv.py`).
+  - **Bước 3 (Phản biện 2 mặt Bull vs Bear + Bộ Keyword 3 Chiều)**: Agent đối chiếu luận điểm ủng hộ vs rủi ro phản biện, tín hiệu **KBT-TrendPulse** (Google Trends 52w Mỹ + Snapchat Multi-Scale Burst + MuQAR `[A+X]` + Pain Points khách Mỹ từ `knowledge_base/` & Reddit), xác suất Net Winner hiệu chuẩn **Isotonic Regression**, rồi xuất **Bộ Keyword Hành Động 3 Chiều** (`SEO TikTok US` · `Pain-Point Video Hooks` · `Pivot Sourcing Keywords`). Hỗ trợ chấm từng mẫu trực tiếp, bấm **🌐 Cập nhật Trend & Pain-Point Thời Điểm**, hoặc **Chấm Batch file `infer_sample\infer_samples.csv`** (hoặc chạy CLI `python -I -W ignore .\Agent\batch_infer_csv.py`).
+
+## 5. Cập nhật Trend Thời Điểm (`KBT-TrendPulse`)
+
+Chạy hàng tuần hoặc bấm nút **🌐 Cập nhật Trend & Pain-Point Thời Điểm** ngay trên Tab 7 (không cần sửa code):
+
+```powershell
+cd C:\dataproduct
+python -I -W ignore .\Agent\trend_updater.py --as-of 2026-12-24
+```
+
+- Tự động tính `Target_Wear_Window = as_of + 16 ngày` (bù lead-time ship sang Mỹ).
+- Kéo dữ liệu từ **4 nguồn tách biệt**: (1) **Google Trends 52 tuần Mỹ** (`SerpApi` batch-5: 6 lượt / 26 từ khóa live nếu có `SERPAPI_API_KEY` trong `.env`, hoặc `pytrends` + fallback mùa vụ), (2) **Pain Points & bài viết khách Mỹ** (`knowledge_base\` + `Tavily` web search + Reddit public JSON), (3) **Động lượng nội bộ KBT** từ `prototype_results\engine_data.js`, và (4) **KBT Live MCP** (`Agent\export_kbt_mcp.py` stitch đủ shop hạng A–D).
+- Nén toàn bộ thành 1 gói sạch `Agent\seasonal_trend_packs.json` đồng thời lưu snapshot đóng băng vào `data\snapshots\as_of=YYYY-MM-DD\`.
+
+## 6. Kiểm thử CI Tầng A, Walk-Forward Replay & Ablation (`A0 → A4`)
+
+```powershell
+cd C:\dataproduct
+
+# 1. Chạy toàn bộ 8 bài test Unit, Parity, Walk-Forward & Chống rò rỉ (<5s, $0)
+python -I -W ignore .\Agent\tests\test_trendpulse_v2.py
+
+# 2. Chạy Retrospective Walk-Forward Replay trên 9 mốc Dữ liệu backtest (110 dòng)
+python -I -W ignore .\Agent\walkforward_replay.py
+
+# 3. Chạy Ablation A0..A4 + 5x2 OOF CV + R=3 Stability Gate (thêm --use-llm --write-dashboard-js để cập nhật Tab 6)
+python -I -W ignore .\Agent\eval_trendpulse_test.py --ablation A2 --as-of 2026-12-25 --oof-cv
+python -I -W ignore .\Agent\eval_trendpulse_test.py --ablation A4 --as-of 2026-12-25 --llm-repeats 3
+```
+
+## 7. Cơ chế Ghi Log Tập trung & Tra cứu Trace (`logs\` & `Agent\run_logger.py`)
+
+Mỗi lần chạy bất kỳ pipeline nào (`trend_updater.py`, `eval_trendpulse_test.py`, `walkforward_replay.py`, `export_kbt_mcp.py`, hoặc gọi `POST /api/infer` trên `live_infer_server.py`), hệ thống tự động ghi 2 nơi (đã chặn khỏi Git bằng `.gitignore`):
+- **Sổ cái tổng**: `logs\run_history.jsonl` (1 dòng JSON/lần chạy: `run_id`, `component`, `status`, `duration_sec`, `git_branch@sha`, `params`, `metrics`, `error`, `log_file`).
+- **Log chi tiết từng lần chạy**: `logs\runs\<run_id>.log` (timestamp từng bước + full traceback nếu lỗi).
+
+Lệnh tra cứu nhanh bằng CLI hoặc qua HTTP (`GET http://127.0.0.1:8765/api/logs`):
+
+```powershell
+cd C:\dataproduct
+
+# Xem 20 lần chạy gần nhất toàn repo
+python -I -W ignore .\Agent\run_logger.py --list 20
+
+# Lọc theo component (vd: eval_trendpulse, trend_updater, api_infer, walkforward)
+python -I -W ignore .\Agent\run_logger.py --component eval_trendpulse --list 10
+
+# Chỉ xem các lần chạy bị lỗi (FAILED)
+python -I -W ignore .\Agent\run_logger.py --failed
+
+# Mở toàn bộ file log chi tiết của một run_id cụ thể
+python -I -W ignore .\Agent\run_logger.py --show <run_id>
+```

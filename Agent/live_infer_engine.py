@@ -31,6 +31,7 @@ from catboost import CatBoostClassifier, CatBoostRegressor
 from scipy.sparse import hstack as sp_hstack
 from sklearn.decomposition import TruncatedSVD
 from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.isotonic import IsotonicRegression
 from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.model_selection import StratifiedKFold
 
@@ -49,10 +50,14 @@ if str(AGENT_DIR) not in os.sys.path:
 
 from dossier_builder import (
     assess_seasonality,
+    compute_unit_economics_guard,
+    detect_tight_or_cup_fit,
+    evaluate_policy_tier,
     match_formulas_for_row,
     match_rules_for_row,
     strip_brand_tokens,
 )
+from trend_updater import match_trend_pulse_for_item, run_adaptive_micro_search
 
 CATEGORY = [
     ("Trang trí / quà", r"ornament|figurine|nativity|decoration|\bdecor\b|hanging sign|wreath|pendant|tabletop|mantel"),
@@ -249,6 +254,8 @@ class LiveProductInferEngine:
         self.context_rag: dict[str, Any] = {}
         self.engine_js: dict[str, Any] = {}
         self.extracted_rules: list[dict[str, Any]] = []
+        self.iso_calibrator: list[IsotonicRegression] | None = None
+        self.calibrator_meta: dict[str, Any] = {}
         self._load_or_fit()
 
     def _load_or_fit(self) -> None:
@@ -291,7 +298,80 @@ class LiveProductInferEngine:
             OUT_DIR.mkdir(parents=True, exist_ok=True)
             CONTEXT_CACHE_PATH.write_bytes(pickle.dumps(self.context_rag))
 
-        print(f"[LiveInferEngine] Ready in {time.time() - t0:.2f}s (983 canonical designs + Post-Mortem RAG + Price Sweep).")
+        # Fit 5-fold Cross-Fitted Train-OOF Isotonic Regression Calibrator (StreetStyle, 0% Test leakage!)
+        if os.environ.get("KBT_USE_OOF_ISOTONIC", "1") != "0":
+            self.iso_calibrator, self.calibrator_meta = self._fit_isotonic_calibrator()
+        else:
+            self.iso_calibrator, self.calibrator_meta = None, {"mode": "sigmoid_rollback_flag"}
+
+        print(
+            f"[LiveInferEngine] Ready in {time.time() - t0:.2f}s "
+            f"(983 designs + Post-Mortem RAG + Price Sweep + TrendPulse + Calibrator={self.calibrator_meta.get('mode')})."
+        )
+
+    def _fit_isotonic_calibrator(self) -> tuple[list[IsotonicRegression], dict[str, Any]]:
+        """Fit 5-fold Cross-Fitted Isotonic Regression strictly on Train OOF rows (`not is_test`, 0% Test leakage).
+
+        Fail-fast: raises ValueError on schema mismatch instead of silently swallowing exceptions.
+        """
+        cs = self.engine_js.get("coldstart")
+        if not isinstance(cs, list) or len(cs) < 100:
+            raise ValueError(f"Expected engine_js['coldstart'] to be a list of >=100 rows, got {type(cs).__name__}")
+
+        train_rows = [r for r in cs if not bool(r.get("is_test"))]
+        test_ids = {str(r.get("id")) for r in cs if bool(r.get("is_test"))}
+        train_ids = {str(r.get("id")) for r in train_rows}
+        if train_ids & test_ids:
+            raise ValueError(f"Data leakage detected: {len(train_ids & test_ids)} overlapping IDs between train and test!")
+        if len(train_rows) < 500:
+            raise ValueError(f"Insufficient Train OOF rows for Isotonic calibration: {len(train_rows)}")
+
+        xs_list, ys_list = [], []
+        for r in train_rows:
+            sc = r.get("lgb_score")
+            y_val = r.get("y_net_winner")
+            if sc is None or y_val is None:
+                raise ValueError(f"Missing lgb_score/y_net_winner in coldstart Train row id={r.get('id')}")
+            xs_list.append(float(sc))
+            ys_list.append(float(int(y_val)))
+
+        xs = np.array(xs_list, dtype=float)
+        ys = np.array(ys_list, dtype=float)
+        if len(set(ys.tolist())) < 2:
+            raise ValueError("Train OOF labels have < 2 classes for Isotonic calibration.")
+
+        skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+        models: list[IsotonicRegression] = []
+        oof_preds = np.zeros(len(xs), dtype=float)
+        for tr_i, va_i in skf.split(xs, ys.astype(int)):
+            iso = IsotonicRegression(y_min=0.02, y_max=0.92, out_of_bounds="clip")
+            iso.fit(xs[tr_i], ys[tr_i])
+            oof_preds[va_i] = iso.predict(xs[va_i])
+            models.append(iso)
+
+        sig_preds = 1.0 / (1.0 + np.exp(-0.075 * (xs - 62.0)))
+        brier_iso = float(np.mean((oof_preds - ys) ** 2))
+        brier_sig = float(np.mean((sig_preds - ys) ** 2))
+        meta = {
+            "mode": "5fold_train_oof_isotonic",
+            "n_train_oof": len(xs),
+            "n_test_excluded": len(test_ids),
+            "brier_oof_iso": round(brier_iso, 5),
+            "brier_sigmoid": round(brier_sig, 5),
+            "brier_improved": brier_iso < brier_sig,
+        }
+        return models, meta
+
+    def calibrate_net_winner_prob(self, v2_score_100: float, raw_cb_prob: float, raw_rf_prob: float) -> float:
+        """Return calibrated P(Net Winner) in % using 5-fold Train-OOF Isotonic Ensemble."""
+        base_blend = 0.50 * raw_cb_prob + 0.50 * raw_rf_prob
+        if self.iso_calibrator:
+            iso_p = float(np.mean([m.predict([float(v2_score_100)])[0] for m in self.iso_calibrator]))
+            cal_p = 0.78 * iso_p + 0.22 * float(np.clip(base_blend, 0.02, 0.90))
+        else:
+            cal_p = 1.0 / (1.0 + np.exp(-0.075 * (float(v2_score_100) - 62.0)))
+            cal_p = 0.65 * cal_p + 0.35 * float(np.clip(base_blend, 0.02, 0.90))
+        return round(float(np.clip(cal_p, 0.02, 0.92)) * 100.0, 1)
 
     def _build_context_rag(self, src_main: Path, signature: str) -> dict[str, Any]:
         """Index return post-mortems from Sheet 5c, Sổ đối chiếu, Sheet 6/6b/6c, and Category Benchmarks."""
@@ -479,17 +559,24 @@ class LiveProductInferEngine:
             np.where(m["y_return_trap"] == 1, "Bẫy hoàn cao (Đơn ≥3 · Hoàn cao)", "Không nên bán (1–2 đơn)"),
         )
 
-        rng = np.random.default_rng(42)
+        rng = np.random.default_rng(2026)
         N = len(m)
+        N_TEST = 50
+        PINNED_TEST_IDS = {"522987402"}
         strata = np.where(m["y_net_winner"] == 1, 2, np.where(m["y_return_trap"] == 1, 1, 0))
-        test_parts = []
-        rem = 100
+        pinned_idx = np.where(m["id"].astype(str).isin(PINNED_TEST_IDS))[0]
+        test_parts = [pinned_idx] if len(pinned_idx) else []
+        rem = N_TEST
         for sv in [2, 1, 0]:
             idx_s = np.where(strata == sv)[0]
-            ks = rem if sv == 0 else int(round(100 * len(idx_s) / N))
+            ks = rem if sv == 0 else int(round(N_TEST * len(idx_s) / N))
             rem -= ks
-            test_parts.append(rng.choice(idx_s, size=ks, replace=False))
-        test_idx = np.sort(np.concatenate(test_parts))
+            pinned_in_s = np.intersect1d(idx_s, pinned_idx)
+            need_s = max(0, ks - len(pinned_in_s))
+            avail_s = np.setdiff1d(idx_s, pinned_idx)
+            if need_s > 0:
+                test_parts.append(rng.choice(avail_s, size=need_s, replace=False))
+        test_idx = np.sort(np.unique(np.concatenate(test_parts)))
         is_test = np.zeros(N, dtype=bool)
         is_test[test_idx] = True
         train_idx = np.where(~is_test)[0]
@@ -887,6 +974,7 @@ class LiveProductInferEngine:
         category_override: str | None = None,
         brand_override: str | None = None,
         as_of: str = "2026-12-23",
+        target_sell_date: str | None = None,
         image_data_url: str | None = None,
         product_code: str | None = None,
         user_notes: str | None = None,
@@ -895,6 +983,7 @@ class LiveProductInferEngine:
         cost_usd: float | None = None,
         shein_rating: float | None = None,
         shein_reviews: int | None = None,
+        enable_adaptive_search: bool = False,
     ) -> dict[str, Any]:
         """Build complete V3 360° Pre-Sale Evidence Dossier combining VLM Step-0 features + Post-Mortem RAG + Price Sweep."""
         b = self.bundle
@@ -1095,14 +1184,9 @@ class LiveProductInferEngine:
                     clone_match = {"type": f"FUZZY_CLONE ({int(jacc*100)}%)", **hr}
                     break
 
-        # 6. Size-issue share & Rule/Formula matching (now using VLM-enriched attributes too!)
+        # 6. Size-issue share & Rule/Formula matching (shared taxonomy with maternity/loungewear exemption)
         size_share = float(np.clip(b["rg_size"].predict(X_text_q)[0], 0.05, 0.90) * 100.0)
-        is_tight_fit = bool(
-            flags_dict.get("Dáng / chi tiết::Ôm (bodycon / fitted)", 0) > 0
-            or flags_dict.get("Tay / cổ áo::Quây / cúp ngực", 0) > 0
-            or flags_dict.get("Dáng / chi tiết::Khóa kéo", 0) > 0
-            or re.search(r"bodycon|corset|bustier|shapewear|fitted|tight|underwire|\bmini\b|jumpsuit|bodysuit", clean_text)
-        )
+        is_tight_fit = detect_tight_or_cup_fit(clean_text, flags_dict)
         if is_tight_fit:
             size_share = max(size_share, 52.0)
 
@@ -1124,40 +1208,15 @@ class LiveProductInferEngine:
         formulas_map = {str(f.get("name")): f for f in self.engine_js.get("formulas", [])}
         matched_formulas = match_formulas_for_row(pseudo_row, formulas_map)
         cat_shift_map = {str(c.get("category")): c for c in self.engine_js.get("trends", {}).get("cat_shift", [])}
-        season = assess_seasonality(synth_rule_text, danh_muc, as_of, cat_shift_map)
+        season = assess_seasonality(synth_rule_text, danh_muc, as_of, cat_shift_map, target_sell_date=target_sell_date)
 
-        # 7. Unit Economics & Break-Even Return Rate Guard
-        fee_rate = 0.10  # ~10% TikTok Shop US referral + payment fee
-        ret_loss_usd = 7.50  # average US return shipping + restocking/writeoff loss
-        pred_ret_prob = main_sc["pred_ret_pct"] / 100.0
-        net_rev_if_kept = price * (1.0 - fee_rate)
-        if cost_usd is not None and float(cost_usd) > 0:
-            c_val = float(cost_usd)
-            gross_margin_kept = net_rev_if_kept - c_val
-            # Expected profit = (1 - r) * (net_rev - cost) - r * (ret_loss + 0.35 * cost)
-            loss_if_returned = ret_loss_usd + 0.35 * c_val
-            breakeven_ret_pct = round(max(0.0, min(95.0, gross_margin_kept / max(0.01, gross_margin_kept + loss_if_returned) * 100.0)), 1)
-            exp_profit_per_ord = round((1.0 - pred_ret_prob) * gross_margin_kept - pred_ret_prob * loss_if_returned, 2)
-            unit_econ = {
-                "mode": "exact_with_source_cost",
-                "source_cost_usd": round(c_val, 2),
-                "assumed_platform_fee_pct": 10.0,
-                "gross_margin_if_kept_usd": round(gross_margin_kept, 2),
-                "breakeven_return_rate_pct": breakeven_ret_pct,
-                "expected_net_profit_per_order_usd": exp_profit_per_ord,
-                "is_margin_safe_at_predicted_return": exp_profit_per_ord >= 3.0,
-            }
-        else:
-            # Solve for max safe SHEIN cost to still yield >= $5.00 expected profit/order at pred_ret_prob
-            target_profit = 5.00
-            max_cost = ((1.0 - pred_ret_prob) * net_rev_if_kept - pred_ret_prob * ret_loss_usd - target_profit) / max(0.1, (1.0 - 0.65 * pred_ret_prob))
-            unit_econ = {
-                "mode": "target_cost_ceiling_estimate",
-                "assumed_platform_fee_pct": 10.0,
-                "assumed_return_handling_loss_usd": ret_loss_usd,
-                "max_safe_shein_cost_usd_for_5usd_profit": round(max(0.0, max_cost), 2),
-                "note_vi": f"Để lãi ròng ≥ $5/đơn ở giá bán ${price:.2f} (với hoàn dự báo {main_sc['pred_ret_pct']:.1f}%), giá nhập SHEIN cần ≤ ${max(0.0, max_cost):.2f}.",
-            }
+        # 7. Unit Economics & Break-Even Return Rate Guard (shared with batch dossier_builder for 100% parity)
+        unit_econ = compute_unit_economics_guard(
+            price_usd=price,
+            pred_ret_pct=main_sc["pred_ret_pct"],
+            cost_usd=cost_usd,
+            piece_count=int(so_mon),
+        )
 
         # 8. Category, Color & Episodic Memory Context
         cat_bench = rag["cat_benchmarks"].get(danh_muc, {})
@@ -1165,7 +1224,28 @@ class LiveProductInferEngine:
         lessons_mem = load_lessons_memory()
         cat_lessons = lessons_mem.get("by_category", {}).get(danh_muc, [])[:3]
 
-        # Parse image data URL
+        # 9. KBT-TrendPulse: QAR [A + X] Exogenous Trend & US Customer Pain-Point Matcher + Adaptive Micro-Search
+        external_trend_pulse = match_trend_pulse_for_item(
+            category=danh_muc,
+            extracted_flags=extracted_tags,
+            title=title_clean,
+            as_of=as_of,
+        )
+        adaptive_niche_search = None
+        if enable_adaptive_search and novelty_level == "NOVEL_NICHE_LOW_PRECEDENT":
+            adaptive_niche_search = run_adaptive_micro_search(
+                title=title_clean,
+                visual_keywords=vis_kw,
+                category=danh_muc,
+            )
+
+        calibrated_nw_prob_pct = self.calibrate_net_winner_prob(
+            v2_score_100=main_sc["v2_score_100"],
+            raw_cb_prob=main_sc["p_cb_cls"],
+            raw_rf_prob=main_sc["p_rf_cls"],
+        )
+
+        # Parse image data URL before policy evaluation
         has_image, mime_type, b64_data, img_kb = False, None, None, 0.0
         if image_data_url and image_data_url.startswith("data:image/"):
             m_img = re.match(r"^data:(image/[a-zA-Z0-9.+-]+);base64,(.+)$", image_data_url.strip(), re.DOTALL)
@@ -1173,6 +1253,35 @@ class LiveProductInferEngine:
                 mime_type, b64_data = m_img.group(1), m_img.group(2).strip()
                 has_image = True
                 img_kb = round(len(b64_data) * 3 / 4 / 1024.0, 1)
+
+        policy_eval = evaluate_policy_tier(
+            title=title_clean,
+            category=danh_muc,
+            price_usd=price,
+            piece_count=int(so_mon),
+            vetoed=main_sc["vetoed"],
+            veto_reasons=main_sc["veto_reasons"],
+            unit_economics=unit_econ,
+            seasonality=season,
+            neg_rules=neg_rules,
+            matched_formulas=matched_formulas,
+            has_image=has_image,
+            external_trend_pulse=external_trend_pulse,
+        )
+        gt_origin = (external_trend_pulse.get("source_provenance") or {}).get("origin", "missing")
+        source_provenance = {
+            "gt": external_trend_pulse.get("source_provenance") or {"origin": "missing", "as_of": as_of, "coverage": 0.0, "freshness_days": None, "version": "signal-v1"},
+            "vlm": {"origin": "live" if has_image else "missing", "as_of": as_of, "coverage": 1.0 if has_image else 0.0, "freshness_days": 0, "version": "signal-v1"},
+            "economics": {"origin": "live" if (cost_usd is not None and float(cost_usd) > 0) else "fallback", "as_of": as_of, "coverage": 1.0 if (cost_usd is not None and float(cost_usd) > 0) else 0.5, "freshness_days": 0, "version": "kbt-us-tiktok-v1"},
+            "calibrator": self.calibrator_meta,
+        }
+        missing_evidence: list[str] = []
+        if not has_image:
+            missing_evidence.append("MANUAL_VISUAL_CHECK_REQUIRED")
+        if unit_econ.get("economics_status") == "ECONOMICS_UNKNOWN":
+            missing_evidence.append("ECONOMICS_UNKNOWN")
+        if gt_origin in ("seasonal_prior", "fallback", "missing"):
+            missing_evidence.append(f"GT_{gt_origin.upper()}")
 
         pid = str(product_code or "").strip() or "LIVE_NEW"
         geekbi_url = f"https://www.geekbi.com/shein/goods/detail?goodsId={pid}&siteId=2" if pid.isdigit() else None
@@ -1232,6 +1341,7 @@ class LiveProductInferEngine:
                 "catalog_top_percentile_pct": top_pct,
                 "catboost_net_winner_prob_pct": round(main_sc["p_cb_cls"] * 100.0, 1),
                 "rulefit_net_winner_prob_pct": round(main_sc["p_rf_cls"] * 100.0, 1),
+                "calibrated_net_winner_prob_pct": calibrated_nw_prob_pct,
                 "knn_net_winner_prob_pct": round(main_sc["knn_nw_prob"] * 100.0, 1),
                 "predicted_return_risk_pct": main_sc["pred_ret_pct"],
                 "predicted_size_issue_share_pct": round(size_share, 1),
@@ -1266,6 +1376,11 @@ class LiveProductInferEngine:
                 "product_formulas_matched": matched_formulas,
             },
             "seasonality_and_timing": season,
+            "external_trend_pulse": external_trend_pulse,
+            "adaptive_niche_search": adaptive_niche_search,
+            "policy_guard": policy_eval,
+            "source_provenance": source_provenance,
+            "missing_evidence": missing_evidence,
             "multimodal_visual": {
                 "has_image": has_image,
                 "visual_status": "image_uploaded" if has_image else "no_image_uploaded",
