@@ -7,10 +7,10 @@
 
 ## 0. Luồng hệ thống
 
-`KBT-TrendPulse` giúp chọn sản phẩm thời trang nữ nên thử bán trên TikTok Shop US.
+`KBT-TrendPulse` giúp sàng lọc từ **vài nghìn sản phẩm thời trang nữ đầu vào (vd: 2.000–5.000 SKU)** để chọn ra **~100 sản phẩm tiềm năng nhất (Top-100)** nên thử bán trên TikTok Shop US.
 
 ```text
-Sản phẩm ứng viên
+Vài nghìn sản phẩm ứng viên (vd: 2.000–5.000 SKU)
       ↓
 Lọc trùng, lỗi, rủi ro và hàng trái mùa
       ↓
@@ -20,10 +20,10 @@ Bổ sung Google Trends, mùa vụ và tốc độ bán SHEIN US
       ↓
 Tạo hồ sơ giải thích cho từng sản phẩm
       ↓
-Chọn Top-K đa dạng theo danh mục và thương hiệu
+Chọn Top-100 đa dạng theo danh mục và thương hiệu (cấu hình linh hoạt Top-K)
 ```
 
-Hệ thống ưu tiên **đơn ròng sau hoàn**, không chỉ tổng số đơn. Đầu vào chính là tên và giá sản phẩm; có thể thêm mã sản phẩm, danh mục, ảnh, giá vốn và ngày dự kiến bán. Đầu ra là danh sách Top-K kèm điểm số, rủi ro hoàn, thời điểm bán, cảnh báo và lý do đề xuất.
+Hệ thống ưu tiên **đơn ròng sau hoàn**, không chỉ tổng số đơn. Đầu vào chính là tập vài nghìn SKU (tên và giá sản phẩm; có thể thêm mã sản phẩm, danh mục, ảnh, giá vốn và ngày dự kiến bán). Đầu ra là danh sách **~100 sản phẩm đề xuất** (Top-K cấu hình được) kèm điểm số, rủi ro hoàn, thời điểm bán, cảnh báo và lý do đề xuất.
 
 > Pipeline hiện tại không crawl hoặc phân tích video. Dữ liệu Fashion-Vault được crawl riêng vào `data_crawl/`, sau đó ingestor mới nạp vào TrendPulse.
 
@@ -51,7 +51,7 @@ Ba tầng tương ứng là **lọc an toàn**, **chấm điểm ML và trend**,
 
 ```mermaid
 flowchart TD
-    IN["Đầu vào: N SKU ứng viên + ngày as_of / target_sell_date"] --> S1
+    IN["Đầu vào: Vài nghìn SKU ứng viên (vd: 2.000–5.000) + ngày as_of / target_sell_date"] --> S1
 
     subgraph S1 ["TẦNG 1: Trích xuất đặc trưng, Khử trùng lặp & Lọc tất định"]
         F1["Trích xuất đặc trưng NLP (~50 thuộc tính cấu trúc + chỉ số giá tương đối)"]
@@ -68,7 +68,7 @@ flowchart TD
 
     S2 --> S3
 
-    subgraph S3 ["TẦNG 3: Suy luận đa phương thức & Tối ưu danh mục (Top-K cuối)"]
+    subgraph S3 ["TẦNG 3: Suy luận đa phương thức & Tối ưu danh mục (Chốt ~100 SKU / Top-K)"]
         L1["Tổng hợp Hồ sơ 360° (RAG: Mẫu lịch sử tương đồng, Luật, Unit Economics, Ảnh)"]
         L2["Multimodal LLM Judge (Phản biện 2 chiều, temp=0.0) + Deterministic Policy Guard"]
         L3["Tối ưu đa dạng hóa danh mục (Giới hạn tỷ trọng danh mục & thương hiệu)"]
