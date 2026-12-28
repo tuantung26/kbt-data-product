@@ -1,0 +1,606 @@
+{
+  "agent": "Agent 2 — Women Clothing Risk & Margin Skeptic",
+  "evaluated_count": 100,
+  "votes": {
+    "11274936": {
+      "risk_delta": 9,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Social proof đỉnh (4.91★/1001 review) và rủi ro hoàn thấp nhất nhóm (21.2%), giá gốc $7.60 cho biên lợi nhuận cực dày (nhớ gắn bảng size ngực)."
+    },
+    "179559662": {
+      "risk_delta": 8,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá gốc siêu thấp $4.69 biên lợi nhuận cực lớn, rating rất cao 4.80★/1001 review và hoàn thấp 22.1%, chỉ cần bảng size cúp ngực rõ."
+    },
+    "404984174": {
+      "risk_delta": 6,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Quần short bầu seamless co giãn tốt, rating 4.72★/547 review và giá gốc $17.64 vẫn còn dư địa markup 3× hấp dẫn."
+    },
+    "559099966": {
+      "risk_delta": -13,
+      "veto": false,
+      "risk_tag": "Fit/Quality Trap",
+      "note_vi": "Chân váy rating dưới chuẩn (4.54★/220 review) và rủi ro hoàn 28.5%, tuy giá gốc $14.19 tốt nhưng chất liệu/form dễ gây thất vọng."
+    },
+    "405430612": {
+      "risk_delta": -16,
+      "veto": false,
+      "risk_tag": "Fit/Quality Trap",
+      "note_vi": "Rating dưới ngưỡng an toàn (4.42★/326 review) kèm dự báo hoàn cao 28.1%, giá gốc $30.36 khó bù chi phí hoàn hàng."
+    },
+    "587200680": {
+      "risk_delta": -16,
+      "veto": false,
+      "risk_tag": "Fit/Quality Trap",
+      "note_vi": "Rating dưới ngưỡng an toàn (4.34★/32 review) kèm dự báo hoàn cao 27.8%, giá gốc $26.13 khó bù chi phí hoàn hàng."
+    },
+    "103839588": {
+      "risk_delta": 7,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Cami bra không mút co giãn tốt, rating 4.72★/1001 review (hoàn 24.7%), giá gốc $5.68 cực rẻ cho biên lợi nhuận dày."
+    },
+    "548284048": {
+      "risk_delta": -15,
+      "veto": false,
+      "risk_tag": "Fit/Quality Trap",
+      "note_vi": "Đồ định hình/quần ôm rating thấp (4.38★/455 review) và hoàn 28.4%, dù gốc $18.53 rẻ nhưng dễ dính bão hoàn size."
+    },
+    "423464823": {
+      "risk_delta": -14,
+      "veto": false,
+      "risk_tag": "High SHEIN Cost",
+      "note_vi": "Giá gốc SHEIN quá cao ($62.60) rất khó markup trên TikTok, lại kèm dự báo hoàn 27.6% (4.65★/86 review)."
+    },
+    "488554887": {
+      "risk_delta": -13,
+      "veto": false,
+      "risk_tag": "High SHEIN Cost",
+      "note_vi": "Dù rating tốt (4.71★/270 review, hoàn 26.8%), giá gốc SHEIN cực cao $75.81 khiến biên lợi nhuận gần như bị bóp nghẹt."
+    },
+    "67074537": {
+      "risk_delta": 3,
+      "veto": false,
+      "risk_tag": "Safe High-Proof",
+      "note_vi": "Rating cao 4.78★/1001 review và dự báo hoàn thấp (24.3%), tuy giá gốc $31.02 cao hơn vùng vàng nên biên lợi nhuận ở mức vừa."
+    },
+    "481780172": {
+      "risk_delta": -4,
+      "veto": false,
+      "risk_tag": "Size Guard Needed",
+      "note_vi": "Giá gốc đẹp $11.09 và 769 review (4.66★), nhưng áo sơ mi cài nút chiết eo có dự báo hoàn rất cao (31.0%) nên bắt buộc kèm Size Guard."
+    },
+    "446303084": {
+      "risk_delta": -15,
+      "veto": false,
+      "risk_tag": "Fit/Quality Trap",
+      "note_vi": "Đồ định hình/quần ôm rating thấp (4.41★/502 review) và hoàn 28.4%, dù gốc $14.79 rẻ nhưng dễ dính bão hoàn size."
+    },
+    "249192896": {
+      "risk_delta": -25,
+      "veto": true,
+      "risk_tag": "Fit/Quality Trap",
+      "note_vi": "Rating cực thấp 3.92★/254 review và hoàn 31.3%, bẫy jumpsuit bầu khó vừa cả chiều dài thân lẫn vòng bụng, giá gốc $29.87 khó gánh hoàn."
+    },
+    "548259337": {
+      "risk_delta": -15,
+      "veto": false,
+      "risk_tag": "Fit/Quality Trap",
+      "note_vi": "Đồ định hình/quần ôm rating thấp (4.38★/455 review) và hoàn 28.5%, dù gốc $8.78 rẻ nhưng dễ dính bão hoàn size."
+    },
+    "502843610": {
+      "risk_delta": -5,
+      "veto": false,
+      "risk_tag": "Size Guard Needed",
+      "note_vi": "Bẫy jumpsuit/unitard ôm sát rất dễ hoàn size chiều dài thân, giá gốc $26.76 biên mỏng hơn mức tối ưu (4.60★/715 review)."
+    },
+    "521814875": {
+      "risk_delta": 5,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá gốc siêu rẻ $5.52 biên cực dày và rating đạt 4.65★/160 review, nhưng áo ren xuyên thấu không mút plus-size cần mô tả rõ để tránh hoàn."
+    },
+    "494798947": {
+      "risk_delta": -14,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Thiếu social proof (chưa có rating/review) lại thuộc nhóm jumpsuit/romper ôm rất kén form/chiều dài, giá gốc $5.99 vẫn tiềm ẩn rủi ro hoàn size cao."
+    },
+    "590849363": {
+      "risk_delta": -10,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Đồ định hình/legging nén dáng đòi hỏi chuẩn size nhưng quá ít review (5 đánh giá), giá gốc $14.88 dư địa biên tốt song cần test nhỏ có bảng size."
+    },
+    "573303593": {
+      "risk_delta": -7,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Áo thun casual ít rủi ro hoàn size và giá gốc $16.53 có dư địa biên 3×–5×, nhưng quá ít review (7 đánh giá) nên chưa đủ kiểm chứng chất lượng."
+    },
+    "586617682": {
+      "risk_delta": -12,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Đồ định hình/legging nén dáng đòi hỏi chuẩn size nhưng chưa có rating/review, giá gốc $8.91 dư địa biên tốt song cần test nhỏ có bảng size."
+    },
+    "504132790": {
+      "risk_delta": 7,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá gốc cực đẹp $7.09 kèm social proof dày (4.68★/1001 review), chỉ cần lưu ý dáng slim fit/satin trong bảng size để giữ hoàn thấp."
+    },
+    "593095669": {
+      "risk_delta": -6,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Form hoodie/sweatshirt rộng ít kén size và giá gốc $17.17 dễ markup, nhưng chưa có rating/review nên cần chạy test nhỏ trước khi scale."
+    },
+    "428818006": {
+      "risk_delta": -9,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Thiếu kiểm chứng thực tế (chưa có rating/review) với thiết kế ôm/dễ lệch form, giá gốc $5.60 cần test mẫu nhỏ để tránh hoàn hàng."
+    },
+    "589776673": {
+      "risk_delta": -1,
+      "veto": false,
+      "risk_tag": "Size Guard Needed",
+      "note_vi": "Rating khá (4.65★/166 review, hoàn 25.3%), nhưng giá gốc $28.50 biên không quá dày và áo ôm cần hướng dẫn chọn size."
+    },
+    "387930071": {
+      "risk_delta": -5,
+      "veto": false,
+      "risk_tag": "Size Guard Needed",
+      "note_vi": "Bẫy jumpsuit/unitard ôm sát rất dễ hoàn size chiều dài thân, giá gốc $29.51 biên mỏng hơn mức tối ưu (4.67★/345 review)."
+    },
+    "569638121": {
+      "risk_delta": -2,
+      "veto": false,
+      "risk_tag": "Size Guard Needed",
+      "note_vi": "Social proof rất mạnh (4.82★/1001 review, hoàn 23.6%), nhưng jumpsuit ôm khó vừa cả chiều dài thân + eo và giá gốc $29.98 biên trung bình."
+    },
+    "578773398": {
+      "risk_delta": -6,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Form hoodie/sweatshirt rộng ít kén size và giá gốc $15.59 dễ markup, nhưng chưa có rating/review nên cần chạy test nhỏ trước khi scale."
+    },
+    "580819554": {
+      "risk_delta": -13,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Chất liệu lưới/xuyên thấu dễ bị chê mỏng và chưa có rating/review kiểm chứng, dù giá gốc $12.66 rẻ nhưng rủi ro hoàn chất liệu lớn."
+    },
+    "569592288": {
+      "risk_delta": -19,
+      "veto": true,
+      "risk_tag": "Fit/Quality Trap",
+      "note_vi": "Quần jeans denim ống rộng nhưng rating chỉ 4.41★ trên tận 657 review (bằng chứng lỗi form/chất liệu rõ ràng), rủi ro hoàn cao 28.9%."
+    },
+    "570696123": {
+      "risk_delta": -12,
+      "veto": false,
+      "risk_tag": "Fit/Quality Trap",
+      "note_vi": "Chân váy rating dưới chuẩn (4.53★/308 review) và rủi ro hoàn 27.7%, tuy giá gốc $7.69 tốt nhưng chất liệu/form dễ gây thất vọng."
+    },
+    "49546224": {
+      "risk_delta": 5,
+      "veto": false,
+      "risk_tag": "Safe High-Proof",
+      "note_vi": "Social proof cực mạnh (4.82★/1001 review) và rủi ro hoàn thấp (23.2%), giá gốc $24.62 nhỉnh hơn $22 một chút nhưng vẫn an toàn để bán."
+    },
+    "63277809": {
+      "risk_delta": -11,
+      "veto": false,
+      "risk_tag": "High SHEIN Cost",
+      "note_vi": "Giá gốc cao $47.01 kèm lượng review mỏng (4.74★/27 review), biên lợi nhuận hẹp và rủi ro tồn kho cao."
+    },
+    "437702064": {
+      "risk_delta": -14,
+      "veto": false,
+      "risk_tag": "High SHEIN Cost",
+      "note_vi": "Giá gốc SHEIN quá cao ($63.15) rất khó markup trên TikTok, lại kèm dự báo hoàn 28.5% (4.62★/339 review)."
+    },
+    "397907158": {
+      "risk_delta": -9,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Thiếu kiểm chứng thực tế (chưa có rating/review) với thiết kế ôm/dễ lệch form, giá gốc $1.47 cần test mẫu nhỏ để tránh hoàn hàng."
+    },
+    "238555839": {
+      "risk_delta": -13,
+      "veto": false,
+      "risk_tag": "High SHEIN Cost",
+      "note_vi": "Dù rating tốt (4.74★/767 review, hoàn 26.0%), giá gốc SHEIN cực cao $79.80 khiến biên lợi nhuận gần như bị bóp nghẹt."
+    },
+    "566759874": {
+      "risk_delta": -8,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Form hoodie/sweatshirt rộng ít kén size và giá gốc $2.53 dễ markup, nhưng chưa có rating/review nên cần chạy test nhỏ trước khi scale."
+    },
+    "569631611": {
+      "risk_delta": -7,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Áo thun casual ít rủi ro hoàn size và giá gốc $6.96 có dư địa biên 3×–5×, nhưng chưa có rating/review nên chưa đủ kiểm chứng chất lượng."
+    },
+    "570655090": {
+      "risk_delta": -6,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Form hoodie/sweatshirt rộng ít kén size và giá gốc $14.82 dễ markup, nhưng quá ít review (7 đánh giá) nên cần chạy test nhỏ trước khi scale."
+    },
+    "530365510": {
+      "risk_delta": -3,
+      "veto": false,
+      "risk_tag": "Size Guard Needed",
+      "note_vi": "Chân váy chữ A rating khá (4.62★/452 review, hoàn 26.4%), giá gốc $29.98 biên trung bình cần bảng đo vòng eo rõ."
+    },
+    "585565619": {
+      "risk_delta": -7,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Áo thun casual ít rủi ro hoàn size và giá gốc $15.03 có dư địa biên 3×–5×, nhưng chưa có rating/review nên chưa đủ kiểm chứng chất lượng."
+    },
+    "299025854": {
+      "risk_delta": -21,
+      "veto": true,
+      "risk_tag": "Fit/Quality Trap",
+      "note_vi": "Quần bầu plus-size rating thấp 4.31★/89 review, dự báo hoàn 29.5% do khó khớp đồng thời vòng bụng và chiều dài ống, gốc $34.53 biên mỏng."
+    },
+    "588059183": {
+      "risk_delta": -6,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Form hoodie/sweatshirt rộng ít kén size và giá gốc $14.74 dễ markup, nhưng chưa có rating/review nên cần chạy test nhỏ trước khi scale."
+    },
+    "516908269": {
+      "risk_delta": -22,
+      "veto": true,
+      "risk_tag": "Fit/Quality Trap",
+      "note_vi": "Áo sơ mi trắng cài nút vừa đắt gốc $51.40 vừa rating kém 4.40★/441 review, hoàn 29.7% do dễ xuyên thấu và kén ngực/vai."
+    },
+    "570258079": {
+      "risk_delta": -6,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Form hoodie/sweatshirt rộng ít kén size và giá gốc $14.49 dễ markup, nhưng chưa có rating/review nên cần chạy test nhỏ trước khi scale."
+    },
+    "585099043": {
+      "risk_delta": -21,
+      "veto": true,
+      "risk_tag": "Fit/Quality Trap",
+      "note_vi": "Quần jeans denim form cứng ít co giãn, rating rất thấp 4.25★ trên vỏn vẹn 12 review và rủi ro hoàn 27.7%, bẫy hoàn size điển hình."
+    },
+    "589415740": {
+      "risk_delta": -14,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Thiếu social proof (chưa có rating/review) lại thuộc nhóm quần jeans denim rất kén form/chiều dài, giá gốc $9.18 vẫn tiềm ẩn rủi ro hoàn size cao."
+    },
+    "590531218": {
+      "risk_delta": -7,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Áo thun casual ít rủi ro hoàn size và giá gốc $16.59 có dư địa biên 3×–5×, nhưng chưa có rating/review nên chưa đủ kiểm chứng chất lượng."
+    },
+    "453284952": {
+      "risk_delta": -12,
+      "veto": false,
+      "risk_tag": "High SHEIN Cost",
+      "note_vi": "Giá gốc SHEIN quá cao ($52.59) rất khó markup trên TikTok, lại kèm dự báo hoàn 27.5% (4.66★/1001 review)."
+    },
+    "544012342": {
+      "risk_delta": 3,
+      "veto": false,
+      "risk_tag": "Safe High-Proof",
+      "note_vi": "Áo polo casual ít kén size, giá gốc $20.42 dư địa biên tốt, rating 4.64★/62 review ở mức khá an toàn."
+    },
+    "552815987": {
+      "risk_delta": -6,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Form hoodie/sweatshirt rộng ít kén size và giá gốc $12.99 dễ markup, nhưng chưa có rating/review nên cần chạy test nhỏ trước khi scale."
+    },
+    "588252503": {
+      "risk_delta": -19,
+      "veto": true,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Bộ scrub y tế giá gốc cao $42.55 (sát ngưỡng khó markup) nhưng hoàn toàn trống rating/review, rủi ro hoàn cả set 2 món rất nặng."
+    },
+    "530000305": {
+      "risk_delta": -14,
+      "veto": false,
+      "risk_tag": "High SHEIN Cost",
+      "note_vi": "Giá gốc SHEIN quá cao ($69.51) rất khó markup trên TikTok, lại kèm dự báo hoàn 27.2% (4.59★/66 review)."
+    },
+    "565909400": {
+      "risk_delta": -18,
+      "veto": true,
+      "risk_tag": "Fit/Quality Trap",
+      "note_vi": "Sai danh mục Women Clothing (vỏ ốp AirPods họa tiết ren, không phải quần áo), giá gốc quá nhỏ $3.22 khó gánh phí vận chuyển/hoàn hàng."
+    },
+    "594004918": {
+      "risk_delta": -15,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Thiếu social proof (chưa có rating/review) lại thuộc nhóm jumpsuit/romper ôm rất kén form/chiều dài, giá gốc $26.09 vẫn tiềm ẩn rủi ro hoàn size cao."
+    },
+    "580060507": {
+      "risk_delta": 4,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá gốc $18.95 nằm trong vùng biên tốt với 4.65★/166 review (hoàn 25.3%), áo camisole ôm cần kèm bảng size chuẩn."
+    },
+    "12626544": {
+      "risk_delta": -8,
+      "veto": false,
+      "risk_tag": "High SHEIN Cost",
+      "note_vi": "Social proof mạnh (4.84★/1001 review, hoàn 24.7%), song giá gốc $68.08 vượt ngưỡng $45 nên dư địa biên rất hẹp."
+    },
+    "556215202": {
+      "risk_delta": 6,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Social proof rất dày (4.67★/1001 review, hoàn 25.3%) và giá gốc $15.58 biên tốt, cần nhắc khách chọn đúng size vì dáng ôm."
+    },
+    "571441152": {
+      "risk_delta": -1,
+      "veto": false,
+      "risk_tag": "Size Guard Needed",
+      "note_vi": "Áo sweatshirt form rộng giá gốc rất tốt $9.99 và 1001 review, nhưng rating 4.57★ kèm hoàn 27.1% cần kiểm soát chất vải/size."
+    },
+    "585698754": {
+      "risk_delta": -13,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Chất liệu lưới/xuyên thấu dễ bị chê mỏng và quá ít review (1 đánh giá) kiểm chứng, dù giá gốc $4.64 rẻ nhưng rủi ro hoàn chất liệu lớn."
+    },
+    "589892140": {
+      "risk_delta": -7,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Áo thun casual ít rủi ro hoàn size và giá gốc $14.49 có dư địa biên 3×–5×, nhưng chưa có rating/review nên chưa đủ kiểm chứng chất lượng."
+    },
+    "568022521": {
+      "risk_delta": -11,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Thiếu kiểm chứng thực tế (chưa có rating/review) với thiết kế ôm/dễ lệch form, giá gốc $6.71 cần test mẫu nhỏ để tránh hoàn hàng."
+    },
+    "592174764": {
+      "risk_delta": -6,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Form hoodie/sweatshirt rộng ít kén size và giá gốc $19.89 dễ markup, nhưng chưa có rating/review nên cần chạy test nhỏ trước khi scale."
+    },
+    "439606506": {
+      "risk_delta": -23,
+      "veto": true,
+      "risk_tag": "Fit/Quality Trap",
+      "note_vi": "Quần bầu plus-size dáng tapered rủi ro hoàn size nặng (29.5%), rating thấp 4.21★/28 review lại đắt gốc $47.82 nén biên lợi nhuận."
+    },
+    "52269636": {
+      "risk_delta": -5,
+      "veto": false,
+      "risk_tag": "High SHEIN Cost",
+      "note_vi": "Social proof xuất sắc (4.93★/1001 review, hoàn thấp 23.5% cho set 3 món), nhưng giá gốc $61.05 vẫn quá cao khó nhân 3×–5×."
+    },
+    "504271320": {
+      "risk_delta": -8,
+      "veto": false,
+      "risk_tag": "Size Guard Needed",
+      "note_vi": "Quần bầu plus-size kén form (hoàn 27.5%) và review còn mỏng (4.56★/32 review), giá gốc $27.69 biên trung bình."
+    },
+    "573198886": {
+      "risk_delta": -11,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Thiếu kiểm chứng thực tế (chưa có rating/review) với thiết kế ôm/dễ lệch form, giá gốc $21.68 cần test mẫu nhỏ để tránh hoàn hàng."
+    },
+    "590413454": {
+      "risk_delta": -7,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Áo thun casual ít rủi ro hoàn size và giá gốc $11.91 có dư địa biên 3×–5×, nhưng chưa có rating/review nên chưa đủ kiểm chứng chất lượng."
+    },
+    "414275619": {
+      "risk_delta": -6,
+      "veto": false,
+      "risk_tag": "Size Guard Needed",
+      "note_vi": "Áo camisole ren xuyên thấu dễ bị chê mỏng và giá gốc $34.48 hơi cao, dù có 1001 review (4.60★) nhưng dự báo hoàn 26.7%."
+    },
+    "560548832": {
+      "risk_delta": -11,
+      "veto": false,
+      "risk_tag": "High SHEIN Cost",
+      "note_vi": "Dù rating tốt (4.79★/1001 review, hoàn 25.0%), giá gốc SHEIN cực cao $78.96 khiến biên lợi nhuận gần như bị bóp nghẹt."
+    },
+    "536658315": {
+      "risk_delta": -7,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Áo thun casual ít rủi ro hoàn size và giá gốc $8.49 có dư địa biên 3×–5×, nhưng chưa có rating/review nên chưa đủ kiểm chứng chất lượng."
+    },
+    "31856360": {
+      "risk_delta": -3,
+      "veto": false,
+      "risk_tag": "Size Guard Needed",
+      "note_vi": "Quần short bầu rating cao (4.81★/1001 review, hoàn 24.6%), nhưng giá gốc $42.80 khá cao làm hẹp biên và cần giữ Size Guard."
+    },
+    "570670570": {
+      "risk_delta": 1,
+      "veto": false,
+      "risk_tag": "Safe High-Proof",
+      "note_vi": "Rating rất cao (4.93★/32 review, hoàn thấp 23.3%), tuy nhiên giá gốc $32.51 hơi cao và lượng review mới dừng ở mức 32."
+    },
+    "582110212": {
+      "risk_delta": -9,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Form hoodie/sweatshirt rộng ít kén size và giá gốc $24.70 dễ markup, nhưng chưa có rating/review nên cần chạy test nhỏ trước khi scale."
+    },
+    "575109185": {
+      "risk_delta": -7,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Áo thun casual ít rủi ro hoàn size và giá gốc $7.06 có dư địa biên 3×–5×, nhưng quá ít review (2 đánh giá) nên chưa đủ kiểm chứng chất lượng."
+    },
+    "585565343": {
+      "risk_delta": -7,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Áo thun casual ít rủi ro hoàn size và giá gốc $19.47 có dư địa biên 3×–5×, nhưng chưa có rating/review nên chưa đủ kiểm chứng chất lượng."
+    },
+    "586953479": {
+      "risk_delta": -6,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Form hoodie/sweatshirt rộng ít kén size và giá gốc $15.61 dễ markup, nhưng quá ít review (1 đánh giá) nên cần chạy test nhỏ trước khi scale."
+    },
+    "521069728": {
+      "risk_delta": 8,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Áo thun dài tay dáng rộng (loose) cực kỳ an toàn về size, rating tốt 4.69★/168 review và giá gốc $15.70 biên lợi nhuận cao."
+    },
+    "52620884": {
+      "risk_delta": -7,
+      "veto": false,
+      "risk_tag": "High SHEIN Cost",
+      "note_vi": "Rating khá (4.68★/1001 review, hoàn 26.5%), tuy nhiên giá gốc $45.68 vượt $45 làm giảm mạnh biên lợi nhuận."
+    },
+    "584622801": {
+      "risk_delta": 10,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Ngọc biên lợi nhuận: áo thun sọc casual dễ mặc ít hoàn size, giá gốc siêu đẹp $7.47 dễ bán 3×–5×, social proof mạnh (4.76★/695 review)."
+    },
+    "422242521": {
+      "risk_delta": -20,
+      "veto": true,
+      "risk_tag": "Fit/Quality Trap",
+      "note_vi": "Sai hoàn toàn danh mục Women Clothing (bộ 86 dụng cụ xỏ khuyên kim loại), tiềm ẩn rủi ro chính sách an toàn/y tế và hoàn đơn trên TikTok Shop."
+    },
+    "573343957": {
+      "risk_delta": -7,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Áo thun casual ít rủi ro hoàn size và giá gốc $8.32 có dư địa biên 3×–5×, nhưng chưa có rating/review nên chưa đủ kiểm chứng chất lượng."
+    },
+    "565765609": {
+      "risk_delta": -14,
+      "veto": false,
+      "risk_tag": "High SHEIN Cost",
+      "note_vi": "Giá gốc SHEIN quá cao ($63.42) rất khó markup trên TikTok, lại kèm dự báo hoàn 27.2% (4.68★/1001 review)."
+    },
+    "427498292": {
+      "risk_delta": -25,
+      "veto": true,
+      "risk_tag": "Fit/Quality Trap",
+      "note_vi": "Rating tệ nhất danh sách (3.91★/392 review) kèm rủi ro hoàn đỉnh 32.1%, áo hai dây trắng dễ bị chê mỏng xuyên thấu và lệch form."
+    },
+    "573605483": {
+      "risk_delta": -7,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Áo thun casual ít rủi ro hoàn size và giá gốc $11.89 có dư địa biên 3×–5×, nhưng chưa có rating/review nên chưa đủ kiểm chứng chất lượng."
+    },
+    "451445320": {
+      "risk_delta": -9,
+      "veto": false,
+      "risk_tag": "Size Guard Needed",
+      "note_vi": "Set đồ giá gốc khá cao ($41.28) với rating sát ngưỡng (4.55★/834 review) và dự báo hoàn cao 28.6%, cần siết size chart."
+    },
+    "581161918": {
+      "risk_delta": -17,
+      "veto": true,
+      "risk_tag": "Fit/Quality Trap",
+      "note_vi": "Áo lưới sheer/mesh mỏng xuyên thấu, rating dưới chuẩn 4.50★ trên 769 review cùng dự báo hoàn 27.3% do khách dễ chê mỏng/ngứa."
+    },
+    "514432527": {
+      "risk_delta": -24,
+      "veto": true,
+      "risk_tag": "Fit/Quality Trap",
+      "note_vi": "Bẫy kép chí mạng: giá gốc SHEIN quá cao $66.02 không thể markup 3×–5×, rating thấp 4.16★/31 review và dự báo hoàn tới 30.9%."
+    },
+    "413380913": {
+      "risk_delta": 8,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Áo thun unisex cổ tròn form dễ mặc ít hoàn size, rating ổn định 4.69★/236 review, giá gốc $14.79 dư địa biên 3×–4× hấp dẫn."
+    },
+    "509191953": {
+      "risk_delta": -5,
+      "veto": false,
+      "risk_tag": "Size Guard Needed",
+      "note_vi": "Quần legging cotton rating trung bình (4.59★/774 review, hoàn 26.5%), giá gốc $30.03 biên hẹp nếu bị hoàn size."
+    },
+    "587623525": {
+      "risk_delta": -7,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Áo thun casual ít rủi ro hoàn size và giá gốc $11.34 có dư địa biên 3×–5×, nhưng chưa có rating/review nên chưa đủ kiểm chứng chất lượng."
+    },
+    "305952719": {
+      "risk_delta": -10,
+      "veto": false,
+      "risk_tag": "High SHEIN Cost",
+      "note_vi": "Rating ổn (4.74★/132 review) nhưng giá gốc SHEIN $61.56 quá cao làm mất lợi thế biên lợi nhuận trên TikTok Shop."
+    },
+    "398226535": {
+      "risk_delta": -11,
+      "veto": false,
+      "risk_tag": "High SHEIN Cost",
+      "note_vi": "Dù rating tốt (4.79★/1001 review, hoàn 25.4%), giá gốc SHEIN cực cao $74.99 khiến biên lợi nhuận gần như bị bóp nghẹt."
+    },
+    "541221479": {
+      "risk_delta": -8,
+      "veto": false,
+      "risk_tag": "High SHEIN Cost",
+      "note_vi": "Social proof mạnh (4.79★/1001 review, hoàn 25.2%), song giá gốc $66.78 vượt ngưỡng $45 nên dư địa biên rất hẹp."
+    },
+    "595519273": {
+      "risk_delta": -9,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Form hoodie/sweatshirt rộng ít kén size và giá gốc $22.30 dễ markup, nhưng chưa có rating/review nên cần chạy test nhỏ trước khi scale."
+    },
+    "568447254": {
+      "risk_delta": -8,
+      "veto": false,
+      "risk_tag": "High SHEIN Cost",
+      "note_vi": "Social proof mạnh (4.80★/856 review, hoàn 25.2%), song giá gốc $66.93 vượt ngưỡng $45 nên dư địa biên rất hẹp."
+    },
+    "40375425": {
+      "risk_delta": -6,
+      "veto": false,
+      "risk_tag": "High SHEIN Cost",
+      "note_vi": "Social proof vững (4.74★/1001 review, hoàn 25.4%), nhưng giá gốc $56.33 vượt mốc $45 khiến dư địa markup khá chật."
+    },
+    "75384637": {
+      "risk_delta": 9,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Áo bandeau không gọng co giãn rất ít hoàn size (hoàn 24.4%), rating cao 4.75★/1001 review, giá gốc $6.41 dư địa markup tuyệt vời."
+    },
+    "478095398": {
+      "risk_delta": 8,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Áo thun graphic form casual dễ vừa (hoàn thấp 24.4%), rating cao 4.78★/51 review, giá gốc $13.89 rất lý tưởng để nhân 3×–4×."
+    },
+    "570654909": {
+      "risk_delta": -6,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Form hoodie/sweatshirt rộng ít kén size và giá gốc $14.49 dễ markup, nhưng quá ít review (7 đánh giá) nên cần chạy test nhỏ trước khi scale."
+    }
+  }
+}

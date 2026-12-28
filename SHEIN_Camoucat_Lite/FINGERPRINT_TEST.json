@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "new_profiles": 12,
+  "distinct_generated_identities": 12,
+  "identities_reused_on_second_open": 12,
+  "fixed_fingerprint_list_used": false,
+  "browsers_opened": 0,
+  "shein_requests": 0
+}

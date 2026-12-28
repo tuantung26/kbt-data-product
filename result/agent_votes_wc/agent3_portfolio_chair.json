@@ -1,0 +1,606 @@
+{
+  "agent": "Agent 3 — Women Clothing Portfolio & Trend Chair",
+  "evaluated_count": 100,
+  "votes": {
+    "11274936": {
+      "portfolio_delta": -4,
+      "style_cluster": "lingerie_intimate_leak",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Dù set ren có sức hút dịp Valentine nhưng thuộc nhóm nội y lạc sang, cần giảm điểm để ưu tiên quần áo mặc ngoài cho Top 50."
+    },
+    "179559662": {
+      "portfolio_delta": -5,
+      "style_cluster": "lingerie_intimate_leak",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Áo ngực ren goth hợp vibe Valentine nhưng là nội y lạc ngành và trùng nhóm với 11274936 nên giảm ưu tiên."
+    },
+    "404984174": {
+      "portfolio_delta": 2,
+      "style_cluster": "maternity_functional_wear",
+      "seasonal_fit": "All-Season Niche",
+      "note_vi": "Quần short định hình bầu là ngách thiết yếu quanh năm giúp đa dạng hóa giỏ hàng, nhưng phom short hơi thiên mùa ấm."
+    },
+    "559099966": {
+      "portfolio_delta": 11,
+      "style_cluster": "romantic_chic_skirt",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Chân váy phối ren thanh lịch đón chuẩn sóng hẹn hò Valentine và bổ sung tỷ trọng chân váy còn ít trong giỏ."
+    },
+    "405430612": {
+      "portfolio_delta": 9,
+      "style_cluster": "valentine_date_lace_top",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Áo hai dây phối ren đen trắng hợp phối blazer đi hẹn hò Valentine, tạo điểm nhấn thời trang mặc ngoài."
+    },
+    "587200680": {
+      "portfolio_delta": 13,
+      "style_cluster": "winter_hoodie_sweatshirt",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Sweatshirt tay dài họa tiết camo phom rộng bán chạy ngay cao điểm mùa lạnh tháng 1 tại Mỹ."
+    },
+    "103839588": {
+      "portfolio_delta": -6,
+      "style_cluster": "lingerie_intimate_leak",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Áo ngực ren không mút thuộc nhóm nội y lạc sang và trùng lặp dày với các mã bra khác trong shortlist."
+    },
+    "548284048": {
+      "portfolio_delta": 11,
+      "style_cluster": "athleisure_shapewear_legging",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Quần legging yoga ống loe cạp cao đón sóng tập luyện đầu năm mới tháng 1 và làm trụ cột nhóm quần định hình."
+    },
+    "423464823": {
+      "portfolio_delta": 0,
+      "style_cluster": "maternity_functional_wear",
+      "seasonal_fit": "All-Season Niche",
+      "note_vi": "Đầm mặc nhà cho mẹ bầu có nhu cầu ổn định quanh năm nhưng thiên về đồ ngủ nên giữ điểm trung tính."
+    },
+    "488554887": {
+      "portfolio_delta": 4,
+      "style_cluster": "romantic_chic_skirt",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Chân váy tầng kiểu Pháp giúp đa dạng hóa nhóm chân váy cho sóng chuyển mùa Xuân nhưng vẫn thiên nhẹ mùa biển."
+    },
+    "67074537": {
+      "portfolio_delta": 6,
+      "style_cluster": "valentine_date_lace_top",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Áo hai dây ren Y2K hợp sóng hẹn hò Valentine nhưng hơi trùng kiểu dáng với nhóm cami ren khác."
+    },
+    "481780172": {
+      "portfolio_delta": 10,
+      "style_cluster": "valentine_date_lace_top",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Áo kiểu cổ V nhún eo phong cách Pháp lãng mạn đón tốt sóng Valentine và giai đoạn chuyển mùa đầu Xuân."
+    },
+    "446303084": {
+      "portfolio_delta": 4,
+      "style_cluster": "athleisure_shapewear_legging",
+      "seasonal_fit": "All-Season Niche",
+      "note_vi": "Quần gen định hình mặc trong đầm tiệc bán đều quanh năm và hỗ trợ nhu cầu mặc đẹp dịp tiệc đầu năm/Valentine."
+    },
+    "249192896": {
+      "portfolio_delta": 2,
+      "style_cluster": "maternity_functional_wear",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Jumpsuit bầu giúp đa dạng danh mục mặc ngoài nhưng thiên chất mặc mùa ấm nên chỉ cộng nhẹ."
+    },
+    "548259337": {
+      "portfolio_delta": -3,
+      "style_cluster": "athleisure_shapewear_legging",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Trùng hoàn toàn kiểu dáng và mô tả với mã legging ống loe 548284048 nên giảm điểm để tránh loãng giỏ."
+    },
+    "502843610": {
+      "portfolio_delta": 8,
+      "style_cluster": "bodycon_jumpsuit_unitard",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Jumpsuit ôm họa tiết da báo nổi bật hợp sóng tiệc đầu năm/Valentine và tăng đa dạng nhóm jumpsuit."
+    },
+    "521814875": {
+      "portfolio_delta": -6,
+      "style_cluster": "lingerie_intimate_leak",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Áo ngực ren plus size thuộc nhóm nội y lạc sang và trùng lặp dày trong phân khúc bra."
+    },
+    "494798947": {
+      "portfolio_delta": -3,
+      "style_cluster": "bodycon_jumpsuit_unitard",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Romper da báo trùng họa tiết với 502843610 và phom ngắn ít hợp thời tiết lạnh tháng 1."
+    },
+    "590849363": {
+      "portfolio_delta": 10,
+      "style_cluster": "athleisure_shapewear_legging",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Legging nâng mông cạp cao đúng sóng athleisure tập gym đầu năm mới và bổ sung phom ôm khác biệt với quần loe."
+    },
+    "573303593": {
+      "portfolio_delta": -2,
+      "style_cluster": "summer_graphic_casual_tee",
+      "seasonal_fit": "All-Season Niche",
+      "note_vi": "Áo thun in chủ đề y khoa là ngách quà tặng quanh năm nhưng tay ngắn kém ưu thế giữa mùa đông tháng 1."
+    },
+    "586617682": {
+      "portfolio_delta": 9,
+      "style_cluster": "athleisure_shapewear_legging",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Combo 3 bodysuit định hình eo rất hút khách phối đồ tiệc đầu năm và váy ôm dịp Valentine."
+    },
+    "504132790": {
+      "portfolio_delta": 8,
+      "style_cluster": "valentine_date_lace_top",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Áo hai dây phối ren lụa satin gợi cảm khớp sóng Valentine date-night ở tầm giá dễ chốt đơn."
+    },
+    "593095669": {
+      "portfolio_delta": -8,
+      "style_cluster": "summer_graphic_casual_tee",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Áo thun in chữ gõ lách tên bị phân loại nhầm vào nhóm hoodie, trái mùa đông và bão hòa."
+    },
+    "428818006": {
+      "portfolio_delta": 1,
+      "style_cluster": "valentine_date_lace_top",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Set 2 áo hai dây croptop cơ bản thiên về mặc lót mùa Xuân/Hè, đóng góp đa dạng ở mức thấp."
+    },
+    "589776673": {
+      "portfolio_delta": 3,
+      "style_cluster": "valentine_date_lace_top",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Áo hai dây viền ren in họa tiết hợp chuyển mùa Xuân nhưng bị trùng kiểu trực tiếp với mã 580060507."
+    },
+    "387930071": {
+      "portfolio_delta": 4,
+      "style_cluster": "maternity_functional_wear",
+      "seasonal_fit": "All-Season Niche",
+      "note_vi": "Jumpsuit bầu màu đen dễ phối khoác ngoài mùa lạnh, giúp bổ sung nhóm jumpsuit bầu chất lượng."
+    },
+    "569638121": {
+      "portfolio_delta": 7,
+      "style_cluster": "bodycon_jumpsuit_unitard",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Jumpsuit ôm trơn dễ mặc layering cùng áo khoác mùa đông và giữ vai trò đại diện nhóm unitard cơ bản."
+    },
+    "578773398": {
+      "portfolio_delta": 12,
+      "style_cluster": "winter_hoodie_sweatshirt",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Sweatshirt tay dài kẻ sọc phối màu ấm áp, bán chạy ngay trong cao điểm mùa đông tháng 1 tại Mỹ."
+    },
+    "580819554": {
+      "portfolio_delta": 9,
+      "style_cluster": "valentine_date_lace_top",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Áo phối lưới xu hướng mới nổi hợp sóng hẹn hò Valentine và tạo nét hiện đại cho nhóm áo mặc ngoài."
+    },
+    "569592288": {
+      "portfolio_delta": 12,
+      "style_cluster": "denim_sculpt_bottoms",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Quần jeans ống rộng cạp cao nâng mông bán tốt xuyên Đông sang Xuân và là điểm nhấn cần thiết cho nhóm quần."
+    },
+    "570696123": {
+      "portfolio_delta": 14,
+      "style_cluster": "romantic_chic_skirt",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Chân váy da lộn phối ren phong cách Pháp vừa giữ ấm mùa lạnh vừa trúng đỉnh sóng hẹn hò Valentine."
+    },
+    "49546224": {
+      "portfolio_delta": 2,
+      "style_cluster": "valentine_date_lace_top",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Áo hai dây hở lưng Y2K thiên mùa hè và trùng nhóm với nhiều mẫu cami khác nên chỉ giữ điểm cộng nhỏ."
+    },
+    "63277809": {
+      "portfolio_delta": -9,
+      "style_cluster": "off_category_novelty_acc",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Áo thun in 3D hóa trang hài hước lệch hoàn toàn trọng tâm thời trang nữ mặc ngoài và trái mùa."
+    },
+    "437702064": {
+      "portfolio_delta": 5,
+      "style_cluster": "maternity_functional_wear",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Set bầu màu đỏ nổi bật hợp không khí chụp ảnh Valentine, dù phom quần short hơi kén thời tiết lạnh."
+    },
+    "397907158": {
+      "portfolio_delta": 1,
+      "style_cluster": "summer_graphic_casual_tee",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Áo sơ mi kẻ caro đỏ trắng kiểu preppy hợp chuyển mùa Xuân nhưng tay ngắn chưa tối ưu cho tháng 1."
+    },
+    "238555839": {
+      "portfolio_delta": 12,
+      "style_cluster": "cozy_lounge_2pc_set",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Set 2 món áo phối sọc và quần ống rộng màu đen đúng sóng athleisure sang trọng dịp đầu năm mới."
+    },
+    "566759874": {
+      "portfolio_delta": 11,
+      "style_cluster": "winter_hoodie_sweatshirt",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Sweatshirt tay dài họa tiết da báo đón trúng sóng giữ ấm tháng 1 và xu hướng họa tiết nổi bật."
+    },
+    "569631611": {
+      "portfolio_delta": 7,
+      "style_cluster": "everyday_longsleeve_top",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Áo thun tay dài cổ tròn cơ bản dễ mặc layering giữ ấm trong tháng 1, bổ sung nhóm áo thường ngày."
+    },
+    "570655090": {
+      "portfolio_delta": 13,
+      "style_cluster": "winter_hoodie_sweatshirt",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Hoodie plus size cung Bảo Bình trùng khít mùa sinh nhật cuối tháng 1 – tháng 2 và cao điểm mùa lạnh Mỹ."
+    },
+    "530365510": {
+      "portfolio_delta": 10,
+      "style_cluster": "romantic_chic_skirt",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Chân váy chữ A viền ren nữ tính đón sóng Valentine và chuyển mùa Xuân, tăng độ phủ nhóm chân váy."
+    },
+    "585565619": {
+      "portfolio_delta": -5,
+      "style_cluster": "summer_graphic_casual_tee",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Áo thun tay ngắn in slogan phổ thông bị bão hòa mạnh và trái mùa lạnh đầu năm."
+    },
+    "299025854": {
+      "portfolio_delta": 7,
+      "style_cluster": "maternity_functional_wear",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Quần dài bầu plus size màu đen giữ ấm tốt cho tháng 1 và bổ sung nhóm quần thiết yếu."
+    },
+    "588059183": {
+      "portfolio_delta": -8,
+      "style_cluster": "summer_graphic_casual_tee",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Áo thun meme gõ lách tên bị xếp nhầm mục sweatshirt, trái mùa đông và kém giá trị cho giỏ Top 50."
+    },
+    "516908269": {
+      "portfolio_delta": 11,
+      "style_cluster": "valentine_date_lace_top",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Áo sơ mi trắng tay dài cổ đứng bèo nhún thanh lịch, vừa hợp công sở mùa lạnh vừa chuẩn sóng hẹn hò Valentine."
+    },
+    "570258079": {
+      "portfolio_delta": 8,
+      "style_cluster": "winter_hoodie_sweatshirt",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Hoodie họa tiết camo ấm áp hợp mùa đông tháng 1, giảm nhẹ so với mã Bảo Bình vì trùng nhóm cung hoàng đạo."
+    },
+    "585099043": {
+      "portfolio_delta": 6,
+      "style_cluster": "denim_sculpt_bottoms",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Quần jeans dài có túi dễ bán xuyên mùa, giúp cân bằng tỷ trọng quần dài trong danh mục."
+    },
+    "589415740": {
+      "portfolio_delta": 10,
+      "style_cluster": "denim_sculpt_bottoms",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Quần jeans ống loe cạp cao tôn dáng đón sóng mặc ngoài Đông – Xuân và làm phong phú cụm denim."
+    },
+    "590531218": {
+      "portfolio_delta": -5,
+      "style_cluster": "summer_graphic_casual_tee",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Áo thun mùa hè in chữ cơ bản đã bão hòa và không phù hợp cao điểm mùa lạnh tháng 1."
+    },
+    "453284952": {
+      "portfolio_delta": -3,
+      "style_cluster": "cozy_lounge_2pc_set",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Set 2 món áo quây đi biển kiểu boho quá thiên mùa hè, trái nhịp sóng mua sắm tháng 1–2."
+    },
+    "544012342": {
+      "portfolio_delta": 0,
+      "style_cluster": "summer_graphic_casual_tee",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Áo polo tay ngắn in hình mèo có nét riêng hơn áo thun trơn nhưng vẫn thiên mùa Xuân/Hè."
+    },
+    "552815987": {
+      "portfolio_delta": 15,
+      "style_cluster": "winter_hoodie_sweatshirt",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Sweatshirt tay dài phối màu gắn tag Valentine's Day bắt trọn cả hai sóng đỉnh mùa đông tháng 1 và Valentine tháng 2."
+    },
+    "588252503": {
+      "portfolio_delta": 1,
+      "style_cluster": "workwear_scrubs_niche",
+      "seasonal_fit": "All-Season Niche",
+      "note_vi": "Bộ đồng phục y tế là ngách ổn định quanh năm nhưng trùng nhóm với mã scrub mạnh hơn là 52620884."
+    },
+    "530000305": {
+      "portfolio_delta": 1,
+      "style_cluster": "maternity_functional_wear",
+      "seasonal_fit": "All-Season Niche",
+      "note_vi": "Set đồ mặc nhà cho mẹ bỉm quần dài có tính ứng dụng quanh năm nhưng thiên về pajama hơn mặc ngoài."
+    },
+    "565909400": {
+      "portfolio_delta": -10,
+      "style_cluster": "off_category_novelty_acc",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Ốp tai nghe AirPods hoàn toàn lạc ngành khỏi Women Clothing, cần loại mạnh khỏi giỏ Top 50."
+    },
+    "594004918": {
+      "portfolio_delta": 14,
+      "style_cluster": "bodycon_jumpsuit_unitard",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Jumpsuit tay dài viền ren cổ tàu chiết eo màu mơ cực kỳ hợp sóng hẹn hò Valentine và tiệc đầu Xuân."
+    },
+    "580060507": {
+      "portfolio_delta": -3,
+      "style_cluster": "valentine_date_lace_top",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Trùng hoàn toàn kiểu dáng áo hai dây viền ren với mã 589776673 nên trừ điểm chống trùng lặp."
+    },
+    "12626544": {
+      "portfolio_delta": 11,
+      "style_cluster": "denim_sculpt_bottoms",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Quần dài chấm bi đen trắng phong cách old-money thanh lịch, hợp tiệc hẹn hò và công sở đầu năm."
+    },
+    "556215202": {
+      "portfolio_delta": -4,
+      "style_cluster": "lingerie_intimate_leak",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Áo hai dây kiểu nội y bị trùng với nhóm cami mặc ngoài và thiên chất nội y lạc ngành."
+    },
+    "571441152": {
+      "portfolio_delta": 14,
+      "style_cluster": "winter_hoodie_sweatshirt",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Sweatshirt tay dài phom rộng phối camo da báo phong cách Y2K đón chuẩn đỉnh sóng mùa lạnh tháng 1."
+    },
+    "585698754": {
+      "portfolio_delta": -2,
+      "style_cluster": "off_category_novelty_acc",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Quần tất lưới hoa ren có thể phối đồ Valentine nhưng là phụ kiện chứ không phải quần áo mặc ngoài chủ lực."
+    },
+    "589892140": {
+      "portfolio_delta": -4,
+      "style_cluster": "summer_graphic_casual_tee",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Áo thun meme mèo ngắn tay mang tính thời điểm mạng xã hội nhưng trái mùa lạnh tháng 1."
+    },
+    "568022521": {
+      "portfolio_delta": 10,
+      "style_cluster": "everyday_longsleeve_top",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Áo thun tay dài ôm họa tiết da báo dễ phối layering mùa lạnh lẫn đi chơi tối dịp Valentine."
+    },
+    "592174764": {
+      "portfolio_delta": -8,
+      "style_cluster": "summer_graphic_casual_tee",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Áo thun ban nhạc gõ lách tên bị phân nhầm nhóm hoodie, trái mùa đông và không đa dạng cho giỏ."
+    },
+    "439606506": {
+      "portfolio_delta": 0,
+      "style_cluster": "maternity_functional_wear",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Quần bầu ống côn màu xanh thiên mùa ấm và trùng phân khúc với các mã quần bầu màu đen dễ bán hơn."
+    },
+    "52269636": {
+      "portfolio_delta": -7,
+      "style_cluster": "lingerie_intimate_leak",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Set 3 áo ngực cho con bú thuộc nhóm nội y lạc sang, cần giảm điểm để giữ chỗ cho đồ mặc ngoài."
+    },
+    "504271320": {
+      "portfolio_delta": 2,
+      "style_cluster": "maternity_functional_wear",
+      "seasonal_fit": "All-Season Niche",
+      "note_vi": "Quần dài bầu màu đen dáng lịch sự bán ổn quanh năm nhưng có độ chồng chéo nhẹ với mã 299025854."
+    },
+    "573198886": {
+      "portfolio_delta": 3,
+      "style_cluster": "valentine_date_lace_top",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Áo hai dây phối ren mặc hằng ngày hợp chuyển mùa Xuân nhưng cạnh tranh trực tiếp với nhiều mã cami ren khác."
+    },
+    "590413454": {
+      "portfolio_delta": -6,
+      "style_cluster": "summer_graphic_casual_tee",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Áo thun trắng tay ngắn in slogan mùa hè đã quá bão hòa và trái mùa lạnh."
+    },
+    "414275619": {
+      "portfolio_delta": 13,
+      "style_cluster": "valentine_date_lace_top",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Áo hai dây satin phối ren đen xuyên thấu quyến rũ là điểm nhấn chủ lực đón sóng hẹn hò Valentine."
+    },
+    "560548832": {
+      "portfolio_delta": 5,
+      "style_cluster": "cozy_lounge_2pc_set",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Set 2 món tay raglan và quần dài có sức bán tốt nhưng trùng thương hiệu và phom với mã tay dài 565765609."
+    },
+    "536658315": {
+      "portfolio_delta": 2,
+      "style_cluster": "valentine_date_lace_top",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Áo thun tay ngắn viền ren hợp giai đoạn chuyển mùa Xuân nhưng kém lực kéo trong tháng 1 lạnh."
+    },
+    "31856360": {
+      "portfolio_delta": -4,
+      "style_cluster": "maternity_functional_wear",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Quần short bầu mùa hè trái mùa lạnh tháng 1 và trùng ngách với các mã đồ bầu thực dụng hơn."
+    },
+    "570670570": {
+      "portfolio_delta": 14,
+      "style_cluster": "romantic_chic_skirt",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Chân váy da phối viền ren kiểu Pháp sang chảnh vừa hợp thời tiết lạnh đầu năm vừa đón chuẩn sóng Valentine."
+    },
+    "582110212": {
+      "portfolio_delta": -8,
+      "style_cluster": "summer_graphic_casual_tee",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Áo thun in ảnh thể thao gõ lách tên bị xếp nhầm mục hoodie, trái mùa và không phù hợp giỏ thời trang nữ."
+    },
+    "575109185": {
+      "portfolio_delta": -6,
+      "style_cluster": "summer_graphic_casual_tee",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Áo thun du lịch biển mỏ neo tay ngắn lệch hẳn sóng mùa lạnh tháng 1–2."
+    },
+    "585565343": {
+      "portfolio_delta": -7,
+      "style_cluster": "summer_graphic_casual_tee",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Áo thun trắng mùa hè cơ bản quá bão hòa, cần giảm điểm để ưu tiên đồ Đông và Valentine."
+    },
+    "586953479": {
+      "portfolio_delta": -8,
+      "style_cluster": "summer_graphic_casual_tee",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Áo thun parody meme gõ lách tên bị phân nhầm mục hoodie, bão hòa và trái mùa."
+    },
+    "521069728": {
+      "portfolio_delta": 8,
+      "style_cluster": "everyday_longsleeve_top",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Áo thun tay dài màu xanh navy in hình cá tính dễ bán ngay tháng 1 và đa dạng hóa cụm áo tay dài."
+    },
+    "52620884": {
+      "portfolio_delta": 6,
+      "style_cluster": "workwear_scrubs_niche",
+      "seasonal_fit": "All-Season Niche",
+      "note_vi": "Bộ scrub y tế màu đen là ngách đồng phục bán bền bỉ quanh năm, giúp giảm rủi ro mùa vụ cho giỏ Top 50."
+    },
+    "584622801": {
+      "portfolio_delta": -1,
+      "style_cluster": "summer_graphic_casual_tee",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Áo thun kẻ sọc phối tay ngắn thiên mùa Xuân/Hè nên kém ưu tiên hơn nhóm tay dài tháng 1."
+    },
+    "422242521": {
+      "portfolio_delta": -10,
+      "style_cluster": "off_category_novelty_acc",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Bộ dụng cụ xỏ khuyên 86 món hoàn toàn không phải quần áo, cần loại triệt để khỏi Top 50 Women Clothing."
+    },
+    "573343957": {
+      "portfolio_delta": 5,
+      "style_cluster": "everyday_longsleeve_top",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Áo thun giả hai lớp phong cách Hàn Quốc tạo nét mới mẻ cho cụm áo chuyển mùa đầu Xuân."
+    },
+    "565765609": {
+      "portfolio_delta": 14,
+      "style_cluster": "cozy_lounge_2pc_set",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Set 2 món áo tay dài và quần dài trơn bán chạy hàng đầu cho sóng mặc ấm thoải mái đầu năm mới."
+    },
+    "427498292": {
+      "portfolio_delta": -4,
+      "style_cluster": "summer_graphic_casual_tee",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Áo hai dây in hoa bọ rùa mùa hè trái nhịp mùa lạnh tháng 1 và ít hợp chủ đề Valentine."
+    },
+    "573605483": {
+      "portfolio_delta": 8,
+      "style_cluster": "everyday_longsleeve_top",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Áo thun tay dài phối màu dễ mặc hằng ngày trong tháng 1, đóng góp tốt cho cụm áo tay dài."
+    },
+    "451445320": {
+      "portfolio_delta": 15,
+      "style_cluster": "cozy_lounge_2pc_set",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Set 2 món hoodie phom rộng kèm quần nỉ ống rộng là sản phẩm mũi nhọn số 1 cho sóng Winter/NewYear Cozy tại Mỹ."
+    },
+    "581161918": {
+      "portfolio_delta": 14,
+      "style_cluster": "valentine_date_lace_top",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Áo lưới hoa ren tay dài cổ lọ bèo nhún đang lên xu hướng, vừa giữ ấm layering tháng 1 vừa cực hợp hẹn hò Valentine."
+    },
+    "514432527": {
+      "portfolio_delta": -5,
+      "style_cluster": "cozy_lounge_2pc_set",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Set 2 món áo ba lỗ và quần short mùa hè hoàn toàn trái sóng mùa lạnh đầu năm."
+    },
+    "413380913": {
+      "portfolio_delta": -5,
+      "style_cluster": "summer_graphic_casual_tee",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Áo thun trắng in chữ ngắn tay bị bão hòa cao và không hợp thời tiết lạnh tháng 1."
+    },
+    "509191953": {
+      "portfolio_delta": 3,
+      "style_cluster": "athleisure_shapewear_legging",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Quần legging lửng cotton phù hợp chuyển mùa Xuân nhưng kém tối ưu mùa lạnh hơn legging dài."
+    },
+    "587623525": {
+      "portfolio_delta": 2,
+      "style_cluster": "everyday_longsleeve_top",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Áo tay dài cotton giữ ấm được nhưng họa tiết Ngày của Mẹ còn hơi sớm so với sóng tháng 1–2."
+    },
+    "305952719": {
+      "portfolio_delta": 1,
+      "style_cluster": "maternity_functional_wear",
+      "seasonal_fit": "All-Season Niche",
+      "note_vi": "Set 4 quần short yoga bầu có tính thực dụng quanh năm nhưng phom short kém ưu thế giữa mùa đông."
+    },
+    "398226535": {
+      "portfolio_delta": 3,
+      "style_cluster": "cozy_lounge_2pc_set",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Set 2 món tay raglan và quần ống loe thiên mùa ấm và trùng dòng INAWLY Solva với mã tay dài 565765609."
+    },
+    "541221479": {
+      "portfolio_delta": -1,
+      "style_cluster": "cozy_lounge_2pc_set",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Set 2 món áo croptop tay ngắn trùng lặp kiểu dáng dày với cụm INAWLY Solva và kém ấm trong tháng 1."
+    },
+    "595519273": {
+      "portfolio_delta": 13,
+      "style_cluster": "winter_hoodie_sweatshirt",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Hoodie in hình bò cao nguyên hài hước đón trúng sóng áo ấm đầu năm mới và quà tặng thú vị tháng 1."
+    },
+    "568447254": {
+      "portfolio_delta": 13,
+      "style_cluster": "cozy_lounge_2pc_set",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Set 2 món áo tay dài phối màu và quần ống loe bèo eo ấm áp, tạo điểm khác biệt tốt so với nhóm set trơn."
+    },
+    "40375425": {
+      "portfolio_delta": 9,
+      "style_cluster": "maternity_functional_wear",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Quần bầu ống loe dáng dài mùa Thu Đông là đại diện mạnh nhất của cụm đồ bầu mặc ngoài tháng 1."
+    },
+    "75384637": {
+      "portfolio_delta": -7,
+      "style_cluster": "lingerie_intimate_leak",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Áo ngực quây không dây thuộc nhóm nội y lạc sang, cần giảm điểm để ưu tiên trang phục mặc ngoài."
+    },
+    "478095398": {
+      "portfolio_delta": -6,
+      "style_cluster": "summer_graphic_casual_tee",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Áo thun tay ngắn in cờ ngách hẹp và trái mùa đông tháng 1 tại Mỹ."
+    },
+    "570654909": {
+      "portfolio_delta": 6,
+      "style_cluster": "winter_hoodie_sweatshirt",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Hoodie trắng plus size hợp sóng lạnh tháng 1 nhưng trùng cụm hoodie cung hoàng đạo với 570655090."
+    }
+  }
+}

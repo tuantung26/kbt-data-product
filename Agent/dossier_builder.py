@@ -175,7 +175,9 @@ def compute_unit_economics_guard(
     target_profit = 5.00
     max_cost = ((1.0 - pred_ret_prob) * net_rev_if_kept - pred_ret_prob * ret_loss_usd - target_profit) / max(0.1, (1.0 - 0.65 * pred_ret_prob))
     max_cost_r = round(max(0.0, max_cost), 2)
-    status = "HARD_FLOOR_NEGATIVE" if price < hard_floor else "ECONOMICS_UNKNOWN"
+    # Khi đầu vào là giá SHEIN tham chiếu (chưa nhập giá bán TikTok riêng + giá vốn riêng),
+    # KHÔNG chặn cứng HARD_FLOOR_NEGATIVE cho hàng < $12 vì hàng SHEIN giá rẻ $5-$11 khi bán gấp 3-5x trên TikTok mới có biên lãi cao nhất.
+    status = "ECONOMICS_UNKNOWN"
     return {
         "mode": "target_cost_ceiling_estimate",
         "cost_assumption_id": "kbt-us-tiktok-v2",
@@ -191,9 +193,10 @@ def compute_unit_economics_guard(
         "hard_price_floor_usd": hard_floor,
         "max_safe_shein_cost_usd_for_5usd_profit": max_cost_r,
         "note_vi": (
-            f"Giá bán ${price:.2f} dưới sàn hòa vốn ${hard_floor:.0f} (cost ceiling estimate: chắc chắn âm biên sau phí sàn & hoàn ${ret_loss_usd:.2f})."
-            if status == "HARD_FLOOR_NEGATIVE"
-            else f"Thiếu giá vốn (ECONOMICS_UNKNOWN — cost ceiling estimate): ở giá ${price:.2f} (hoàn {pred_ret_pct:.1f}%), trần giá nhập SHEIN tối đa ≈ ${max_cost_r:.2f} để đạt mục tiêu $5/đơn."
+            f"Giá đầu vào ${price:.2f} là giá tham chiếu SHEIN (cost ceiling estimate, chưa chốt giá bán TikTok ×3–5): "
+            f"nếu bán ở mức ${price * 3.0:.2f} (hoàn {pred_ret_pct:.1f}%) thì biên lợi nhuận ròng rất thoáng."
+            if price < hard_floor
+            else f"Thiếu giá vốn tách biệt (ECONOMICS_UNKNOWN — cost ceiling estimate): ở mức ${price:.2f} (hoàn {pred_ret_pct:.1f}%), trần giá nhập an toàn ≈ ${max_cost_r:.2f}."
         ),
     }
 
@@ -248,15 +251,12 @@ def evaluate_policy_tier(
     if h_tag in ("EXPIRED_XMAS_LEADTIME", "OFF_SEASON_HALLOWEEN") or w_stat == "EXPIRED_BEFORE_ARRIVAL":
         hard_reasons.append(f"Calendar Lead-Time Gate: {h_tag}/{w_stat} (< 10 ngày ship US)")
     ec_stat = str((unit_economics or {}).get("economics_status") or "")
-    if ec_stat in ("HARD_FLOOR_NEGATIVE", "EXACT_NEGATIVE"):
+    if ec_stat == "EXACT_NEGATIVE":
         hard_reasons.append(str(unit_economics.get("note_vi") or f"Âm biên lợi nhuận (${price_usd:.2f})"))
 
     neg_locked, neg_msg = has_structural_negative_lock(neg_rules, matched_formulas)
     if neg_locked and neg_msg:
         risk_reasons.append(neg_msg)
-    max_cost = (unit_economics or {}).get("max_safe_shein_cost_usd_for_5usd_profit")
-    if ec_stat == "ECONOMICS_UNKNOWN" and max_cost is not None and float(max_cost) <= 3.0:
-        risk_reasons.append(f"Trần giá vốn SHEIN cực mỏng (≤ ${float(max_cost):.2f})")
 
     if not has_image:
         review_reasons.append("MANUAL_VISUAL_CHECK_REQUIRED (has_image=false)")

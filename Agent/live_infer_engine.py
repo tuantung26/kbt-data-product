@@ -517,7 +517,10 @@ class LiveProductInferEngine:
             size_ret=("size_ret", "sum"),
             qual_ret=("qual_ret", "sum"),
         ).reset_index(drop=True)
-        m["gia_ban_tb"] = m["rev"] / np.maximum(1.0, m["don"])
+        from shein_feature_enrichment import resolve_shein_reference_prices
+
+        kbt_fb_prices = (m["rev"] / np.maximum(1.0, m["don"])).tolist()
+        m["gia_ban_tb"], _n_sh_p = resolve_shein_reference_prices(m["id"].tolist(), kbt_fb_prices)
         m["don_rong"] = np.maximum(0.0, m["don"] - m["hoan"] - m["huy"])
 
         low = m["ten"].astype(str).str.lower()
@@ -742,6 +745,36 @@ class LiveProductInferEngine:
         for j in range(X_svd_all.shape[1]):
             X_tab[f"svd_{j}"] = X_svd_all[:, j]
 
+        # v3.1: Pre-Sale SHEIN Catalog Metadata (5 cols) + Visual ML (14 cols, Missingness-Safe NaN)
+        from shein_feature_enrichment import SHEIN_PRESALE_COLS, build_shein_presale_feature_frame, load_unified_shein_catalog
+        from visual_feature_extractor import (
+            ALL_VISUAL_FEATURE_COLS,
+            build_visual_feature_table,
+            compute_train_only_visual_similarity,
+            should_enable_visual_ml,
+        )
+
+        shein_cat_map = load_unified_shein_catalog()
+        shein_df = build_shein_presale_feature_frame(m["id"].astype(str).tolist(), m["gia_ban_tb"].to_numpy(dtype=float), catalog_map=shein_cat_map)
+        for sc in SHEIN_PRESALE_COLS:
+            X_tab[sc] = shein_df[sc].to_numpy(dtype=float)
+
+        vis_df, vis_embs = build_visual_feature_table(m["id"].astype(str).tolist(), use_clip=False, persist_cache=False)
+        n_img_all = int(vis_df["has_image"].to_numpy(dtype=int).sum())
+        visual_enabled = should_enable_visual_ml(n_img_all)
+        if visual_enabled:
+            sim_df = compute_train_only_visual_similarity(
+                ma_shein_series=m["id"].astype(str).tolist(),
+                embeddings=vis_embs,
+                train_mask=np.ones(len(m), dtype=bool),
+                y_train_binary=m["y_net_winner"].to_numpy(dtype=float),
+            )
+            for vc in ALL_VISUAL_FEATURE_COLS:
+                if vc in sim_df.columns:
+                    X_tab[vc] = sim_df[vc].to_numpy(dtype=float)
+                elif vc in vis_df.columns:
+                    X_tab[vc] = vis_df[vc].to_numpy(dtype=float)
+
         rf_cols = [vf_all.astype(float)] + [(vf_all[:, j1] & vf_all[:, j2])[:, None].astype(float) for j1, j2 in rf_pair_indices]
         X_rf_mat = np.hstack(rf_cols)
 
@@ -827,6 +860,8 @@ class LiveProductInferEngine:
             "q_cb_cls": q_cb_cls, "q_cb_reg": q_cb_reg, "q_rf_cls": q_rf_cls, "q_cascade": q_cascade,
             "hist_raw_scores": np.sort(cascade_raw_all)[::-1], "hist_records": hist_records,
             "feature_columns": list(X_tab.columns),
+            "visual_enabled": visual_enabled,
+            "shein_catalog_map": shein_cat_map,
         }
 
     def _score_single_price(
@@ -929,6 +964,20 @@ class LiveProductInferEngine:
             row_feat[c] = flags_dict.get(c, 0.0)
         for j in range(len(X_svd_q)):
             row_feat[f"svd_{j}"] = float(X_svd_q[j])
+
+        # v3.1: Fill Pre-Sale SHEIN & Visual columns (strictly NaN when missing for CatBoost native handling)
+        from shein_feature_enrichment import SHEIN_PRESALE_COLS, build_single_item_enrichment
+        from visual_feature_extractor import ALL_VISUAL_FEATURE_COLS
+
+        sh_enr = build_single_item_enrichment(
+            product_code=None, price_usd=p, cost_usd=None, catalog_map=b.get("shein_catalog_map")
+        )
+        for sc in SHEIN_PRESALE_COLS:
+            if sc in b["feature_columns"]:
+                row_feat[sc] = sh_enr.get(sc, np.nan)
+        for vc in ALL_VISUAL_FEATURE_COLS:
+            if vc in b["feature_columns"] and vc not in row_feat:
+                row_feat[vc] = 0.0 if vc == "has_image" else np.nan
 
         X_one = pd.DataFrame([row_feat])[b["feature_columns"]]
         X_rf_one = np.hstack([

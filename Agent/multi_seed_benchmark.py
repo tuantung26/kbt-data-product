@@ -88,7 +88,10 @@ def load_canonical_designs() -> tuple[pd.DataFrame, list[str]]:
         don_du_han=("don_du_han", "sum"), hoan_du_han=("hoan_du_han", "sum"),
         rev=("rev", "sum"), size_ret=("size_ret", "sum"), qual_ret=("qual_ret", "sum"),
     ).reset_index(drop=True)
-    m["gia_ban_tb"] = m["rev"] / np.maximum(1.0, m["don"])
+    from shein_feature_enrichment import resolve_shein_reference_prices
+
+    m["kbt_selling_price_usd"] = m["rev"] / np.maximum(1.0, m["don"])
+    m["gia_ban_tb"], _n_sh_ms = resolve_shein_reference_prices(m["id"].tolist(), m["kbt_selling_price_usd"].tolist())
     m["don_rong"] = np.maximum(0.0, m["don"] - m["hoan"] - m["huy"])
 
     low = m["ten"].astype(str).str.lower()
@@ -323,6 +326,40 @@ def evaluate_single_seed(
 
     X_tr = _build_X(tr, Xsvd_tr, Xtxt_tr, veto_tr, ktr_log, ktr_nw, ktr_ret, ktr_sim)
     X_te = _build_X(te, Xsvd_te, Xtxt_te, veto_te, kte_log, kte_nw, kte_ret, kte_sim)
+
+    # v3.1: Add Pre-Sale SHEIN Catalog (5 cols) + Visual ML (14 cols, strictly Train-only similarity)
+    from shein_feature_enrichment import SHEIN_PRESALE_COLS, build_shein_presale_feature_frame
+    from visual_feature_extractor import (
+        ALL_VISUAL_FEATURE_COLS,
+        build_visual_feature_table,
+        compute_train_only_visual_similarity,
+        should_enable_visual_ml,
+    )
+
+    sh_tr = build_shein_presale_feature_frame(tr["id"].astype(str).tolist(), tr["gia_ban_tb"].to_numpy(dtype=float))
+    sh_te = build_shein_presale_feature_frame(te["id"].astype(str).tolist(), te["gia_ban_tb"].to_numpy(dtype=float))
+    for sc in SHEIN_PRESALE_COLS:
+        X_tr[sc] = sh_tr[sc].to_numpy(dtype=float)
+        X_te[sc] = sh_te[sc].to_numpy(dtype=float)
+
+    all_ids_seed = tr["id"].astype(str).tolist() + te["id"].astype(str).tolist()
+    vis_all_df, vis_all_embs = build_visual_feature_table(all_ids_seed, use_clip=False, persist_cache=False)
+    n_tr_seed = len(tr)
+    tr_mask_seed = np.array([True] * n_tr_seed + [False] * len(te), dtype=bool)
+    tr_img_cnt_seed = int(vis_all_df["has_image"].iloc[:n_tr_seed].to_numpy(dtype=int).sum())
+    if should_enable_visual_ml(tr_img_cnt_seed):
+        y_comb_seed = np.concatenate([y_nw_tr.astype(float), np.zeros(len(te), dtype=float)])
+        sim_all_df = compute_train_only_visual_similarity(
+            ma_shein_series=all_ids_seed,
+            embeddings=vis_all_embs,
+            train_mask=tr_mask_seed,
+            y_train_binary=y_comb_seed,
+        )
+        for vc in ALL_VISUAL_FEATURE_COLS:
+            src_col = sim_all_df[vc] if vc in sim_all_df.columns else vis_all_df[vc]
+            X_tr[vc] = src_col.iloc[:n_tr_seed].to_numpy(dtype=float)
+            X_te[vc] = src_col.iloc[n_tr_seed:].to_numpy(dtype=float)
+
     Xrf_tr = np.hstack([vf_tr.astype(float)] + [(vf_tr[:, j1] & vf_tr[:, j2])[:, None].astype(float) for j1, j2 in rf_pairs])
     Xrf_te = np.hstack([vf_te.astype(float)] + [(vf_te[:, j1] & vf_te[:, j2])[:, None].astype(float) for j1, j2 in rf_pairs])
 

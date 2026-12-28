@@ -1,0 +1,606 @@
+{
+  "agent": "Agent 3 — Trend, Diversity & Portfolio Chair (v3.2)",
+  "evaluated_count": 100,
+  "votes": {
+    "141321874": {
+      "portfolio_delta": 9,
+      "style_cluster": "bridal_white_lace_lingerie",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Ren trắng sheer cup hỗ trợ tốt kèm dải size mở rộng, phù hợp quà Valentine/bridal và là điểm nhấn thanh lịch trong Top 50."
+    },
+    "559715679": {
+      "portfolio_delta": 8,
+      "style_cluster": "sheer_mesh_underwire_bra",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Mẫu lưới xuyên thấu đại diện cụm sheer mesh có dải Plus Size và giá tốt hơn bản trùng 26861533, đón sóng gợi cảm Valentine."
+    },
+    "26861533": {
+      "portfolio_delta": -9,
+      "style_cluster": "sheer_mesh_underwire_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Trùng lặp nguyên bản tiêu đề và kiểu dáng với mã 559715679 nhưng giá cao hơn gần $9, cần trừ điểm mạnh để tránh dồn cục Top 50."
+    },
+    "517357592": {
+      "portfolio_delta": 7,
+      "style_cluster": "goth_satin_kawaii_niche_bra",
+      "seasonal_fit": "All-Season Niche",
+      "note_vi": "Phong cách ROMWE Goth cá tính tạo khác biệt rõ rệt với nhóm ren ngọt ngào đại trà, giúp mở rộng tệp khách trẻ trong giỏ Top 50."
+    },
+    "422474273": {
+      "portfolio_delta": 4,
+      "style_cluster": "goth_satin_kawaii_niche_bra",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Bra nâng ngực viền ren thắt nơ có dải size mở rộng và giá dễ tiếp cận, đóng vai trò mẫu basic linh hoạt giữa mùa."
+    },
+    "416917972": {
+      "portfolio_delta": 15,
+      "style_cluster": "valentine_heart_romantic_set",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Bộ nội y lưới họa tiết trái tim không gọng giá $14.55 đánh trúng tâm điểm sóng Valentine 2027, là trụ cột chủ lực của giỏ Top 50."
+    },
+    "562827293": {
+      "portfolio_delta": 6,
+      "style_cluster": "everyday_spaghetti_strap_lace_bra",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Tông hồng romantic hợp sóng Valentine dù mang tag Summer, là đại diện nổi bật nhất trong cụm bra ren dây mảnh."
+    },
+    "473185556": {
+      "portfolio_delta": 13,
+      "style_cluster": "valentine_heart_romantic_set",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Bra lưới trái tim xuyên thấu không đệm đánh thẳng thị hiếu Valentine với sức mua lớn, bổ sung lựa chọn bra lẻ cho cụm heart-mesh."
+    },
+    "423936398": {
+      "portfolio_delta": 14,
+      "style_cluster": "valentine_floral_bra_panty_set",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Bộ 2 món ren lưới thêu hoa tông nâu romantic cực hợp gu Valentine/đầu năm, vừa bắt trend vừa đa dạng bảng màu ngoài đỏ-đen."
+    },
+    "447948296": {
+      "portfolio_delta": 15,
+      "style_cluster": "valentine_heart_romantic_set",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Bộ 2 món lưới jacquard trái tim gắn trực tiếp từ khóa Valentine giá cực cạnh tranh ($10.39), biên độ bắt sóng mùa mạnh nhất shortlist."
+    },
+    "583449920": {
+      "portfolio_delta": 9,
+      "style_cluster": "valentine_floral_bra_panty_set",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Bộ bra + thong phối màu colorblock sheer nổi bật, tạo làn gió trẻ trung hiện đại khác biệt với nhóm set ren hoa truyền thống."
+    },
+    "34447965": {
+      "portfolio_delta": 12,
+      "style_cluster": "valentine_floral_bra_panty_set",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Bộ 5 món thêu xuyên thấu giá dưới $20 có giá trị cảm nhận cao cho mùa quà tặng Valentine, bổ sung phân khúc full-set hiếm trong giỏ."
+    },
+    "383397075": {
+      "portfolio_delta": -2,
+      "style_cluster": "everyday_seamless_molded_bra",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Bra push-up có gọng giá siêu rẻ ($6.5) thiếu điểm nhấn sóng mùa và thiết kế quá cơ bản, ít đóng góp giá trị đa dạng hóa."
+    },
+    "563800494": {
+      "portfolio_delta": 6,
+      "style_cluster": "plus_size_curve_lingerie",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Bra ren co giãn cao dành riêng cho Plus Size, giúp cân bằng tỷ trọng size lớn đang thiếu hụt trong Top 50."
+    },
+    "563838804": {
+      "portfolio_delta": 12,
+      "style_cluster": "valentine_floral_bra_panty_set",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Bộ 2 món ren thêu xanh sheer gắn đúng chủ đề Valentine, giúp đa dạng hóa bảng màu (tông xanh) cho nhóm set lãng mạn."
+    },
+    "436731245": {
+      "portfolio_delta": 4,
+      "style_cluster": "contrast_lace_underwire_bra",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Đại diện tốt nhất về giá và đánh giá của cụm bra ren phối màu tương phản, giữ 1 suất tiêu biểu để đón nhu cầu date-night."
+    },
+    "12134884": {
+      "portfolio_delta": 1,
+      "style_cluster": "floral_lace_underwire_bra",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Mẫu bra ren hoa có gọng kinh điển giá tốt nhưng nằm trong cụm bão hòa nhất shortlist, chỉ nên giữ ở mức tham chiếu."
+    },
+    "551125863": {
+      "portfolio_delta": 7,
+      "style_cluster": "floral_lace_underwire_bra",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Ren lông mi kiểu Pháp cổ V kết hợp nâng ngực chống chảy xệ và tín hiệu EMERGING, nổi bật hơn hẳn các mẫu ren hoa đại trà."
+    },
+    "13425534": {
+      "portfolio_delta": 2,
+      "style_cluster": "floral_lace_underwire_bra",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Bra ren hoa phong cách Kawaii nhẹ nhàng hợp khách trẻ dịp Valentine nhưng vẫn trùng phom với cụm ren hoa có gọng đông đúc."
+    },
+    "488617759": {
+      "portfolio_delta": 8,
+      "style_cluster": "valentine_floral_bra_panty_set",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Bộ nội y ren hoa có gọng giá hợp lý ($14.62) và độ tin cậy review cao, phù hợp làm nhóm sản phẩm chủ lực mùa Valentine."
+    },
+    "590462701": {
+      "portfolio_delta": 5,
+      "style_cluster": "wireless_soft_bralette_home",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Phom cami bra phối ren không đệm mặc êm và dễ layer dưới áo len/áo khoác tháng 1, tạo đa dạng phom dáng ngoài bra có gọng."
+    },
+    "413960730": {
+      "portfolio_delta": 8,
+      "style_cluster": "bridal_white_lace_lingerie",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Bộ 2 món ren trắng thêu hoa đính nơ hướng tới phân khúc bridal/date-night cao cấp, nâng tầm giá trị giỏ hàng Valentine."
+    },
+    "442427937": {
+      "portfolio_delta": 6,
+      "style_cluster": "valentine_floral_bra_panty_set",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Bộ nội y ren hoa cùng phân khúc giá với mã 488617759, vẫn hưởng sóng Valentine nhưng giảm điểm nhẹ do tương đồng kiểu dáng."
+    },
+    "485793112": {
+      "portfolio_delta": 0,
+      "style_cluster": "everyday_seamless_molded_bra",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Bra push-up lót ren dáng cơ bản dùng hằng ngày, ít yếu tố bứt phá theo sóng mùa đầu năm."
+    },
+    "52728393": {
+      "portfolio_delta": 11,
+      "style_cluster": "plus_size_curve_lingerie",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Thương hiệu LUVLETTE Plus Size dáng minimizer che phủ tốt tông đen mặc gọn dưới đồ mùa đông, cực giá trị cho đa dạng hóa phân khúc."
+    },
+    "19642266": {
+      "portfolio_delta": -4,
+      "style_cluster": "floral_lace_underwire_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Kiểu dáng bra ren hoa có gọng phổ thông bị trùng lặp dày đặc trong shortlist, chỉ có lợi thế giá rẻ $9.72."
+    },
+    "473185434": {
+      "portfolio_delta": -6,
+      "style_cluster": "floral_lace_underwire_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Thiết kế bra ren hoa có gọng trùng lặp trực tiếp với hàng loạt mã giá rẻ hơn trong cùng cụm bão hòa."
+    },
+    "18019949": {
+      "portfolio_delta": -7,
+      "style_cluster": "contrast_lace_underwire_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Cùng kiểu bra ren phối màu tương phản với mã 436731245 nhưng giá cao gần gấp đôi ($27.8), nên trừ điểm để tránh thừa bản sao."
+    },
+    "549036077": {
+      "portfolio_delta": -3,
+      "style_cluster": "everyday_spaghetti_strap_lace_bra",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Bra ren dây mảnh cơ bản có nhiều đối thủ tương tự trong shortlist, mức giá $20.72 kém nổi bật hơn các mã cùng cụm."
+    },
+    "560243848": {
+      "portfolio_delta": -9,
+      "style_cluster": "floral_lace_underwire_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Trùng nguyên tiêu đề và thương hiệu với mã 19642266 nhưng đắt hơn $5, cần loại trừ mạnh để giữ độ sạch cho giỏ Top 50."
+    },
+    "517416745": {
+      "portfolio_delta": -6,
+      "style_cluster": "everyday_spaghetti_strap_lace_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Trùng lặp kiểu dáng trực tiếp với mã 549036077 và 567551409 trong cụm bra ren dây mảnh đã bão hòa."
+    },
+    "885547": {
+      "portfolio_delta": -5,
+      "style_cluster": "contrast_lace_underwire_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Mẫu bra ren phối màu tương phản bị trùng lặp kiểu dáng với mã 436731245 trong cùng phân khúc giá."
+    },
+    "576826977": {
+      "portfolio_delta": 4,
+      "style_cluster": "valentine_floral_bra_panty_set",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Bộ bra + thong ren phối màu hợp sóng Valentine nhưng giá $28.99 cao hơn nhiều lựa chọn set 2 món tương đương."
+    },
+    "369828362": {
+      "portfolio_delta": 2,
+      "style_cluster": "everyday_spaghetti_strap_lace_bra",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Thiết kế phối mảng ren (lace panel) của SHEIN BAE giá dễ mua ($11.34), đại diện khá gọn cho phân khúc daily casual."
+    },
+    "567551409": {
+      "portfolio_delta": -7,
+      "style_cluster": "everyday_spaghetti_strap_lace_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Cùng thương hiệu EmpressEnvy và cùng phom bra ren dây mảnh hằng ngày với mã 517416745, gây dư thừa kiểu dáng."
+    },
+    "547688878": {
+      "portfolio_delta": -8,
+      "style_cluster": "everyday_spaghetti_strap_lace_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Bra viền ren dây mảnh cơ bản nhưng giá tới $31.87, hoàn toàn lép vế về tính độc đáo và hiệu quả giỏ hàng."
+    },
+    "422051926": {
+      "portfolio_delta": 13,
+      "style_cluster": "valentine_floral_bra_panty_set",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Bộ 2 món ren không gọng + G-string gắn trực tiếp dịp Valentine/Wedding, giá $14.6 cực dễ chuyển đổi trong tháng 1–2."
+    },
+    "11274936": {
+      "portfolio_delta": 10,
+      "style_cluster": "valentine_floral_bra_panty_set",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Bộ bra + panty ren lông mi giá siêu mềm ($7.6) với review lớn, đóng vai trò sản phẩm mồi kéo traffic mùa Valentine."
+    },
+    "32351016": {
+      "portfolio_delta": -5,
+      "style_cluster": "contrast_lace_underwire_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Mẫu bra ren lưới phối màu trùng lặp phom với nhiều mã trong cụm contrast lace, review mỏng hơn bản dẫn đầu."
+    },
+    "412867535": {
+      "portfolio_delta": -7,
+      "style_cluster": "floral_lace_underwire_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Vừa gắn định vị mùa Hè lệch nhịp tháng 1 US, vừa rơi vào cụm bra ren hoa có gọng bị bão hòa nặng."
+    },
+    "43733534": {
+      "portfolio_delta": 7,
+      "style_cluster": "plus_size_curve_lingerie",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Bra ren patchwork có gọng cho Plus Size với mức giá dễ tiếp cận ($13.61), bổ sung lựa chọn bình dân cho tệp size lớn."
+    },
+    "570980158": {
+      "portfolio_delta": -4,
+      "style_cluster": "everyday_spaghetti_strap_lace_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Dù giá rẻ ($8.01), thiết kế bra ren dây mảnh cơ bản quá trùng lặp với 8 mẫu khác cùng cụm."
+    },
+    "372789110": {
+      "portfolio_delta": 8,
+      "style_cluster": "bridal_white_lace_lingerie",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Bra ren trắng dây trong (clear straps) dáng deep plunge phục vụ đầm tiệc đầu năm và Valentine/bridal, tính năng rất riêng biệt."
+    },
+    "573242045": {
+      "portfolio_delta": 9,
+      "style_cluster": "valentine_floral_bra_panty_set",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Bộ bra + thong ren dây mảnh giá tốt ($10.91) với lượng review mạnh, rất hợp sóng quà tặng và hẹn hò Valentine."
+    },
+    "575570972": {
+      "portfolio_delta": -10,
+      "style_cluster": "everyday_spaghetti_strap_lace_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Giá bán bất thường $72.86 cho một mẫu bra ren dây mảnh phổ thông, lệch hẳn mặt bằng giá và không mang lại giá trị đa dạng."
+    },
+    "171600288": {
+      "portfolio_delta": 3,
+      "style_cluster": "sheer_mesh_underwire_bra",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Ren lưới kiểu Pháp mang phong vị thu-đông thanh lịch, phù hợp mùa lạnh tháng 1 nhưng giá $26.89 hơi kén khách."
+    },
+    "457201121": {
+      "portfolio_delta": 9,
+      "style_cluster": "valentine_floral_bra_panty_set",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Bộ bra + thong ren hoa kiểu Pháp lãng mạn giá $14.56 rất khớp sóng Valentine dù mô tả có từ khóa Summer."
+    },
+    "437991463": {
+      "portfolio_delta": 5,
+      "style_cluster": "floral_lace_underwire_bra",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Tông màu hồng romantic bắt đúng bảng màu Valentine 2027, nổi bật hơn các mẫu ren không rõ màu sắc cùng cụm."
+    },
+    "573798689": {
+      "portfolio_delta": 1,
+      "style_cluster": "wireless_soft_bralette_home",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Dáng bralette coord top giá $6.63 tạo khác biệt phong cách thời trang, nhưng định vị Spring/Summer Vacation hơi sớm so với tháng 1."
+    },
+    "13548668": {
+      "portfolio_delta": -6,
+      "style_cluster": "contrast_lace_underwire_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Trùng lặp cụm contrast lace underwire với giá $26.65 cao hơn hẳn mã dẫn đầu 436731245."
+    },
+    "583737978": {
+      "portfolio_delta": -8,
+      "style_cluster": "floral_lace_underwire_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Bản sao trùng tiêu đề với mã 583728105 nhưng giá đắt hơn $8.37, cần trừ điểm mạnh để tránh nhân bản SKU."
+    },
+    "583728105": {
+      "portfolio_delta": 4,
+      "style_cluster": "floral_lace_underwire_bra",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Bra ren đen push-up cúp mỏng hợp tông màu romantic Valentine và rẻ hơn nhiều bản trùng 583737978."
+    },
+    "372789112": {
+      "portfolio_delta": 7,
+      "style_cluster": "bridal_white_lace_lingerie",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Thiết kế balconette hở lưng (backless) ren trắng kiểu Pháp độc đáo cho tiệc đầu năm và Valentine, bổ sung công năng riêng biệt."
+    },
+    "9982406": {
+      "portfolio_delta": -2,
+      "style_cluster": "floral_lace_underwire_bra",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Bra ren có gọng đệm liền đính nơ giá ổn nhưng nằm trong cụm quá đông đúc, độ khác biệt không cao."
+    },
+    "584839608": {
+      "portfolio_delta": 5,
+      "style_cluster": "goth_satin_kawaii_niche_bra",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Bra phối màu colorblock phong cách casual evergreen không phụ thuộc ren hoa, giúp làm mới thẩm mỹ giỏ nội y."
+    },
+    "179559662": {
+      "portfolio_delta": 6,
+      "style_cluster": "goth_satin_kawaii_niche_bra",
+      "seasonal_fit": "All-Season Niche",
+      "note_vi": "Phom cúp tam giác ROMWE Goth giá siêu mềm ($4.69), tạo điểm nhấn cá tính ở phân khúc giá entry-level."
+    },
+    "496850267": {
+      "portfolio_delta": 14,
+      "style_cluster": "valentine_heart_romantic_set",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Bộ nội y thêu đính đá trái tim gắn thẳng định vị Valentine's Day Gift kèm trạng thái EMERGING, cực giàu tiềm năng bứt phá tháng 1–2."
+    },
+    "588436362": {
+      "portfolio_delta": 11,
+      "style_cluster": "goth_satin_kawaii_niche_bra",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Chất liệu satin phối cúp ren hoa dáng balconette sang trọng rất hợp mùa Valentine và là mẫu satin duy nhất trong shortlist."
+    },
+    "69586535": {
+      "portfolio_delta": 9,
+      "style_cluster": "everyday_seamless_molded_bra",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Bra cúp đúc mỏng trơn mặc cực gọn dưới áo len/hoodie mùa đông, giữ vai trò nền tảng thiết yếu ngoài nhóm ren."
+    },
+    "69011871": {
+      "portfolio_delta": 4,
+      "style_cluster": "wireless_soft_bralette_home",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Bra không gọng lưới viền ren nâng nhẹ mặc êm hằng ngày, đại diện cân bằng cho nhóm wireless comfort."
+    },
+    "404984174": {
+      "portfolio_delta": 11,
+      "style_cluster": "maternity_shapewear_shorts",
+      "seasonal_fit": "All-Season Niche",
+      "note_vi": "Mẫu định hình bầu duy nhất trong toàn bộ 100 mã shortlist, cực kỳ quan trọng để phá thế độc canh nội y và bổ sung nhu cầu quanh năm."
+    },
+    "69415483": {
+      "portfolio_delta": -8,
+      "style_cluster": "everyday_seamless_molded_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Trùng lặp gần như nguyên vẹn tính năng và kiểu dáng với mã 69586535 nhưng giá cao hơn $9, cần trừ điểm tránh trùng cụm."
+    },
+    "584514725": {
+      "portfolio_delta": 0,
+      "style_cluster": "floral_lace_underwire_bra",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Bra ren hoa viền lượn sóng hỗ trợ nâng tốt nhưng nằm trong cụm cạnh tranh dày đặc, mức độ khác biệt trung bình."
+    },
+    "413020617": {
+      "portfolio_delta": -2,
+      "style_cluster": "wireless_soft_bralette_home",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Bralette trắng LUVLETTE ERA thương hiệu tốt nhưng thiên về áo top mùa Hè, chưa khớp sóng lạnh tháng 1 US."
+    },
+    "420154711": {
+      "portfolio_delta": 10,
+      "style_cluster": "everyday_seamless_molded_bra",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Bra T-shirt không gọng không lộ viền (no-show seamless) cực hút khách dịp New Year comfort refresh và mặc dưới áo len dày."
+    },
+    "318125682": {
+      "portfolio_delta": 8,
+      "style_cluster": "everyday_seamless_molded_bra",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Bra trơn seamless có gọng cúp mỏng nhẹ bán chạy quanh năm, bổ sung lựa chọn có gọng cho nhóm mặc gọn dưới đồ mùa đông."
+    },
+    "539539276": {
+      "portfolio_delta": 5,
+      "style_cluster": "everyday_seamless_molded_bra",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Dây vai bản rộng chống đau vai kèm dải size mở rộng, phục vụ nhóm khách ưu tiên sự thoải mái hằng ngày mùa đông."
+    },
+    "517391617": {
+      "portfolio_delta": 2,
+      "style_cluster": "valentine_floral_bra_panty_set",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Bộ bra + thong ren kiểu Pháp màu vàng nhạt thiên hướng Xuân-Hè, ít khớp bảng màu đỏ/hồng/đen của sóng Valentine hơn các bộ khác."
+    },
+    "1062379": {
+      "portfolio_delta": -5,
+      "style_cluster": "floral_lace_underwire_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Bra ren có gọng mẫu cũ trùng lặp trực tiếp với hàng loạt mã cùng cụm, không có điểm nhấn theo mùa."
+    },
+    "302719396": {
+      "portfolio_delta": -6,
+      "style_cluster": "floral_lace_underwire_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Bra ren sheer có gọng phổ thông trong cụm quá tải, thiếu dữ liệu sức mua và không tạo nét mới cho giỏ Top 50."
+    },
+    "532516619": {
+      "portfolio_delta": -5,
+      "style_cluster": "floral_lace_underwire_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Bra ren lông mi có gọng lẻ trùng phong cách với mã 551125863 và bộ 11274936 nhưng kém nổi bật hơn."
+    },
+    "534335553": {
+      "portfolio_delta": -9,
+      "style_cluster": "wireless_soft_bralette_home",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Trùng nguyên tiêu đề và kiểu dáng mùa Hè với mã 573798689 nhưng giá cao hơn, cần trừ điểm mạnh tránh nhân đôi."
+    },
+    "559099966": {
+      "portfolio_delta": 12,
+      "style_cluster": "women_lace_skirt",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Mẫu Women Clothing (chân váy phối ren thanh lịch) duy nhất trong 100 ứng viên, cực kỳ giá trị để đa dạng hóa giỏ Top 50 cho tiệc đầu năm/Valentine."
+    },
+    "375231292": {
+      "portfolio_delta": 5,
+      "style_cluster": "valentine_floral_bra_panty_set",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Bộ 2 món ren lưới phối màu giá rẻ ($10.2) phù hợp sóng Valentine, nhưng bị cạnh tranh mạnh bởi các bộ review cao hơn."
+    },
+    "415031053": {
+      "portfolio_delta": -4,
+      "style_cluster": "contrast_lace_underwire_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Phối màu đen-trắng tương phản khá bắt mắt nhưng vẫn rơi vào cụm contrast lace đã có nhiều đại diện mạnh hơn."
+    },
+    "501419901": {
+      "portfolio_delta": -1,
+      "style_cluster": "valentine_floral_bra_panty_set",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Xếp nhóm set nhưng tiêu đề thiên về bra ren Pháp không gọng giá $18.56, kém rõ nét so với các bộ Valentine chính thống."
+    },
+    "559493953": {
+      "portfolio_delta": 14,
+      "style_cluster": "plus_size_curve_lingerie",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Bộ 2 món Plus Size màu hồng romantic nâng đỡ tốt giá chỉ $16.04, giao điểm hoàn hảo giữa sóng Valentine và đa dạng size lớn."
+    },
+    "579047763": {
+      "portfolio_delta": 7,
+      "style_cluster": "plus_size_curve_lingerie",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Phiên bản màu đỏ chủ đạo Valentine của bộ Plus Size DelicateAllure, rất hợp mùa nhưng giảm điểm nhẹ do trùng phom và đắt gấp đôi mã 559493953."
+    },
+    "563403226": {
+      "portfolio_delta": 4,
+      "style_cluster": "plus_size_curve_lingerie",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Bra lưới ren sheer cho phân khúc Plus Size giúp mở rộng lựa chọn size lớn, dù độ phủ review còn mỏng."
+    },
+    "566108736": {
+      "portfolio_delta": 2,
+      "style_cluster": "wireless_soft_bralette_home",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Bra không gọng phối dây trong suốt (transparent strap) có công năng mặc đầm tiệc, tạo điểm nhấn nhẹ trong cụm wireless."
+    },
+    "517246638": {
+      "portfolio_delta": 6,
+      "style_cluster": "bridal_white_lace_lingerie",
+      "seasonal_fit": "All-Season Niche",
+      "note_vi": "Bra minimizer ren trắng bridal dòng cao cấp LUVLETTE Curve, bổ sung phân khúc premium & curve cho giỏ hàng dù giá cao ($38.86)."
+    },
+    "566202327": {
+      "portfolio_delta": 9,
+      "style_cluster": "plus_size_curve_lingerie",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Bộ bra + panty ren sheer co giãn cao cho Plus Size giá hợp lý ($17.8), đón tốt nhu cầu quà tặng Valentine phân khúc ngoại cỡ."
+    },
+    "579797235": {
+      "portfolio_delta": 6,
+      "style_cluster": "wireless_soft_bralette_home",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Bra ren không gọng định vị mặc nhà (home wear) mềm mại giá $10.4, khớp tâm lý ưu tiên sự thoải mái đầu năm mới."
+    },
+    "519462816": {
+      "portfolio_delta": 7,
+      "style_cluster": "everyday_seamless_molded_bra",
+      "seasonal_fit": "Winter/NewYear Peak",
+      "note_vi": "Bra không gọng liền mạch kết hợp chi tiết lưng ren cánh bướm tinh tế, vừa êm ái mùa đông vừa có điểm nhấn thiết kế riêng."
+    },
+    "568074940": {
+      "portfolio_delta": 11,
+      "style_cluster": "goth_satin_kawaii_niche_bra",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Combo 3 chiếc bra ren Pháp 3 màu Đen-Đỏ-Trắng đánh trúng bảng màu Valentine và tối ưu giá trị đơn hàng (AOV) trong Top 50."
+    },
+    "390457109": {
+      "portfolio_delta": -6,
+      "style_cluster": "contrast_lace_underwire_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Mẫu bra ren lưới tương phản lặp lại kiểu dáng trong cụm bão hòa và chưa có lịch sử đánh giá."
+    },
+    "438343920": {
+      "portfolio_delta": -5,
+      "style_cluster": "floral_lace_underwire_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Thiết kế bra ren patchwork cơ bản không có điểm nhấn sóng mùa, giá $19.51 kém cạnh tranh trong cụm bão hòa."
+    },
+    "583495451": {
+      "portfolio_delta": 5,
+      "style_cluster": "goth_satin_kawaii_niche_bra",
+      "seasonal_fit": "All-Season Niche",
+      "note_vi": "Định vị chuyên biệt cho ngực nhỏ (Small Bust) giúp lấp khoảng trống phân khúc khách hàng bên cạnh nhóm Plus Size."
+    },
+    "78016669": {
+      "portfolio_delta": -4,
+      "style_cluster": "floral_lace_underwire_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Dù thuộc thương hiệu DAZY, kiểu dáng bra ren hoa đệm liền vẫn trùng lặp nặng trong cụm floral lace đông đúc."
+    },
+    "198113640": {
+      "portfolio_delta": -7,
+      "style_cluster": "floral_lace_underwire_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Bra ren có gọng siêu phổ thông, trùng lặp hoàn toàn về phong cách với hàng chục mã khác trong shortlist."
+    },
+    "194946400": {
+      "portfolio_delta": -7,
+      "style_cluster": "floral_lace_underwire_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Kiểu dáng bra ren có gọng push-up đại trà bị trùng lặp dày đặc, không mang lại giá trị đa dạng cho giỏ Top 50."
+    },
+    "587093068": {
+      "portfolio_delta": -6,
+      "style_cluster": "everyday_spaghetti_strap_lace_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Bra viền ren dây mảnh cơ bản trùng lặp nhiều mẫu cùng cụm, thiếu yếu tố kích cầu sóng đầu năm."
+    },
+    "578063036": {
+      "portfolio_delta": 13,
+      "style_cluster": "valentine_heart_romantic_set",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Bộ 2 món lưới thêu họa tiết trái tim không gọng dành cho hẹn hò, đánh trúng sóng Valentine 2027 với thiết kế rất ăn ảnh."
+    },
+    "579086081": {
+      "portfolio_delta": 9,
+      "style_cluster": "wireless_soft_bralette_home",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Bralette ren tam giác màu hồng dây lưng đan chéo không gọng giá $9.26, vừa hợp bảng màu Valentine vừa bổ sung dáng triangle mềm mại."
+    },
+    "521720501": {
+      "portfolio_delta": 6,
+      "style_cluster": "goth_satin_kawaii_niche_bra",
+      "seasonal_fit": "All-Season Niche",
+      "note_vi": "Bra ren trắng kiểu Pháp thiết kế riêng cho ngực nhỏ có gom mỡ nách (side-smoothing), tính năng khác biệt rõ rệt ở tầm giá $10.54."
+    },
+    "526499492": {
+      "portfolio_delta": 5,
+      "style_cluster": "plus_size_curve_lingerie",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Bra ren lông mi kiểu Pháp dành cho Plus Size, gia tăng lựa chọn thẩm mỹ tinh tế cho nhóm khách hàng ngoại cỡ."
+    },
+    "14780592": {
+      "portfolio_delta": 3,
+      "style_cluster": "wireless_soft_bralette_home",
+      "seasonal_fit": "Spring/Everyday",
+      "note_vi": "Bralette ren hoa viền sò không gọng có lịch sử review mạnh, giữ vai trò mẫu bralette chuẩn mực dễ bán quanh năm."
+    },
+    "564539349": {
+      "portfolio_delta": -5,
+      "style_cluster": "contrast_lace_underwire_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Mẫu bra ren phối màu tương phản trùng phom với mã 436731245 nhưng giá cao hơn gần $6, cần giảm điểm để tránh dồn cụm."
+    },
+    "377702868": {
+      "portfolio_delta": 13,
+      "style_cluster": "valentine_floral_bra_panty_set",
+      "seasonal_fit": "Valentine Peak",
+      "note_vi": "Bộ nội y lưới thêu phong cách ROMWE Kawaii đang ở trạng thái EMERGING với review khủng, rất hút khách Gen Z mùa Valentine."
+    },
+    "501888083": {
+      "portfolio_delta": -3,
+      "style_cluster": "floral_lace_underwire_bra",
+      "seasonal_fit": "Off-Season/Saturated",
+      "note_vi": "Bra ren bán xuyên thấu không lót có giá ổn nhưng nằm trong cụm ren có gọng bão hòa, ít tạo khác biệt cho Top 50."
+    }
+  }
+}

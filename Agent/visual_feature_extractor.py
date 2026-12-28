@@ -507,10 +507,10 @@ def should_enable_visual_ml(
 ) -> bool:
     """
     Auto-Gating an toàn:
-      - Mặc định KBT_USE_VISUAL_FEATURES=0 -> đóng băng V2 100%.
-      - Chỉ bật khi env_flag == '1' VÀ có đủ >= MIN_TRAIN_IMAGES_FOR_ML ảnh Train.
+      - Tự bật khi có đủ >= MIN_TRAIN_IMAGES_FOR_ML (200) ảnh Train (trừ khi KBT_USE_VISUAL_FEATURES=0).
+      - Tự động tắt khi < 200 ảnh Train để đóng băng V2 100%.
     """
-    flag = env_flag if env_flag is not None else os.environ.get("KBT_USE_VISUAL_FEATURES", "0")
+    flag = env_flag if env_flag is not None else os.environ.get("KBT_USE_VISUAL_FEATURES", "1")
     return str(flag).strip() == "1" and int(train_has_image_count) >= MIN_TRAIN_IMAGES_FOR_ML
 
 

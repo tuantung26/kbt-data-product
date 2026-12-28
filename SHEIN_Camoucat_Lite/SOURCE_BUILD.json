@@ -1,0 +1,13 @@
+{
+  "mode": "source_and_models",
+  "browser": "Camoucat native",
+  "python_included": false,
+  "libraries_included": false,
+  "browser_binary_included": false,
+  "default_concurrent_profiles": 5,
+  "configurable_concurrent_profiles": "1..20",
+  "saved_fingerprints_included": 0,
+  "fingerprints_automatically_generated_for_each_new_profile": true,
+  "fingerprints_reused_for_existing_profiles": true,
+  "requires_manual_dependency_installation": true
+}

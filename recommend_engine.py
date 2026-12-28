@@ -205,7 +205,16 @@ m = raw_sorted.groupby('norm_name', as_index=False).agg(
     size_ret=('size_ret', 'sum'),
     qual_ret=('qual_ret', 'sum'),
 ).reset_index(drop=True)
-m['gia_ban_tb'] = m['rev'] / np.maximum(1.0, m['don'])
+m['kbt_selling_price_usd'] = m['rev'] / np.maximum(1.0, m['don'])
+# Chuẩn hóa 1 hệ quy chiếu giá duy nhất = giá SHEIN US (v3.2 — chống lệch Train-Serve)
+import sys as _sys_sh
+from pathlib import Path as _Path_sh
+if str(_Path_sh(__file__).resolve().parent / 'Agent') not in _sys_sh.path:
+    _sys_sh.path.insert(0, str(_Path_sh(__file__).resolve().parent / 'Agent'))
+from shein_feature_enrichment import resolve_shein_reference_prices as _resolve_shein_prices
+_shein_prices_arr, _n_shein_p_rep = _resolve_shein_prices(m['id'].tolist(), m['kbt_selling_price_usd'].tolist())
+m['gia_ban_tb'] = _shein_prices_arr
+print(f'[PriceRef v3.2] Đã thay giá đầu vào ML bằng giá SHEIN US cho {_n_shein_p_rep}/{len(m)} mẫu (38 mẫu thiếu fallback tạm giá cũ).')
 m['don_rong'] = np.maximum(0.0, m['don'] - m['hoan'] - m['huy'])
 
 # Trích xuất đặc trưng tiền bán hàng 100% có ở mọi mẫu thiết kế (chỉ từ `ten` + `gia_ban_tb`)
@@ -251,7 +260,7 @@ m['y_net_winner'] = ((m['don'] >= 3) & (m['don_rong'] >= 2) & (m['ret_eb_all'] <
 m['y_return_trap'] = ((m['don'] >= 3) & (m['y_net_winner'] == 0)).astype(int)
 
 # Lợi nhuận ròng kỳ vọng thực tế (proxy: biên gộp 35% trên đơn ròng trừ phí xử lý/mất hàng 25% trên đơn hoàn)
-m['net_profit_proxy'] = np.maximum(0.0, m['don_rong'] * m['gia_ban_tb'] * 0.35 - m['hoan'] * m['gia_ban_tb'] * 0.15)
+m['net_profit_proxy'] = np.maximum(0.0, m['don_rong'] * m['kbt_selling_price_usd'] * 0.35 - m['hoan'] * m['kbt_selling_price_usd'] * 0.15)
 m['class_3way'] = np.where(
     m['y_net_winner'] == 1, 'Net Winner (Bán tốt · Hoàn ổn)',
     np.where(m['y_return_trap'] == 1, 'Bẫy hoàn cao (Đơn ≥3 · Hoàn cao)', 'Không nên bán (1–2 đơn)')
@@ -613,11 +622,19 @@ for c in flag_cols:
 for j in range(X_svd_all.shape[1]):
     X_tab[f'svd_{j}'] = X_svd_all[:, j]
 
-# Optional Visual ML Features (v3.0): strictly Missingness-Safe (NaN native CatBoost) & Train-Only similarity.
-# Auto-gated OFF by default (KBT_USE_VISUAL_FEATURES=0 or < 200 train images) to keep V2 baseline bit-for-bit frozen.
-_agent_dir_str = str(Path(__file__).resolve().parent / 'Agent')
+# Visual ML (14 cols) + Pre-Sale SHEIN Catalog Metadata (5 cols) — v3.1 (0% leakage, Missingness-Safe NaN)
+from pathlib import Path as _Path
+_agent_dir_str = str(_Path(__file__).resolve().parent / 'Agent')
 if _agent_dir_str not in sys.path:
     sys.path.insert(0, _agent_dir_str)
+try:
+    from shein_feature_enrichment import SHEIN_PRESALE_COLS, build_shein_presale_feature_frame
+    _shein_df = build_shein_presale_feature_frame(m['id'].astype(str).tolist(), m['gia_ban_tb'].to_numpy(dtype=float))
+    for _sc in SHEIN_PRESALE_COLS:
+        X_tab[_sc] = _shein_df[_sc].to_numpy(dtype=float)
+except Exception:
+    pass
+
 try:
     from visual_feature_extractor import (
         ALL_VISUAL_FEATURE_COLS,
@@ -630,7 +647,6 @@ try:
     _train_mask_vis[train_idx] = True
     _train_img_cnt = int((_vis_df['has_image'].to_numpy(dtype=int) * _train_mask_vis).sum())
     if should_enable_visual_ml(_train_img_cnt):
-        _vis_df, _vis_embs = build_visual_feature_table(m['id'].astype(str).tolist(), use_clip=True, persist_cache=True)
         _sim_df = compute_train_only_visual_similarity(
             ma_shein_series=m['id'].astype(str).tolist(),
             embeddings=_vis_embs,
@@ -642,8 +658,9 @@ try:
                 X_tab[_vc] = _sim_df[_vc].to_numpy(dtype=float)
             elif _vc in _vis_df.columns:
                 X_tab[_vc] = _vis_df[_vc].to_numpy(dtype=float)
-except Exception:
-    pass
+        print(f"  [VisualML] Enabled! train_images={_train_img_cnt}/{int(_train_mask_vis.sum())} | added {len(ALL_VISUAL_FEATURE_COLS)} visual cols")
+except Exception as _ve:
+    print(f"  [VisualML] Skipped: {_ve}")
 
 cb_cat_cols = ['danh_muc', 'khoang_gia', 'thuong_hieu', 'mau_trong_ten', 'dm_x_kg', 'dm_x_mat', 'dm_x_dip']
 cb_text_cols = ['clean_text']

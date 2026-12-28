@@ -73,11 +73,21 @@ def test_fallback_gt_zero_positive_bonus() -> None:
 
 
 def test_policy_matrix_3_tiers_and_llm_guard() -> None:
-    # 1. Price < $12 -> HARD_BLOCK even without cost_usd
-    ue_low = compute_unit_economics_guard(6.20, 22.0, cost_usd=None, piece_count=1)
-    assert ue_low["economics_status"] == "HARD_FLOOR_NEGATIVE"
-    pol_low = evaluate_policy_tier(
+    # 1a. SHEIN reference price $6.20 without separate cost_usd -> ECONOMICS_UNKNOWN (not falsely blocked)
+    ue_shein_low = compute_unit_economics_guard(6.20, 22.0, cost_usd=None, piece_count=1)
+    assert ue_shein_low["economics_status"] == "ECONOMICS_UNKNOWN"
+    pol_shein_low = evaluate_policy_tier(
         title="ROUGELLA Lace Bra Set", category="Nội y / đồ ngủ", price_usd=6.20, piece_count=1,
+        vetoed=False, veto_reasons=[], unit_economics=ue_shein_low,
+        seasonality={"holiday_tag": "EVERGREEN"}, neg_rules=[], matched_formulas=[], has_image=False,
+    )
+    assert pol_shein_low["policy_tier"] != "HARD_BLOCK"
+
+    # 1b. Explicit negative margin (selling $12.0, cost $10.0) -> EXACT_NEGATIVE -> HARD_BLOCK
+    ue_low = compute_unit_economics_guard(12.0, 22.0, cost_usd=10.0, piece_count=1)
+    assert ue_low["economics_status"] == "EXACT_NEGATIVE"
+    pol_low = evaluate_policy_tier(
+        title="ROUGELLA Lace Bra Set", category="Nội y / đồ ngủ", price_usd=12.0, piece_count=1,
         vetoed=False, veto_reasons=[], unit_economics=ue_low,
         seasonality={"holiday_tag": "EVERGREEN"}, neg_rules=[], matched_formulas=[], has_image=False,
     )
@@ -115,7 +125,7 @@ def test_oof_isotonic_and_live_dossier_parity() -> None:
     assert meta["brier_improved"] is True, f"Expected OOF Isotonic Brier < Sigmoid Brier: {meta}"
 
     dos = eng.build_live_dossier(
-        title="ROUGELLA Sexy Lace Bra Set", price_usd=6.20, as_of="2026-12-24", product_code="TEST_LOW_PRICE"
+        title="ROUGELLA Sexy Lace Bra Set", price_usd=12.00, cost_usd=10.00, as_of="2026-12-24", product_code="TEST_LOW_PRICE"
     )
     assert_zero_leakage([dos])
     assert dos["policy_guard"]["policy_tier"] == "HARD_BLOCK"

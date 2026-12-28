@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "python": "3.13.17",
+  "prefix_inside_bundle": true,
+  "modules_inside_bundle": {
+    "torch": ".venv\\Lib\\site-packages\\torch\\__init__.py",
+    "torchvision": ".venv\\Lib\\site-packages\\torchvision\\__init__.py",
+    "camoucat": ".venv\\Lib\\site-packages\\camoucat\\__init__.py",
+    "camoucore": ".venv\\Lib\\site-packages\\camoucore\\__init__.py",
+    "fpgen": ".venv\\Lib\\site-packages\\fpgen\\__init__.py",
+    "playwright": ".venv\\Lib\\site-packages\\playwright\\__init__.py",
+    "timm": ".venv\\Lib\\site-packages\\timm\\__init__.py",
+    "open_clip": ".venv\\Lib\\site-packages\\open_clip\\__init__.py",
+    "transformers": ".venv\\Lib\\site-packages\\transformers\\__init__.py",
+    "peft": ".venv\\Lib\\site-packages\\peft\\__init__.py",
+    "nltk": ".venv\\Lib\\site-packages\\nltk\\__init__.py",
+    "cv2": ".venv\\Lib\\site-packages\\cv2\\__init__.py",
+    "numpy": ".venv\\Lib\\site-packages\\numpy\\__init__.py",
+    "PIL": ".venv\\Lib\\site-packages\\PIL\\__init__.py",
+    "psutil": ".venv\\Lib\\site-packages\\psutil\\__init__.py"
+  },
+  "wordnet_version": "3.0",
+  "fingerprint_generator_ready": true,
+  "torch": "2.7.1+cu126",
+  "cuda_build": "12.6",
+  "cuda_available": true,
+  "browser_exists": true,
+  "package_mode": "source_and_models",
+  "gpu": "Quadro K2200",
+  "cuda_operation_ok": true,
+  "integrity": {
+    "files": 100,
+    "bytes": 925459940
+  }
+}

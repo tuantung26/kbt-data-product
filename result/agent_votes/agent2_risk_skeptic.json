@@ -1,0 +1,606 @@
+{
+  "agent": "Agent 2 — Return Risk & Unit-Economics Skeptic (v3.2)",
+  "evaluated_count": 100,
+  "votes": {
+    "141321874": {
+      "risk_delta": 2,
+      "veto": false,
+      "risk_tag": "Safe High-Proof",
+      "note_vi": "Proof ổn định (4.79★, 655 review, hoàn 22.7%), giá SHEIN $18.67 còn dư địa markup khá nhưng cần lưu ý form cup."
+    },
+    "559715679": {
+      "risk_delta": 1,
+      "veto": false,
+      "risk_tag": "Size Guard Needed",
+      "note_vi": "Social proof rất mạnh (4.83★, 1001 review, hoàn 22.3%), nhưng áo gọng xuyên thấu ở giá SHEIN $20.87 dễ hoàn vì cup và biên chỉ ở mức khá."
+    },
+    "26861533": {
+      "risk_delta": -9,
+      "veto": false,
+      "risk_tag": "High SHEIN Cost",
+      "note_vi": "Giá SHEIN cao ($29.83) thu hẹp biên markup, cộng thêm form Plus Size gọng xuyên thấu không lót dù rating tốt (4.83★, 1001 review)."
+    },
+    "517357592": {
+      "risk_delta": 3,
+      "veto": false,
+      "risk_tag": "Safe High-Proof",
+      "note_vi": "Social proof cực vững (4.8★, 1001 review) và hoàn thấp 23.0%, giá SHEIN $21.00 vẫn đảm bảo biên markup 2.5×–3.5× an toàn."
+    },
+    "422474273": {
+      "risk_delta": -3,
+      "veto": false,
+      "risk_tag": "Size Guard Needed",
+      "note_vi": "Rating ở mức trung bình (4.67★, 452 review) và hoàn dự báo 24.1%, giá SHEIN $14.75 còn dư địa nhưng cần tư vấn size chuẩn."
+    },
+    "416917972": {
+      "risk_delta": 9,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN cực đẹp ($14.55, dư địa markup 3×–4×), dáng không gọng ít kén cup với proof mạnh (4.85★, 510 review) và hoàn thấp 22.3%."
+    },
+    "562827293": {
+      "risk_delta": 0,
+      "veto": false,
+      "risk_tag": "Safe High-Proof",
+      "note_vi": "Social proof cực vững (4.84★, 1001 review) và hoàn thấp 22.7%, giá SHEIN $26.10 vẫn đảm bảo biên markup 2.5×–3.5× an toàn."
+    },
+    "473185556": {
+      "risk_delta": 7,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN cực đẹp ($15.18, dư địa markup 3×–4×), dáng ren phổ thông với proof mạnh (4.84★, 1001 review) và hoàn thấp 22.5%."
+    },
+    "423936398": {
+      "risk_delta": 6,
+      "veto": false,
+      "risk_tag": "Safe High-Proof",
+      "note_vi": "Social proof cực vững (4.93★, 1001 review) và hoàn thấp 21.2%, giá SHEIN $20.19 vẫn đảm bảo biên markup 2.5×–3.5× an toàn."
+    },
+    "447948296": {
+      "risk_delta": 9,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN cực đẹp ($10.39, dư địa markup 4×–5×), dáng không gọng ít kén cup với proof mạnh (4.95★, 629 review) và hoàn thấp 23.4%."
+    },
+    "583449920": {
+      "risk_delta": 1,
+      "veto": false,
+      "risk_tag": "Safe High-Proof",
+      "note_vi": "Social proof cực vững (4.88★, 1001 review) và hoàn thấp 21.8%, giá SHEIN $25.93 vẫn đảm bảo biên markup 2.5×–3.5× an toàn."
+    },
+    "34447965": {
+      "risk_delta": -14,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Chỉ có 9 review (5.0★) nên chưa đủ tin cậy cho set 5 món phức tạp dễ lệch size, giá SHEIN $19.37 và hoàn dự báo 22.0%."
+    },
+    "383397075": {
+      "risk_delta": -8,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Giá SHEIN rất rẻ ($6.50, dễ markup 4×) nhưng mới có 1 review (5.0★, hoàn 23.0%), thiếu social proof để đẩy mạnh."
+    },
+    "563800494": {
+      "risk_delta": -11,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Chỉ có 1 review (5.0★) nên chưa đủ tin cậy cho form Plus Size dễ lệch cup, giá SHEIN $17.45 và hoàn dự báo 22.7%."
+    },
+    "563838804": {
+      "risk_delta": -19,
+      "veto": true,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Không có rating/review nào (0 social proof) nhưng giá SHEIN tới $22.66 cho set 2 món gọng xuyên thấu, rủi ro lệch size cả trên lẫn dưới quá lớn."
+    },
+    "436731245": {
+      "risk_delta": 7,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN cực đẹp ($14.33, dư địa markup 3×–4×), dáng ren phổ thông với proof mạnh (4.78★, 1001 review) và hoàn thấp 22.8%."
+    },
+    "12134884": {
+      "risk_delta": 7,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN cực đẹp ($10.62, dư địa markup 3×–4×), dáng ren phổ thông với proof mạnh (4.78★, 1001 review) và hoàn thấp 22.4%."
+    },
+    "551125863": {
+      "risk_delta": -23,
+      "veto": true,
+      "risk_tag": "Fit/Sheer Trap",
+      "note_vi": "Bị kiểm chứng kém với rating 4.38★ trên 126 review và hoàn dự báo 27.4% cho áo push-up ren mi, dù giá SHEIN rẻ $12.38 vẫn không nên nhập."
+    },
+    "13425534": {
+      "risk_delta": 7,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN cực đẹp ($13.20, dư địa markup 3×–4×), dáng ren phổ thông với proof mạnh (4.78★, 1001 review) và hoàn thấp 22.5%."
+    },
+    "488617759": {
+      "risk_delta": 10,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN cực đẹp ($14.62, dư địa markup 3×–4×), dáng set ren với proof mạnh (4.93★, 1001 review) và hoàn thấp 20.8%."
+    },
+    "590462701": {
+      "risk_delta": -4,
+      "veto": false,
+      "risk_tag": "Fit/Sheer Trap",
+      "note_vi": "Mẫu ren không mút/mỏng có hoàn dự báo 24.7% (4.72★, 1001 review); giá SHEIN $13.18 tốt nhưng cần cảnh báo độ mỏng."
+    },
+    "413960730": {
+      "risk_delta": -8,
+      "veto": false,
+      "risk_tag": "High SHEIN Cost",
+      "note_vi": "Social proof tốt (4.88★, 1001 review, hoàn 22.1%) nhưng giá SHEIN $33.41 khá cao, khó nhân 3× trên TikTok Shop US."
+    },
+    "442427937": {
+      "risk_delta": 10,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN cực đẹp ($14.83, dư địa markup 3×–4×), dáng set ren với proof mạnh (4.91★, 1001 review) và hoàn thấp 21.6%."
+    },
+    "485793112": {
+      "risk_delta": -11,
+      "veto": false,
+      "risk_tag": "Fit/Sheer Trap",
+      "note_vi": "Hoàn dự báo cao (25.8%) kèm rating chỉ 4.6★ (126 review) ở giá SHEIN $21.97, mẫu gọng push-up dễ bị trả hàng vì chật cup."
+    },
+    "52728393": {
+      "risk_delta": -9,
+      "veto": false,
+      "risk_tag": "High SHEIN Cost",
+      "note_vi": "Giá SHEIN cao ($30.80) thu hẹp biên markup, cộng thêm form Plus Size gọng xuyên thấu không lót dù rating tốt (4.87★, 158 review)."
+    },
+    "19642266": {
+      "risk_delta": 10,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN cực đẹp ($9.72, dư địa markup 4×–5×), dáng ren phổ thông với proof mạnh (4.87★, 1001 review) và hoàn thấp 21.3%."
+    },
+    "473185434": {
+      "risk_delta": 10,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN cực đẹp ($14.15, dư địa markup 3×–4×), dáng ren phổ thông với proof mạnh (4.89★, 1001 review) và hoàn thấp 21.1%."
+    },
+    "18019949": {
+      "risk_delta": 1,
+      "veto": false,
+      "risk_tag": "Safe High-Proof",
+      "note_vi": "Social proof cực vững (4.88★, 1001 review) và hoàn thấp 21.8%, giá SHEIN $27.80 vẫn đảm bảo biên markup 2.5×–3.5× an toàn."
+    },
+    "549036077": {
+      "risk_delta": 4,
+      "veto": false,
+      "risk_tag": "Safe High-Proof",
+      "note_vi": "Social proof cực vững (4.86★, 1001 review) và hoàn thấp 22.1%, giá SHEIN $20.72 vẫn đảm bảo biên markup 2.5×–3.5× an toàn."
+    },
+    "560243848": {
+      "risk_delta": 10,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN cực đẹp ($14.88, dư địa markup 3×–4×), dáng ren phổ thông với proof mạnh (4.91★, 1001 review) và hoàn thấp 20.9%."
+    },
+    "517416745": {
+      "risk_delta": 5,
+      "veto": false,
+      "risk_tag": "Safe High-Proof",
+      "note_vi": "Social proof cực vững (4.86★, 1001 review) và hoàn thấp 22.2%, giá SHEIN $19.01 vẫn đảm bảo biên markup 2.5×–3.5× an toàn."
+    },
+    "885547": {
+      "risk_delta": 5,
+      "veto": false,
+      "risk_tag": "Safe High-Proof",
+      "note_vi": "Social proof cực vững (4.82★, 1001 review) và hoàn thấp 22.3%, giá SHEIN $16.87 vẫn đảm bảo biên markup 2.5×–3.5× an toàn."
+    },
+    "576826977": {
+      "risk_delta": -5,
+      "veto": false,
+      "risk_tag": "High SHEIN Cost",
+      "note_vi": "Rating ổn (4.83★, 89 review, hoàn 22.6%) nhưng giá SHEIN $28.99 cao làm hẹp biên (có bản tương tự giá mềm hơn)."
+    },
+    "369828362": {
+      "risk_delta": 4,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN rẻ ($11.34, biên markup tốt) và nhiều review (4.73★, 1001 review), nhưng hoàn 23.5% cần hướng dẫn chọn size."
+    },
+    "567551409": {
+      "risk_delta": 5,
+      "veto": false,
+      "risk_tag": "Safe High-Proof",
+      "note_vi": "Social proof cực vững (4.86★, 1001 review) và hoàn thấp 22.1%, giá SHEIN $17.04 vẫn đảm bảo biên markup 2.5×–3.5× an toàn."
+    },
+    "547688878": {
+      "risk_delta": -7,
+      "veto": false,
+      "risk_tag": "High SHEIN Cost",
+      "note_vi": "Social proof tốt (4.87★, 132 review, hoàn 22.6%) nhưng giá SHEIN $31.87 khá cao, khó nhân 3× trên TikTok Shop US."
+    },
+    "422051926": {
+      "risk_delta": 7,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN cực đẹp ($14.60, dư địa markup 3×–4×), dáng không gọng ít kén cup với proof mạnh (4.82★, 1001 review) và hoàn thấp 24.2%."
+    },
+    "11274936": {
+      "risk_delta": 10,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN cực đẹp ($7.60, dư địa markup 4×–5×), dáng set ren với proof mạnh (4.91★, 1001 review) và hoàn thấp 21.2%."
+    },
+    "32351016": {
+      "risk_delta": 7,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN cực đẹp ($13.27, dư địa markup 3×–4×), dáng ren phổ thông với proof mạnh (4.93★, 65 review) và hoàn thấp 21.6%."
+    },
+    "412867535": {
+      "risk_delta": 7,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN cực đẹp ($11.09, dư địa markup 3×–4×), dáng ren phổ thông với proof mạnh (4.78★, 1001 review) và hoàn thấp 22.7%."
+    },
+    "43733534": {
+      "risk_delta": -11,
+      "veto": false,
+      "risk_tag": "Fit/Sheer Trap",
+      "note_vi": "Áo gọng Plus Size có rating trung bình (4.61★, 113 review) và hoàn dự báo 25.1%, dễ lệch cup dù giá SHEIN $13.61 khá mềm."
+    },
+    "570980158": {
+      "risk_delta": 9,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN cực đẹp ($8.01, dư địa markup 4×–5×), dáng ren phổ thông với proof mạnh (4.83★, 1001 review) và hoàn thấp 22.5%."
+    },
+    "372789110": {
+      "risk_delta": -4,
+      "veto": false,
+      "risk_tag": "Fit/Sheer Trap",
+      "note_vi": "Proof tốt (4.88★, 1001 review) nhưng thiết kế dây trong/hở lưng ren xuyên thấu có gọng dễ lệch fit, giá SHEIN $25.27 biên trung bình."
+    },
+    "573242045": {
+      "risk_delta": 10,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN cực đẹp ($10.91, dư địa markup 3×–4×), dáng set ren với proof mạnh (4.9★, 1001 review) và hoàn thấp 21.4%."
+    },
+    "575570972": {
+      "risk_delta": -25,
+      "veto": true,
+      "risk_tag": "High SHEIN Cost",
+      "note_vi": "Giá gốc SHEIN quá cao ($72.86) cho một mẫu bralette dây mảnh kèm rủi ro hoàn 25.2%, gần như không còn dư địa markup 3× trên TikTok Shop US."
+    },
+    "171600288": {
+      "risk_delta": -11,
+      "veto": false,
+      "risk_tag": "Fit/Sheer Trap",
+      "note_vi": "Hoàn dự báo cao (25.5%) kèm rating chỉ 4.64★ (236 review) ở giá SHEIN $26.89, mẫu gọng push-up dễ bị trả hàng vì chật cup."
+    },
+    "457201121": {
+      "risk_delta": 9,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN cực đẹp ($14.56, dư địa markup 3×–4×), dáng set ren với proof mạnh (4.89★, 1001 review) và hoàn thấp 21.9%."
+    },
+    "437991463": {
+      "risk_delta": -2,
+      "veto": false,
+      "risk_tag": "Size Guard Needed",
+      "note_vi": "Rating ổn (4.7★, 264 review) nhưng giá SHEIN $25.15 làm biên hẹp hơn và hoàn dự báo 24.2%, cần tối ưu tư vấn size."
+    },
+    "573798689": {
+      "risk_delta": 2,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN rẻ ($6.63, biên markup tốt) và nhiều review (4.71★, 292 review), nhưng hoàn 24.1% cần hướng dẫn chọn size."
+    },
+    "13548668": {
+      "risk_delta": 0,
+      "veto": false,
+      "risk_tag": "Safe High-Proof",
+      "note_vi": "Social proof cực vững (4.8★, 1001 review) và hoàn thấp 22.9%, giá SHEIN $26.65 vẫn đảm bảo biên markup 2.5×–3.5× an toàn."
+    },
+    "583737978": {
+      "risk_delta": -5,
+      "veto": false,
+      "risk_tag": "High SHEIN Cost",
+      "note_vi": "Rating ổn (4.79★, 655 review, hoàn 23.4%) nhưng giá SHEIN $29.45 cao làm hẹp biên (có bản tương tự giá mềm hơn)."
+    },
+    "583728105": {
+      "risk_delta": 2,
+      "veto": false,
+      "risk_tag": "Safe High-Proof",
+      "note_vi": "Proof ổn định (4.79★, 655 review, hoàn 23.3%), giá SHEIN $21.08 còn dư địa markup khá nhưng cần lưu ý form cup."
+    },
+    "372789112": {
+      "risk_delta": -4,
+      "veto": false,
+      "risk_tag": "Fit/Sheer Trap",
+      "note_vi": "Proof tốt (4.85★, 848 review) nhưng thiết kế dây trong/hở lưng ren xuyên thấu có gọng dễ lệch fit, giá SHEIN $24.80 biên trung bình."
+    },
+    "9982406": {
+      "risk_delta": 4,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN rẻ ($11.17, biên markup tốt) và nhiều review (4.74★, 1001 review), nhưng hoàn 23.3% cần hướng dẫn chọn size."
+    },
+    "584839608": {
+      "risk_delta": 5,
+      "veto": false,
+      "risk_tag": "Safe High-Proof",
+      "note_vi": "Social proof cực vững (4.87★, 1001 review) và hoàn thấp 22.4%, giá SHEIN $17.89 vẫn đảm bảo biên markup 2.5×–3.5× an toàn."
+    },
+    "179559662": {
+      "risk_delta": 9,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN cực đẹp ($4.69, dư địa markup 4×–5×), dáng ren phổ thông với proof mạnh (4.8★, 1001 review) và hoàn thấp 22.1%."
+    },
+    "496850267": {
+      "risk_delta": -25,
+      "veto": true,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Rating thấp nhất nhóm (4.0★ chỉ với 3 review), hoàn dự báo cao 25.7% và giá SHEIN $26.10 cho set xuyên thấu dễ gây bẫy hoàn hàng nặng."
+    },
+    "588436362": {
+      "risk_delta": -10,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Ít social proof (1 review, 5.0★) ở mức giá SHEIN $18.19 (hoàn 22.3%), cần kiểm định form trước khi mở rộng."
+    },
+    "69586535": {
+      "risk_delta": -3,
+      "veto": false,
+      "risk_tag": "Size Guard Needed",
+      "note_vi": "Rating ở mức trung bình (4.66★, 1001 review) và hoàn dự báo 24.9%, giá SHEIN $15.17 còn dư địa nhưng cần tư vấn size chuẩn."
+    },
+    "69011871": {
+      "risk_delta": 8,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN cực đẹp ($12.44, dư địa markup 3×–4×), dáng không gọng ít kén cup với proof mạnh (4.78★, 599 review) và hoàn thấp 22.9%."
+    },
+    "404984174": {
+      "risk_delta": -9,
+      "veto": false,
+      "risk_tag": "Size Guard Needed",
+      "note_vi": "Quần định hình bầu có 547 review (4.72★) và giá SHEIN $17.64 ổn, nhưng hoàn dự báo cao 25.8% do rất nhạy size bụng-hông."
+    },
+    "69415483": {
+      "risk_delta": -7,
+      "veto": false,
+      "risk_tag": "Size Guard Needed",
+      "note_vi": "Hoàn dự báo hơi cao (25.0%) với rating trung bình 4.66★ (1001 review); giá SHEIN $24.22 còn biên nhưng cần bảng size kỹ."
+    },
+    "584514725": {
+      "risk_delta": 7,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN cực đẹp ($14.03, dư địa markup 3×–4×), dáng ren phổ thông với proof mạnh (4.77★, 360 review) và hoàn thấp 22.3%."
+    },
+    "413020617": {
+      "risk_delta": 10,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN cực đẹp ($8.73, dư địa markup 4×–5×), dáng không gọng ít kén cup với proof mạnh (4.82★, 1001 review) và hoàn thấp 21.9%."
+    },
+    "420154711": {
+      "risk_delta": -5,
+      "veto": false,
+      "risk_tag": "Size Guard Needed",
+      "note_vi": "Hoàn dự báo hơi cao (25.0%) với rating trung bình 4.62★ (208 review); giá SHEIN $15.56 còn biên nhưng cần bảng size kỹ."
+    },
+    "318125682": {
+      "risk_delta": -5,
+      "veto": false,
+      "risk_tag": "Size Guard Needed",
+      "note_vi": "Rating ở mức trung bình (4.68★, 1001 review) và hoàn dự báo 24.6%, giá SHEIN $17.37 còn dư địa nhưng cần tư vấn size chuẩn."
+    },
+    "539539276": {
+      "risk_delta": -3,
+      "veto": false,
+      "risk_tag": "Size Guard Needed",
+      "note_vi": "Rating ở mức trung bình (4.71★, 685 review) và hoàn dự báo 24.8%, giá SHEIN $14.24 còn dư địa nhưng cần tư vấn size chuẩn."
+    },
+    "517391617": {
+      "risk_delta": 5,
+      "veto": false,
+      "risk_tag": "Safe High-Proof",
+      "note_vi": "Social proof cực vững (4.89★, 1001 review) và hoàn thấp 22.0%, giá SHEIN $20.22 vẫn đảm bảo biên markup 2.5×–3.5× an toàn."
+    },
+    "1062379": {
+      "risk_delta": 9,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN cực đẹp ($10.39, dư địa markup 4×–5×), dáng ren phổ thông với proof mạnh (4.81★, 1001 review) và hoàn thấp 22.5%."
+    },
+    "302719396": {
+      "risk_delta": -9,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Mới có 2 review (5.0★) cho mẫu gọng xuyên thấu dễ lệch cup (hoàn 22.6%), giá SHEIN $11.02 đẹp nhưng cần thêm proof."
+    },
+    "532516619": {
+      "risk_delta": -20,
+      "veto": true,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Rating thấp (4.5★) với vỏn vẹn 2 review cho áo gọng ren mi (hoàn 23.7%), thiếu kiểm chứng chất lượng và dễ hoàn vì lệch cup."
+    },
+    "534335553": {
+      "risk_delta": 2,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN rẻ ($8.55, biên markup tốt) và nhiều review (4.71★, 292 review), nhưng hoàn 24.1% cần hướng dẫn chọn size."
+    },
+    "559099966": {
+      "risk_delta": -24,
+      "veto": true,
+      "risk_tag": "Fit/Sheer Trap",
+      "note_vi": "Chân váy phối ren có rủi ro hoàn cao nhất danh sách (28.5%) cùng rating thấp 4.54★ trên 220 review, rất dễ lệch eo-hông dù giá SHEIN $14.19."
+    },
+    "375231292": {
+      "risk_delta": -8,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Giá SHEIN rất rẻ ($10.20, dễ markup 4×) nhưng mới có 2 review (5.0★, hoàn 22.8%), thiếu social proof để đẩy mạnh."
+    },
+    "415031053": {
+      "risk_delta": -7,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Giá SHEIN rất rẻ ($12.70, dễ markup 4×) nhưng mới có 1 review (5.0★, hoàn 22.6%), thiếu social proof để đẩy mạnh."
+    },
+    "501419901": {
+      "risk_delta": -10,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Ít social proof (1 review, 5.0★) ở mức giá SHEIN $18.56 (hoàn 23.4%), cần kiểm định form trước khi mở rộng."
+    },
+    "559493953": {
+      "risk_delta": -8,
+      "veto": false,
+      "risk_tag": "Fit/Sheer Trap",
+      "note_vi": "Áo gọng Plus Size có rating trung bình (4.65★, 43 review) và hoàn dự báo 24.5%, dễ lệch cup dù giá SHEIN $16.04 khá mềm."
+    },
+    "579047763": {
+      "risk_delta": -18,
+      "veto": true,
+      "risk_tag": "High SHEIN Cost",
+      "note_vi": "Giá SHEIN bị đẩy lên $31.47 (đắt gần gấp đôi bản màu hồng cùng dòng $16.04), rating chỉ 4.65★ (43 review) và form Plus Size gọng cúp đúc dễ hoàn (24.5%)."
+    },
+    "563403226": {
+      "risk_delta": -14,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Chỉ có 3 review (5.0★) nên chưa đủ tin cậy cho form Plus Size dễ lệch cup, giá SHEIN $20.59 và hoàn dự báo 22.6%."
+    },
+    "566108736": {
+      "risk_delta": -15,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Chưa có rating/review (0 social proof) và form gọng/dây trong dễ lệch cup (hoàn 23.4%), dù giá SHEIN $15.12 rẻ vẫn chỉ nên test nhỏ."
+    },
+    "517246638": {
+      "risk_delta": -22,
+      "veto": true,
+      "risk_tag": "High SHEIN Cost",
+      "note_vi": "Giá SHEIN rất cao ($38.86) khiến biên markup hẹp, lại chỉ có 4 review và là mẫu gọng xuyên thấu không lót (unlined minimizer) cực dễ lệch cup."
+    },
+    "566202327": {
+      "risk_delta": -18,
+      "veto": true,
+      "risk_tag": "Fit/Sheer Trap",
+      "note_vi": "Set nội y Plus Size xuyên thấu nhưng hoàn toàn chưa có rating/review (giá SHEIN $17.80, hoàn 23.3%), tỷ lệ lệch form ngực-hông rất rủi ro trên TikTok Shop."
+    },
+    "579797235": {
+      "risk_delta": -3,
+      "veto": false,
+      "risk_tag": "Size Guard Needed",
+      "note_vi": "Rating ở mức trung bình (4.6★, 25 review) và hoàn dự báo 24.6%, giá SHEIN $10.40 còn dư địa nhưng cần tư vấn size chuẩn."
+    },
+    "519462816": {
+      "risk_delta": -2,
+      "veto": false,
+      "risk_tag": "Size Guard Needed",
+      "note_vi": "Rating khá (4.76★) nhưng lượng review còn khiêm tốn (26 review, hoàn 23.9%), giá SHEIN $24.85 cần test size cẩn thận."
+    },
+    "568074940": {
+      "risk_delta": -19,
+      "veto": true,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Trắng dữ liệu đánh giá (0 review) trong khi giá SHEIN cao $25.42 cho set 3 món lưới xuyên thấu, biên lợi nhuận vừa hẹp vừa thiếu bảo chứng chất lượng."
+    },
+    "390457109": {
+      "risk_delta": -13,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Chưa có rating/review (0 social proof) và form gọng/dây trong dễ lệch cup (hoàn 23.2%), dù giá SHEIN $10.12 rẻ vẫn chỉ nên test nhỏ."
+    },
+    "438343920": {
+      "risk_delta": -24,
+      "veto": true,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Rating rất kém (4.1★ trên 10 review) và dự báo hoàn 27.1% ở mức giá SHEIN $19.51, rủi ro lỗi form và khiếu nại quá cao."
+    },
+    "583495451": {
+      "risk_delta": -13,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Chưa có rating/review (0 social proof) và form gọng/dây trong dễ lệch cup (hoàn 23.5%), dù giá SHEIN $11.93 rẻ vẫn chỉ nên test nhỏ."
+    },
+    "78016669": {
+      "risk_delta": -10,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Ít social proof (1 review, 5.0★) ở mức giá SHEIN $14.44 (hoàn 21.9%), cần kiểm định form trước khi mở rộng."
+    },
+    "198113640": {
+      "risk_delta": -13,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Chưa có rating/review (0 social proof) và form gọng/dây trong dễ lệch cup (hoàn 23.0%), dù giá SHEIN $9.09 rẻ vẫn chỉ nên test nhỏ."
+    },
+    "194946400": {
+      "risk_delta": -8,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Giá SHEIN rất rẻ ($12.43, dễ markup 4×) nhưng mới có 2 review (5.0★, hoàn 22.9%), thiếu social proof để đẩy mạnh."
+    },
+    "587093068": {
+      "risk_delta": 0,
+      "veto": false,
+      "risk_tag": "Size Guard Needed",
+      "note_vi": "Rating khá (4.72★) nhưng lượng review còn khiêm tốn (18 review, hoàn 23.3%), giá SHEIN $16.32 cần test size cẩn thận."
+    },
+    "578063036": {
+      "risk_delta": -12,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Chưa có dữ liệu rating/review trên SHEIN (hoàn dự báo 23.0%), giá gốc $18.57 còn dư địa markup nhưng thiếu kiểm chứng thực tế."
+    },
+    "579086081": {
+      "risk_delta": -10,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Chưa có dữ liệu rating/review trên SHEIN (hoàn dự báo 22.3%), giá gốc $9.26 còn dư địa markup nhưng thiếu kiểm chứng thực tế."
+    },
+    "521720501": {
+      "risk_delta": -8,
+      "veto": false,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Giá SHEIN rất rẻ ($10.54, dễ markup 4×) nhưng mới có 3 review (5.0★, hoàn 22.4%), thiếu social proof để đẩy mạnh."
+    },
+    "526499492": {
+      "risk_delta": -18,
+      "veto": true,
+      "risk_tag": "Low Social Proof",
+      "note_vi": "Áo ngực Plus Size giá SHEIN $21.95 nhưng chỉ có 3 review với rating trung bình 4.66★ và hoàn dự báo 24.5%, rủi ro lệch cup lớn và biên không hấp dẫn."
+    },
+    "14780592": {
+      "risk_delta": 9,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN cực đẹp ($13.69, dư địa markup 3×–4×), dáng không gọng ít kén cup với proof mạnh (4.82★, 1001 review) và hoàn thấp 21.9%."
+    },
+    "564539349": {
+      "risk_delta": 1,
+      "veto": false,
+      "risk_tag": "Size Guard Needed",
+      "note_vi": "Social proof rất mạnh (4.81★, 1001 review, hoàn 22.7%), nhưng áo gọng xuyên thấu ở giá SHEIN $20.21 dễ hoàn vì cup và biên chỉ ở mức khá."
+    },
+    "377702868": {
+      "risk_delta": 9,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN cực đẹp ($15.02, dư địa markup 3×–4×), dáng set ren với proof mạnh (4.92★, 1001 review) và hoàn thấp 21.6%."
+    },
+    "501888083": {
+      "risk_delta": 4,
+      "veto": false,
+      "risk_tag": "High-Margin Gem",
+      "note_vi": "Giá SHEIN cực đẹp ($13.05, dư địa markup 3×–4×), dáng ren phổ thông với proof mạnh (4.78★, 599 review) và hoàn thấp 23.7%."
+    }
+  }
+}
