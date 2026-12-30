@@ -363,8 +363,11 @@ def read_knowledge_base_files() -> list[dict[str, str]]:
     return docs
 
 
-def fetch_reddit_us_fashion_snippets(subreddits: tuple[str, ...] = ("femalefashionadvice", "MidsizeFashion")) -> list[dict[str, str]]:
-    """Zero-key public Reddit JSON fetcher for real US women's fashion discussions & pain points."""
+def fetch_reddit_us_fashion_snippets(
+    subreddits: tuple[str, ...] = ("femalefashionadvice", "MidsizeFashion"),
+    env: dict[str, str] | None = None,
+) -> list[dict[str, str]]:
+    """Fetch real US women's fashion discussions from Reddit (direct JSON -> SerpAPI site:reddit.com fallback on 403)."""
     snippets: list[dict[str, str]] = []
     for sub in subreddits:
         url = f"https://www.reddit.com/r/{sub}/top.json?t=month&limit=10"
@@ -385,6 +388,48 @@ def fetch_reddit_us_fashion_snippets(subreddits: tuple[str, ...] = ("femalefashi
                     })
         except Exception:
             continue
+
+    # Fallback when Reddit blocks unauthenticated .json (HTTP 403): pull live Reddit threads via SerpAPI Google Search
+    serp_key = (env or {}).get("SERPAPI_API_KEY") or os.environ.get("SERPAPI_API_KEY")
+    if not snippets and serp_key:
+        reddit_queries = [
+            "site:reddit.com/r/femalefashionadvice trends dress top outfit fit",
+            "site:reddit.com/r/MidsizeFashion OR site:reddit.com/r/TikTokShop women clothing haul review",
+        ]
+        seen_links: set[str] = set()
+        for q in reddit_queries:
+            params = urllib.parse.urlencode({
+                "engine": "google",
+                "q": q,
+                "gl": "us",
+                "hl": "en",
+                "tbs": "qdr:m",
+                "num": 8,
+                "api_key": serp_key,
+            })
+            url = f"https://serpapi.com/search.json?{params}"
+            req = urllib.request.Request(url, headers={"User-Agent": "KBT-TrendPulse/1.0"})
+            try:
+                with urllib.request.urlopen(req, context=get_ssl_context(), timeout=15) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                for it in data.get("organic_results", []):
+                    link = str(it.get("link") or "")
+                    title = str(it.get("title") or "").strip()
+                    snip = str(it.get("snippet") or "").strip()[:300]
+                    if not title or link in seen_links:
+                        continue
+                    seen_links.add(link)
+                    m_sub = re.search(r"reddit\.com/r/([^/]+)", link, re.I)
+                    sub_lbl = f"reddit/r/{m_sub.group(1)}" if m_sub else "reddit/serpapi"
+                    snippets.append({
+                        "source": sub_lbl,
+                        "title": title,
+                        "snippet": snip,
+                        "score": 0,
+                        "url": link,
+                    })
+            except Exception:
+                continue
     return snippets[:16]
 
 
@@ -955,7 +1000,7 @@ def _update_trend_packs_impl(as_of: str = "2026-12-24", skip_live_gt: bool = Fal
 
     # Source 2: Knowledge Base + Reddit Public JSON + Optional Tavily/Serper Web Search
     kb_docs = read_knowledge_base_files()
-    reddit_posts = fetch_reddit_us_fashion_snippets()
+    reddit_posts = fetch_reddit_us_fashion_snippets(env=env)
     web_queries = [
         f"US women fashion trends TikTok Shop {window_info['target_wear_start'][:7]}",
         f"Valentine date night dresses tops trends US women fashion",

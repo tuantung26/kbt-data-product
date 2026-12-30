@@ -30,11 +30,28 @@ catboost_info/
 __pycache__/
 *.py[cod]
 *.pkl
+*.npz
+*.npy
+*.cbm
+*.pt
+*.pth
+*.onnx
+*.bin
+*.safetensors
+*.parquet
 *.jsonl
 *.tsv
 .venv/
 venv/
 .pytest_cache/
+
+# Large generated model/infer outputs
+KBTBridgeTrain/*.csv
+KBTBridgeTrain/*.html
+KBTBridgeTrain_v5/infer_outputs/
+KBTBridgeTrain_v5/test_set_*.csv
+KBTBridgeTrain_v5/frozen_*.csv
+dashboard_31k/index.html
 
 # Nested Git repositories / unrelated worktrees
 KBT-SKILL/

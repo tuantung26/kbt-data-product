@@ -1,0 +1,13 @@
+{
+  "model_id": "hf-hub:Marqo/marqo-fashionSigLIP",
+  "dim": 768,
+  "n_bridge_canonical": 28483,
+  "bridge_has_img": 27160,
+  "bridge_has_img_pct": 95.36,
+  "n_infer": 5149,
+  "infer_has_img": 5132,
+  "infer_has_img_pct": 99.67,
+  "n_trend_kw": 26,
+  "n_holidays": 10,
+  "elapsed_sec": 6500.5
+}

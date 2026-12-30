@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KBT-TrendPulse v5.0 — Live Multimodal + Temporal Infer UI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #0b1020; color: #e2e8f0; font-family: system-ui, -apple-system, sans-serif; }
+    .card { background: #121a2f; border: 1px solid #22304f; }
+    .inp { background: #0b1020; border: 1px solid #2a3b60; color: #e2e8f0; }
+    .inp:focus { outline: none; border-color: #6366f1; }
+  </style>
+</head>
+<body class="antialiased min-h-screen">
+  <div class="max-w-7xl mx-auto px-4 py-5 space-y-4">
+
+    <!-- Header & Controls -->
+    <header class="card rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-indigo-600 text-white">KBT-TrendPulse v5.0</span>
+            <span class="px-2 py-0.5 rounded-full text-xs font-mono bg-slate-800 border border-slate-700 text-emerald-400">Multimodal Marqo-FashionSigLIP 768-d</span>
+            <span id="badge-ood" class="px-2 py-0.5 rounded-full text-xs font-mono bg-slate-800 border border-amber-500/40 text-amber-300">Đang tải...</span>
+          </div>
+          <h1 class="text-xl font-bold text-white">Live Infer Tập 5.149 Sản Phẩm Mới — Chọn Hàng Bán Theo Thời Gian</h1>
+          <p id="meta-line" class="text-xs text-slate-400 mt-0.5">Đang kết nối engine...</p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <button onclick="toggleKeywords()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-medium">Xem 26 Từ Khóa Trends</button>
+          <button onclick="refreshTrends()" id="btn-refresh" class="px-3 py-1.5 rounded-lg bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/40 text-amber-300 font-medium">Cập nhật Google Trends</button>
+          <button onclick="exportCSV()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold">Xuất CSV</button>
+        </div>
+      </div>
+
+      <!-- Control Bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-8 gap-2.5 pt-3 border-t border-slate-800 text-xs">
+        <div>
+          <label class="block text-slate-400 mb-1">Ngày list / infer</label>
+          <input id="as-of" type="date" value="2026-12-30" class="inp w-full px-2.5 py-1.5 rounded-lg font-mono" />
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Lead-Time (ngày)</label>
+          <select id="lead-time" class="inp w-full px-2 py-1.5 rounded-lg">
+            <option value="0" selected>0 ngày (List = Bán luôn)</option>
+            <option value="7">7 ngày</option>
+            <option value="14">14 ngày</option>
+            <option value="18">18 ngày (Chuẩn bị trước lễ)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Số lượng Top K</label>
+          <select id="top-k" class="inp w-full px-2 py-1.5 rounded-lg font-mono">
+            <option value="50" selected>Top 50</option>
+            <option value="100">Top 100</option>
+            <option value="200">Top 200</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Ngành hàng</label>
+          <select id="cat" class="inp w-full px-2 py-1.5 rounded-lg"><option value="ALL">Tất cả ngành</option></select>
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Nhóm chiến lược</label>
+          <select id="bucket" class="inp w-full px-2 py-1.5 rounded-lg">
+            <option value="ALL">Cân bằng Portfolio</option>
+            <option value="Evergreen Core">Evergreen Core</option>
+            <option value="Rising Seasonal">Rising Seasonal</option>
+            <option value="Breakout Micro-Trend">Breakout Micro-Trend</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Giá SHEIN ($)</label>
+          <div class="flex gap-1">
+            <input id="min-p" type="number" value="0" min="0" step="1" class="inp w-1/2 px-2 py-1.5 rounded-lg font-mono" placeholder="Min" />
+            <input id="max-p" type="number" value="100" min="1" step="1" class="inp w-1/2 px-2 py-1.5 rounded-lg font-mono" placeholder="Max" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Tìm tên / ID / Trend</label>
+          <input id="q" type="text" placeholder="VD: lace, knit, 586..." class="inp w-full px-2.5 py-1.5 rounded-lg" />
+        </div>
+        <div class="flex items-end">
+          <button onclick="runInfer()" id="btn-run" class="w-full py-1.5 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold">Chạy Infer Ngay</button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Bar -->
+      <div id="kpi-bar" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 pt-3 border-t border-slate-800 text-xs"></div>
+    </header>
+
+    <!-- Collapsible Google Trends Keywords Drawer -->
+    <section id="kw-drawer" class="hidden card rounded-2xl p-4 space-y-2">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-semibold text-white">Danh sách Từ khóa Google Trends US 52w đang dùng (<span id="kw-cnt">0</span> từ khóa)</h2>
+        <span id="kw-updated" class="text-xs font-mono text-slate-400"></span>
+      </div>
+      <div id="kw-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs"></div>
+    </section>
+
+    <!-- Product Grid -->
+    <main id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5"></main>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    function buildQuery() {
+      const p = new URLSearchParams({
+        as_of: $("as-of").value || "2026-12-30",
+        lead_time: $("lead-time").value || "0",
+        hard_cutoff: "10",
+        top_k: $("top-k").value || "50",
+        cat: $("cat").value || "ALL",
+        bucket: $("bucket").value || "ALL",
+        min_price: $("min-p").value || "0",
+        max_price: $("max-p").value || "999",
+        q: $("q").value.trim(),
+        mix: $("bucket").value === "ALL" ? "1" : "0",
+        dedup: "1",
+      });
+      return p.toString();
+    }
+
+    async function loadMeta() {
+      const r = await fetch("/api/meta");
+      const m = await r.json();
+      $("meta-line").textContent = `Model: ${m.model_version} · Pool: ${m.pool_total.toLocaleString()} SKUs (${m.has_img_pct}% có ảnh) · Google Trends cập nhật: ${m.trends_updated_at || "N/A"}`;
+      $("kw-cnt").textContent = m.trends_count;
+      $("kw-updated").textContent = `Cập nhật: ${m.trends_updated_at}`;
+      m.categories.forEach(c => {
+        const o = document.createElement("option"); o.value = c; o.textContent = c; $("cat").appendChild(o);
+      });
+      $("kw-list").innerHTML = (m.keywords || []).map(k => `
+        <div class="p-2 rounded-lg bg-slate-900/80 border border-slate-800 flex flex-col gap-0.5">
+          <div class="flex justify-between font-medium text-slate-200">
+            <span class="truncate">${k.keyword}</span>
+            <span class="font-mono text-indigo-400">${k.category}</span>
+          </div>
+          <div class="flex justify-between text-[11px] text-slate-400 font-mono">
+            <span>${k.season_type} · ${k.lifecycle}</span>
+            <span>4w=${k.gt_recent_4w} · yoy=${k.gt_yoy_ratio}×</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function runInfer() {
+      $("btn-run").textContent = "Đang infer...";
+      $("btn-run").disabled = true;
+      try {
+        const r = await fetch("/api/infer?" + buildQuery());
+        const d = await r.json();
+        $("badge-ood").textContent = d.is_q1_ood
+          ? `Cửa sổ ${d.window_start} → ${d.window_end} · Q1 OOD (External Prior)`
+          : `Cửa sổ ${d.window_start} → ${d.window_end} · Internal KBT (α=${d.alpha_mean})`;
+
+        const kpis = [
+          ["Thời gian infer", `${d.elapsed_ms} ms`, "text-indigo-400"],
+          ["Pool sạch / Tổng", `${d.pool_clean.toLocaleString()} / ${d.pool_total.toLocaleString()}`, ""],
+          ["Evergreen / Seasonal / Breakout", `${d.mix["Evergreen Core"]||0} / ${d.mix["Rising Seasonal"]||0} / ${d.mix["Breakout Micro-Trend"]||0}`, "text-sky-300"],
+          ["TB P(Net Winner)", `${d.avg_pwin_cal}%`, "text-emerald-400"],
+          ["TB Rủi ro Hoàn", `${d.avg_pret}%`, "text-amber-300"],
+          ["Từ khóa GT đúng mùa", `${d.active_kws_count} / 26`, "text-purple-300"],
+        ];
+        $("kpi-bar").innerHTML = kpis.map(([l, v, c]) => `
+          <div class="p-2 rounded-lg bg-slate-900/90 border border-slate-800">
+            <div class="text-slate-400 truncate">${l}</div>
+            <div class="text-sm font-mono font-bold mt-0.5 ${c}">${v}</div>
+          </div>
+        `).join("");
+
+        const bColors = {
+          "Rising Seasonal": "bg-rose-600/90 text-white",
+          "Breakout Micro-Trend": "bg-amber-500/90 text-slate-950",
+          "Evergreen Core": "bg-emerald-600/90 text-white",
+        };
+        $("grid").innerHTML = (d.items || []).map(x => `
+          <article class="card rounded-xl overflow-hidden flex flex-col hover:border-indigo-500/60 transition">
+            <div class="relative aspect-[3/4] bg-slate-900 overflow-hidden">
+              ${x.img_url ? `<img src="${x.img_url}" loading="lazy" alt="${x.goods_id}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-xs text-slate-500">Không có ảnh</div>`}
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-xs font-mono font-bold bg-slate-950/90 text-white border border-slate-700">#${x.rank}</span>
+              <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[11px] font-semibold ${bColors[x.bucket] || 'bg-indigo-600 text-white'}">${x.bucket}</span>
+              <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md text-xs font-mono font-bold bg-slate-950/85 ${x.price != null ? 'text-emerald-300' : 'text-slate-400'}">${x.price != null ? `$${x.price.toFixed(2)}` : "Chưa có giá USD"}${x.price != null && x.orig_price && x.orig_price > x.price ? ` <span class="text-slate-400 line-through font-normal">$${x.orig_price.toFixed(2)}</span>` : ""}</span>
+              ${x.est_fulfill != null ? `<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-mono bg-slate-950/85 text-sky-300 border border-slate-700">Fulfill ~$${x.est_fulfill.toFixed(1)} · P${x.price_pct_cat || 50}</span>` : ""}
+            </div>
+            <div class="p-3 space-y-2 flex-1 flex flex-col justify-between text-xs">
+              <div class="space-y-1">
+                <div class="flex justify-between text-slate-400 font-mono text-[11px]">
+                  <span>${x.cat}</span><span>ID: ${x.goods_id}</span>
+                </div>
+                <a href="${x.url}" target="_blank" class="font-medium text-slate-100 hover:text-indigo-400 line-clamp-2">${x.title}</a>
+              </div>
+              <div class="grid grid-cols-3 gap-1 pt-2 border-t border-slate-800 font-mono text-[11px]">
+                <div><div class="text-slate-400">Final</div><div class="font-bold text-indigo-400">${x.final_score.toFixed(3)}</div></div>
+                <div><div class="text-slate-400">P(Win)</div><div class="font-bold text-emerald-400">${(x.pwin_cal*100).toFixed(1)}%</div></div>
+                <div><div class="text-slate-400">Lift · Hoàn</div><div>${x.seasonal_lift.toFixed(2)}× · ${(x.pret*100).toFixed(0)}%</div></div>
+              </div>
+              ${x.top_gt_kw ? `<div class="text-[11px] text-amber-300/90 truncate">Trend: ${x.top_gt_kw} (${x.top_gt_sim.toFixed(2)})</div>` : `<div class="text-[11px] text-slate-500">Evergreen nền (không gắn lễ)</div>`}
+            </div>
+          </article>
+        `).join("");
+      } finally {
+        $("btn-run").textContent = "Chạy Infer Ngay";
+        $("btn-run").disabled = false;
+      }
+    }
+
+    function toggleKeywords() { $("kw-drawer").classList.toggle("hidden"); }
+    function exportCSV() { window.location.href = "/api/export_csv?" + buildQuery(); }
+    async function refreshTrends() {
+      $("btn-refresh").textContent = "Đang cập nhật...";
+      await fetch("/api/refresh_trends", { method: "POST" });
+      alert("Đã kích hoạt cập nhật Google Trends US 52 tuần ở chế độ nền (~1–2 phút). Tải lại trang sau khi xong để xem số liệu mới nhất.");
+      $("btn-refresh").textContent = "Cập nhật Google Trends";
+    }
+
+    ["as-of", "lead-time", "top-k", "cat", "bucket"].forEach(id => $(id).addEventListener("change", runInfer));
+    $("q").addEventListener("keydown", e => { if (e.key === "Enter") runInfer(); });
+
+    loadMeta().then(runInfer);
+  </script>
+</body>
+</html>

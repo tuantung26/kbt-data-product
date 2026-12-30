@@ -1,0 +1,267 @@
+{
+  "generated_at": "2026-12-29 10:07:07",
+  "dataset": {
+    "raw_skus": 31021,
+    "canonical_designs": 28367,
+    "train_n": 26867,
+    "holdout_test_n": 1500
+  },
+  "embedding_model": "hf-hub:Marqo/marqo-fashionSigLIP (768-d)",
+  "comparisons": [
+    {
+      "model": "Baseline (Danh mục × Giá)",
+      "roc_auc_net_winner": 0.4937,
+      "spearman_net_profit": -0.0506,
+      "spearman_net_orders": 0.0312,
+      "top50": {
+        "k": 50,
+        "net_winners": 11,
+        "precision_nw_pct": 22.0,
+        "nw_lift": 1.12,
+        "return_traps": 3,
+        "trap_pct": 6.0,
+        "net_orders_captured": 172,
+        "net_orders_share_pct": 3.9,
+        "net_profit_usd": 2776.73,
+        "profit_share_pct": 3.7,
+        "profit_lift": 1.12,
+        "distinct_cats": 3
+      },
+      "top100": {
+        "k": 100,
+        "net_winners": 27,
+        "precision_nw_pct": 27.0,
+        "nw_lift": 1.37,
+        "return_traps": 5,
+        "trap_pct": 5.0,
+        "net_orders_captured": 363,
+        "net_orders_share_pct": 8.3,
+        "net_profit_usd": 5840.48,
+        "profit_share_pct": 7.9,
+        "profit_lift": 1.18,
+        "distinct_cats": 3
+      },
+      "top150": {
+        "k": 150,
+        "net_winners": 34,
+        "precision_nw_pct": 22.7,
+        "nw_lift": 1.15,
+        "return_traps": 6,
+        "trap_pct": 4.0,
+        "net_orders_captured": 464,
+        "net_orders_share_pct": 10.6,
+        "net_profit_usd": 7368.8,
+        "profit_share_pct": 9.9,
+        "profit_lift": 0.99,
+        "distinct_cats": 3
+      }
+    },
+    {
+      "model": "Marqo-FashionSigLIP Ridge Only",
+      "roc_auc_net_winner": 0.6154,
+      "spearman_net_profit": 0.1345,
+      "spearman_net_orders": 0.2068,
+      "top50": {
+        "k": 50,
+        "net_winners": 19,
+        "precision_nw_pct": 38.0,
+        "nw_lift": 1.93,
+        "return_traps": 4,
+        "trap_pct": 8.0,
+        "net_orders_captured": 284,
+        "net_orders_share_pct": 6.5,
+        "net_profit_usd": 5327.59,
+        "profit_share_pct": 7.2,
+        "profit_lift": 2.15,
+        "distinct_cats": 10
+      },
+      "top100": {
+        "k": 100,
+        "net_winners": 33,
+        "precision_nw_pct": 33.0,
+        "nw_lift": 1.68,
+        "return_traps": 8,
+        "trap_pct": 8.0,
+        "net_orders_captured": 454,
+        "net_orders_share_pct": 10.3,
+        "net_profit_usd": 8110.1,
+        "profit_share_pct": 10.9,
+        "profit_lift": 1.64,
+        "distinct_cats": 12
+      },
+      "top150": {
+        "k": 150,
+        "net_winners": 49,
+        "precision_nw_pct": 32.7,
+        "nw_lift": 1.66,
+        "return_traps": 10,
+        "trap_pct": 6.7,
+        "net_orders_captured": 638,
+        "net_orders_share_pct": 14.5,
+        "net_profit_usd": 11394.51,
+        "profit_share_pct": 15.3,
+        "profit_lift": 1.53,
+        "distinct_cats": 12
+      }
+    },
+    {
+      "model": "v4 CatBoost (26.8k · Không Embedding)",
+      "roc_auc_net_winner": 0.6559,
+      "spearman_net_profit": 0.1717,
+      "spearman_net_orders": 0.2517,
+      "top50": {
+        "k": 50,
+        "net_winners": 27,
+        "precision_nw_pct": 54.0,
+        "nw_lift": 2.75,
+        "return_traps": 3,
+        "trap_pct": 6.0,
+        "net_orders_captured": 327,
+        "net_orders_share_pct": 7.5,
+        "net_profit_usd": 5411.01,
+        "profit_share_pct": 7.3,
+        "profit_lift": 2.18,
+        "distinct_cats": 9
+      },
+      "top100": {
+        "k": 100,
+        "net_winners": 38,
+        "precision_nw_pct": 38.0,
+        "nw_lift": 1.93,
+        "return_traps": 4,
+        "trap_pct": 4.0,
+        "net_orders_captured": 467,
+        "net_orders_share_pct": 10.6,
+        "net_profit_usd": 7898.02,
+        "profit_share_pct": 10.6,
+        "profit_lift": 1.59,
+        "distinct_cats": 11
+      },
+      "top150": {
+        "k": 150,
+        "net_winners": 58,
+        "precision_nw_pct": 38.7,
+        "nw_lift": 1.97,
+        "return_traps": 7,
+        "trap_pct": 4.7,
+        "net_orders_captured": 667,
+        "net_orders_share_pct": 15.2,
+        "net_profit_usd": 11563.57,
+        "profit_share_pct": 15.5,
+        "profit_lift": 1.55,
+        "distinct_cats": 11
+      }
+    },
+    {
+      "model": "v4 Full (26.8k + Marqo-FashionSigLIP 3-Head)",
+      "roc_auc_net_winner": 0.67,
+      "spearman_net_profit": 0.2303,
+      "spearman_net_orders": 0.289,
+      "top50": {
+        "k": 50,
+        "net_winners": 24,
+        "precision_nw_pct": 48.0,
+        "nw_lift": 2.44,
+        "return_traps": 6,
+        "trap_pct": 12.0,
+        "net_orders_captured": 308,
+        "net_orders_share_pct": 7.0,
+        "net_profit_usd": 5593.54,
+        "profit_share_pct": 7.5,
+        "profit_lift": 2.26,
+        "distinct_cats": 9
+      },
+      "top100": {
+        "k": 100,
+        "net_winners": 39,
+        "precision_nw_pct": 39.0,
+        "nw_lift": 1.98,
+        "return_traps": 9,
+        "trap_pct": 9.0,
+        "net_orders_captured": 516,
+        "net_orders_share_pct": 11.8,
+        "net_profit_usd": 9463.8,
+        "profit_share_pct": 12.7,
+        "profit_lift": 1.91,
+        "distinct_cats": 11
+      },
+      "top150": {
+        "k": 150,
+        "net_winners": 64,
+        "precision_nw_pct": 42.7,
+        "nw_lift": 2.17,
+        "return_traps": 10,
+        "trap_pct": 6.7,
+        "net_orders_captured": 1630,
+        "net_orders_share_pct": 37.2,
+        "net_profit_usd": 25708.69,
+        "profit_share_pct": 34.6,
+        "profit_lift": 3.46,
+        "distinct_cats": 12
+      }
+    }
+  ],
+  "top15_feature_importance": [
+    {
+      "feature": "emb_knn_max_sim",
+      "importance": 7.24
+    },
+    {
+      "feature": "emb_knn_nw",
+      "importance": 4.96
+    },
+    {
+      "feature": "ridge_emb_nw",
+      "importance": 4.34
+    },
+    {
+      "feature": "ridge_txt_prof",
+      "importance": 3.95
+    },
+    {
+      "feature": "ridge_emb_prof",
+      "importance": 2.98
+    },
+    {
+      "feature": "brand_eb_nw",
+      "importance": 2.64
+    },
+    {
+      "feature": "emb_svd_29",
+      "importance": 2.1
+    },
+    {
+      "feature": "emb_svd_16",
+      "importance": 2.08
+    },
+    {
+      "feature": "emb_svd_25",
+      "importance": 2.02
+    },
+    {
+      "feature": "emb_svd_2",
+      "importance": 1.99
+    },
+    {
+      "feature": "dmkg_eb_nw",
+      "importance": 1.97
+    },
+    {
+      "feature": "emb_svd_27",
+      "importance": 1.85
+    },
+    {
+      "feature": "emb_svd_10",
+      "importance": 1.79
+    },
+    {
+      "feature": "price_z_cat",
+      "importance": 1.76
+    },
+    {
+      "feature": "emb_knn_ret",
+      "importance": 1.68
+    }
+  ],
+  "elapsed_sec": 143.1
+}

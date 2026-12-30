@@ -1,0 +1,323 @@
+{
+  "generated_at": "2026-12-30 10:39:35",
+  "elapsed_sec": 543.8,
+  "split": {
+    "train_n": 26983,
+    "test_n": 1500,
+    "entity_overlap": 0
+  },
+  "distribution_audit": {
+    "y_net_winner": {
+      "train_pct": 18.99,
+      "test_pct": 18.33,
+      "abs_diff_pp": 0.66
+    },
+    "modality_flag": {
+      "train_pct": 95.34,
+      "test_pct": 95.6,
+      "abs_diff_pp": 0.26
+    },
+    "ref_price_usd": {
+      "train_median": 35.97,
+      "test_median": 35.63,
+      "train_mean": 38.53,
+      "test_mean": 38.76
+    },
+    "orders": {
+      "train_median": 1.0,
+      "test_median": 1.0,
+      "train_mean": 2.92,
+      "test_mean": 2.86
+    },
+    "effective_refund_rate_pct": {
+      "train_median": 0.0,
+      "test_median": 0.0,
+      "train_mean": 13.87,
+      "test_mean": 14.15
+    },
+    "margin_usd": {
+      "train_median": 16.69,
+      "test_median": 16.94,
+      "train_mean": 17.44,
+      "test_mean": 17.46
+    },
+    "dist_first_order_month": {
+      "max_abs_diff_pp": 0.59,
+      "per_bucket": {
+        "2026-03": {
+          "train_pct": 0.01,
+          "test_pct": 0.0
+        },
+        "2026-04": {
+          "train_pct": 0.41,
+          "test_pct": 0.4
+        },
+        "2026-05": {
+          "train_pct": 2.71,
+          "test_pct": 2.87
+        },
+        "2026-06": {
+          "train_pct": 5.2,
+          "test_pct": 4.93
+        },
+        "2026-07": {
+          "train_pct": 11.09,
+          "test_pct": 11.07
+        },
+        "2026-08": {
+          "train_pct": 13.06,
+          "test_pct": 12.73
+        },
+        "2026-09": {
+          "train_pct": 12.81,
+          "test_pct": 13.4
+        },
+        "2026-10": {
+          "train_pct": 19.33,
+          "test_pct": 19.47
+        },
+        "2026-11": {
+          "train_pct": 16.78,
+          "test_pct": 16.6
+        },
+        "2026-12": {
+          "train_pct": 16.97,
+          "test_pct": 17.13
+        },
+        "UNK": {
+          "train_pct": 1.62,
+          "test_pct": 1.4
+        }
+      }
+    },
+    "dist_cat": {
+      "max_abs_diff_pp": 0.68,
+      "per_bucket": {
+        "Bodysuit": {
+          "train_pct": 2.25,
+          "test_pct": 2.93
+        },
+        "Bộ đồ (set)": {
+          "train_pct": 8.03,
+          "test_pct": 7.73
+        },
+        "Chân váy": {
+          "train_pct": 3.48,
+          "test_pct": 3.4
+        },
+        "Hóa trang": {
+          "train_pct": 3.11,
+          "test_pct": 2.67
+        },
+        "Jumpsuit / romper": {
+          "train_pct": 4.18,
+          "test_pct": 4.0
+        },
+        "Khác": {
+          "train_pct": 2.94,
+          "test_pct": 2.67
+        },
+        "Nội y / đồ ngủ": {
+          "train_pct": 9.05,
+          "test_pct": 9.33
+        },
+        "Phụ kiện": {
+          "train_pct": 2.25,
+          "test_pct": 2.13
+        },
+        "Quần": {
+          "train_pct": 3.47,
+          "test_pct": 3.53
+        },
+        "Trang trí / quà": {
+          "train_pct": 1.78,
+          "test_pct": 1.93
+        },
+        "Váy liền": {
+          "train_pct": 21.34,
+          "test_pct": 21.27
+        },
+        "Áo": {
+          "train_pct": 30.41,
+          "test_pct": 30.6
+        },
+        "Định hình (shapewear)": {
+          "train_pct": 0.64,
+          "test_pct": 0.53
+        },
+        "Đồ bơi": {
+          "train_pct": 7.07,
+          "test_pct": 7.27
+        }
+      }
+    },
+    "dist_price_band": {
+      "max_abs_diff_pp": 0.23,
+      "per_bucket": {
+        "15–25": {
+          "train_pct": 16.45,
+          "test_pct": 16.53
+        },
+        "25–35": {
+          "train_pct": 19.66,
+          "test_pct": 19.8
+        },
+        "35–45": {
+          "train_pct": 19.49,
+          "test_pct": 19.53
+        },
+        "45–60": {
+          "train_pct": 19.09,
+          "test_pct": 19.0
+        },
+        "60–80": {
+          "train_pct": 9.52,
+          "test_pct": 9.6
+        },
+        "< 15": {
+          "train_pct": 11.82,
+          "test_pct": 11.8
+        },
+        "≥ 80": {
+          "train_pct": 3.96,
+          "test_pct": 3.73
+        }
+      }
+    }
+  },
+  "test_pool_totals": {
+    "n": 1500,
+    "nw": 275,
+    "orders": 4297,
+    "gross_rev_usd": 139848.76,
+    "net_profit_usd": 63231.28,
+    "avg_refund_pct": 14.1
+  },
+  "comparisons": [
+    {
+      "model": "Engine A Multimodal (Phi thời gian)",
+      "roc_auc": 0.6763,
+      "spearman_profit": 0.2182,
+      "ndcg50": 0.2338,
+      "tiers": {
+        "top50": {
+          "pct_skus": 3.33,
+          "nw": 27,
+          "nw_prec_pct": 54.0,
+          "nw_recall_pct": 9.8,
+          "nw_lift": 2.95,
+          "orders": 437,
+          "orders_share_pct": 10.2,
+          "orders_lift": 3.05,
+          "gross_rev_usd": 13719.73,
+          "rev_share_pct": 9.8,
+          "rev_lift": 2.94,
+          "net_profit_usd": 6247.33,
+          "profit_share_pct": 9.9,
+          "profit_lift": 2.96,
+          "avg_refund_pct": 9.3,
+          "off_season_pct": 12.0
+        },
+        "top100": {
+          "pct_skus": 6.67,
+          "nw": 47,
+          "nw_prec_pct": 47.0,
+          "nw_recall_pct": 17.1,
+          "nw_lift": 2.56,
+          "orders": 852,
+          "orders_share_pct": 19.8,
+          "orders_lift": 2.97,
+          "gross_rev_usd": 26415.44,
+          "rev_share_pct": 18.9,
+          "rev_lift": 2.83,
+          "net_profit_usd": 11724.25,
+          "profit_share_pct": 18.5,
+          "profit_lift": 2.78,
+          "avg_refund_pct": 9.4,
+          "off_season_pct": 15.0
+        },
+        "top200": {
+          "pct_skus": 13.33,
+          "nw": 76,
+          "nw_prec_pct": 38.0,
+          "nw_recall_pct": 27.6,
+          "nw_lift": 2.07,
+          "orders": 1315,
+          "orders_share_pct": 30.6,
+          "orders_lift": 2.3,
+          "gross_rev_usd": 41474.01,
+          "rev_share_pct": 29.7,
+          "rev_lift": 2.22,
+          "net_profit_usd": 18684.61,
+          "profit_share_pct": 29.5,
+          "profit_lift": 2.22,
+          "avg_refund_pct": 12.0,
+          "off_season_pct": 15.0
+        }
+      }
+    },
+    {
+      "model": "v5.0 Multimodal + Temporal (k=0.60 + Cutoff 14d)",
+      "roc_auc": 0.6475,
+      "spearman_profit": 0.1908,
+      "ndcg50": 0.2616,
+      "tiers": {
+        "top50": {
+          "pct_skus": 3.33,
+          "nw": 29,
+          "nw_prec_pct": 58.0,
+          "nw_recall_pct": 10.5,
+          "nw_lift": 3.16,
+          "orders": 436,
+          "orders_share_pct": 10.1,
+          "orders_lift": 3.04,
+          "gross_rev_usd": 13650.0,
+          "rev_share_pct": 9.8,
+          "rev_lift": 2.93,
+          "net_profit_usd": 6150.21,
+          "profit_share_pct": 9.7,
+          "profit_lift": 2.92,
+          "avg_refund_pct": 9.2,
+          "off_season_pct": 0.0
+        },
+        "top100": {
+          "pct_skus": 6.67,
+          "nw": 48,
+          "nw_prec_pct": 48.0,
+          "nw_recall_pct": 17.5,
+          "nw_lift": 2.62,
+          "orders": 819,
+          "orders_share_pct": 19.1,
+          "orders_lift": 2.86,
+          "gross_rev_usd": 25632.53,
+          "rev_share_pct": 18.3,
+          "rev_lift": 2.75,
+          "net_profit_usd": 11281.6,
+          "profit_share_pct": 17.8,
+          "profit_lift": 2.68,
+          "avg_refund_pct": 8.5,
+          "off_season_pct": 0.0
+        },
+        "top200": {
+          "pct_skus": 13.33,
+          "nw": 78,
+          "nw_prec_pct": 39.0,
+          "nw_recall_pct": 28.4,
+          "nw_lift": 2.13,
+          "orders": 1258,
+          "orders_share_pct": 29.3,
+          "orders_lift": 2.2,
+          "gross_rev_usd": 39576.5,
+          "rev_share_pct": 28.3,
+          "rev_lift": 2.12,
+          "net_profit_usd": 17900.08,
+          "profit_share_pct": 28.3,
+          "profit_lift": 2.12,
+          "avg_refund_pct": 9.4,
+          "off_season_pct": 0.0
+        }
+      }
+    }
+  ],
+  "csv_path": "C:\\dataproduct\\KBTBridgeTrain_v5\\frozen_test_1500_scored.csv"
+}

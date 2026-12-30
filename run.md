@@ -85,18 +85,34 @@ Sau khi chạy xong chỉ cần refresh trình duyệt.
   - **Bước 1 & 2 (Context 360° mở rộng)**: Chốt 1 Veto + CatBoost/RuleFit + **Quét Độ Nhạy Khoảng Giá 5 mốc (What-If Price Sweep)** + **Bệnh án hoàn/hủy thực tế từ `Sổ đối chiếu` & `Sheet 6b` của 15 mẫu KNN tương đồng** + **Benchmark Ngành/Màu (`Sheet 6c`)** + **Cảnh báo Ngách mới OOD** + **Điểm Hòa vốn Hoàn hàng / Trần Giá vốn SHEIN (`Unit Economics`)** + **Bộ nhớ Bài học (`Agent/lessons_memory.json`)**.
   - **Bước 3 (Phản biện 2 mặt Bull vs Bear + Bộ Keyword 3 Chiều)**: Agent đối chiếu luận điểm ủng hộ vs rủi ro phản biện, tín hiệu **KBT-TrendPulse** (Google Trends 52w Mỹ + Snapchat Multi-Scale Burst + MuQAR `[A+X]` + Pain Points khách Mỹ từ `knowledge_base/` & Reddit), xác suất Net Winner hiệu chuẩn **Isotonic Regression**, rồi xuất **Bộ Keyword Hành Động 3 Chiều** (`SEO TikTok US` · `Pain-Point Video Hooks` · `Pivot Sourcing Keywords`). Hỗ trợ chấm từng mẫu trực tiếp, bấm **🌐 Cập nhật Trend & Pain-Point Thời Điểm**, hoặc **Chấm Batch file `infer_sample\infer_samples.csv`** (hoặc chạy CLI `python -I -W ignore .\Agent\batch_infer_csv.py`).
 
-## 5. Cập nhật Trend Thời Điểm (`KBT-TrendPulse`)
+## 5. Cập nhật Trend Thời Điểm (`KBT-TrendPulse`: Google Trends + Reddit) & Embedding (1 Lệnh)
 
-Chạy hàng tuần hoặc bấm nút **🌐 Cập nhật Trend & Pain-Point Thời Điểm** ngay trên Tab 7 (không cần sửa code):
+Chạy định kỳ (hàng tuần hoặc trước mỗi đợt infer mới) để kéo lại **Google Trends US 52 tuần**, **thảo luận Reddit thời trang nữ Mỹ** (tự động fallback qua SerpAPI `site:reddit.com` khi Reddit chặn `403`), **bài viết Web**, **KBT MCP** và **tính lại vector OpenCLIP ViT-B-32 Text Embedding** cho toàn bộ từ khóa Trend:
 
 ```powershell
-cd C:\dataproduct
-python -I -W ignore .\Agent\trend_updater.py --as-of 2026-12-24
+Set-Location C:\dataproduct
+& 'C:\dataproduct\.venv\Scripts\python.exe' -u .\Agent\refresh_trend_and_embeddings.py
+```
+
+Các tùy chọn bổ sung khi cần:
+
+```powershell
+# Chỉ định ngày mốc cụ thể (mặc định là ngày hôm nay)
+& 'C:\dataproduct\.venv\Scripts\python.exe' -u .\Agent\refresh_trend_and_embeddings.py --as-of 2026-12-28
+
+# Cập nhật Trend + Embedding từ khóa + Re-embed luôn toàn bộ ảnh sản phẩm mới trong data\product_images\
+& 'C:\dataproduct\.venv\Scripts\python.exe' -u .\Agent\refresh_trend_and_embeddings.py --reembed-images
+
+# Chỉ chạy riêng bộ cập nhật Trend (không chạy OpenCLIP embedding)
+& 'C:\dataproduct\.venv\Scripts\python.exe' -u .\Agent\trend_updater.py --as-of 2026-12-28
 ```
 
 - Tự động tính `Target_Wear_Window = as_of + 16 ngày` (bù lead-time ship sang Mỹ).
-- Kéo dữ liệu từ **4 nguồn tách biệt**: (1) **Google Trends 52 tuần Mỹ** (`SerpApi` batch-5: 6 lượt / 26 từ khóa live nếu có `SERPAPI_API_KEY` trong `.env`, hoặc `pytrends` + fallback mùa vụ), (2) **Pain Points & bài viết khách Mỹ** (`knowledge_base\` + `Tavily` web search + Reddit public JSON), (3) **Động lượng nội bộ KBT** từ `prototype_results\engine_data.js`, và (4) **KBT Live MCP** (`Agent\export_kbt_mcp.py` stitch đủ shop hạng A–D).
-- Nén toàn bộ thành 1 gói sạch `Agent\seasonal_trend_packs.json` đồng thời lưu snapshot đóng băng vào `data\snapshots\as_of=YYYY-MM-DD\`.
+- Kéo dữ liệu từ **4 nguồn tách biệt**: (1) **Google Trends 52 tuần Mỹ** (`SerpApi` batch-5: 26 từ khóa live nếu có `SERPAPI_API_KEY` trong `.env`), (2) **Thảo luận Reddit US & Pain Points** (`knowledge_base\` + Reddit public JSON / SerpAPI `site:reddit.com` + `Tavily` web search), (3) **Động lượng nội bộ KBT** từ `prototype_results\engine_data.js`, và (4) **KBT Live MCP**.
+- Đầu ra được cập nhật đồng bộ:
+  - Gói Trend nén: `Agent\seasonal_trend_packs.json` + snapshot đóng băng `data\snapshots\as_of=YYYY-MM-DD\`.
+  - Vector OpenCLIP ViT-B-32 cho từ khóa Trend: `Agent\cache\trend_keyword_embeddings.npz` & `trend_keyword_embeddings_meta.json`.
+  - Vector OpenCLIP cho ảnh sản phẩm (khi bật `--reembed-images`): `Agent\cache\visual_embeddings.parquet`.
 
 ## 6. Kiểm thử CI Tầng A, Walk-Forward Replay & Ablation (`A0 → A4`)
 
@@ -136,4 +152,49 @@ python -I -W ignore .\Agent\run_logger.py --failed
 
 # Mở toàn bộ file log chi tiết của một run_id cụ thể
 python -I -W ignore .\Agent\run_logger.py --show <run_id>
+```
+
+## 8. Dashboard Phân Tích Bộ Dữ Liệu Lớn 31.027 SKUs (`dashboard_31k\index.html`) & Mô hình v4 (`KBTBridgeTrain\`)
+
+Dashboard tương tác 6 Tab phân tích trọn bộ **31.027 SKUs KBT Bridge** (Tổng quan & Pareto, 13 Danh mục & Dải giá Fulfill, Top 100 Bán Chạy có tìm kiếm/lọc, Top 50 Bẫy Hoàn, Kiểm chứng Mô hình v4 Holdout 1.500, và **Xu hướng 7/30/90 ngày**):
+
+```powershell
+Set-Location C:\dataproduct
+
+# 1. Cập nhật lại dữ liệu KBT Bridge mới nhất từ API (toàn bộ + 3 khung 7/30/90 ngày)
+& 'C:\dataproduct\.venv\Scripts\python.exe' -u .\Agent\crawl_kbt_bridge.py --windows 7,30,90,all
+
+# 2. Rebuild Master 31K dataset (LEFT JOIN 7d/30d/90d + SHEIN enrich -> 64 cột)
+& 'C:\dataproduct\.venv\Scripts\python.exe' -u .\Agent\build_master_31k_dataset.py
+
+# 3. Sinh lại Dashboard 31K (tự đọc bản mới nhất + 3 khung 7/30/90 ngày)
+& 'C:\dataproduct\.venv\Scripts\python.exe' -u .\dashboard_31k\build_31k_dashboard.py
+
+# 4. Mở Dashboard 31K trực tiếp trên trình duyệt (hoạt động offline 1 file duy nhất)
+Start-Process C:\dataproduct\dashboard_31k\index.html
+```
+
+*(Hoặc mở qua Live Infer Server nếu đang chạy cổng 8765: `Start-Process 'http://127.0.0.1:8765/dashboard_31k/index.html'`.)*
+
+### Chạy lại Mô hình v4 (`KBTBridgeTrain\` — 28.367 thiết kế + `Marqo-FashionSigLIP 768-d`)
+
+```powershell
+Set-Location C:\dataproduct
+# (Chỉ chạy 1 lần khi có thêm dữ liệu mới) Embed titles bằng Marqo-FashionSigLIP
+& 'C:\SHEIN_Camoucat_Lite\.venv\Scripts\python.exe' -u .\KBTBridgeTrain\extract_fashionsiglip_embeddings.py
+
+# Train v4 trên ~26.867 mẫu + Đánh giá 1.500 Holdout Test + Chạy Infer 5.149 SKUs
+& 'C:\dataproduct\.venv\Scripts\python.exe' -u .\KBTBridgeTrain\train_kbt_bridge_v4.py
+& 'C:\dataproduct\.venv\Scripts\python.exe' -u .\KBTBridgeTrain\infer_data_infer_v4.py
+Start-Process C:\dataproduct\KBTBridgeTrain\infer_top50_v4_gallery.html
+```
+
+## 9. KBT-TrendPulse v5.0 Multimodal + Temporal Live Infer Web UI (`http://127.0.0.1:8766`)
+
+Mở giao diện tương tác chọn ngày list/infer (`Lead-Time = 0` mặc định: list lên là bán luôn), lọc ngành/giá/nhóm chiến lược, xem 26 từ khóa Google Trends và xuất CSV trên tập `5.149` sản phẩm mới:
+
+```powershell
+Set-Location C:\dataproduct
+& 'C:\dataproduct\.venv\Scripts\python.exe' -u -X utf8 .\KBTBridgeTrain_v5\v5_ui_server.py
+# Sau đó mở trình duyệt tại: http://127.0.0.1:8766
 ```
