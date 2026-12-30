@@ -415,6 +415,13 @@ class UrlInferAppState:
             crawled_csv = work_dir / out_csv_name
             if not crawled_csv.is_file() or crawled_csv.stat().st_size < 100:
                 raise RuntimeError(f"Crawl không thu được dữ liệu (exit {p1.returncode}): {(p1.stderr or p1.stdout)[-400:]}")
+            with crawled_csv.open("r", encoding="utf-8-sig", newline="") as f_chk:
+                n_crawled_rows = sum(1 for r in csv.DictReader(f_chk) if str(r.get("goods_id") or "").strip())
+            if n_crawled_rows == 0:
+                raise RuntimeError(
+                    f"Crawl thu được 0 sản phẩm từ URL này (trang SHEIN có thể bị OOPS, redirect sang /risk/ hoặc không có sản phẩm khớp). "
+                    f"Xem log chi tiết tại: {job_log}"
+                )
 
             # 2. Extract Marqo-FashionSigLIP 768-d Multimodal embeddings for crawled CSV
             job["stage"] = "Bước 2/3: Đang tải ảnh & mã hóa Marqo-FashionSigLIP 768-d..."

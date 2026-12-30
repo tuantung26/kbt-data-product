@@ -388,6 +388,21 @@ class FastInferCrawler:
                                 extract_extra_listing_meta(ssr_goods, self.api_extra_meta)
 
                         raw_links = await ui_evaluate(page, EXTRACT_LINKS_JS) or []
+                        # Fallback to API/SSR JSON meta if DOM anchors were missing or cleared
+                        if not raw_links and self.api_goods_meta:
+                            raw_links = [
+                                {
+                                    'href': f'https://us.shein.com/product-p-{gid}.html',
+                                    'title': meta.get('title', ''),
+                                    'price': meta.get('price', ''),
+                                    'original_price': meta.get('original_price', ''),
+                                    'rating': meta.get('rating', ''),
+                                    'review_count': meta.get('review_count', ''),
+                                    'image': meta.get('image', ''),
+                                }
+                                for gid, meta in self.api_goods_meta.items()
+                                if str(gid).isdigit()
+                            ]
                         added = 0
                         now = utc_now()
                         for item in raw_links:
@@ -437,6 +452,9 @@ class FastInferCrawler:
                             'PAGE_COLLECTED',
                             category=cat_name,
                             page=page_num,
+                            final_url=page.url[:180],
+                            raw_links=len(raw_links),
+                            api_meta=len(self.api_goods_meta),
                             newly_added=added,
                             total_products=len(records),
                             with_price=sum(1 for r in records.values() if r.get('price')),
