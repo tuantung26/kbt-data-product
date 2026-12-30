@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KBT-TrendPulse v5.1 — URL Infer &amp; Optional Layer 3 AI Agent Team</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #090d1a; color: #e2e8f0; font-family: system-ui, -apple-system, sans-serif; }
+    .card { background: #11182c; border: 1px solid #233152; }
+    .inp { background: #090d1a; border: 1px solid #2b3c63; color: #e2e8f0; }
+    .inp:focus { outline: none; border-color: #6366f1; }
+  </style>
+</head>
+<body class="antialiased min-h-screen">
+  <div class="max-w-7xl mx-auto px-4 py-5 space-y-4">
+
+    <!-- Step 1: URL + Top-K Input Panel -->
+    <header class="card rounded-2xl p-5 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-indigo-600 text-white">URL → Top-K</span>
+            <span class="px-2 py-0.5 rounded-full text-xs font-mono bg-slate-800 border border-slate-700 text-emerald-400">v5.1 Multimodal · Lead-Time = 0</span>
+          </div>
+          <h1 class="text-xl font-bold text-white">Quy Trình Infer Từ URL SHEIN + Lọc Tầng 3 AI Agent Team (Tùy Chọn)</h1>
+          <p class="text-xs text-slate-400 mt-0.5">Nhập link danh mục/tìm kiếm SHEIN US + chọn Top-K để chạy Tầng 1+2. Chỉ bấm nút Tầng 3 khi muốn AI Agent Team phản biện lọc sâu thêm.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 text-xs pt-2 border-t border-slate-800">
+        <div class="lg:col-span-6">
+          <label class="block text-slate-400 mb-1">URL SHEIN (để trống hoặc tick ô dưới để chạy nhanh trên 5.149 SP đã cào)</label>
+          <input id="shein-url" type="text" placeholder="https://us.shein.com/RecommendSelection/Women-Clothing-..." class="inp w-full px-3 py-2 rounded-lg font-mono text-xs" />
+          <label class="inline-flex items-center gap-2 mt-1.5 text-slate-300 cursor-pointer">
+            <input id="use-existing" type="checkbox" checked class="accent-indigo-500" />
+            <span>Chạy nhanh trên tập 5.149 SP đã cào sẵn (không cần chờ cào URL)</span>
+          </label>
+        </div>
+        <div class="lg:col-span-1">
+          <label class="block text-slate-400 mb-1">Số trang</label>
+          <input id="pages" type="number" value="3" min="1" max="20" class="inp w-full px-2.5 py-2 rounded-lg font-mono" />
+        </div>
+        <div class="lg:col-span-1">
+          <label class="block text-slate-400 mb-1">Top-K</label>
+          <input id="top-k" type="number" value="50" min="5" max="200" class="inp w-full px-2.5 py-2 rounded-lg font-mono" />
+        </div>
+        <div class="lg:col-span-2">
+          <label class="block text-slate-400 mb-1">Ngày list = Ngày bán</label>
+          <input id="as-of" type="date" value="2026-12-30" class="inp w-full px-2.5 py-2 rounded-lg font-mono" />
+        </div>
+        <div class="lg:col-span-2 flex items-start pt-5">
+          <button onclick="startL2()" id="btn-l2" class="w-full py-2 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold">1. Chạy Tầng 1+2</button>
+        </div>
+      </div>
+
+      <!-- Status & Optional Layer 3 Action Bar -->
+      <div id="status-bar" class="hidden pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="space-y-0.5">
+          <div id="stage-txt" class="font-medium text-emerald-400"></div>
+          <div id="l3-stage-txt" class="text-amber-300 hidden"></div>
+        </div>
+        <div id="l3-controls" class="hidden flex flex-wrap items-center gap-2">
+          <span class="text-slate-400">Giữ lại sau Tầng 3:</span>
+          <input id="keep-n" type="number" value="20" min="5" max="100" class="inp w-16 px-2 py-1.5 rounded-lg font-mono text-center" />
+          <button onclick="startL3()" id="btn-l3" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold">2. Lọc tiếp bằng AI Agent Team (Tầng 3)</button>
+          <button onclick="exportCSV('l2')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">Xuất CSV Tầng 2</button>
+          <button onclick="exportCSV('l3')" id="btn-exp-l3" class="hidden px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold">Xuất CSV Chốt Tầng 3</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- View Mode Filter (shown after Layer 3 completes) -->
+    <div id="l3-tabs" class="hidden flex flex-wrap items-center gap-2 text-xs">
+      <button onclick="setView('l3_kept')" id="tab-kept" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold">Đã duyệt Tầng 3</button>
+      <button onclick="setView('l3_veto')" id="tab-veto" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-rose-300">Bị AI VETO</button>
+      <button onclick="setView('l3_drop')" id="tab-drop" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300">Loại Cutoff</button>
+      <button onclick="setView('l2_all')" id="tab-l2" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-indigo-300">Xem lại toàn bộ Top-K Tầng 2</button>
+    </div>
+
+    <!-- Results Grid -->
+    <main id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5"></main>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    let currentJobId = null;
+    let currentJob = null;
+    let viewMode = "l2_all";
+    let pollTimer = null;
+
+    async function startL2() {
+      const url = $("shein-url").value.trim();
+      const useExisting = $("use-existing").checked || !url;
+      $("btn-l2").disabled = true;
+      $("btn-l2").textContent = "Đang chạy...";
+      $("status-bar").classList.remove("hidden");
+      $("l3-controls").classList.add("hidden");
+      $("l3-tabs").classList.add("hidden");
+      $("l3-stage-txt").classList.add("hidden");
+      $("stage-txt").textContent = "Đang khởi tạo tiến trình...";
+      $("grid").innerHTML = "";
+
+      const r = await fetch("/api/run_url_infer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          url,
+          pages: Number($("pages").value || 3),
+          top_k: Number($("top-k").value || 50),
+          as_of: $("as-of").value || "2026-12-30",
+          use_existing: useExisting,
+        }),
+      });
+      const d = await r.json();
+      currentJobId = d.job_id;
+      viewMode = "l2_all";
+      pollJob();
+    }
+
+    async function startL3() {
+      if (!currentJobId) return;
+      $("btn-l3").disabled = true;
+      $("btn-l3").textContent = "AI Team đang phản biện...";
+      $("l3-stage-txt").classList.remove("hidden");
+      $("l3-stage-txt").textContent = "Đang gọi 3 AI Agent (A1 Viral · A2 Skeptic · A3 Chair)...";
+      await fetch("/api/run_layer3_debate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ job_id: currentJobId, keep_n: Number($("keep-n").value || 20) }),
+      });
+      pollJob();
+    }
+
+    async function pollJob() {
+      if (pollTimer) clearTimeout(pollTimer);
+      if (!currentJobId) return;
+      const r = await fetch(`/api/job/${currentJobId}`);
+      const j = await r.json();
+      currentJob = j;
+      $("stage-txt").textContent = j.stage || "";
+
+      if (j.status === "done") {
+        $("btn-l2").disabled = false;
+        $("btn-l2").textContent = "1. Chạy Tầng 1+2";
+        $("l3-controls").classList.remove("hidden");
+        if (j.l3_status === "running") {
+          $("l3-stage-txt").classList.remove("hidden");
+          $("l3-stage-txt").textContent = j.l3_stage;
+          pollTimer = setTimeout(pollJob, 1500);
+        } else if (j.l3_status === "done") {
+          $("btn-l3").disabled = false;
+          $("btn-l3").textContent = "2. Chạy lại AI Team (Tầng 3)";
+          $("l3-stage-txt").classList.remove("hidden");
+          $("l3-stage-txt").textContent = j.l3_stage;
+          $("l3-tabs").classList.remove("hidden");
+          $("btn-exp-l3").classList.remove("hidden");
+          const l3 = j.l3_result;
+          $("tab-kept").textContent = `Đã duyệt Tầng 3 (${l3.kept_count})`;
+          $("tab-veto").textContent = `Bị AI VETO (${l3.vetoed_count})`;
+          $("tab-drop").textContent = `Loại Cutoff (${l3.dropped_count})`;
+          if (viewMode === "l2_all") viewMode = "l3_kept";
+        } else if (j.l3_status === "error") {
+          $("btn-l3").disabled = false;
+          $("btn-l3").textContent = "2. Lọc tiếp bằng AI Agent Team (Tầng 3)";
+          $("l3-stage-txt").textContent = j.l3_stage;
+        }
+        renderGrid();
+      } else if (j.status === "error") {
+        $("btn-l2").disabled = false;
+        $("btn-l2").textContent = "1. Chạy Tầng 1+2";
+        $("stage-txt").className = "font-medium text-rose-400";
+      } else {
+        pollTimer = setTimeout(pollJob, 1500);
+      }
+    }
+
+    function setView(m) { viewMode = m; renderGrid(); }
+    function exportCSV(st) { if (currentJobId) window.location.href = `/api/export/${currentJobId}?stage=${st}`; }
+
+    function renderGrid() {
+      if (!currentJob || !currentJob.l2_result) return;
+      let items = currentJob.l2_result.items || [];
+      if (currentJob.l3_result) {
+        if (viewMode === "l3_kept") items = currentJob.l3_result.kept;
+        else if (viewMode === "l3_veto") items = currentJob.l3_result.vetoed;
+        else if (viewMode === "l3_drop") items = currentJob.l3_result.dropped;
+      }
+      const vBadge = {
+        APPROVE_SCALE: "bg-emerald-600 text-white",
+        APPROVE_TEST: "bg-sky-600 text-white",
+        TEST_WITH_SIZE_GUARD: "bg-amber-500 text-slate-950",
+        VETO: "bg-rose-600 text-white",
+        DROPPED_CUTOFF: "bg-slate-700 text-slate-300",
+      };
+      $("grid").innerHTML = items.map(x => `
+        <article class="card rounded-xl overflow-hidden flex flex-col">
+          <div class="relative aspect-[3/4] bg-slate-900 overflow-hidden">
+            ${x.img_url ? `<img src="${x.img_url}" loading="lazy" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-xs text-slate-500">No img</div>`}
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-xs font-mono font-bold bg-slate-950/90 text-white border border-slate-700">#${x.l3_rank || x.rank}</span>
+            <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[11px] font-bold ${x.verdict ? (vBadge[x.verdict] || 'bg-indigo-600 text-white') : 'bg-indigo-600 text-white'}">${x.verdict || x.bucket}</span>
+            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md text-xs font-mono font-bold bg-slate-950/85 ${x.price != null ? 'text-emerald-300' : 'text-slate-400'}">${x.price != null ? `$${x.price.toFixed(2)}` : 'Chưa có giá USD'}</span>
+          </div>
+          <div class="p-3 space-y-2 flex-1 flex flex-col justify-between text-xs">
+            <div class="space-y-1">
+              <div class="flex justify-between text-slate-400 font-mono text-[11px]"><span>${x.cat}</span><span>${x.goods_id}</span></div>
+              <a href="${x.url}" target="_blank" class="font-medium text-slate-100 hover:text-indigo-400 line-clamp-2">${x.title}</a>
+            </div>
+            <div class="grid grid-cols-3 gap-1 pt-2 border-t border-slate-800 font-mono text-[11px]">
+              <div><div class="text-slate-400">${x.consensus_score != null ? 'Consensus' : 'Final'}</div><div class="font-bold text-indigo-400">${x.consensus_score != null ? x.consensus_score : x.final_score.toFixed(3)}</div></div>
+              <div><div class="text-slate-400">P(Win)</div><div class="font-bold text-emerald-400">${(x.pwin_cal*100).toFixed(1)}%</div></div>
+              <div><div class="text-slate-400">Lift · Hoàn</div><div>${x.seasonal_lift.toFixed(2)}× · ${(x.pret*100).toFixed(0)}%</div></div>
+            </div>
+            ${x.reason_vi ? `<div class="p-2 rounded-lg bg-slate-900/90 border border-slate-800 text-[11px] text-amber-200/90"><b>AI Team (A1:${x.a1_viral} · A2:${x.a2_risk_delta} · A3:${x.a3_port_delta}):</b> ${x.reason_vi}</div>` : (x.top_gt_kw ? `<div class="text-[11px] text-amber-300/80 truncate">Trend: ${x.top_gt_kw} (${x.top_gt_sim.toFixed(2)})</div>` : "")}
+          </div>
+        </article>
+      `).join("");
+    }
+  </script>
+</body>
+</html>

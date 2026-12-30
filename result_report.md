@@ -1,8 +1,8 @@
 # Báo Cáo Tổng Kết Hệ Thống KBT-TrendPulse v5.0 (Multimodal + Temporal ML)
 
-> **Ngày hoàn tất:** 2026-12-30  
-> **Trạng thái:** **HOÀN TẤT 100% PIPELINE LÕI** (Data Master → Multimodal Embedding → Train → 3 Lớp Kiểm Chứng → Production Bundle → Live Infer Top 50 có Thời gian).  
-> **Thư mục mô hình & kết quả:** `C:\dataproduct\KBTBridgeTrain_v5\` (tách biệt hoàn toàn, không làm hỏng v3.2 / v4.0).
+> **Ngày hoàn tất:** 2026-12-30 (Cập nhật bản cuối **v5.1 Clean-Price Multimodal**)  
+> **Trạng thái:** **HOÀN TẤT 100% PIPELINE LÕI + LIVE UI (`http://127.0.0.1:8766`)** (Data Master → Multimodal Embedding → Clean-Price PA1+PA3 → Train → 3 Lớp Kiểm Chứng → Production Bundle `v5_1_mm` → Live Infer Top 50 gom gọn vào `infer_outputs/`).  
+> **Thư mục mô hình & kết quả:** `C:\dataproduct\KBTBridgeTrain_v5\` (tách biệt hoàn toàn, đã cấu hình `.gitignore` chặn toàn bộ trọng số/embedding nặng).
 
 ---
 
@@ -40,7 +40,11 @@
   - `e_mm = L2Norm(0.65 * e_img + 0.35 * e_txt)` (fallback `e_mm = e_txt`, `modality_flag = 0` khi thiếu ảnh).
   - Nén vào CatBoost qua **`SVD-32`**, **`OOF Ridge`** (`e_mm`, `e_txt`, `Dual TF-IDF`), **`All-Season Dense Cosine KNN-30` (`κ=0`)**, **`Text-Only KNN-30`**, và **`NW-vs-Trap Centroid Margin`**.
 - **Đặc trưng ảnh nhẹ (PIL):** `vis_resolution_mp`, `vis_aspect_ratio`, `vis_brightness_mean`, `vis_bg_clutter_score`, `cos_img_txt`, `modality_flag`.
-- **Metadata Pre-Sale SHEIN & Giá:** `ref_price_usd`, `log_price`, `price_band_cat`, `shein_discount_pct`, `shein_n_sizes`, `shein_n_colors`, `shein_n_gallery_imgs`, `brand_cat`, `cat_v4` (`APPAREL_FIRST_CATEGORY`), `50` cờ thuộc tính `MULTI`.
+- **Metadata Pre-Sale SHEIN & Giá sạch (PA1 + PA3, loại bỏ hoàn toàn lỗi tỷ giá):**
+  - **Train (`31K`):** Dùng duy nhất **`fulfill_price` (100% USD chuẩn từ KBT Bridge API)**; xóa bỏ `shein_price` bị lẫn tiền tệ (`FX > 1.05 → NaN`) và bỏ `shein_discount_pct`.
+  - **Infer (`data_infer.csv`):** Dùng `shein_price` USD thật + cộng phí ship ước lượng theo từng ngành (`Nội y/Phụ kiện +$3.5`, `Áo/Bodysuit/Chân váy +$4.5`, `Váy/Quần/Jumpsuit/Set +$5.5`) → `est_fulfill_usd`. Các mẫu bị lỗi tiền tệ lúc cào để `NaN` (Missingness-Safe), **không dùng giá chia hệ số**.
+  - **Đặc trưng quy chiếu tương đối bất biến phí ship (PA1):** `price_pct_in_cat ∈ [0, 1]`, `price_z_in_cat`, `price_pct_global`.
+  - Metadata sạch khác: `shein_n_sizes`, `shein_n_colors`, `shein_n_gallery_imgs`, `brand_cat`, `cat_v4`, `50` cờ thuộc tính `MULTI`.
 - **TUYỆT ĐỐI LOẠI KHỎI `X`:** `shein_rating`, `shein_review_count` (post-launch), và mọi cột hậu bán hàng (`orders`, `refund_count`, `margin_usd`, `shops`, `don_dau_gmt7`, `active_span_days`).
 
 ### 2.3 Kiến trúc 2 Động cơ (`Final_Score = Evergreen_Base × Seasonal_Lift`)
@@ -54,8 +58,8 @@
   - **External Prior (`S_Prior`):** Same-Modality `z_align_txt(e_txt)` trên 10 dịp lễ Mỹ + Google Trends 52 tuần lọc đúng tháng bán.
   - **Dual OOD Gate + Empirical Bayes `α(W)`:** Q1 (T1–T3, DB trống) tự bật `α = 0` dùng External Prior; Q2–Q4 & năm sau khi DB dày lên tự chuyển sang học từ lịch sử KBT.
 
-**Top 10 Feature Importances (Engine A Multimodal v5.0):**
-`#1 emb_knn_nw (5.84)` · `#2 emb_knn_max_sim (5.75)` · `#3 shein_n_sizes (4.51)` · `#4 emb_knn_top5_sim (3.92)` · `#5 ridge_tfidf_nw (3.19)` · `#6 ridge_emb_nw (2.97)` · `#7 txt_knn_nw (2.49)` · `#8 vis_resolution_mp (2.44)` · `#9 emb_knn_prof (2.40)` · `#10 ridge_emb_prof (2.29)`.
+**Top 10 Feature Importances (Engine A Clean-Price Multimodal v5.1):**
+`#1 emb_knn_nw (5.81)` · `#2 emb_knn_max_sim (5.32)` · `#3 shein_n_sizes (4.22)` · `#4 emb_knn_top5_sim (3.60)` · `#5 ridge_tfidf_nw (3.53)` · `#6 ridge_emb_nw (3.37)` · `#7 svd_7 (2.89)` · `#8 vis_resolution_mp (2.53)` · `#9 ridge_emb_prof (2.23)` · `#10 svd_0 (2.19)` · `#11 shein_n_gallery_imgs (2.03)`.
 
 ---
 
@@ -91,28 +95,31 @@
 
 *(So với Random Top 50 chỉ được `9.2` NW và `\$2,108` lãi ròng, v5.0 lời thêm **`+\$4,042` mỗi 50 mã**, giảm tỷ lệ hoàn từ `14.1%` xuống `8.5–9.2%`, và giảm hàng trái mùa từ `12–15%` xuống **`0.0%`**).*
 
-### 4.2 Tiến hóa mô hình trên Holdout `1,500` (v4.0 → v5.0 Text-Only → v5.0 Multimodal)
+### 4.2 Tiến hóa mô hình trên Holdout `1,500` (v4.0 → v5.0 Text-Only → v5.1 Clean-Price Multimodal)
 
-| Chỉ số (Holdout 1,500) | v4.0 cũ | v5.0 Text-Only + SHEIN Meta | **v5.0 Multimodal (Ảnh + Text)** | Tổng cải thiện vs v4.0 |
+| Chỉ số (Holdout 1,500) | v4.0 cũ | v5.0 Text-Only + SHEIN Meta | **v5.1 Clean-Price Multimodal (Ảnh + Text)** | Tổng cải thiện vs v4.0 |
 |---|---:|---:|---:|---:|
-| **ROC-AUC (Net Winner)** | `0.6700` | `0.7203` | **`0.7447`** | **`+0.0747` (+7.5%)** |
-| **Spearman (Lãi thật)** | `+0.2303` | `+0.2642` | **`+0.2870`** | **`+24.6%`** |
-| **Top 50 Net Winners** | `24/50` (`2.44×`) | `31/50` (`3.23×`) | **`36/50` (`72%` · `3.80×`)** | **`+12` mẫu thắng** |
-| **Top 50 Lãi thật** | `\$5,594` (`2.26×`) | `\$8,562` (`3.92×`) | **`\$9,380` (`4.20×`)** | **`+67.7%`** |
-| **Top 100 Lãi thật** | `\$9,464` | `\$13,463` | **`\$15,007`** | **`+58.6%`** |
+| **ROC-AUC (Net Winner)** | `0.6700` | `0.7203` | **`0.7404`** | **`+0.0704` (+7.0%)** |
+| **Spearman (Lãi thật)** | `+0.2303` | `+0.2642` | **`+0.2666`** | **`+15.8%`** |
+| **Top 50 Net Winners** | `24/50` (`2.44×`) | `31/50` (`3.23×`) | **`37/50` (`74%` · `3.91×`)** | **`+13` mẫu thắng** |
+| **Top 50 Lãi thật** | `\$5,594` (`2.26×`) | `\$8,562` (`3.92×`) | **`\$9,240` (`4.13×`)** | **`+65.2%`** |
+| **Top 100 Lãi thật** | `\$9,464` | `\$13,463` | **`\$13,018`** | **`+37.6%`** |
 
-### 4.3 Kết quả 3-Fold Expanding-Window Backtest (Multimodal v5.0, `k = 0.60`, Embargo 30d)
+### 4.3 Kết quả 3-Fold Expanding-Window Backtest (v5.1 Clean-Price Multimodal, `k = 0.60`, Embargo 30d)
 
-| Fold | Train / Val | `NDCG@50` (Engine A → v5.0) | Top 50 Lãi 30d (Engine A → v5.0) | Top 50 NW (Lift) | Trái mùa (A → v5.0) |
-|---|---|---:|---:|---:|---:|
-| **Fold 1 (T9/2026)** | `5,664` / `3,658` | `0.0865 → 0.1264` (**`+0.0399`**) | `\$5,720 → \$5,793` (**`3.25×`**) | `24/50` (`3.08×`) | `26.0% → 0.0%` |
-| **Fold 2 (T10/2026)** | `9,245` / `5,507` | `0.0758 → 0.0484` (`-0.0274`) | `\$3,481 → \$2,831` (`1.67×`) | `28/50` (`3.72×`) | `18.0% → 0.0%` |
-| **Fold 3 (T11/2026)** | `13,058` / `4,778` | `0.3232 → 0.3500` (**`+0.0268`**) | `\$4,594 → \$5,615` (**`2.88×`**, `+22%`) | `20/50` (`2.19×`) | `12.0% → 0.0%` |
+| Fold | Train / Val | Top 50 Lãi 30d (v5.1 · Lift) | Top 50 NW (Lift) | Trái mùa (Engine A → v5.1) |
+|---|---|---:|---:|---:|
+| **Fold 1 (T9/2026)** | `5,664` / `3,658` | **`\$4,984`** (`2.80×`) | `21/50` (`2.69×`) | `22.0% → 0.0%` |
+| **Fold 2 (T10/2026)** | `9,245` / `5,507` | **`\$2,677`** (`1.58×`) | **`26/50` (`3.46×`)** | `14.0% → 0.0%` |
+| **Fold 3 (T11/2026)** | `13,058` / `4,778` | **`\$4,897`** (`2.51×`, vượt Engine A `\$4,557`) | `19/50` (`2.08×`) | `12.0% → 0.0%` |
 
-### 4.4 Kết quả Live Infer Top 50 (`as_of = 2026-12-30` → Cửa sổ **Valentine 2027: `2027-01-17 → 2027-02-16`**)
-- **Pool:** `5,149` SKUs (`99.67%` có ảnh) → qua Gate & Dedup (`0.78 / 22%`) còn `765` ứng viên sạch → xuất Top 50.
-- **Portfolio Mix:** `25` Evergreen Core (`50%`) · `18` Rising Seasonal (`36%`) · `7` Breakout Micro-Trend (`14%`), trải đều 9 ngành hàng (`Áo: 11`, `Nội y/đồ ngủ: 11`, `Khác: 6`, `Quần: 5`, `Bộ đồ: 4`, `Chân váy: 4`, `Bodysuit: 4`, `Váy liền: 3`, `Jumpsuit: 2`).
-- **Chất lượng trung bình Top 50:** `P_win_cal = 71.0%` · Rủi ro hoàn dự báo `11.1%` · Từ khóa GT kích hoạt đúng mùa: `23 / 26`.
+### 4.4 Nhận xét & Đánh giá Kết quả Live Infer Top 50 (`v5.1`, `as_of = 2026-12-30`, `Lead-Time = 0` → bán luôn `2026-12-30 → 2027-01-29`)
+- **Quy mô lọc:** `5,149` SKUs (`99.67%` có ảnh) → qua Layer 1 Gate (chặn phi thời trang, chặn Giáng Sinh hết hạn ship, lọc trùng fuzzy `0.78 / 22%`) còn **`740` ứng viên sạch** → chốt Top 50.
+- **Nhận xét chất lượng Top 50:**
+  1. **Độ tin cậy cao & rủi ro hoàn thấp:** Xác suất trở thành Net Winner trung bình **`P_win_cal = 64.4%`** (gấp `3.4×` tỷ lệ trung bình toàn sàn `18.9%`), rủi ro hoàn dự báo chỉ **`10.4%`** (thấp hơn rõ rệt mức trung bình `14–16%`).
+  2. **Bắt đúng mùa Đông–Đầu Xuân & chuẩn bị Valentine:** Với `Lead-Time = 0` (list ngày 30/12 bán luôn suốt tháng 1), hệ thống kích hoạt đúng `19/26` từ khóa Trends mùa Đông/Đầu năm (`alpha = 0.75` dùng mạnh dữ liệu thật T12 của KBT), loại bỏ sạch 100% hàng Giáng Sinh/Halloween quá hạn. Các mã dẫn đầu khớp sát xu hướng: `#1` `169333655` (*Firerie High Neck Sleeveless Sweater Vest*, khớp `knit two piece lounge set` `sim=0.63`), `#2` `523236990` (*HautHeat 2pcs Embroidery Bow Lingerie Set*, **`P_win = 77.8%`**, **hoàn chỉ `5.5%`**), `#3` `61519795` (*SHEIN ICON Y2K Asymmetrical Top*, `P_win = 69.2%`), `#4` `537477910` (*Firerie Sleeveless Knit Sweater*, giá USD thật `\$8.83`).
+  3. **Cơ cấu danh mục cân bằng tốt (không bị lệch 1 ngành):** `25` Evergreen Core (`50%`) · `18` Rising Seasonal (`36%`) · `7` Breakout Micro-Trend (`14%`), phân bổ đều trên **9 ngành hàng** (`Áo: 11`, `Nội y/đồ ngủ: 11`, `Khác: 6`, `Bodysuit: 6`, `Quần: 5`, `Váy liền: 4`, `Chân váy: 4`, `Bộ đồ: 2`, `Jumpsuit: 1`).
+  4. **Lưu ý cần theo dõi khi dùng thực tế:** Trong `data_infer.csv` hiện tại chỉ có `479` mẫu giữ giá USD thật (4.670 mẫu cũ bị lỗi tiền tệ lúc cào đã được đặt về `NaN` — hiển thị `"Chưa có giá USD"` trên UI để tránh hiển thị sai). Trước khi list lô hàng mới, nên chạy lại `shein_crawl_infer.py` (đã sửa khóa cứng `usdAmount`) khoảng 15 phút để hiển thị đủ 100% giá USD gốc trên UI.
 
 ---
 
@@ -129,18 +136,22 @@
 
 ## 6. Danh Sách File Sản Phẩm & Lệnh Chạy Nhanh
 
-- **Gallery Top 50 Multimodal Valentine 2027:** `C:\dataproduct\KBTBridgeTrain_v5\infer_top50_v5_mm_gallery.html`
-- **Model Production Multimodal:** `C:\dataproduct\KBTBridgeTrain_v5\v5_mm_temporal_bundle.pkl`
+- **Live Web UI tương tác:** `http://127.0.0.1:8766` (chạy từ `C:\dataproduct\KBTBridgeTrain_v5\v5_ui_server.py`)
+- **Thư mục gom toàn bộ kết quả Infer:** `C:\dataproduct\KBTBridgeTrain_v5\infer_outputs\`
+  - Gallery Top 50 v5.1: `infer_outputs\infer_top50_v5_1_mm_gallery.html`
+  - Bảng điểm full & Top 50 JSON: `infer_outputs\infer_v5_1_mm_all_scored.csv`, `infer_outputs\infer_v5_1_mm_top50.json`
+- **Model Production v5.1 Clean-Price Multimodal:** `C:\dataproduct\KBTBridgeTrain_v5\v5_1_mm_temporal_bundle.pkl`
 - **Multimodal Embeddings (`33,632` SKUs):** `C:\dataproduct\KBTBridgeTrain_v5\embeddings_v5_multimodal.npz`
 - **Báo cáo & CSV Test:**
   - `C:\dataproduct\KBTBridgeTrain_v5\frozen_test_1500_scored.csv` & `frozen_test_1500_report.json`
-  - `C:\dataproduct\KBTBridgeTrain_v5\backtest_v5_mm_report.json`
-  - `C:\dataproduct\KBTBridgeTrain_v5\test_set_v5_mm_oct2026_scored.csv` & `test_set_v5_mm_nov2026_scored.csv`
-  - `C:\dataproduct\KBTBridgeTrain_v5\infer_v5_mm_all_scored.csv` & `infer_v5_mm_top50.json`
+  - `C:\dataproduct\KBTBridgeTrain_v5\backtest_v5_1_mm_report.json`
 
-### Lệnh chạy Infer theo bất kỳ ngày nào (`--as-of YYYY-MM-DD`)
+### Lệnh chạy Infer & mở UI nhanh
 ```powershell
 Set-Location C:\dataproduct
-.\.venv\Scripts\python.exe -u -X utf8 KBTBridgeTrain_v5\infer_v5_top50.py --as-of 2026-12-30 --bundle KBTBridgeTrain_v5\v5_mm_temporal_bundle.pkl --emb-npz KBTBridgeTrain_v5\embeddings_v5_multimodal.npz --tag v5_mm
-Start-Process C:\dataproduct\KBTBridgeTrain_v5\infer_top50_v5_mm_gallery.html
+# Chạy CLI infer theo bất kỳ ngày nào (Lead-Time = 0: list lên bán luôn)
+.\.venv\Scripts\python.exe -u -X utf8 KBTBridgeTrain_v5\infer_v5_top50.py --as-of 2026-12-30 --lead-time-days 0 --bundle KBTBridgeTrain_v5\v5_1_mm_temporal_bundle.pkl --emb-npz KBTBridgeTrain_v5\embeddings_v5_multimodal.npz --tag v5_1_mm
+
+# Hoặc mở Web UI trực quan tại http://127.0.0.1:8766
+.\.venv\Scripts\python.exe -u -X utf8 KBTBridgeTrain_v5\v5_ui_server.py
 ```
