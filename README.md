@@ -72,6 +72,10 @@ C:\dataproduct\
 ├── dashboard_31k\                    # Dashboard phân tích 31K mẫu (6 tab tương tác)
 │   ├── build_31k_dashboard.py
 │   └── index.html
+├── SHEIN_Camoucat_Lite\              # Tool cào SHEIN tích hợp sẵn (Camoufox/Playwright)
+│   ├── app\tools\shein_crawl_infer.py # Crawler listing SHEIN chuẩn giá USD
+│   ├── config\                       # Cấu hình crawl mặc định
+│   └── private\proxies.example.json  # Mẫu file proxy (copy thành proxies.json khi chạy)
 ├── data\                             # Dữ liệu tập trung (master, raw, camoucat_crawl, images)
 ├── docs\                             # Tài liệu lưu trữ / tham khảo cũ
 ├── .env.example                      # Mẫu biến môi trường
@@ -89,7 +93,7 @@ C:\dataproduct\
 - **Hệ điều hành:** Windows 10/11 (PowerShell 5.1+).
 - **Python:** `3.12+` (đã kiểm chứng trên `Python 3.12.10`).
 - **RAM khuyến nghị:** Tối thiểu `8 GB` (khuyến nghị `16 GB` khi load `embeddings_v5_multimodal.npz` và train CatBoost).
-- **Crawler companion (chỉ cần khi crawl trực tiếp URL SHEIN mới):** Thư mục `C:\SHEIN_Camoucat_Lite` kèm `.venv` riêng đã cài Playwright/Camoufox và `open-clip-torch`.
+- **Crawler SHEIN tích hợp sẵn:** Mã nguồn nằm ngay trong `SHEIN_Camoucat_Lite\` (chỉ cần tạo `.venv` crawler và điền `private\proxies.json` khi muốn crawl trực tiếp từ URL).
 
 ### 4.2. Bước 1 — Clone repo & tạo môi trường ảo Python
 
@@ -112,7 +116,17 @@ Chỉ cần cài nếu bạn muốn chạy `download_and_extract_multimodal_v5.p
 # Máy có GPU NVIDIA hiện đại (CUDA 12.x) — có thể cài bản CUDA từ pytorch.org thay cho dòng trên.
 ```
 
-### 4.4. Bước 3 — Cấu hình biến môi trường (`.env`)
+### 4.4. Bước 3 — Cấu hình Tool Cào SHEIN (`SHEIN_Camoucat_Lite`) *(khi chạy Infer từ URL)*
+
+```powershell
+Set-Location C:\dataproduct\SHEIN_Camoucat_Lite
+python -m venv .venv
+& '.\.venv\Scripts\python.exe' -m pip install -r requirements.install.txt
+Copy-Item .\private\proxies.example.json .\private\proxies.json
+# Sau đó mở .\private\proxies.json và điền danh sách proxy US của bạn (file này đã nằm trong .gitignore).
+```
+
+### 4.5. Bước 4 — Cấu hình biến môi trường (`.env`)
 
 Copy file mẫu `.env.example` thành `.env` tại thư mục gốc `C:\dataproduct\.env` và điền thông tin nội bộ (**không bao giờ commit `.env`**):
 
@@ -137,7 +151,7 @@ SERPAPI_API_KEY=<optional>
 TAVILY_API_KEY=<optional>
 ```
 
-### 4.5. Bước 4 — Chuẩn bị trọng số & dữ liệu lớn (nếu mới clone từ Git)
+### 4.6. Bước 5 — Chuẩn bị trọng số & dữ liệu lớn (nếu mới clone từ Git)
 
 Để giữ repo gọn, các file nhị phân lớn đã được đưa vào `.gitignore`:
 - `KBTBridgeTrain_v5\v5_1_mm_temporal_bundle.pkl` (trọng số model v5.1)
@@ -158,9 +172,9 @@ Set-Location C:\dataproduct
 & 'C:\dataproduct\.venv\Scripts\python.exe' -u -X utf8 .\KBTBridgeTrain_v5\url_infer_app.py
 ```
 Mở trình duyệt tại **`http://127.0.0.1:8767`**:
-1. Dán **URL danh mục SHEIN** (hoặc tick chế độ chạy nhanh trên kho `5.149` mẫu có sẵn), chọn **Top-K** và **Ngày bán (`as_of`)**.
-2. Bấm chạy để nhận **Top-K từ Tầng 1 + Tầng 2**.
-3. *(Tùy chọn)* Khi muốn lọc sâu hơn, nhập số mẫu cần giữ (`keep_n`) và bấm **"Lọc tiếp bằng AI Agent Team (Tầng 3)"**, sau đó xuất CSV trực tiếp.
+1. Dán **URL danh mục / tìm kiếm SHEIN US**, chọn **Số trang**, **Top-K** và **Ngày bán (`as_of`)**.
+2. Bấm **1. Chạy Tầng 1+2** để cào URL, mã hóa ảnh/text và nhận **Top-K**.
+3. *(Tùy chọn)* Khi muốn lọc sâu hơn, nhập số mẫu cần giữ (`keep_n`) và bấm **"2. Lọc tiếp bằng AI Agent Team (Tầng 3)"**, sau đó xuất CSV trực tiếp. Toàn bộ log chạy được lưu tại `logs\url_infer\`.
 
 ### 5.2. UI Live Infer trên kho `5.149` mẫu đã cào — Port `8766`
 ```powershell

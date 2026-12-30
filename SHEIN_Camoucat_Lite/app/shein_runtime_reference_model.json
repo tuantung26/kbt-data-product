@@ -1,0 +1,15 @@
+{
+  "reference_model": "mobileclip2_s2",
+  "ordered_model": "dinov3_small_adapted",
+  "text_classifier": "vit_small_patch16_224.augreg_in21k",
+  "text_fallback_visual": "mobileclip2_s0",
+  "test_cases": 30,
+  "baseline_correct_sets": 24,
+  "candidate_correct_sets": 29,
+  "historical_cases": 20,
+  "baseline_historical_correct": 17,
+  "candidate_historical_correct": 17,
+  "cache_predictions_identical": true,
+  "live_pass_rate_not_established": true,
+  "source_model_card": "https://huggingface.co/timm/MobileCLIP2-S2-OpenCLIP"
+}

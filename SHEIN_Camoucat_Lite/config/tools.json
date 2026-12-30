@@ -1,0 +1,48 @@
+{
+  "domain": "us.shein.com",
+  "proxy_config": "private/proxies.json",
+  "profile_root": "profiles",
+  "listing": {
+    "profile": 2,
+    "max_pages": 20,
+    "delay": 2.5,
+    "timeout": 300,
+    "scroll_steps": 8,
+    "output_dir": "runs/crawl_results",
+    "output_prefix": "listing",
+    "timestamp_output": true,
+    "with_details": false
+  },
+  "detail": {
+    "mode": "input",
+    "input": "config/product_ids.txt",
+    "enrich_csv": "data_crawl.csv",
+    "workers": 1,
+    "start_profile": 1,
+    "delay": 2.5,
+    "timeout": 300,
+    "refresh_after_days": 0,
+    "limit": 0,
+    "output_dir": "runs/crawl_by_ids",
+    "output_file": ""
+  },
+  "stock": {
+    "input": "kbt_bridge_top3000_ids.csv",
+    "single_id": "",
+    "profile": 6,
+    "delay": 3.5,
+    "timeout": 300,
+    "limit": 0,
+    "output_dir": "runs/crawl_stock",
+    "output_file": "shein_stock_live"
+  },
+  "visual": {
+    "csv": "data_crawl.csv",
+    "output_dir": "runs/visual_ai",
+    "workers": 8,
+    "batch_size": 16,
+    "timeout": 20,
+    "device": "auto",
+    "force": false
+  }
+}

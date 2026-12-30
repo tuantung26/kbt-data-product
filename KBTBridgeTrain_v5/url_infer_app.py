@@ -44,12 +44,44 @@ ROOT = Path(r"C:\dataproduct")
 OUT_DIR = ROOT / "KBTBridgeTrain_v5"
 INFER_OUT_DIR = OUT_DIR / "infer_outputs"
 INFER_OUT_DIR.mkdir(parents=True, exist_ok=True)
+LOG_DIR = ROOT / "logs" / "url_infer"
+LOG_DIR.mkdir(parents=True, exist_ok=True)
+SERVER_LOG = LOG_DIR / "server.log"
 IMG_DIR = ROOT / "data" / "product_images"
 IMG_DIR.mkdir(parents=True, exist_ok=True)
 
-CAM_ROOT = Path(r"C:\SHEIN_Camoucat_Lite")
-CAM_PY = CAM_ROOT / ".venv" / "Scripts" / "python.exe"
+
+def _append_log(path: Path, msg: str) -> None:
+    ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    line = f"[{ts}] {msg}\n"
+    try:
+        with path.open("a", encoding="utf-8") as f:
+            f.write(line)
+    except Exception:
+        pass
+    print(f"[{ts}] {msg}", flush=True)
+
+CAM_ROOT = ROOT / "SHEIN_Camoucat_Lite"
+LEGACY_CAM_ROOT = Path(r"C:\SHEIN_Camoucat_Lite")
 CAM_CRAWL_SCRIPT = CAM_ROOT / "app" / "tools" / "shein_crawl_infer.py"
+
+
+def _resolve_cam_runtime() -> tuple[Path, Path, Path]:
+    """Resolve crawler python, proxies.json, and profiles dir (prefer repo, fallback to C:\\SHEIN_Camoucat_Lite)."""
+    cam_py = CAM_ROOT / ".venv" / "Scripts" / "python.exe"
+    if not cam_py.is_file():
+        leg_py = LEGACY_CAM_ROOT / ".venv" / "Scripts" / "python.exe"
+        cam_py = leg_py if leg_py.is_file() else Path(sys.executable)
+
+    proxy_cfg = CAM_ROOT / "private" / "proxies.json"
+    if not proxy_cfg.is_file() and (LEGACY_CAM_ROOT / "private" / "proxies.json").is_file():
+        proxy_cfg = LEGACY_CAM_ROOT / "private" / "proxies.json"
+
+    profile_root = CAM_ROOT / "profiles"
+    if not profile_root.is_dir() and (LEGACY_CAM_ROOT / "profiles").is_dir():
+        profile_root = LEGACY_CAM_ROOT / "profiles"
+
+    return cam_py, proxy_cfg, profile_root
 
 BUNDLE_PKL = OUT_DIR / "v5_1_mm_temporal_bundle.pkl"
 EMB_NPZ = OUT_DIR / "embeddings_v5_multimodal.npz"
@@ -125,7 +157,11 @@ class UrlInferAppState:
 
     def _prep_df_fields(self, df: pd.DataFrame, has_img: np.ndarray, cos_it: np.ndarray, pil: np.ndarray) -> None:
         df["title_clean"] = df["title"].fillna("").astype(str).str.strip()
-        df["shein_price"] = pd.to_numeric(df.get("price", np.nan), errors="coerce")
+        raw_price = pd.to_numeric(df.get("price", np.nan), errors="coerce")
+        if "currency" in df.columns:
+            cur = df["currency"].fillna("").astype(str).str.strip().str.upper()
+            raw_price = raw_price.where((cur == "") | (cur == "USD"), np.nan)
+        df["shein_price"] = raw_price
         df["ref_price_usd"] = df["shein_price"]
         df["shein_original_price"] = pd.to_numeric(df.get("original_price", np.nan), errors="coerce")
         df["shein_brand"] = df.get("brand", "").fillna("").astype(str)
@@ -295,6 +331,7 @@ class UrlInferAppState:
 
     def start_url_job(self, url: str, pages: int, top_k: int, as_of: str, use_existing: bool) -> str:
         jid = uuid.uuid4().hex[:10]
+        job_log = LOG_DIR / f"job_{jid}.log"
         self.jobs[jid] = {
             "job_id": jid,
             "status": "running",
@@ -304,27 +341,36 @@ class UrlInferAppState:
             "top_k": top_k,
             "as_of": as_of,
             "use_existing": use_existing,
+            "log_file": str(job_log),
             "l2_result": None,
             "l3_status": "idle",
             "l3_result": None,
             "error": "",
         }
+        _append_log(SERVER_LOG, f"START job={jid} use_existing={use_existing} pages={pages} top_k={top_k} as_of={as_of} url={url[:120]}")
+        _append_log(job_log, f"START job={jid} use_existing={use_existing} pages={pages} top_k={top_k} as_of={as_of} url={url}")
         threading.Thread(target=self._run_url_worker, args=(jid,), daemon=True).start()
         return jid
 
     def _run_url_worker(self, jid: str) -> None:
         job = self.jobs[jid]
+        job_log = Path(job["log_file"])
         try:
             if job["use_existing"] or not job["url"].strip():
                 job["stage"] = "Chạy Tầng 1 + Tầng 2 trên 5.149 SP đã cào..."
+                _append_log(job_log, job["stage"])
                 res = self._score_and_select_topk(self.cached_df, self.cached_E_mm, self.cached_E_txt, job["as_of"], job["top_k"], precomputed_a=True)
                 job["l2_result"] = res
                 job["status"] = "done"
                 job["stage"] = f"Hoàn tất Tầng 1+2: Chọn Top {len(res['items'])} từ {res['pool_total']:,} SP."
+                _append_log(job_log, job["stage"])
+                _append_log(SERVER_LOG, f"DONE job={jid} (existing) items={len(res['items'])}")
                 return
 
             # 1. Crawl URL via Camoucat shein_crawl_infer.py
-            job["stage"] = f"Bước 1/3: Đang cào {job['pages']} trang từ URL SHEIN (Camoucat)..."
+            max_p = max(1, min(20, int(job["pages"])))
+            job["stage"] = f"Bước 1/3: Đang cào {max_p} trang từ URL SHEIN (Camoucat)..."
+            _append_log(job_log, job["stage"])
             work_dir = Path(tempfile.gettempdir()) / f"kbt_url_job_{jid}"
             work_dir.mkdir(parents=True, exist_ok=True)
             cfg_path = work_dir / "crawl_cfg.json"
@@ -333,24 +379,42 @@ class UrlInferAppState:
                 "profile": 1,
                 "output_dir": str(work_dir),
                 "output_file": out_csv_name,
-                "pages": max(1, min(20, int(job["pages"]))),
-                "delay": 2.5,
-                "groups": [{"name": "url_job", "url": job["url"].strip(), "pages": max(1, min(20, int(job["pages"])))}],
+                "delay_seconds": 2.5,
+                "categories": [
+                    {
+                        "name": "url_job",
+                        "url": job["url"].strip(),
+                        "enabled": True,
+                        "max_pages": max_p,
+                    }
+                ],
             }
             cfg_path.write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
+            cam_py, proxy_cfg, profile_root = _resolve_cam_runtime()
+            cmd1 = [
+                str(cam_py), "-u", "-X", "utf8", str(CAM_CRAWL_SCRIPT),
+                "--config", str(cfg_path),
+                "--proxy-config", str(proxy_cfg),
+                "--profile-root", str(profile_root),
+            ]
+            _append_log(job_log, f"CMD1: {' '.join(cmd1)}")
             p1 = subprocess.run(
-                [str(CAM_PY), "-u", "-X", "utf8", str(CAM_CRAWL_SCRIPT), "--config", str(cfg_path)],
+                cmd1,
                 cwd=str(CAM_ROOT),
                 capture_output=True,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
                 timeout=600,
             )
+            _append_log(job_log, f"CMD1 exit={p1.returncode}\n--- STDOUT ---\n{p1.stdout}\n--- STDERR ---\n{p1.stderr}")
             crawled_csv = work_dir / out_csv_name
             if not crawled_csv.is_file() or crawled_csv.stat().st_size < 100:
-                raise RuntimeError(f"Crawl không thu được dữ liệu (exit {p1.returncode}): {(p1.stderr or p1.stdout)[-300:]}")
+                raise RuntimeError(f"Crawl không thu được dữ liệu (exit {p1.returncode}): {(p1.stderr or p1.stdout)[-400:]}")
 
             # 2. Extract Marqo-FashionSigLIP 768-d Multimodal embeddings for crawled CSV
             job["stage"] = "Bước 2/3: Đang tải ảnh & mã hóa Marqo-FashionSigLIP 768-d..."
+            _append_log(job_log, job["stage"])
             emb_out = work_dir / f"emb_{jid}.npz"
             helper_py = work_dir / "encode_url_batch.py"
             helper_py.write_text(
@@ -382,12 +446,16 @@ np.savez_compressed(r'{emb_out}', gids=np.array(gids, dtype=object), e_txt=e_txt
 """,
                 encoding="utf-8",
             )
-            p2 = subprocess.run([str(CAM_PY), "-u", "-X", "utf8", str(helper_py)], capture_output=True, text=True, timeout=900)
+            cmd2 = [str(cam_py), "-u", "-X", "utf8", str(helper_py)]
+            _append_log(job_log, f"CMD2: {' '.join(cmd2)}")
+            p2 = subprocess.run(cmd2, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900)
+            _append_log(job_log, f"CMD2 exit={p2.returncode}\n--- STDOUT ---\n{p2.stdout}\n--- STDERR ---\n{p2.stderr}")
             if p2.returncode != 0 or not emb_out.is_file():
-                raise RuntimeError(f"Encode SigLIP lỗi: {(p2.stderr or p2.stdout)[-300:]}")
+                raise RuntimeError(f"Encode SigLIP lỗi (exit {p2.returncode}): {(p2.stderr or p2.stdout)[-400:]}")
 
             # 3. Score with Layer 1 + Layer 2 Multimodal v5.1
             job["stage"] = "Bước 3/3: Đang chấm điểm Multimodal v5.1 & chọn Top-K..."
+            _append_log(job_log, job["stage"])
             df_u = pd.read_csv(crawled_csv, dtype=str).drop_duplicates("goods_id").reset_index(drop=True)
             ez = np.load(emb_out, allow_pickle=True)
             gid_map = {str(g): i for i, g in enumerate(ez["gids"].tolist())}
@@ -399,10 +467,16 @@ np.savez_compressed(r'{emb_out}', gids=np.array(gids, dtype=object), e_txt=e_txt
             job["l2_result"] = res
             job["status"] = "done"
             job["stage"] = f"Hoàn tất Tầng 1+2: Cào {len(df_u):,} SP → chọn Top {len(res['items'])}."
+            _append_log(job_log, job["stage"])
+            _append_log(SERVER_LOG, f"DONE job={jid} crawled={len(df_u)} top_k={len(res['items'])}")
         except Exception as e:
+            import traceback
+            tb = traceback.format_exc()
             job["status"] = "error"
             job["error"] = str(e)
             job["stage"] = f"Lỗi: {e}"
+            _append_log(job_log, f"ERROR: {e}\n{tb}")
+            _append_log(SERVER_LOG, f"ERROR job={jid}: {e} (see {job_log})")
 
     def start_layer3_debate(self, jid: str, keep_n: int) -> Dict[str, Any]:
         job = self.jobs.get(jid)

@@ -1,0 +1,7 @@
+# Danh sach goods_id SHEIN can cao (moi dong 1 ID, dong bat dau bang # se bi bo qua)
+# Sau khi dien ID va luu file, nhap dup CHAY_CRAWL_THEO_ID.cmd de chay.
+# Ban cung co the keo-tha bat ky file .txt hoac .csv chua ID vao CHAY_CRAWL_THEO_ID.cmd.
+
+422051940
+557651273
+502508393

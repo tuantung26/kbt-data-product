@@ -57,7 +57,17 @@ dashboard_31k/index.html
 KBT-SKILL/
 dataproduct/
 cralw-shein-optimizer/
-SHEIN_Camoucat_Lite/
+
+# SHEIN_Camoucat_Lite (source code tracked; secrets, profiles, runtime & large assets ignored)
+SHEIN_Camoucat_Lite/private/*
+!SHEIN_Camoucat_Lite/private/proxies.example.json
+SHEIN_Camoucat_Lite/profiles/
+SHEIN_Camoucat_Lite/runs/
+SHEIN_Camoucat_Lite/models/
+SHEIN_Camoucat_Lite/data/
+SHEIN_Camoucat_Lite/assets/
+SHEIN_Camoucat_Lite/.venv/
+SHEIN_Camoucat_Lite/*.csv
 
 # Local Claude state
 .claude/

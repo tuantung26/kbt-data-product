@@ -30,12 +30,8 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 text-xs pt-2 border-t border-slate-800">
         <div class="lg:col-span-6">
-          <label class="block text-slate-400 mb-1">URL SHEIN (để trống hoặc tick ô dưới để chạy nhanh trên 5.149 SP đã cào)</label>
+          <label class="block text-slate-400 mb-1">URL danh mục / tìm kiếm SHEIN US</label>
           <input id="shein-url" type="text" placeholder="https://us.shein.com/RecommendSelection/Women-Clothing-..." class="inp w-full px-3 py-2 rounded-lg font-mono text-xs" />
-          <label class="inline-flex items-center gap-2 mt-1.5 text-slate-300 cursor-pointer">
-            <input id="use-existing" type="checkbox" checked class="accent-indigo-500" />
-            <span>Chạy nhanh trên tập 5.149 SP đã cào sẵn (không cần chờ cào URL)</span>
-          </label>
         </div>
         <div class="lg:col-span-1">
           <label class="block text-slate-400 mb-1">Số trang</label>
@@ -91,13 +87,20 @@
 
     async function startL2() {
       const url = $("shein-url").value.trim();
-      const useExisting = $("use-existing").checked || !url;
+      if (!url) {
+        $("status-bar").classList.remove("hidden");
+        $("stage-txt").className = "font-medium text-rose-400";
+        $("stage-txt").textContent = "Vui lòng nhập URL SHEIN trước khi chạy.";
+        $("shein-url").focus();
+        return;
+      }
       $("btn-l2").disabled = true;
       $("btn-l2").textContent = "Đang chạy...";
       $("status-bar").classList.remove("hidden");
       $("l3-controls").classList.add("hidden");
       $("l3-tabs").classList.add("hidden");
       $("l3-stage-txt").classList.add("hidden");
+      $("stage-txt").className = "font-medium text-emerald-400";
       $("stage-txt").textContent = "Đang khởi tạo tiến trình...";
       $("grid").innerHTML = "";
 
@@ -109,7 +112,7 @@
           pages: Number($("pages").value || 3),
           top_k: Number($("top-k").value || 50),
           as_of: $("as-of").value || "2026-12-30",
-          use_existing: useExisting,
+          use_existing: false,
         }),
       });
       const d = await r.json();

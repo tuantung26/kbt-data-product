@@ -1,0 +1,16 @@
+{
+  "profile": 2,
+  "delay_seconds": 3.0,
+  "timeout_seconds": 300,
+  "scroll_steps": 8,
+  "output_dir": "runs/crawl_results",
+  "output_file": "data_infer.csv",
+  "categories": [
+    {
+      "name": "women_clothing_recommend",
+      "enabled": true,
+      "max_pages": 20,
+      "url": "https://us.shein.com/RecommendSelection/Women-Clothing-sc-017172961.html?ici=us_tab04navbar04&src_module=topcat&src_identifier=fc%3DWomen%20Clothing%60sc%3DWomen%20Clothing%60tc%3D0%60oc%3D0%60ps%3Dtab04navbar04%60jc%3DitemPicking_017172961&adp=&src_tab_page_id=page_home1798421786191&categoryJump=common:492203:shein:us_en:ios_!_0"
+    }
+  ]
+}

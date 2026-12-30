@@ -1,86 +1,37 @@
-# Hướng dẫn cào dữ liệu SHEIN (Camoucat)
+# Hướng dẫn sử dụng SHEIN Camoucat Toolbox
 
-Tài liệu này bổ sung cho [README.md](README.md) (file gốc của gói được giữ nguyên để không làm sai lệch kiểm tra toàn vẹn SHA-256 trong `KIEM_TRA_GOI.cmd` / `KIEM_TRA_MOI_TRUONG.cmd`).
+Tài liệu này hướng dẫn sử dụng bộ Tool tập trung (Web UI + CLI). File [README.md](README.md) gốc của gói được giữ nguyên để không làm sai lệch kiểm tra toàn vẹn SHA-256 (`KIEM_TRA_GOI.cmd` / `KIEM_TRA_MOI_TRUONG.cmd`).
 
 ---
 
-## 1. Cào danh sách sản phẩm theo danh mục (Nhanh — khuyên dùng)
+## 1. Khởi chạy nhanh (chọn 1 trong 2)
 
-Lấy trực tiếp từ trang danh mục SHEIN gồm các cột:
-`goods_id`, `title`, `price`, `original_price`, `rating`, `review_count`, `image`, `url`, `page`, `category_name`, `source_url`, `collected_at`.
+- **Giao diện Web Dashboard (khuyên dùng)**: Nhấp đúp **`MO_TOOL_WEB.cmd`** → tự mở `http://127.0.0.1:8787` trên trình duyệt.
+- **Menu dòng lệnh / CLI**: Nhấp đúp **`SHEIN_TOOL.cmd`** để mở menu chọn số `1..6`.
 
-### Bước 1: Chỉnh cấu hình trong `config/crawl_config.json`
-Mở file `config/crawl_config.json` bằng Notepad hoặc VS Code:
+---
 
-```json
-{
-  "profile": 1,
-  "delay_seconds": 2.0,
-  "timeout_seconds": 120,
-  "scroll_steps": 8,
-  "output_dir": "runs/crawl_results",
-  "categories": [
-    {
-      "name": "women_sexy_lingerie",
-      "enabled": true,
-      "max_pages": 20,
-      "url": "https://us.shein.com/Women-Sexy-Lingerie-Costumes-c-4292.html?..."
-    }
-  ]
-}
-```
+## 2. 4 Tool chính trong hệ thống
 
-- **`profile`**: Số thứ tự profile Camoucat dùng để chạy (mặc định `1`, dùng `profiles/profile_01/` và proxy slot 1 trong `private/proxies.json`).
-- **`categories`**: Có thể thêm nhiều danh mục cùng lúc:
-  - `name`: Tên tiền tố của file kết quả (viết không dấu, không khoảng trắng).
-  - `enabled`: `true` để chạy, `false` để tạm bỏ qua.
-  - `max_pages`: Số trang tối đa muốn lấy cho danh mục đó.
-  - `url`: Link trang danh mục / tìm kiếm trên SHEIN.
+| Tool | Chức năng | Lệnh CLI tương ứng |
+| --- | --- | --- |
+| **1. `listing`** | Cào nhanh trang danh mục / tìm kiếm (tên, giá, giá gốc, rating, số review, ảnh ngoài, link). | `.\.venv\Scripts\python.exe -I -X utf8 tool.py listing --url "..." --max-pages 20 --profile 2` |
+| **2. `detail`** | Cào chi tiết 24 cột từ danh sách ID (`.txt`/`.csv`) hoặc enrich trực tiếp vào `data_crawl.csv` (hỗ trợ 1 hoặc nhiều worker song song, auto-resume, snapshot backup). | `.\.venv\Scripts\python.exe -I -X utf8 tool.py detail --mode enrich --workers 5 --start-profile 6` |
+| **3. `stock`** | Cào tồn kho thực tế theo từng size, tổng tồn kho và trạng thái hết hàng. | `.\.venv\Scripts\python.exe -I -X utf8 tool.py stock --input kbt_bridge_top3000_ids.csv --profile 6` |
+| **4. `visual`** | Tải ảnh sản phẩm và tạo vector DINOv3 local (`runs/visual_ai/dinov3_embeddings.npz`). | `.\.venv\Scripts\python.exe -I -X utf8 tool.py visual --csv data_crawl.csv` |
 
-### Bước 2: Chạy 1-click
-Nhấp đúp mở **`CHAY_GOM_LINK.cmd`** (hoặc chạy bằng PowerShell):
-
+Xem nhanh trạng thái hệ thống, GPU, 20 profile và 10 file kết quả mới nhất:
 ```powershell
-.\.venv\Scripts\python.exe -I -X utf8 app\tools\shein_category_links.py --config config\crawl_config.json
+.\.venv\Scripts\python.exe -I -X utf8 tool.py status
 ```
 
-### Kết quả đầu ra
-- **Mỗi lần chạy tự tạo 1 file CSV mới theo thời gian**, không ghi đè dữ liệu cũ:
-  - `runs/crawl_results/<name>_YYYYMMDD_HHMMSS.csv` (UTF-8 BOM, mở thẳng bằng Excel không lỗi font)
-  - `runs/crawl_results/<name>_YYYYMMDD_HHMMSS.jsonl` (bản JSON từng dòng)
-- Dữ liệu chạy thử mẫu trước đó được lưu tại: `runs/crawl_results/demo.csv` (2,131 sản phẩm).
-
-> **Lưu ý về xác minh:** Script không tự động giải/vượt CAPTCHA. Nếu trình duyệt gặp trang xác minh (`/risk/`), cửa sổ dòng lệnh sẽ báo `WAITING_FOR_HUMAN_VERIFICATION` và chờ bạn hoàn tất xác minh thủ công trên cửa sổ Camoucat đang mở (trong thời gian `timeout_seconds`). Sau khi xác minh 1 lần, cookie sẽ được lưu trong `profiles/profile_XX/` cho các lần chạy sau.
+> **Lưu ý về xác minh:** Các tool không tự động giải/vượt CAPTCHA. Nếu trình duyệt gặp trang xác minh (`/risk/`), Web Dashboard sẽ hiện cảnh báo màu vàng và tạm dừng chờ bạn xác minh thủ công trực tiếp trên cửa sổ Camoucat đang mở; sau khi xác minh xong cookie được lưu vào `profiles/profile_XX/` để chạy tiếp.
 
 ---
 
-## 2. Cào chi tiết từng trang sản phẩm (khi cần thêm mô tả, màu, size, nhiều ảnh)
+## 3. Cấu trúc file gọn gàng
 
-Nếu bạn cần vào sâu từng link sản phẩm để lấy thêm `sku`, `brand`, `category`, `colors`, `sizes`, `images` (gallery), `description`:
-
-- **Cách nhanh**: Kéo-thả một file `.csv` bất kỳ từ `runs/crawl_results/` vào **`CHAY_CRAWL.cmd`**.
-- **Hoặc chạy bằng PowerShell** (khuyên dùng `--profiles 1` để tận dụng profile đã có phiên):
-
-```powershell
-.\.venv\Scripts\python.exe -I -X utf8 app\tools\shein_product_crawler.py `
-  --input "runs\crawl_results\demo.csv" `
-  --profiles 1 `
-  --delay 2 `
-  --output "runs\crawl_output"
-```
-
-Kết quả chi tiết lưu tại `runs/crawl_output/products.csv` và `runs/crawl_output/products.jsonl` (tự động bỏ qua các `goods_id` đã cào `OK` nếu chạy lại).
-
----
-
-## 3. Tóm tắt các file mới bổ sung trong thư mục
-
-| File | Chức năng |
-| --- | --- |
-| `config/crawl_config.json` | File cấu hình tập trung (link danh mục, số trang, profile, thư mục xuất). |
-| `CHAY_GOM_LINK.cmd` | Chạy nhanh cào danh mục theo `config/crawl_config.json`, tạo CSV mới theo thời gian. |
-| `CHAY_CRAWL.cmd` | Chạy cào chi tiết từng link sản phẩm (kéo-thả file CSV vào hoặc chạy mặc định). |
-| `app/tools/shein_category_links.py` | Script cào trang danh mục (lấy link, giá, giá gốc, rating, số review, ảnh). |
-| `app/tools/shein_product_crawler.py` | Script cào chi tiết từng trang sản phẩm theo hàng đợi. |
-| `app/shein_product_extractor.py` | Bộ đọc input CSV/JSON, trích xuất DOM/JSON-LD và xuất CSV/JSONL. |
-| `runs/crawl_results/demo.csv` | File kết quả mẫu từ lần chạy 20 trang đầu tiên. |
+- **Điểm vào chính**: `MO_TOOL_WEB.cmd`, `SHEIN_TOOL.cmd`, `tool.py`
+- **Cấu hình**: `config/tools.json` (mặc định 4 tool), `config/crawl_config.json` (URL danh mục mặc định), `config/product_ids.txt` (ID mẫu)
+- **Lõi & Web UI**: `app/tool_core.py`, `app/tool_web.py`, `app/web_ui/index.html`
+- **Thư mục kết quả**: `runs/crawl_results/`, `runs/crawl_by_ids/`, `runs/crawl_stock/`, `runs/visual_ai/`, và file master `data_crawl.csv`

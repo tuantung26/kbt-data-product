@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SHEIN Camoucat Toolbox</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --sidebar: #111827;
+      --panel: #1e293b;
+      --panel-2: #0b1220;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text); display: flex; min-height: 100vh;
+    }
+    aside {
+      width: 250px; background: var(--sidebar); border-right: 1px solid var(--border);
+      padding: 20px 14px; display: flex; flex-direction: column; gap: 6px; flex-shrink: 0;
+    }
+    .brand { font-size: 17px; font-weight: 700; color: var(--accent); padding: 4px 10px 14px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+    .brand small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; margin-top: 2px; }
+    .nav-btn {
+      background: transparent; border: 1px solid transparent; color: var(--text);
+      text-align: left; padding: 10px 12px; border-radius: 8px; cursor: pointer;
+      font-size: 14px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-btn:hover { background: #1f2937; }
+    .nav-btn.active { background: #1e3a5f; border-color: var(--accent); color: #fff; font-weight: 600; }
+    .sys-pill {
+      margin-top: auto; background: var(--panel-2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px; font-size: 12px; color: var(--muted); line-height: 1.6;
+    }
+    main { flex: 1; padding: 22px 26px; overflow-y: auto; max-width: 1280px; }
+    h1 { margin: 0 0 6px; font-size: 22px; }
+    .sub { color: var(--muted); margin: 0 0 18px; font-size: 13.5px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px 20px; margin-bottom: 18px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    label { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    input, select, textarea {
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 9px 11px; font-size: 13.5px; font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .btn {
+      background: var(--accent-dark); color: #fff; border: none; border-radius: 8px;
+      padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .btn:hover { background: #0369a1; }
+    .btn-danger { background: #b91c1c; }
+    .btn-danger:hover { background: #991b1b; }
+    .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); padding: 7px 12px; font-size: 13px; }
+    .btn-ghost:hover { background: #334155; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    }
+    .b-running { background: rgba(56,189,248,.18); color: var(--accent); }
+    .b-waiting_verification { background: rgba(245,158,11,.22); color: var(--warn); }
+    .b-completed { background: rgba(34,197,94,.2); color: var(--ok); }
+    .b-failed, .b-stopped { background: rgba(239,68,68,.2); color: var(--err); }
+    .alert-verify {
+      background: rgba(245,158,11,.15); border: 1px solid var(--warn); color: #fde68a;
+      padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; font-size: 13.5px; display: none;
+    }
+    .log-box {
+      background: #020617; border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px; height: 240px; overflow-y: auto; font-family: Consolas, monospace;
+      font-size: 12px; line-height: 1.5; color: #cbd5e1; white-space: pre-wrap; word-break: break-all;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { color: var(--muted); font-weight: 600; background: var(--panel-2); position: sticky; top: 0; }
+    .table-wrap { max-height: 360px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
+    .stat-box {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 14px; min-width: 110px;
+    }
+    .stat-box small { display: block; color: var(--muted); font-size: 11.5px; }
+    .stat-box strong { font-size: 18px; }
+    .check-row { display: flex; align-items: center; gap: 8px; margin: 6px 0 12px; font-size: 13.5px; }
+    .check-row input { width: auto; }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="brand">
+      SHEIN Toolbox
+      <small>Camoucat Local UI</small>
+    </div>
+    <button class="nav-btn active" onclick="switchTab('listing', this)">1. Cào Danh Mục / Search</button>
+    <button class="nav-btn" onclick="switchTab('detail', this)">2. Cào Chi Tiết ID</button>
+    <button class="nav-btn" onclick="switchTab('stock', this)">3. Cào Tồn Kho (Stock)</button>
+    <button class="nav-btn" onclick="switchTab('visual', this)">4. Visual AI (DINOv3)</button>
+    <button class="nav-btn" onclick="switchTab('files', this)">5. File Kết Quả & Xem CSV</button>
+    <button class="nav-btn" onclick="switchTab('system', this)">6. Profile & Hệ Thống</button>
+
+    <div class="sys-pill" id="sysPill">Đang tải thông tin...</div>
+  </aside>
+
+  <main>
+    <!-- TAB 1: LISTING -->
+    <section id="tab-listing" class="tab-pane active">
+      <h1>1. Cào Danh Mục / Tìm Kiếm (Nhanh)</h1>
+      <p class="sub">Lấy tên, giá bán, giá gốc, rating, số review, ảnh chính và link trực tiếp ngoài trang danh sách (~3 phút / 20 trang).</p>
+      <div class="card">
+        <div class="field">
+          <label>URL danh mục hoặc trang tìm kiếm SHEIN (để trống sẽ lấy URL trong config/crawl_config.json)</label>
+          <input id="l_url" placeholder="https://us.shein.com/..." />
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Tên nhóm / tiền tố file</label>
+            <input id="l_name" value="shein_listing" />
+          </div>
+          <div class="field">
+            <label>Số trang tối đa</label>
+            <input id="l_max_pages" type="number" min="1" max="100" value="20" />
+          </div>
+          <div class="field">
+            <label>Profile (1..20)</label>
+            <input id="l_profile" type="number" min="1" max="20" value="2" />
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Delay giữa các trang (giây)</label>
+            <input id="l_delay" type="number" step="0.5" min="0" value="2.5" />
+          </div>
+          <div class="field">
+            <label>Tên file CSV (tùy chọn)</label>
+            <input id="l_output_file" placeholder="Để trống = tự đặt theo tên + thời gian" />
+          </div>
+          <div class="field">
+            <label>Timeout chờ xác minh (giây)</label>
+            <input id="l_timeout" type="number" min="30" value="300" />
+          </div>
+        </div>
+        <div class="check-row">
+          <input id="l_timestamp" type="checkbox" checked />
+          <label for="l_timestamp" style="margin:0;color:var(--text);font-weight:400;">Tự gắn thời gian vào tên file để không ghi đè lần chạy trước</label>
+        </div>
+        <div class="row">
+          <button class="btn" onclick="startListing()">▶ Bắt đầu cào danh mục</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DETAIL -->
+    <section id="tab-detail" class="tab-pane">
+      <h1>2. Cào Chi Tiết Theo ID / Enrich Master CSV</h1>
+      <p class="sub">Lấy đủ 24 cột (mô tả, màu, size, ảnh gallery, SKU, brand...). Hỗ trợ 1 hoặc nhiều worker song song (auto-resume + atomic merge).</p>
+      <div class="card">
+        <div class="grid-2">
+          <div class="field">
+            <label>Chế độ chạy</label>
+            <select id="d_mode" onchange="toggleDetailMode()">
+              <option value="input">Cào từ file danh sách ID / CSV riêng</option>
+              <option value="enrich">Enrich trực tiếp vào Master CSV (data_crawl.csv)</option>
+            </select>
+          </div>
+          <div class="field" id="d_input_wrap">
+            <label>File danh sách ID (.txt / .csv)</label>
+            <select id="d_input"></select>
+          </div>
+          <div class="field" id="d_enrich_wrap" style="display:none;">
+            <label>File Master CSV cần enrich</label>
+            <input id="d_enrich_csv" value="data_crawl.csv" />
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Số worker song song (1..20)</label>
+            <input id="d_workers" type="number" min="1" max="20" value="1" />
+          </div>
+          <div class="field">
+            <label>Profile bắt đầu (1..20)</label>
+            <input id="d_start_profile" type="number" min="1" max="20" value="1" />
+          </div>
+          <div class="field">
+            <label>Delay mỗi sản phẩm (giây)</label>
+            <input id="d_delay" type="number" step="0.5" min="0" value="2.5" />
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Tên file output (chế độ input, để trống = theo thời gian)</label>
+            <input id="d_output_file" placeholder="Ví dụ: kbt_batch_moi" />
+          </div>
+          <div class="field">
+            <label>Refresh record cũ hơn N ngày (0 = không)</label>
+            <input id="d_refresh" type="number" min="0" value="0" />
+          </div>
+          <div class="field">
+            <label>Giới hạn số OK (0 = không giới hạn, chỉ 1 worker)</label>
+            <input id="d_limit" type="number" min="0" value="0" />
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn" onclick="startDetail()">▶ Bắt đầu cào chi tiết</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: STOCK -->
+    <section id="tab-stock" class="tab-pane">
+      <h1>3. Cào Tồn Kho Thực Tế (Stock)</h1>
+      <p class="sub">Đọc tồn kho theo từng size, tổng tồn kho và trạng thái hết hàng từ F12 Network + SSR + DOM.</p>
+      <div class="card">
+        <div class="grid-2">
+          <div class="field">
+            <label>File danh sách ID (.csv / .txt)</label>
+            <select id="s_input"></select>
+          </div>
+          <div class="field">
+            <label>Hoặc test nhanh 1 goods_id lẻ (ghi đè file trên)</label>
+            <input id="s_single_id" placeholder="Ví dụ: 529222900" />
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Profile (1..20)</label>
+            <input id="s_profile" type="number" min="1" max="20" value="6" />
+          </div>
+          <div class="field">
+            <label>Delay (giây)</label>
+            <input id="s_delay" type="number" step="0.5" min="0" value="3.5" />
+          </div>
+          <div class="field">
+            <label>Tên file output (không cần .csv)</label>
+            <input id="s_output_file" value="shein_stock_live" />
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn" onclick="startStock()">▶ Bắt đầu cào tồn kho</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: VISUAL AI -->
+    <section id="tab-visual" class="tab-pane">
+      <h1>4. Visual AI — DINOv3 Embedding Local</h1>
+      <p class="sub">Tải ảnh sản phẩm và trích xuất vector hình ảnh bằng DINOv3 offline (tự dùng GPU CUDA nếu có).</p>
+      <div class="card">
+        <div class="grid-2">
+          <div class="field">
+            <label>File CSV cần tạo embedding</label>
+            <select id="v_csv"></select>
+          </div>
+          <div class="field">
+            <label>Thiết bị suy luận</label>
+            <select id="v_device">
+              <option value="auto">Tự động (GPU nếu có)</option>
+              <option value="cuda">CUDA (GPU)</option>
+              <option value="cpu">CPU</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Luồng tải ảnh (workers)</label>
+            <input id="v_workers" type="number" min="1" max="32" value="8" />
+          </div>
+          <div class="field">
+            <label>Batch size model</label>
+            <input id="v_batch" type="number" min="1" max="128" value="16" />
+          </div>
+          <div class="field">
+            <label>Thư mục xuất</label>
+            <input id="v_output" value="runs/visual_ai" />
+          </div>
+        </div>
+        <div class="check-row">
+          <input id="v_force" type="checkbox" />
+          <label for="v_force" style="margin:0;color:var(--text);font-weight:400;">Tính lại cả các dòng đã có ai_visual_status=ok (--force)</label>
+        </div>
+        <div class="row">
+          <button class="btn" onclick="startVisual()">▶ Chạy Visual AI (DINOv3)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: FILES -->
+    <section id="tab-files" class="tab-pane">
+      <h1>5. File Kết Quả & Xem Nhanh CSV</h1>
+      <p class="sub">Danh sách các file CSV / NPZ mới nhất trong thư mục làm việc.</p>
+      <div class="card">
+        <div class="row" style="margin-bottom:12px;">
+          <button class="btn btn-ghost" onclick="refreshState()">↻ Làm mới danh sách</button>
+          <button class="btn btn-ghost" onclick="openFolder('runs')">📂 Mở thư mục runs/</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>File</th><th>Dung lượng</th><th>Cập nhật</th><th>Thao tác</th></tr></thead>
+            <tbody id="filesBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card" id="previewCard" style="display:none;">
+        <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+          <strong id="previewTitle">Xem nhanh CSV</strong>
+          <button class="btn btn-ghost" onclick="document.getElementById('previewCard').style.display='none'">Đóng</button>
+        </div>
+        <div class="table-wrap">
+          <table id="previewTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: SYSTEM -->
+    <section id="tab-system" class="tab-pane">
+      <h1>6. Profile Camoucat & Trạng Thái Hệ Thống</h1>
+      <p class="sub">Theo dõi các profile đã khởi tạo cookie/fingerprint và số slot proxy sẵn sàng (không hiển thị thông tin đăng nhập proxy).</p>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Profile</th><th>Proxy Slot</th><th>Đã khởi tạo</th><th>Fingerprint</th><th>Dùng gần nhất</th></tr></thead>
+            <tbody id="profilesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE JOB MONITOR (Always visible at bottom) -->
+    <section class="card" id="monitorCard">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px;">
+        <div class="row">
+          <strong style="font-size:15px;">Theo dõi tiến trình (Live Job Monitor)</strong>
+          <select id="jobSelect" onchange="selectJob(this.value)" style="min-width:260px;"></select>
+        </div>
+        <div class="row">
+          <span id="jobBadge" class="badge b-completed" style="display:none;"></span>
+          <button id="stopBtn" class="btn btn-danger" style="display:none;padding:7px 14px;font-size:13px;" onclick="stopActiveJob()">■ Dừng Job</button>
+          <button id="openOutBtn" class="btn btn-ghost" style="display:none;" onclick="openJobOutput()">📂 Mở vị trí Output</button>
+        </div>
+      </div>
+
+      <div id="verifyAlert" class="alert-verify">
+        ⚠ Trình duyệt đang gặp trang xác minh (<b>/risk/</b>). Vui lòng chuyển sang cửa sổ <b>Camoucat</b> đang mở và hoàn tất xác minh thủ công — tool sẽ tự chạy tiếp ngay sau đó.
+      </div>
+
+      <div class="row" style="margin-bottom:12px;">
+        <div class="stat-box"><small>Thành công (OK)</small><strong id="stOk">0</strong></div>
+        <div class="stat-box"><small>Lỗi / Bỏ qua</small><strong id="stFail">0</strong></div>
+        <div class="stat-box"><small>Trang đã lấy</small><strong id="stPages">0</strong></div>
+        <div class="stat-box" style="flex:1;"><small>File Output dự kiến</small><strong id="stOut" style="font-size:13px;font-weight:600;">—</strong></div>
+      </div>
+
+      <div class="log-box" id="logBox">Chưa có job nào đang chạy. Chọn một tool ở trên và nhấn Bắt đầu.</div>
+    </section>
+  </main>
+
+  <script>
+    let STATE = null;
+    let ACTIVE_JOB_ID = null;
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    function toggleDetailMode() {
+      const m = document.getElementById('d_mode').value;
+      document.getElementById('d_input_wrap').style.display = m === 'input' ? '' : 'none';
+      document.getElementById('d_enrich_wrap').style.display = m === 'enrich' ? '' : 'none';
+    }
+
+    function fmtSize(bytes) {
+      if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+      return (bytes / 1024).toFixed(1) + ' KB';
+    }
+
+    function fillSelect(elId, files, defaultVal) {
+      const sel = document.getElementById(elId);
+      const cur = sel.value || defaultVal || '';
+      sel.innerHTML = '';
+      for (const f of files) {
+        const opt = document.createElement('option');
+        opt.value = f.path;
+        opt.textContent = `${f.path} (${fmtSize(f.size_bytes)})`;
+        sel.appendChild(opt);
+      }
+      if (cur && [...sel.options].some(o => o.value === cur)) sel.value = cur;
+    }
+
+    async function refreshState() {
+      const res = await fetch('/api/state');
+      STATE = await res.json();
+      const s = STATE.status;
+      document.getElementById('sysPill').innerHTML =
+        `<b>GPU:</b> ${s.gpu || 'CPU'} (${s.cuda_available ? 'CUDA OK' : 'CPU'})<br>` +
+        `<b>Proxy slots:</b> ${s.proxy_slots}<br>` +
+        `<b>Profiles sẵn sàng:</b> ${s.profiles_initialized}/${s.profiles_total}<br>` +
+        `<b>Master CSV:</b> ${s.master_csv_exists ? s.master_csv_mb + ' MB' : 'Chưa có'}`;
+
+      const cfg = STATE.config || {};
+      const crawlCfg = STATE.crawl_config || {};
+      if (!document.getElementById('l_url').value && crawlCfg.categories && crawlCfg.categories[0]) {
+        document.getElementById('l_url').value = crawlCfg.categories[0].url || '';
+        document.getElementById('l_name').value = crawlCfg.categories[0].name || 'shein_listing';
+        document.getElementById('l_max_pages').value = crawlCfg.categories[0].max_pages || 20;
+        document.getElementById('l_profile').value = crawlCfg.profile || 2;
+      }
+
+      fillSelect('d_input', STATE.inputs, cfg.detail?.input || 'config/product_ids.txt');
+      fillSelect('s_input', STATE.inputs, cfg.stock?.input || 'kbt_bridge_top3000_ids.csv');
+      fillSelect('v_csv', STATE.outputs.filter(x => x.ext === '.csv'), cfg.visual?.csv || 'data_crawl.csv');
+
+      const fb = document.getElementById('filesBody');
+      fb.innerHTML = STATE.outputs.map(f => `
+        <tr>
+          <td><code>${f.path}</code></td>
+          <td>${fmtSize(f.size_bytes)}</td>
+          <td>${f.modified}</td>
+          <td class="row">
+            ${f.ext === '.csv' ? `<button class="btn btn-ghost" onclick="previewFile('${f.path}')">Xem</button>` : ''}
+            <a class="btn btn-ghost" style="text-decoration:none;" href="/api/download?path=${encodeURIComponent(f.path)}">Tải</a>
+            <button class="btn btn-ghost" onclick="openFolder('${f.path}')">Thư mục</button>
+          </td>
+        </tr>
+      `).join('');
+
+      const pb = document.getElementById('profilesBody');
+      pb.innerHTML = STATE.profiles.map(p => `
+        <tr>
+          <td><b>Profile ${String(p.profile).padStart(2, '0')}</b></td>
+          <td>${p.has_proxy ? 'Có (Slot ' + p.profile + ')' : 'Chưa có'}</td>
+          <td>${p.initialized ? '✅ Đã tạo' : '— Chưa chạy'}</td>
+          <td>${p.has_fingerprint ? '✅ Có' : '—'}</td>
+          <td>${p.last_used || '—'}</td>
+        </tr>
+      `).join('');
+
+      updateJobList(STATE.jobs);
+    }
+
+    function updateJobList(jobs) {
+      const sel = document.getElementById('jobSelect');
+      const prev = ACTIVE_JOB_ID || sel.value;
+      sel.innerHTML = jobs.length
+        ? jobs.map(j => `<option value="${j.job_id}">${j.tool_title} — ${j.status} (${j.job_id.slice(-6)})</option>`).join('')
+        : '<option value="">— Chưa có job —</option>';
+      if (prev && jobs.some(j => j.job_id === prev)) {
+        sel.value = prev;
+        ACTIVE_JOB_ID = prev;
+      } else if (jobs.length) {
+        ACTIVE_JOB_ID = jobs[0].job_id;
+        sel.value = ACTIVE_JOB_ID;
+      }
+    }
+
+    function selectJob(id) {
+      ACTIVE_JOB_ID = id || null;
+      pollActiveJob();
+    }
+
+    async function launchTool(tool, params) {
+      const res = await fetch('/api/jobs/start', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tool, params, save_defaults: true }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        alert('Lỗi khởi chạy: ' + (data.error || res.statusText));
+        return;
+      }
+      ACTIVE_JOB_ID = data.job.job_id;
+      await refreshState();
+      renderJob(data.job);
+    }
+
+    function startListing() {
+      launchTool('listing', {
+        url: document.getElementById('l_url').value.trim(),
+        name: document.getElementById('l_name').value.trim(),
+        max_pages: Number(document.getElementById('l_max_pages').value),
+        profile: Number(document.getElementById('l_profile').value),
+        delay: Number(document.getElementById('l_delay').value),
+        timeout: Number(document.getElementById('l_timeout').value),
+        output_file: document.getElementById('l_output_file').value.trim(),
+        timestamp_output: document.getElementById('l_timestamp').checked,
+      });
+    }
+
+    function startDetail() {
+      launchTool('detail', {
+        mode: document.getElementById('d_mode').value,
+        input: document.getElementById('d_input').value,
+        enrich_csv: document.getElementById('d_enrich_csv').value.trim(),
+        workers: Number(document.getElementById('d_workers').value),
+        start_profile: Number(document.getElementById('d_start_profile').value),
+        delay: Number(document.getElementById('d_delay').value),
+        output_file: document.getElementById('d_output_file').value.trim(),
+        refresh_after_days: Number(document.getElementById('d_refresh').value),
+        limit: Number(document.getElementById('d_limit').value),
+      });
+    }
+
+    function startStock() {
+      launchTool('stock', {
+        input: document.getElementById('s_input').value,
+        single_id: document.getElementById('s_single_id').value.trim(),
+        profile: Number(document.getElementById('s_profile').value),
+        delay: Number(document.getElementById('s_delay').value),
+        output_file: document.getElementById('s_output_file').value.trim(),
+      });
+    }
+
+    function startVisual() {
+      launchTool('visual', {
+        csv: document.getElementById('v_csv').value,
+        device: document.getElementById('v_device').value,
+        workers: Number(document.getElementById('v_workers').value),
+        batch_size: Number(document.getElementById('v_batch').value),
+        output_dir: document.getElementById('v_output').value.trim(),
+        force: document.getElementById('v_force').checked,
+      });
+    }
+
+    async function stopActiveJob() {
+      if (!ACTIVE_JOB_ID) return;
+      await fetch('/api/jobs/stop', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ job_id: ACTIVE_JOB_ID }),
+      });
+      pollActiveJob();
+    }
+
+    async function openFolder(path) {
+      await fetch('/api/open-folder', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ path }),
+      });
+    }
+
+    function openJobOutput() {
+      const out = document.getElementById('stOut').textContent;
+      if (out && out !== '—') openFolder(out);
+    }
+
+    async function previewFile(path) {
+      const res = await fetch('/api/preview?path=' + encodeURIComponent(path) + '&limit=25');
+      const data = await res.json();
+      if (!res.ok) { alert(data.error); return; }
+      document.getElementById('previewCard').style.display = 'block';
+      document.getElementById('previewTitle').textContent = `${data.path} — Hiển thị ${data.showing} / ${data.total_rows} dòng`;
+      const head = '<thead><tr>' + data.columns.map(c => `<th>${c}</th>`).join('') + '</tr></thead>';
+      const body = '<tbody>' + data.rows.map(r => '<tr>' + data.columns.map(c => `<td>${(r[c] ?? '').replace(/</g,'&lt;')}</td>`).join('') + '</tr>').join('') + '</tbody>';
+      document.getElementById('previewTable').innerHTML = head + body;
+    }
+
+    function renderJob(job) {
+      if (!job) return;
+      const badge = document.getElementById('jobBadge');
+      badge.style.display = 'inline-block';
+      badge.className = 'badge b-' + job.status;
+      const labels = {
+        running: 'Đang chạy',
+        waiting_verification: 'Cần xác minh thủ công!',
+        completed: 'Hoàn tất',
+        failed: 'Lỗi (exit ' + job.exit_code + ')',
+        stopped: 'Đã dừng',
+      };
+      badge.textContent = labels[job.status] || job.status;
+
+      const isActive = job.status === 'running' || job.status === 'waiting_verification';
+      document.getElementById('stopBtn').style.display = isActive ? 'inline-block' : 'none';
+      document.getElementById('verifyAlert').style.display = job.status === 'waiting_verification' ? 'block' : 'none';
+      document.getElementById('openOutBtn').style.display = job.expected_output ? 'inline-block' : 'none';
+
+      document.getElementById('stOk').textContent = job.stats?.ok ?? 0;
+      document.getElementById('stFail').textContent = job.stats?.failed ?? 0;
+      document.getElementById('stPages').textContent = job.stats?.pages ?? 0;
+      document.getElementById('stOut').textContent = job.expected_output || '—';
+
+      const box = document.getElementById('logBox');
+      const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
+      box.textContent = (job.logs && job.logs.length) ? job.logs.join('\n') : 'Đang khởi chạy tiến trình...';
+      if (atBottom) box.scrollTop = box.scrollHeight;
+    }
+
+    async function pollActiveJob() {
+      if (!ACTIVE_JOB_ID) return;
+      try {
+        const res = await fetch('/api/jobs/' + encodeURIComponent(ACTIVE_JOB_ID));
+        if (!res.ok) return;
+        const data = await res.json();
+        renderJob(data.job);
+      } catch (_) {}
+    }
+
+    refreshState();
+    setInterval(pollActiveJob, 1500);
+    setInterval(refreshState, 10000);
+  </script>
+</body>
+</html>

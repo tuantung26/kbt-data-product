@@ -1,0 +1,437 @@
+{
+  "source": "C:\\Users\\KBT T2\\Desktop\\Dự án\\Cào dữ liệu\\shein-link-finder\\output\\shein_2027_batch3_100_links.csv",
+  "profiles": 20,
+  "tabs_per_profile": 1,
+  "extension_version": "0.3.0",
+  "source_counts": {
+    "source_rows": 700,
+    "unique_product_ids": 588,
+    "selected_unique_products": 20
+  },
+  "products": [
+    {
+      "group": "Nhom 7: Pilates & Studio Accessories",
+      "keyword": "pilates non slip grip socks",
+      "exists_on_shein": "True",
+      "link_type": "product",
+      "goods_id": "16374267",
+      "price_hint_usd": "",
+      "title": "ELUTONG Pilates Non Slip Grip Socks For Women 4 Pairs Yoga ...",
+      "url": "https://us.shein.com/ELUTONG-Pilates-Non-Slip-Grip-Socks-For-Women-4-Pairs-Yoga-Barre-Ballet-Workout-Hospital-Grippy-Sock-p-16374267.html",
+      "snippet": "ELUTONG Pilates Non Slip Grip Socks For Women 4 Pairs Yoga Barre Ballet Workout Hospital Grippy Sock- Athletic Socks at SHEIN.",
+      "engine": "bing",
+      "checked_at_utc": "2026-12-25T04:46:06Z",
+      "selection_index": 1,
+      "source_row": 1
+    },
+    {
+      "group": "Nhom 7: Pilates & Studio Accessories",
+      "keyword": "pilates non slip grip socks",
+      "exists_on_shein": "True",
+      "link_type": "product",
+      "goods_id": "568611115",
+      "price_hint_usd": "",
+      "title": "1/5 Pairs Women's Pilates Non-Slip Socks, Pilates Sticky ...",
+      "url": "https://us.shein.com/1-5-Pairs-Women-s-Pilates-Non-Slip-Socks-Pilates-Sticky-Socks-Grip-Yoga-Socks-Grip-Sports-Socks-Multiple-Colors-Available-p-568611115.html",
+      "snippet": "Free Returns Free Shipping . 1/5 Pairs Women's Pilates Non-Slip Socks, Pilates Sticky Socks, Grip Yoga Socks, Grip Sports Socks, Multiple Colors Available- Women Sports Socks at SHEIN.",
+      "engine": "bing",
+      "checked_at_utc": "2026-12-25T04:46:06Z",
+      "selection_index": 2,
+      "source_row": 2
+    },
+    {
+      "group": "Nhom 7: Pilates & Studio Accessories",
+      "keyword": "pilates non slip grip socks",
+      "exists_on_shein": "True",
+      "link_type": "product",
+      "goods_id": "179576840",
+      "price_hint_usd": "",
+      "title": "8 Pairs Pilates Non-Slip Socks, Women's Pilates Grip Socks ...",
+      "url": "https://us.shein.com/8-Pairs-Pilates-Non-Slip-Socks-Women-s-Pilates-Grip-Socks-Sticky-Yoga-Socks-With-Grip-Athletic-Socks-Black-White-Pink-All-Season-p-179576840.html",
+      "snippet": "8 Pairs Pilates Non-Slip Socks, Women's Pilates Grip Socks, Sticky Yoga Socks With Grip, Athletic Socks, Black White Pink, All Season",
+      "engine": "bing",
+      "checked_at_utc": "2026-12-25T04:46:06Z",
+      "selection_index": 3,
+      "source_row": 3
+    },
+    {
+      "group": "Nhom 7: Pilates & Studio Accessories",
+      "keyword": "pilates non slip grip socks",
+      "exists_on_shein": "True",
+      "link_type": "product",
+      "goods_id": "50441778",
+      "price_hint_usd": "",
+      "title": "3 Pairs Multi-Style, Multi-Color Pilates Five Finger Non-Slip ...",
+      "url": "https://us.shein.com/3-Pairs-Multi-Style-Multi-Color-Pilates-Five-Finger-Non-Slip-Yoga-Socks-Women-Pilates-Grip-Socks-Yoga-And-Workout-Grip-Socks-In-Black-White-And-Grey-Yoga-Socks-With-Adhesion-And-Breathability-Suitable-For-Ballet-And-Yoga-Washable-Breathable-Soft-p-50441778.html",
+      "snippet": "Designed For Yoga And Fitness, 3cm Thick, Can Be Used As Yoga Mat. Suitable For Gym, Home Workout, Yoga, Sports, Outdoor Activities, Pilates, Etc. A Great Gift For Friends.",
+      "engine": "bing",
+      "checked_at_utc": "2026-12-25T04:46:06Z",
+      "selection_index": 4,
+      "source_row": 4
+    },
+    {
+      "group": "Nhom 7: Pilates & Studio Accessories",
+      "keyword": "pilates non slip grip socks",
+      "exists_on_shein": "True",
+      "link_type": "product",
+      "goods_id": "41985302",
+      "price_hint_usd": "",
+      "title": "4 Pairs Women's Pilates Non-Slip Socks, Pilates Sticky Socks ...",
+      "url": "https://us.shein.com/4-Pairs-Women-s-Pilates-Non-Slip-Socks-Pilates-Sticky-Socks-With-Grip-Toes-For-Yoga-Running-And-Workout-Gym-Fall-p-41985302.html",
+      "snippet": "Free Returns Free Shipping . 4 Pairs Women's Pilates Non-Slip Socks, Pilates Sticky Socks With Grip Toes For Yoga, Running And Workout, Gym, Fall- Women Sports Socks at SHEIN.",
+      "engine": "bing",
+      "checked_at_utc": "2026-12-25T04:46:06Z",
+      "selection_index": 5,
+      "source_row": 5
+    },
+    {
+      "group": "Nhom 7: Pilates & Studio Accessories",
+      "keyword": "pilates non slip grip socks",
+      "exists_on_shein": "True",
+      "link_type": "product",
+      "goods_id": "50336772",
+      "price_hint_usd": "",
+      "title": "3 Pairs Pilates Non-Slip Socks, Women Pilates Anti-Slip Socks ...",
+      "url": "https://us.shein.com/3-Pairs-Pilates-Non-Slip-Socks-Women-Pilates-Anti-Slip-Socks-Pilates-Sticky-Socks-With-Grip-Yoga-Grip-Socks-With-Traction-For-Sports-For-Gym-Fall-p-50336772.html",
+      "snippet": "Women Sports Socks / 3 Pairs Pilates Non-Slip Socks, Women Pilates Anti-Slip Socks, Pilates Sticky Socks With Grip, Yoga Grip Socks With Traction For Sports, For Gym, Fall",
+      "engine": "bing",
+      "checked_at_utc": "2026-12-25T04:46:06Z",
+      "selection_index": 6,
+      "source_row": 6
+    },
+    {
+      "group": "Nhom 7: Pilates & Studio Accessories",
+      "keyword": "pilates non slip grip socks",
+      "exists_on_shein": "True",
+      "link_type": "product",
+      "goods_id": "43483114",
+      "price_hint_usd": "",
+      "title": "2 Pairs Women Pilates Non-Slip Socks, Pilates Sticky Socks ...",
+      "url": "https://us.shein.com/2-Pairs-Women-Pilates-Non-Slip-Socks-Pilates-Sticky-Socks-Grip-Yoga-Socks-With-Traction-For-Running-Sports-For-Gym-Fall-p-43483114.html",
+      "snippet": "Free Returns Free Shipping . 2 Pairs Women Pilates Non-Slip Socks, Pilates Sticky Socks, Grip Yoga Socks With Traction For Running Sports, For Gym, Fall- Women Sports Socks at SHEIN.",
+      "engine": "bing",
+      "checked_at_utc": "2026-12-25T04:46:06Z",
+      "selection_index": 7,
+      "source_row": 7
+    },
+    {
+      "group": "Nhom 7: Pilates & Studio Accessories",
+      "keyword": "ribbed knit ballet leg warmers",
+      "exists_on_shein": "True",
+      "link_type": "product",
+      "goods_id": "554673642",
+      "price_hint_usd": "",
+      "title": "1 Pair Women's Long Ribbed Knit Stirrup Leg Warmers, Stacked ...",
+      "url": "https://us.shein.com/1-Pair-Women-s-Long-Ribbed-Knit-Stirrup-Leg-Warmers-Stacked-Lazy-Exposed-Heel-Leg-Covers-Suitable-For-Ballet-Dance-Campus-Street-Style-And-Autumn-Outfits-p-554673642.html",
+      "snippet": "Women Leg Warmers / 1 Pair Women's Long Ribbed Knit Stirrup Leg Warmers, Stacked Lazy Exposed Heel Leg Covers, Suitable For Ballet, Dance, Campus, Street Style And Autumn Outfits",
+      "engine": "bing",
+      "checked_at_utc": "2026-12-25T04:46:06Z",
+      "selection_index": 8,
+      "source_row": 8
+    },
+    {
+      "group": "Nhom 7: Pilates & Studio Accessories",
+      "keyword": "ribbed knit ballet leg warmers",
+      "exists_on_shein": "True",
+      "link_type": "product",
+      "goods_id": "530590960",
+      "price_hint_usd": "",
+      "title": "1/3Pairs Women's Ribbed Stirrup Leg Warmers, Open Hole Knit ...",
+      "url": "https://us.shein.com/1-3Pairs-Women-s-Ribbed-Stirrup-Leg-Warmers-Open-Hole-Knit-Calf-Sleeves-With-Stretch-Fit-For-Ballet-Dance-Yoga-Y2K-Street-Style-Cozy-Daily-Outfi-p-530590960.html",
+      "snippet": "They’re super cute and comfortable, and they fit really well. They aren’t too tight or too loose, so they stay in place without feeling uncomfortable. The material is soft and feels nice on the skin. They’re also easy to style with differen",
+      "engine": "bing",
+      "checked_at_utc": "2026-12-25T04:46:06Z",
+      "selection_index": 9,
+      "source_row": 9
+    },
+    {
+      "group": "Nhom 7: Pilates & Studio Accessories",
+      "keyword": "ribbed knit ballet leg warmers",
+      "exists_on_shein": "True",
+      "link_type": "product",
+      "goods_id": "570353098",
+      "price_hint_usd": "",
+      "title": "Women's Ribbed Knit Leg Warmers, Slouchy Stirrup Design With ...",
+      "url": "https://us.shein.com/Women-s-Ribbed-Knit-Leg-Warmers-Slouchy-Stirrup-Design-With-Open-Heels-Ballet-Dance-Y2K-Outfits-p-570353098.html",
+      "snippet": "Women's Ribbed Knit Leg Warmers, Slouchy Stirrup Design With Open Heels, Ballet Dance & Y2K Outfits- Women Leg Warmers at SHEIN.",
+      "engine": "bing",
+      "checked_at_utc": "2026-12-25T04:46:06Z",
+      "selection_index": 10,
+      "source_row": 10
+    },
+    {
+      "group": "Nhom 7: Pilates & Studio Accessories",
+      "keyword": "ribbed knit ballet leg warmers",
+      "exists_on_shein": "True",
+      "link_type": "product",
+      "goods_id": "530126484",
+      "price_hint_usd": "",
+      "title": "Women's Ribbed Stirrup Leg Warmers, Open Heel Knit Calf ...",
+      "url": "https://us.shein.com/Women-s-Ribbed-Stirrup-Leg-Warmers-Open-Heel-Knit-Calf-Sleeves-With-Lettuce-Edge-Trim-Stretchy-Dance-Warmers-For-Ballet-Y2K-Street-Style-Cozy-Out-p-530126484.html",
+      "snippet": "Women's Ribbed Stirrup Leg Warmers, Open Heel Knit Calf Sleeves With Lettuce Edge Trim, Stretchy Dance Warmers For Ballet, Y2K Street Style & Cozy Out- Women Leg Warmers at SHEIN.",
+      "engine": "bing",
+      "checked_at_utc": "2026-12-25T04:46:06Z",
+      "selection_index": 11,
+      "source_row": 11
+    },
+    {
+      "group": "Nhom 7: Pilates & Studio Accessories",
+      "keyword": "ribbed knit ballet leg warmers",
+      "exists_on_shein": "True",
+      "link_type": "product",
+      "goods_id": "531647528",
+      "price_hint_usd": "",
+      "title": "1pair Women's Khaki Ribbed Knit Slouchy Leg Warmers, Soft ...",
+      "url": "https://us.shein.com/1pair-Women-s-Khaki-Ribbed-Knit-Slouchy-Leg-Warmers-Soft-Stretch-Open-Toe-Foot-Covers-For-Ballet-Flats-Cozy-Fall-Winter-Lounge-Outfit-p-531647528.html",
+      "snippet": "Free Returns Free Shipping . 1pair Women's Khaki Ribbed Knit Slouchy Leg Warmers, Soft Stretch Open-Toe Foot Covers For Ballet Flats, Cozy Fall Winter Lounge Outfit- Women Leg Warmers at SHEIN.",
+      "engine": "bing",
+      "checked_at_utc": "2026-12-25T04:46:06Z",
+      "selection_index": 12,
+      "source_row": 12
+    },
+    {
+      "group": "Nhom 7: Pilates & Studio Accessories",
+      "keyword": "ribbed knit ballet leg warmers",
+      "exists_on_shein": "True",
+      "link_type": "product",
+      "goods_id": "326826630",
+      "price_hint_usd": "",
+      "title": "2 Pairs Leg Warmers Women 80s Ribbed Knit Leg Warmer Pack ...",
+      "url": "https://us.shein.com/2-Pairs-Leg-Warmers-Women-80s-Ribbed-Knit-Leg-Warmer-Pack-Ballet-Dance-Figure-Skating-Yoga-Party-Neon-p-326826630.html",
+      "snippet": "Women's Y2K Striped Star Leg Warmers & Arm Warmers 2 Pieces Set: 1 Pair Leg Warmers + 1 Pair Arm Warmers, Suitable For Carnival, Anime Cosplay, Elastic Dance Accessories, Knitted Leg & Arm Sleeves",
+      "engine": "bing",
+      "checked_at_utc": "2026-12-25T04:46:06Z",
+      "selection_index": 13,
+      "source_row": 13
+    },
+    {
+      "group": "Nhom 7: Pilates & Studio Accessories",
+      "keyword": "ribbed knit ballet leg warmers",
+      "exists_on_shein": "True",
+      "link_type": "product",
+      "goods_id": "320870414",
+      "price_hint_usd": "",
+      "title": "70cm Women's Adult Warm Fashion Long Ribbed Knit Leg Warmers ...",
+      "url": "https://us.shein.com/70cm-Women-s-Adult-Warm-Fashion-Long-Ribbed-Knit-Leg-Warmers-Winter-Leg-Warmer-Soft-Comfortable-Over-The-Knee-Leg-Protector-Suitable-For-Daily-Party-Yoga-Ballet-Latin-Dance-And-Gift-For-Family-And-Friends-p-320870414.html",
+      "snippet": "70cm Women's Adult Warm Fashion Long Ribbed Knit Leg Warmers, Winter Leg Warmer, Soft & Comfortable Over-The-Knee Leg Protector Suitable For Daily, Party, Yoga, Ballet, Latin Dance And Gift For Family And Friends",
+      "engine": "bing",
+      "checked_at_utc": "2026-12-25T04:46:06Z",
+      "selection_index": 14,
+      "source_row": 14
+    },
+    {
+      "group": "Nhom 7: Pilates & Studio Accessories",
+      "keyword": "ballet wrap tie cardigan top",
+      "exists_on_shein": "True",
+      "link_type": "product",
+      "goods_id": "247339169",
+      "price_hint_usd": "",
+      "title": "Women Tie Front Wrap Cardigan Ballet Wrap Sweater Solid V ...",
+      "url": "https://us.shein.com/Women-Tie-Front-Wrap-Cardigan-Ballet-Wrap-Sweater-Solid-V-Neck-Long-Sleeve-Crop-Knit-Sweater-Casual-Fall-Clothes-p-247339169.html",
+      "snippet": "Women Tie Front Wrap Cardigan Ballet Wrap Sweater Solid V Neck Long Sleeve Crop Knit Sweater Casual Fall Clothes- Women Knitwear at SHEIN.",
+      "engine": "bing",
+      "checked_at_utc": "2026-12-25T04:46:06Z",
+      "selection_index": 15,
+      "source_row": 15
+    },
+    {
+      "group": "Nhom 7: Pilates & Studio Accessories",
+      "keyword": "ballet wrap tie cardigan top",
+      "exists_on_shein": "True",
+      "link_type": "product",
+      "goods_id": "543165563",
+      "price_hint_usd": "",
+      "title": "LASLULU Womens Tie Front Wrap Tops Long Sleeve Bolero Shrugs ...",
+      "url": "https://us.shein.com/LASLULU-Womens-Tie-Front-Wrap-Tops-Long-Sleeve-Bolero-Shrugs-Crop-Cardigan-Yoga-Ballet-Cover-Up-Tops-Pilates-Outfits-p-543165563.html",
+      "snippet": "LASLULU Womens Tie Front Wrap Tops Long Sleeve Bolero Shrugs Crop Cardigan Yoga Ballet Cover Up Tops Pilates Outfits- Women Scarves & Scarf Accessories at SHEIN.",
+      "engine": "bing",
+      "checked_at_utc": "2026-12-25T04:46:06Z",
+      "selection_index": 16,
+      "source_row": 16
+    },
+    {
+      "group": "Nhom 7: Pilates & Studio Accessories",
+      "keyword": "ballet wrap tie cardigan top",
+      "exists_on_shein": "True",
+      "link_type": "product",
+      "goods_id": "161837512",
+      "price_hint_usd": "",
+      "title": "Women Ballet Wrap Cropped Sweater Cardigan Long Sleeve V-Neck ...",
+      "url": "https://us.shein.com/Women-Ballet-Wrap-Cropped-Sweater-Cardigan-Long-Sleeve-V-Neck-Tie-Up-Side-Knit-Sweater-Tops-Casual-Preppy-Cardigans-Fall-Winter-Knitwear-p-161837512.html",
+      "snippet": "Women Ballet Wrap Cropped Sweater Cardigan Long Sleeve V-Neck Tie Up Side Knit Sweater Tops Casual Preppy Cardigans Fall Winter Knitwear- Women Knitwear at SHEIN.",
+      "engine": "bing",
+      "checked_at_utc": "2026-12-25T04:46:06Z",
+      "selection_index": 17,
+      "source_row": 17
+    },
+    {
+      "group": "Nhom 7: Pilates & Studio Accessories",
+      "keyword": "ballet wrap tie cardigan top",
+      "exists_on_shein": "True",
+      "link_type": "product",
+      "goods_id": "444250777",
+      "price_hint_usd": "",
+      "title": "Musera Sport Cross Over Ballet Style Wrap Tie Side Long ...",
+      "url": "https://us.shein.com/Musera-Sport-Cross-Over-Ballet-Style-Wrap-Tie-Side-Long-Sleeve-Active-Top-Basics-Sports-Workout-Gym-Pilates-Fitness-Daily-Pilates-Casual-Serendipty-p-444250777.html",
+      "snippet": "Musera Sport Cross Over Ballet Style Wrap Tie Side Long Sleeve Active Top Basics Sports Workout Gym Pilates Fitness Daily Pilates Casual Serendipty- Women Active Knitwear at SHEIN.",
+      "engine": "bing",
+      "checked_at_utc": "2026-12-25T04:46:06Z",
+      "selection_index": 18,
+      "source_row": 18
+    },
+    {
+      "group": "Nhom 7: Pilates & Studio Accessories",
+      "keyword": "ballet wrap tie cardigan top",
+      "exists_on_shein": "True",
+      "link_type": "product",
+      "goods_id": "64660453",
+      "price_hint_usd": "",
+      "title": "Ballet Wrap Tie Top Women Pilates Workout Yoga White Cross ...",
+      "url": "https://us.shein.com/Ballet-Wrap-Tie-Top-Women-Pilates-Workout-Yoga-White-Cross-Wrap-Top-Y2k-V-Neck-Long-Sleeve-Slim-Fitted-Self-Tie-T-Shirts-Tops-p-64660453.html",
+      "snippet": "Ballet Wrap Tie Top Women Pilates Workout Yoga White Cross Wrap Top Y2k V Neck Long Sleeve Slim Fitted Self Tie T-Shirts Tops- Women Tops, Blouses & Tee at SHEIN.",
+      "engine": "bing",
+      "checked_at_utc": "2026-12-25T04:46:06Z",
+      "selection_index": 19,
+      "source_row": 19
+    },
+    {
+      "group": "Nhom 7: Pilates & Studio Accessories",
+      "keyword": "ballet wrap tie cardigan top",
+      "exists_on_shein": "True",
+      "link_type": "product",
+      "goods_id": "567963760",
+      "price_hint_usd": "",
+      "title": "Women's Pilates Wrap Tops V-Neck Tie Long Sleeve Ballet Yoga ...",
+      "url": "https://us.shein.com/Women-s-Pilates-Wrap-Tops-V-Neck-Tie-Long-Sleeve-Ballet-Yoga-Workout-Shirt-p-567963760.html",
+      "snippet": "Fabric: wrap top is made of 94% Modal, 6% Elastane, lightweight, soft, skin-, smooth, breathable and elastic. Design: long sleeve, tie front or back, fashion casual short shawl top, long sleeve front tie cardigan women.",
+      "engine": "bing",
+      "checked_at_utc": "2026-12-25T04:46:06Z",
+      "selection_index": 20,
+      "source_row": 20
+    }
+  ],
+  "profile_plan": [
+    {
+      "profile": 1,
+      "proxy_slot": 1,
+      "goods_id": "16374267",
+      "url": "https://us.shein.com/ELUTONG-Pilates-Non-Slip-Grip-Socks-For-Women-4-Pairs-Yoga-Barre-Ballet-Workout-Hospital-Grippy-Sock-p-16374267.html"
+    },
+    {
+      "profile": 2,
+      "proxy_slot": 2,
+      "goods_id": "568611115",
+      "url": "https://us.shein.com/1-5-Pairs-Women-s-Pilates-Non-Slip-Socks-Pilates-Sticky-Socks-Grip-Yoga-Socks-Grip-Sports-Socks-Multiple-Colors-Available-p-568611115.html"
+    },
+    {
+      "profile": 3,
+      "proxy_slot": 3,
+      "goods_id": "179576840",
+      "url": "https://us.shein.com/8-Pairs-Pilates-Non-Slip-Socks-Women-s-Pilates-Grip-Socks-Sticky-Yoga-Socks-With-Grip-Athletic-Socks-Black-White-Pink-All-Season-p-179576840.html"
+    },
+    {
+      "profile": 4,
+      "proxy_slot": 4,
+      "goods_id": "50441778",
+      "url": "https://us.shein.com/3-Pairs-Multi-Style-Multi-Color-Pilates-Five-Finger-Non-Slip-Yoga-Socks-Women-Pilates-Grip-Socks-Yoga-And-Workout-Grip-Socks-In-Black-White-And-Grey-Yoga-Socks-With-Adhesion-And-Breathability-Suitable-For-Ballet-And-Yoga-Washable-Breathable-Soft-p-50441778.html"
+    },
+    {
+      "profile": 5,
+      "proxy_slot": 5,
+      "goods_id": "41985302",
+      "url": "https://us.shein.com/4-Pairs-Women-s-Pilates-Non-Slip-Socks-Pilates-Sticky-Socks-With-Grip-Toes-For-Yoga-Running-And-Workout-Gym-Fall-p-41985302.html"
+    },
+    {
+      "profile": 6,
+      "proxy_slot": 6,
+      "goods_id": "50336772",
+      "url": "https://us.shein.com/3-Pairs-Pilates-Non-Slip-Socks-Women-Pilates-Anti-Slip-Socks-Pilates-Sticky-Socks-With-Grip-Yoga-Grip-Socks-With-Traction-For-Sports-For-Gym-Fall-p-50336772.html"
+    },
+    {
+      "profile": 7,
+      "proxy_slot": 7,
+      "goods_id": "43483114",
+      "url": "https://us.shein.com/2-Pairs-Women-Pilates-Non-Slip-Socks-Pilates-Sticky-Socks-Grip-Yoga-Socks-With-Traction-For-Running-Sports-For-Gym-Fall-p-43483114.html"
+    },
+    {
+      "profile": 8,
+      "proxy_slot": 8,
+      "goods_id": "554673642",
+      "url": "https://us.shein.com/1-Pair-Women-s-Long-Ribbed-Knit-Stirrup-Leg-Warmers-Stacked-Lazy-Exposed-Heel-Leg-Covers-Suitable-For-Ballet-Dance-Campus-Street-Style-And-Autumn-Outfits-p-554673642.html"
+    },
+    {
+      "profile": 9,
+      "proxy_slot": 9,
+      "goods_id": "530590960",
+      "url": "https://us.shein.com/1-3Pairs-Women-s-Ribbed-Stirrup-Leg-Warmers-Open-Hole-Knit-Calf-Sleeves-With-Stretch-Fit-For-Ballet-Dance-Yoga-Y2K-Street-Style-Cozy-Daily-Outfi-p-530590960.html"
+    },
+    {
+      "profile": 10,
+      "proxy_slot": 10,
+      "goods_id": "570353098",
+      "url": "https://us.shein.com/Women-s-Ribbed-Knit-Leg-Warmers-Slouchy-Stirrup-Design-With-Open-Heels-Ballet-Dance-Y2K-Outfits-p-570353098.html"
+    },
+    {
+      "profile": 11,
+      "proxy_slot": 11,
+      "goods_id": "530126484",
+      "url": "https://us.shein.com/Women-s-Ribbed-Stirrup-Leg-Warmers-Open-Heel-Knit-Calf-Sleeves-With-Lettuce-Edge-Trim-Stretchy-Dance-Warmers-For-Ballet-Y2K-Street-Style-Cozy-Out-p-530126484.html"
+    },
+    {
+      "profile": 12,
+      "proxy_slot": 12,
+      "goods_id": "531647528",
+      "url": "https://us.shein.com/1pair-Women-s-Khaki-Ribbed-Knit-Slouchy-Leg-Warmers-Soft-Stretch-Open-Toe-Foot-Covers-For-Ballet-Flats-Cozy-Fall-Winter-Lounge-Outfit-p-531647528.html"
+    },
+    {
+      "profile": 13,
+      "proxy_slot": 13,
+      "goods_id": "326826630",
+      "url": "https://us.shein.com/2-Pairs-Leg-Warmers-Women-80s-Ribbed-Knit-Leg-Warmer-Pack-Ballet-Dance-Figure-Skating-Yoga-Party-Neon-p-326826630.html"
+    },
+    {
+      "profile": 14,
+      "proxy_slot": 14,
+      "goods_id": "320870414",
+      "url": "https://us.shein.com/70cm-Women-s-Adult-Warm-Fashion-Long-Ribbed-Knit-Leg-Warmers-Winter-Leg-Warmer-Soft-Comfortable-Over-The-Knee-Leg-Protector-Suitable-For-Daily-Party-Yoga-Ballet-Latin-Dance-And-Gift-For-Family-And-Friends-p-320870414.html"
+    },
+    {
+      "profile": 15,
+      "proxy_slot": 15,
+      "goods_id": "247339169",
+      "url": "https://us.shein.com/Women-Tie-Front-Wrap-Cardigan-Ballet-Wrap-Sweater-Solid-V-Neck-Long-Sleeve-Crop-Knit-Sweater-Casual-Fall-Clothes-p-247339169.html"
+    },
+    {
+      "profile": 16,
+      "proxy_slot": 16,
+      "goods_id": "543165563",
+      "url": "https://us.shein.com/LASLULU-Womens-Tie-Front-Wrap-Tops-Long-Sleeve-Bolero-Shrugs-Crop-Cardigan-Yoga-Ballet-Cover-Up-Tops-Pilates-Outfits-p-543165563.html"
+    },
+    {
+      "profile": 17,
+      "proxy_slot": 17,
+      "goods_id": "161837512",
+      "url": "https://us.shein.com/Women-Ballet-Wrap-Cropped-Sweater-Cardigan-Long-Sleeve-V-Neck-Tie-Up-Side-Knit-Sweater-Tops-Casual-Preppy-Cardigans-Fall-Winter-Knitwear-p-161837512.html"
+    },
+    {
+      "profile": 18,
+      "proxy_slot": 18,
+      "goods_id": "444250777",
+      "url": "https://us.shein.com/Musera-Sport-Cross-Over-Ballet-Style-Wrap-Tie-Side-Long-Sleeve-Active-Top-Basics-Sports-Workout-Gym-Pilates-Fitness-Daily-Pilates-Casual-Serendipty-p-444250777.html"
+    },
+    {
+      "profile": 19,
+      "proxy_slot": 19,
+      "goods_id": "64660453",
+      "url": "https://us.shein.com/Ballet-Wrap-Tie-Top-Women-Pilates-Workout-Yoga-White-Cross-Wrap-Top-Y2k-V-Neck-Long-Sleeve-Slim-Fitted-Self-Tie-T-Shirts-Tops-p-64660453.html"
+    },
+    {
+      "profile": 20,
+      "proxy_slot": 20,
+      "goods_id": "567963760",
+      "url": "https://us.shein.com/Women-s-Pilates-Wrap-Tops-V-Neck-Tie-Long-Sleeve-Ballet-Yoga-Workout-Shirt-p-567963760.html"
+    }
+  ],
+  "images_saved": false,
+  "uploads_to_4seller": false
+}
