@@ -139,20 +139,24 @@ class UrlInferAppState:
         self.kw_emb = npz["kw_emb"].astype(np.float32)
         self.trend_pack = json.loads(TREND_PACK.read_text(encoding="utf-8")) if TREND_PACK.is_file() else {}
 
-        # Preload existing 5,149 data_infer.csv for instant mode
-        df = pd.read_csv(INFER_CSV, dtype=str)
-        df["goods_id"] = df["goods_id"].astype(str).str.strip()
-        id_to_idx = {str(g): i for i, g in enumerate(npz["infer_ids"].tolist())}
-        df = df[df["goods_id"].isin(id_to_idx)].drop_duplicates("goods_id").reset_index(drop=True)
-        e_idx = np.array([id_to_idx[g] for g in df["goods_id"].tolist()], dtype=np.int32)
-        self.cached_E_mm = npz["infer_mm"][e_idx].astype(np.float32)
-        self.cached_E_txt = npz["infer_txt"][e_idx].astype(np.float32)
-        self._prep_df_fields(df, npz["infer_has_img"][e_idx], npz["infer_cos_it"][e_idx], npz["infer_pil"][e_idx])
-        pa = predict_engine_a(self.bundle["engine_a"], df, self.cached_E_mm, self.cached_E_txt, is_infer=True)
-        df["pwin_cal"] = pa["pwin_cal"]
-        df["pret_raw"] = pa["pret_raw"]
-        df["evergreen_base"] = pa["evergreen_base"]
-        self.cached_df = df
+        # Optional preload of cached 5,149 data_infer.csv (skipped cleanly on fresh clones without data/)
+        self.cached_df = None
+        self.cached_E_mm = None
+        self.cached_E_txt = None
+        if INFER_CSV.is_file() and "infer_ids" in npz.files:
+            df = pd.read_csv(INFER_CSV, dtype=str)
+            df["goods_id"] = df["goods_id"].astype(str).str.strip()
+            id_to_idx = {str(g): i for i, g in enumerate(npz["infer_ids"].tolist())}
+            df = df[df["goods_id"].isin(id_to_idx)].drop_duplicates("goods_id").reset_index(drop=True)
+            e_idx = np.array([id_to_idx[g] for g in df["goods_id"].tolist()], dtype=np.int32)
+            self.cached_E_mm = npz["infer_mm"][e_idx].astype(np.float32)
+            self.cached_E_txt = npz["infer_txt"][e_idx].astype(np.float32)
+            self._prep_df_fields(df, npz["infer_has_img"][e_idx], npz["infer_cos_it"][e_idx], npz["infer_pil"][e_idx])
+            pa = predict_engine_a(self.bundle["engine_a"], df, self.cached_E_mm, self.cached_E_txt, is_infer=True)
+            df["pwin_cal"] = pa["pwin_cal"]
+            df["pret_raw"] = pa["pret_raw"]
+            df["evergreen_base"] = pa["evergreen_base"]
+            self.cached_df = df
         print(f"[URL-Infer-App] Ready in {time.time()-t0:.1f}s | LLM={self.env.get('FPT_MODEL', 'fallback')}", flush=True)
 
     def _prep_df_fields(self, df: pd.DataFrame, has_img: np.ndarray, cos_it: np.ndarray, pil: np.ndarray) -> None:

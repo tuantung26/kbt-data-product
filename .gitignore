@@ -31,6 +31,8 @@ __pycache__/
 *.py[cod]
 *.pkl
 *.npz
+!KBTBridgeTrain_v5/v5_1_mm_temporal_bundle.pkl
+!KBTBridgeTrain_v5/embeddings_v5_multimodal.npz
 *.npy
 *.cbm
 *.pt

@@ -62,8 +62,8 @@ C:\dataproduct\
 │   ├── infer_v5_top50.py             # CLI xuất Top-50 Gallery HTML + CSV
 │   ├── eval_frozen_1500_stratified_temporal.py  # Script đánh giá tập Frozen 1.500
 │   ├── download_and_extract_multimodal_v5.py    # Tải ảnh & trích xuất FashionSigLIP 768-d
-│   ├── v5_1_mm_temporal_bundle.pkl   # [gitignored] Trọng số mô hình v5.1
-│   ├── embeddings_v5_multimodal.npz  # [gitignored] Vector ảnh + text 768-d
+│   ├── v5_1_mm_temporal_bundle.pkl   # [Git LFS] Trọng số mô hình v5.1 (~137 MB)
+│   ├── embeddings_v5_multimodal.npz  # [Git LFS] Vector ảnh + text 768-d (~137 MB)
 │   └── infer_outputs\                # [gitignored] Toàn bộ CSV/JSON/HTML kết quả infer
 ├── Agent\                            # Pipeline kéo dữ liệu & cập nhật trend
 │   ├── crawl_kbt_bridge.py           # Kéo dữ liệu đơn hàng KBT Bridge API (7/30/90d/all)
@@ -95,10 +95,15 @@ C:\dataproduct\
 - **RAM khuyến nghị:** Tối thiểu `8 GB` (khuyến nghị `16 GB` khi load `embeddings_v5_multimodal.npz` và train CatBoost).
 - **Crawler SHEIN tích hợp sẵn:** Mã nguồn nằm ngay trong `SHEIN_Camoucat_Lite\` (chỉ cần tạo `.venv` crawler và điền `private\proxies.json` khi muốn crawl trực tiếp từ URL).
 
-### 4.2. Bước 1 — Clone repo & tạo môi trường ảo Python
+### 4.2. Bước 1 — Clone repo (kèm Git LFS) & tạo môi trường ảo Python
 
 ```powershell
+# Đảm bảo máy đã cài Git LFS (https://git-lfs.com) để tự tải 2 file trọng số .pkl và .npz
+git lfs install
+git clone https://github.com/tuantung26/kbt-data-product.git C:\dataproduct
 Set-Location C:\dataproduct
+git lfs pull
+
 python -m venv .venv
 & 'C:\dataproduct\.venv\Scripts\python.exe' -m pip install --upgrade pip
 & 'C:\dataproduct\.venv\Scripts\python.exe' -m pip install -r requirements.txt
@@ -151,16 +156,10 @@ SERPAPI_API_KEY=<optional>
 TAVILY_API_KEY=<optional>
 ```
 
-### 4.6. Bước 5 — Chuẩn bị trọng số & dữ liệu lớn (nếu mới clone từ Git)
+### 4.6. Bước 5 — Ghi chú về trọng số & dữ liệu lớn
 
-Để giữ repo gọn, các file nhị phân lớn đã được đưa vào `.gitignore`:
-- `KBTBridgeTrain_v5\v5_1_mm_temporal_bundle.pkl` (trọng số model v5.1)
-- `KBTBridgeTrain_v5\embeddings_v5_multimodal.npz` (vector FashionSigLIP 768-d)
-- `data\master\kbt_master_31k.parquet` & `data\product_images\`
-
-Bạn có 2 cách để khởi tạo trên máy mới:
-1. **Cách nhanh (khuyến nghị):** Copy trực tiếp 3 mục trên từ máy chủ/ổ lưu trữ nội bộ vào đúng đường dẫn tương ứng.
-2. **Cách build lại từ dữ liệu thô:** Chạy lần lượt 5 lệnh ở mục **4. Cập Nhật Dữ Liệu Định Kỳ & Retrain** trong [`run.md`](run.md).
+- **2 file trọng số cần thiết để chạy UI Infer URL (`port 8767`)** (`v5_1_mm_temporal_bundle.pkl` và `embeddings_v5_multimodal.npz`) đã được đính kèm sẵn trong repo qua **Git LFS** — chỉ cần `git lfs pull` là chạy ngay.
+- Dữ liệu gốc `data/master/kbt_master_31k.parquet` & `data/product_images/` chỉ cần thiết nếu bạn muốn chạy Dashboard 31K hoặc Retrain lại từ đầu (xem mục 4 trong [`run.md`](run.md)).
 
 ---
 
