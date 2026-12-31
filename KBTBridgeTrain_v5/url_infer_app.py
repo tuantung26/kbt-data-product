@@ -96,16 +96,16 @@ if str(ROOT / "KBTBridgeTrain") not in sys.path:
 if str(ROOT / "Agent") not in sys.path:
     sys.path.insert(0, str(ROOT / "Agent"))
 
-from infer_v5_top50 import fuzzy_dedup_top, is_kw_active_for_month
-from train_kbt_bridge_v4 import detect_category_v4
-from train_kbt_v5_temporal import (
-    compute_est_fulfill_usd,
-    doy_from_dt,
-    holiday_hard_cutoff,
-    holiday_weights_g,
-    predict_engine_a,
-    predict_engine_b,
+from infer_v5_top50 import fuzzy_dedup_top
+from scoring_core import (
+    fit_price_ref_stats,
+    load_config_profile,
+    predict_engine_a_invariant,
+    score_candidates,
+    write_decision_ledger,
 )
+from train_kbt_bridge_v4 import detect_category_v4
+from train_kbt_v5_temporal import compute_est_fulfill_usd
 
 
 def load_env(path: Path = ROOT / ".env") -> Dict[str, str]:
@@ -138,6 +138,15 @@ class UrlInferAppState:
         self.kw_texts = npz["kw_texts"].tolist()
         self.kw_emb = npz["kw_emb"].astype(np.float32)
         self.trend_pack = json.loads(TREND_PACK.read_text(encoding="utf-8")) if TREND_PACK.is_file() else {}
+        self.profile_name, self.profile_cfg, self.config_sha256 = load_config_profile("dropship_listing_v1")
+
+        # Fit train-side price_ref_stats once for 100% batch-invariant PA1 ECDF
+        self.price_ref = self.bundle.get("engine_a", {}).get("price_ref_stats")
+        master_pq = ROOT / "data" / "master" / "kbt_master_31k.parquet"
+        if self.price_ref is None and master_pq.is_file():
+            _dm = pd.read_parquet(master_pq, columns=["shein_title", "fulfill_price"])
+            _dm["title_clean"] = _dm["shein_title"].fillna("").astype(str).str.strip()
+            self.price_ref = fit_price_ref_stats(_dm, is_infer=False)
 
         # Optional preload of cached 5,149 data_infer.csv (skipped cleanly on fresh clones without data/)
         self.cached_df = None
@@ -152,12 +161,12 @@ class UrlInferAppState:
             self.cached_E_mm = npz["infer_mm"][e_idx].astype(np.float32)
             self.cached_E_txt = npz["infer_txt"][e_idx].astype(np.float32)
             self._prep_df_fields(df, npz["infer_has_img"][e_idx], npz["infer_cos_it"][e_idx], npz["infer_pil"][e_idx])
-            pa = predict_engine_a(self.bundle["engine_a"], df, self.cached_E_mm, self.cached_E_txt, is_infer=True)
+            pa = predict_engine_a_invariant(self.bundle["engine_a"], df, self.cached_E_mm, self.cached_E_txt, is_infer=True, price_ref=self.price_ref)
             df["pwin_cal"] = pa["pwin_cal"]
             df["pret_raw"] = pa["pret_raw"]
             df["evergreen_base"] = pa["evergreen_base"]
             self.cached_df = df
-        print(f"[URL-Infer-App] Ready in {time.time()-t0:.1f}s | LLM={self.env.get('FPT_MODEL', 'fallback')}", flush=True)
+        print(f"[URL-Infer-App] Ready in {time.time()-t0:.1f}s | profile={self.profile_name} ({self.config_sha256[:8]}) | LLM={self.env.get('FPT_MODEL', 'fallback')}", flush=True)
 
     def _prep_df_fields(self, df: pd.DataFrame, has_img: np.ndarray, cos_it: np.ndarray, pil: np.ndarray) -> None:
         df["title_clean"] = df["title"].fillna("").astype(str).str.strip()
@@ -191,81 +200,52 @@ class UrlInferAppState:
         as_of: str,
         top_k: int,
         precomputed_a: bool = False,
+        run_id: str = "",
+        source_url: str = "",
     ) -> Dict[str, Any]:
         as_of_dt = pd.Timestamp(as_of)
-        lead_time = 0
-        hard_cutoff = 10
         win_start = as_of_dt
-        win_end = win_start + timedelta(days=30)
-        target_month = win_start.month
+        win_end = win_start + timedelta(days=int(self.profile_cfg.get("horizon_days", 30)))
 
         df = df.copy()
-        if not precomputed_a:
-            pa = predict_engine_a(self.bundle["engine_a"], df, E_mm, E_txt, is_infer=True)
-            df["pwin_cal"] = pa["pwin_cal"]
-            df["pret_raw"] = pa["pret_raw"]
-            df["evergreen_base"] = pa["evergreen_base"]
+        pre_a = None
+        if precomputed_a and "evergreen_base" in df.columns:
+            pre_a = {
+                "pwin_raw": df["pwin_cal"].to_numpy(dtype=np.float32),
+                "pwin_cal": df["pwin_cal"].to_numpy(dtype=np.float32),
+                "eprof_raw": np.zeros(len(df), dtype=np.float32),
+                "pret_raw": df["pret_raw"].to_numpy(dtype=np.float32),
+                "evergreen_base": df["evergreen_base"].to_numpy(dtype=np.float32),
+            }
 
-        # Engine B (fast-path when Q1 OOD)
-        m_orders = self.bundle["engine_b"]["month_orders_by_num"]
-        sparse_q1 = (target_month in (1, 2, 3, 4)) and (float(m_orders.get(target_month, 0)) < 500.0)
-        if sparse_q1:
-            n = len(df)
-            doy_val = doy_from_dt(as_of_dt)
-            g_w = holiday_weights_g(doy_val, lead_time_days=lead_time, hard_cutoff_days=hard_cutoff)
-            z_raw = (E_txt @ self.bundle["engine_b"]["hol_emb"].T) @ g_w
-            z_std = max(1e-4, float(np.std(z_raw)))
-            p_z = 1.0 / (1.0 + np.exp(-np.clip((z_raw - float(np.mean(z_raw))) / z_std, -6.0, 6.0)))
-            h_cut = np.ones(n, dtype=np.float32)
-            off_season = np.zeros(n, dtype=np.int8)
-            for i, t_str in enumerate(df["title_clean"].tolist()):
-                hc, is_off = holiday_hard_cutoff(t_str, doy_val, hard_cutoff_days=hard_cutoff)
-                h_cut[i] = hc
-                off_season[i] = 1 if is_off else 0
-            s_gt = np.where(off_season == 1, 0.15, 0.50).astype(np.float32)
-            s_season = np.clip(0.50 * p_z + 0.50 * s_gt, 0.0, 1.0).astype(np.float32)
-            s_season = np.where(off_season == 1, np.minimum(s_season, 0.18), s_season)
-            lift = np.clip(np.exp(0.60 * (s_season - 0.50)), 0.15, 1.45).astype(np.float32) * h_cut
-            lift = np.where(off_season == 1, lift * 0.25, lift).astype(np.float32)
-            pb = {"alpha": np.zeros(n, dtype=np.float32), "is_ood": np.ones(n, dtype=np.int8), "h_cut": h_cut, "off_season": off_season, "seasonal_lift": lift}
-        else:
-            as_of_arr = np.full(len(df), as_of_dt, dtype="datetime64[ns]")
-            pb = predict_engine_b(self.bundle["engine_b"], df, E_mm, E_txt, as_of_arr, is_backtest=False, lead_time_days=lead_time, hard_cutoff_days=hard_cutoff, is_infer=True)
+        # Unified pure deterministic scoring_core (default v5.2: gate_and_gt, Circular KNN experimental=OFF)
+        sc_mode = "gate_and_gt" if self.profile_cfg.get("gt_replay_enabled", True) else "gate_only"
+        sc = score_candidates(
+            self.bundle,
+            df,
+            E_mm,
+            E_txt,
+            as_of=as_of,
+            mode=sc_mode,
+            profile_name=self.profile_name,
+            is_infer=True,
+            trend_pack=self.trend_pack,
+            kw_texts=self.kw_texts,
+            kw_emb=self.kw_emb,
+            price_ref=self.price_ref,
+            precomputed_a=pre_a,
+        )
 
-        # Time-conditioned Google Trends 52w matching
-        kw_meta = {str(k["keyword"]): k for k in (self.trend_pack.get("keyword_signals") or [])}
-        active_idx, active_w = [], []
-        for j, kw in enumerate(self.kw_texts):
-            ok_m, w_m = is_kw_active_for_month(kw_meta.get(kw, {}).get("season_type", ""), target_month)
-            if ok_m:
-                active_idx.append(j)
-                active_w.append(w_m)
-        top_gt_kw = [""] * len(df)
-        top_gt_sim = np.zeros(len(df), dtype=np.float32)
-        gt_boost = np.zeros(len(df), dtype=np.float32)
-        if active_idx and len(self.kw_emb) > 0:
-            sims = E_txt @ self.kw_emb[active_idx].T
-            best_loc = np.argmax(sims, axis=1)
-            best_s = sims[np.arange(len(df)), best_loc]
-            for i in range(len(df)):
-                if best_s[i] >= 0.28:
-                    lj = int(best_loc[i])
-                    kw = self.kw_texts[active_idx[lj]]
-                    top_gt_kw[i] = kw
-                    top_gt_sim[i] = float(best_s[i])
-                    met = (kw_meta.get(kw) or {}).get("metrics") or {}
-                    yoy_r = float(met.get("gt_yoy_ratio") or 1.0)
-                    burst = float(met.get("gt_multiscale_burst") or 1.0)
-                    lc = str(met.get("lifecycle") or "")
-                    if lc in ("RISING_SEASONAL", "EMERGING", "BREAKOUT_TRENDING") or yoy_r >= 1.15 or burst >= 1.15:
-                        gt_boost[i] = min(0.25, active_w[lj] * (0.08 * max(0.0, yoy_r - 0.95) + 0.08 * max(0.0, burst - 0.95) + (0.06 if lc in ("RISING_SEASONAL", "EMERGING", "BREAKOUT_TRENDING") else 0.0)))
-
-        df["seasonal_lift"] = np.clip(pb["seasonal_lift"] * (1.0 + gt_boost), 0.10, 2.50) * pb["h_cut"]
-        df["final_score"] = df["evergreen_base"] * df["seasonal_lift"]
-        df["off_season"] = pb["off_season"]
-        df["h_cut"] = pb["h_cut"]
-        df["top_gt_kw"] = top_gt_kw
-        df["top_gt_sim"] = top_gt_sim
+        df["pwin_cal"] = sc["pwin_cal"]
+        df["pret_raw"] = sc["pret_raw"]
+        df["evergreen_base"] = sc["evergreen_base"]
+        df["seasonal_lift"] = sc["seasonal_lift"]
+        df["final_score"] = sc["final_score"]
+        df["off_season"] = sc["off_season"]
+        df["h_cut"] = sc["h_cut"]
+        df["top_gt_kw"] = sc["top_gt_kw"]
+        df["top_gt_sim"] = sc["top_gt_sim"]
+        df["uncertainty_flags"] = sc["uncertainty_flags"]
 
         clean = df[(df["cat"] != "Trang trí / quà") & (df["h_cut"] > 0.0) & (df["off_season"] == 0)].sort_values("final_score", ascending=False)
         deduped = fuzzy_dedup_top(clean, sim_thr=0.78, price_close=0.22, limit_scan=min(1000, max(top_k * 8, 400))) if len(clean) else clean
@@ -295,6 +275,7 @@ class UrlInferAppState:
                 "img_url": f"/img/{gid}.jpg" if (IMG_DIR / f"{gid}.jpg").is_file() else str(r.get("main_image") or ""),
                 "top_gt_kw": r["top_gt_kw"],
                 "top_gt_sim": round(float(r["top_gt_sim"]), 3),
+                "uncertainty_flags": list(r["uncertainty_flags"]) if isinstance(r["uncertainty_flags"], list) else [],
                 "url": f"https://us.shein.com/product-p-{gid}.html",
             }
 
@@ -319,15 +300,53 @@ class UrlInferAppState:
             pick(deduped, "Evergreen Core", top_k - len(selected))
 
         selected.sort(key=lambda x: -x["final_score"])
+        sel_rank_map: Dict[str, int] = {}
         for i, it in enumerate(selected, 1):
             it["rank"] = i
+            sel_rank_map[it["goods_id"]] = i
+
+        # Write Full-Pool Decision Ledger (eligible + selected + excluded) for prospective 30d tracking
+        ledger_path = ""
+        if run_id:
+            pool_records: List[Dict[str, Any]] = []
+            for _, r in df.iterrows():
+                gid = r["goods_id"]
+                if gid in sel_rank_map:
+                    d_status, ex_reason = "selected_topk", ""
+                elif r["cat"] == "Trang trí / quà":
+                    d_status, ex_reason = "excluded", "non_apparel_decor"
+                elif float(r["h_cut"]) <= 0.0:
+                    d_status, ex_reason = "excluded", "holiday_hard_cutoff"
+                elif int(r["off_season"]) == 1:
+                    d_status, ex_reason = "excluded", "off_season_gate"
+                else:
+                    d_status, ex_reason = "eligible_not_selected", "below_topk_or_dedup_cap"
+                pool_records.append({
+                    "goods_id": gid,
+                    "cat": r["cat"],
+                    "price_usd": round(float(r["shein_price"]), 2) if pd.notna(r["shein_price"]) else None,
+                    "decision_status": d_status,
+                    "exclusion_reason": ex_reason,
+                    "topk_rank": sel_rank_map.get(gid),
+                    "final_score": round(float(r["final_score"]), 4),
+                    "evergreen_base": round(float(r["evergreen_base"]), 4),
+                    "seasonal_lift": round(float(r["seasonal_lift"]), 3),
+                    "pwin_cal": round(float(r["pwin_cal"]), 4),
+                    "pret": round(float(r["pret_raw"]), 4),
+                    "uncertainty_flags": list(r["uncertainty_flags"]) if isinstance(r["uncertainty_flags"], list) else [],
+                })
+            ledger_path = str(write_decision_ledger(run_id, as_of, source_url, sc, pool_records))
 
         return {
             "as_of": as_of,
             "window": f"{win_start.strftime('%Y-%m-%d')} -> {win_end.strftime('%Y-%m-%d')}",
+            "config_profile": sc["profile_name"],
+            "config_sha256": sc["config_sha256"],
+            "scoring_mode": sc["mode"],
+            "ledger_path": ledger_path,
             "pool_total": int(len(df)),
             "pool_clean": int(len(deduped)),
-            "active_kws": len(active_idx),
+            "active_kws": sc["active_kws"],
             "avg_pwin": round(float(np.mean([x["pwin_cal"] for x in selected]) * 100.0), 1) if selected else 0.0,
             "avg_pret": round(float(np.mean([x["pret"] for x in selected]) * 100.0), 1) if selected else 0.0,
             "items": selected,
@@ -363,7 +382,7 @@ class UrlInferAppState:
             if job["use_existing"] or not job["url"].strip():
                 job["stage"] = "Chạy Tầng 1 + Tầng 2 trên 5.149 SP đã cào..."
                 _append_log(job_log, job["stage"])
-                res = self._score_and_select_topk(self.cached_df, self.cached_E_mm, self.cached_E_txt, job["as_of"], job["top_k"], precomputed_a=True)
+                res = self._score_and_select_topk(self.cached_df, self.cached_E_mm, self.cached_E_txt, job["as_of"], job["top_k"], precomputed_a=True, run_id=jid, source_url="cached_5149")
                 job["l2_result"] = res
                 job["status"] = "done"
                 job["stage"] = f"Hoàn tất Tầng 1+2: Chọn Top {len(res['items'])} từ {res['pool_total']:,} SP."
@@ -474,7 +493,7 @@ np.savez_compressed(r'{emb_out}', gids=np.array(gids, dtype=object), e_txt=e_txt
             df_u = df_u[df_u["goods_id"].isin(gid_map)].reset_index(drop=True)
             idx = np.array([gid_map[g] for g in df_u["goods_id"].tolist()], dtype=np.int32)
             self._prep_df_fields(df_u, ez["has_img"][idx], ez["cos_it"][idx], ez["pil"][idx])
-            res = self._score_and_select_topk(df_u, ez["e_mm"][idx].astype(np.float32), ez["e_txt"][idx].astype(np.float32), job["as_of"], job["top_k"], precomputed_a=False)
+            res = self._score_and_select_topk(df_u, ez["e_mm"][idx].astype(np.float32), ez["e_txt"][idx].astype(np.float32), job["as_of"], job["top_k"], precomputed_a=False, run_id=jid, source_url=job["url"].strip())
             job["l2_result"] = res
             job["status"] = "done"
             job["stage"] = f"Hoàn tất Tầng 1+2: Cào {len(df_u):,} SP → chọn Top {len(res['items'])}."

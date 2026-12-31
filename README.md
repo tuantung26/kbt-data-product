@@ -1,6 +1,6 @@
-# KBT-TrendPulse v5.1 — Hệ Thống Dự Báo & Chọn Sản Phẩm Thắng (Multimodal + Temporal ML)
+# KBT-TrendPulse v5.2 — Hệ Thống Hỗ Trợ Chọn Hàng (Relative Quality Ranking & Proxy-Margin Decision Support)
 
-Hệ thống phân tích, chấm điểm và tuyển chọn sản phẩm thời trang tiềm năng (SHEIN → thị trường US) dựa trên **31.000+ mẫu lịch sử bán hàng**, kết hợp **Multimodal Visual + Text (`Marqo-FashionSigLIP 768-d`)**, **Temporal ML theo chu kỳ mùa vụ trong năm**, và **Tầng 3 AI Agent Team phản biện (tùy chọn)**.
+> **Phạm vi vận hành (Internal Pilot / Decision-Support):** Hệ thống phục vụ quyết định **Listing & Test-Small** cho mô hình dropshipping thời trang nữ US (`SHEIN → US`, `LEAD_TIME_DAYS = 0`, horizon chính `30 ngày`). Dữ liệu huấn luyện thuộc **tập sản phẩm từng phát sinh đơn (positive-order universe)** và lợi nhuận offline là **Proxy 30d Profit** (tổng hợp `orders_first_30d` × biên lợi nhuận/hoàn cấp SKU); hệ thống đóng vai trò hỗ trợ xếp hạng tương đối (Relative Quality Ranking), **không phải** hệ thống dự báo absolute demand/CVR hay tự động go-live không giám sát.
 
 ---
 
@@ -31,16 +31,15 @@ URL Danh mục SHEIN (hoặc kho 5.149 mẫu đã cào)
 
 ---
 
-## 2. Hiệu năng đã kiểm chứng (v5.1 Clean-Price Multimodal)
+## 2. Kết quả Benchmark Offline (Có phạm vi — Proxy 30d Profit & Relative Ranking)
 
-Huấn luyện trên **28.483 thiết kế chuẩn hóa** (loại bỏ hoàn toàn giá sai đơn vị tiền tệ từ proxy, dùng giá `fulfill_price` thuần USD + phân vị giá theo ngành hàng `PA1/PA3`):
+> **Lưu ý đọc số liệu:** Mỗi chỉ số dưới đây gắn chặt với protocol/manifest riêng (chi tiết trong `KBTBridgeTrain_v5/eval_manifest.json` và [`result_report.md`](result_report.md)). Thành phần **Engine B Circular KNN Lift** đang ở trạng thái **`experimental` (tắt mặc định)** cho tới khi vượt Paired Bootstrap 95% CI trên ablation temporal.
 
-| Bộ đánh giá | Chỉ số chính | Kết quả v5.1 | Ghi chú |
+| Bộ đánh giá (Protocol) | Chỉ số chính | Kết quả đo được | Ghi chú phạm vi |
 | :--- | :--- | :---: | :--- |
-| **Holdout 1.500** | `ROC-AUC` | **0.7404** | Tăng từ `0.6700` (v4.0) |
-| **Holdout 1.500** | Top 50 Net-Winner | **37/50 (74%)** | Lift **3.91×**; Lợi nhuận ròng **$9,239.76 (4.13×)** |
-| **Frozen Multi-Stratified 1.500** *(0% trùng train)* | `NDCG@50` | **0.2616** | Top 50 (`3.3%` SP) chiếm **10.1% đơn (3.04×)** & **9.7% lợi nhuận ($6,150)** |
-| **3-Fold Expanding Backtest** *(T9/T10/T11, Embargo 30d)* | Tỷ lệ lạc mùa (Off-Season) | **0.0%** | Không lọt sản phẩm trái mùa/lễ quá hạn ở cả 3 fold |
+| **Holdout 1.500** *(stratified theo Win)* | `ROC-AUC` | **0.7404** | Tăng từ `0.6700` (v4.0) trên cùng protocol |
+| **Frozen Multi-Stratified 1.500** *(Tháng × Ngành × Giá × Win × Ảnh)* | `NDCG@50` / `AUC` | **0.2616** / **0.6763** | Top 50 chiếm 10.1% đơn & 9.7% Proxy Profit (`$6,150`) |
+| **3-Fold Temporal Ablation v5.2** *(T9/T10/T11, Embargo 30d, Fold-Maturity)* | `Proxy 30d Profit@50` + `95% CI` | Xem [`result_report.md`](result_report.md) | Chạy trên cùng `candidate_ids` + `scoring_core.py` |
 
 Chi tiết phương pháp và báo cáo đầy đủ xem tại:
 - Kiến trúc thuật toán: [`time_method.md`](time_method.md)

@@ -214,6 +214,7 @@
               <div><div class="text-slate-400">P(Win)</div><div class="font-bold text-emerald-400">${(x.pwin_cal*100).toFixed(1)}%</div></div>
               <div><div class="text-slate-400">Lift · Hoàn</div><div>${x.seasonal_lift.toFixed(2)}× · ${(x.pret*100).toFixed(0)}%</div></div>
             </div>
+            ${(x.uncertainty_flags && x.uncertainty_flags.length) ? `<div class="flex flex-wrap gap-1">${x.uncertainty_flags.map(fl => `<span class="px-1.5 py-0.5 rounded bg-rose-950/80 border border-rose-700/60 text-rose-300 text-[10px] font-mono">${fl}</span>`).join("")}</div>` : ""}
             ${x.reason_vi ? `<div class="p-2 rounded-lg bg-slate-900/90 border border-slate-800 text-[11px] text-amber-200/90"><b>AI Team (A1:${x.a1_viral} · A2:${x.a2_risk_delta} · A3:${x.a3_port_delta}):</b> ${x.reason_vi}</div>` : (x.top_gt_kw ? `<div class="text-[11px] text-amber-300/80 truncate">Trend: ${x.top_gt_kw} (${x.top_gt_sim.toFixed(2)})</div>` : "")}
           </div>
         </article>

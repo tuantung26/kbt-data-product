@@ -1,15 +1,15 @@
-# Báo Cáo Tổng Kết Hệ Thống KBT-TrendPulse v5.0 (Multimodal + Temporal ML)
+# Báo Cáo Đánh Giá Hệ Thống KBT-TrendPulse v5.2 (Contract-Locked Decision Support)
 
-> **Ngày hoàn tất:** 2026-12-30 (Cập nhật bản cuối **v5.1 Clean-Price Multimodal**)  
-> **Trạng thái:** **HOÀN TẤT 100% PIPELINE LÕI + LIVE UI (`http://127.0.0.1:8766`)** (Data Master → Multimodal Embedding → Clean-Price PA1+PA3 → Train → 3 Lớp Kiểm Chứng → Production Bundle `v5_1_mm` → Live Infer Top 50 gom gọn vào `infer_outputs/`).  
-> **Thư mục mô hình & kết quả:** `C:\dataproduct\KBTBridgeTrain_v5\` (tách biệt hoàn toàn, đã cấu hình `.gitignore` chặn toàn bộ trọng số/embedding nặng).
+> **Cập nhật:** 2026-12-31 (Nâng cấp hậu thảo luận [`improve.md`](improve.md) — **v5.2 Contract-Locked**)  
+> **Trạng thái & Phạm vi:** **Internal Pilot — Relative Quality Ranking / Proxy-Margin Decision Support for Listing & Test-Small** (`LEAD_TIME_DAYS = 0`, `HARD_CUTOFF_DAYS = 10`, horizon `30 ngày`, config profile `dropship_listing_v1`).  
+> **Giới hạn đã chốt:** (1) Huấn luyện trên *observed positive-order universe* (chưa có hồi cứu `0-đơn`); (2) Lợi nhuận offline là **`Proxy 30d Profit`**; (3) Thành phần **Circular KNN Lift** của Engine B ở trạng thái **`experimental` (tắt mặc định)** cho đến khi vượt Paired Bootstrap 95% CI.  
+> **Manifest & Config:** `data/master/manifest.json` (`31,134` SKUs × `84` cột) · `KBTBridgeTrain_v5/config_registry.json` · `KBTBridgeTrain_v5/eval_manifest.json`.
 
 ---
 
-## 1. Đã Xong Toàn Bộ Chưa?
+## 1. Tóm Tắt Trạng Thái Pipeline (v5.2)
 
-**ĐÃ XONG TOÀN BỘ PHẦN BUILD, TRAIN, KIỂM CHỨNG VÀ INFER PRODUCTION V5.0:**
-- [x] Hợp nhất Master Dataset (`kbt_master_31k.parquet`: `31,134` SKUs × `82` cột, `94.94%` có dữ liệu SHEIN từ `data_crawl.csv`, `98.26%` khớp thời gian ra đơn từ `102,948` đơn chi tiết GMT+7).
+- [x] Hợp nhất Master Dataset (`kbt_master_31k.parquet`: `31,134` SKUs × `84` cột, đồng bộ atomic với `data/master/manifest.json`, `94.94%` có dữ liệu SHEIN, `98.26%` khớp thời gian ra đơn từ `102,948` đơn chi tiết).
 - [x] Tải `30,971 / 30,971` ảnh SHEIN (`100%`) và trích xuất xong toàn bộ vector **Multimodal `Marqo-FashionSigLIP 768-d`** (`27,160 / 28,483` = `95.36%` mẫu Train có ảnh; `5,132 / 5,149` = `99.67%` mẫu `data_infer.csv` có ảnh).
 - [x] Loại bỏ hoàn toàn MCP `kbt-du-doan` khỏi luồng theo yêu cầu (chỉ dùng dữ liệu gốc: KBT 31K + SHEIN Multimodal + Google Trends 52w + Lịch lễ Mỹ).
 - [x] Hoàn tất 3 lớp kiểm chứng độc lập (`0%` trùng tên thiết kế `norm_name`, `0%` Leakage):
@@ -155,3 +155,29 @@ Set-Location C:\dataproduct
 # Hoặc mở Web UI trực quan tại http://127.0.0.1:8766
 .\.venv\Scripts\python.exe -u -X utf8 KBTBridgeTrain_v5\v5_ui_server.py
 ```
+
+
+---
+
+## 10. Kiểm Toán v5.2 Contract-Locked & Ablation (`eval_manifest.json`)
+
+> **Nguồn:** `KBTBridgeTrain_v5/eval_manifest.json` (chạy bằng `run_ablation_v52.py` dùng chung `scoring_core.score_candidates` với Live UI `8767`, profile `dropship_listing_v1`).  
+> **Lưu ý minh bạch:** Bảng replay dưới đây chạy trên production bundle `v5_1_mm_temporal_bundle.pkl` nên chỉ số tuyệt đối là **replay diagnostic** (so sánh tương đối giữa các cấu hình trên cùng `candidate_ids_sha256` bằng **Paired Bootstrap 95% CI**), không thay thế out-of-sample AUC.
+
+### 10.1 Ablation trên cùng Frozen 1,406 Canonical Designs (`as_of = 2026-12-30`)
+
+| Cấu hình | `NDCG@50` | `Proxy Profit@50` | `Return@50` | `Paired 95% CI vs Engine A (Profit)` | Kết luận |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| `baseline_price_sizes_rule` | `0.0574` | `\$1,573.11` | `10.79%` | `[-9,192, -3,066]` *(kém có ý nghĩa)* | Engine A vượt trội rõ |
+| `engine_a_only` | `0.3008` | `\$7,536.42` | `8.16%` | *(mốc đối chiếu)* | Lõi ổn định nhất |
+| `gate_only` *(Hard-Cutoff + Off-Season)* | `0.2747` | `\$6,836.38` | `6.70%` | `[-2,959, +1,968]` *(chứa 0)* | Giảm hoàn, giữ làm guardrail |
+| `gate_and_gt` *(v5.2 Live Default)* | `0.5006` | `\$8,448.90` | `8.05%` | `[-2,078, +3,685]` *(chứa 0)* | Bật GT khi `trend_as_of <= as_of` |
+| `full_experimental` *(+ Circular KNN)* | `0.3221` | `\$6,843.39` | `7.77%` | `[-3,054, +2,182]` *(chứa 0)* | **Tắt mặc định (`experimental`)** |
+
+### 10.2 Các Kiểm Toán Bắt Buộc (Hậu Thảo Luận `improve.md`)
+- **Batch & Permutation Invariance (`test_v5_contracts.py`):** **PASS 100%** trên cả 4 chế độ (`max_diff < 1e-5` kể cả khi infer 1 SKU đơn lẻ so với batch 40 SKU), cùng Point-in-Time GT Lookahead Guard (`gt_skipped_lookahead = True` ở tất cả fold quá khứ T9/T10/T11).
+- **Hard-Cutoff / Off-Season Gate Audit (`as_of = 2026-12-30`):** Coverage `72.4%` (`388/1,406` SKU bị chặn/hạ điểm do chứa hàng hè/Halloween/Noel trong tập cả năm), `false_veto_rate = 24.48%` (`95` NW lịch sử thuộc mùa khác).
+- **Calibration (`cb_cls` isotonic):** `ECE (10-bin) = 0.0777`, `Brier = 0.1366`, `Slope = 1.3543`.
+- **Confound Audit (`shein_n_gallery_imgs`):** Trung hòa `shein_n_gallery_imgs = NaN` làm đổi **`56.0%` Top-50** (`22/50` trùng) — xác nhận mạnh nghi ngờ confounding từ nguồn `data_infer_listing`, cần bỏ/chuẩn hóa feature này ở đợt retrain kế tiếp.
+- **Shipping Offset Sensitivity (`CAT_SHIP_OFFSET_USD ±\$2` trên 1,000 SP Infer):** **`50/50` trùng (`0.0%` rank flip)** ở cả `-\$2` và `+\$2` — thứ hạng hoàn toàn ổn định trước sai số ước lượng phí ship.
+- **Full-Pool Decision Ledger:** Đã tích hợp vào `url_infer_app.py`, tự động ghi toàn bộ eligible pool + selected + excluded + `uncertainty_flags` vào `KBTBridgeTrain_v5/infer_outputs/decision_ledger/`.

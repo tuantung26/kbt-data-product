@@ -1,0 +1,62 @@
+{
+  "registry_version": "1.0.0",
+  "active_profile": "dropship_listing_v1",
+  "governance": {
+    "data_contract_owner": "TBD (Assign Tech/Data Lead)",
+    "model_registry_owner": "TBD (Assign ML Owner)",
+    "evaluation_signoff_owner": "TBD (Assign ML + Ops Lead)",
+    "rollback_owner": "TBD (Assign Release Owner)",
+    "deployment_scope": "Relative Quality Ranking / Proxy-Margin Decision Support for Listing & Test-Small (Internal Pilot)"
+  },
+  "profiles": {
+    "dropship_listing_v1": {
+      "description": "Dropshipping US listing/test-small profile (list = sell immediately, 30d primary horizon)",
+      "lead_time_days": 0,
+      "hard_cutoff_days": 10,
+      "horizon_days": 30,
+      "target_version": "proxy_30d_net_winner_v1",
+      "canonicalization_version": "norm_name_first_seen_deterministic_v2",
+      "engine_b_mode": "gate_only_default",
+      "circular_knn_lift_enabled": false,
+      "gt_replay_enabled": true,
+      "hard_cutoff_enabled": true,
+      "seasonal_k": 0.60,
+      "cat_ship_offset_usd": {
+        "Nội y / đồ ngủ": 3.5,
+        "Phụ kiện": 3.5,
+        "Trang trí / quà": 4.0,
+        "Áo": 4.5,
+        "Bodysuit": 4.5,
+        "Chân váy": 4.5,
+        "Đồ bơi": 4.5,
+        "Định hình (shapewear)": 4.5,
+        "Khác": 4.5,
+        "Váy liền": 5.5,
+        "Quần": 5.5,
+        "Jumpsuit / romper": 5.5,
+        "Bộ đồ (set)": 5.5,
+        "Hóa trang": 5.5
+      },
+      "provisional_guardrails": {
+        "note": "Provisional guardrails pending business sign-off; not validated acceptance thresholds.",
+        "max_topk_avg_pret": 0.16,
+        "high_risk_pret_flag": 0.28,
+        "max_off_season_rate": 0.0,
+        "max_cat_share": 0.28
+      }
+    },
+    "legacy_lead18_v50": {
+      "description": "Archived v5.0/v5.1 spec profile (18d lead-time, 14d hard-cutoff, Circular KNN enabled)",
+      "lead_time_days": 18,
+      "hard_cutoff_days": 14,
+      "horizon_days": 30,
+      "target_version": "proxy_30d_net_winner_v1",
+      "canonicalization_version": "norm_name_max_orders_v1_deprecated",
+      "engine_b_mode": "full_experimental",
+      "circular_knn_lift_enabled": true,
+      "gt_replay_enabled": false,
+      "hard_cutoff_enabled": true,
+      "seasonal_k": 0.60
+    }
+  }
+}
