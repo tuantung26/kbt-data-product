@@ -71,8 +71,9 @@ SHEIN_Camoucat_Lite/assets/
 SHEIN_Camoucat_Lite/.venv/
 SHEIN_Camoucat_Lite/*.csv
 
-# Local Claude state
+# Local Claude / audit scratch state
 .claude/
+_audit_tmp/
 
 # IDE and OS files
 .vscode/
