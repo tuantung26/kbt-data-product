@@ -83,7 +83,7 @@ def _resolve_cam_runtime() -> tuple[Path, Path, Path]:
 
     return cam_py, proxy_cfg, profile_root
 
-BUNDLE_PKL = OUT_DIR / "v5_1_mm_temporal_bundle.pkl"
+BUNDLE_PKL = OUT_DIR / "v5_2_mm_bundle.pkl" if (OUT_DIR / "v5_2_mm_bundle.pkl").is_file() else (OUT_DIR / "v5_1_mm_temporal_bundle.pkl")
 EMB_NPZ = OUT_DIR / "embeddings_v5_multimodal.npz"
 INFER_CSV = ROOT / "data" / "camoucat_crawl" / "data_infer.csv"
 TREND_PACK = ROOT / "Agent" / "seasonal_trend_packs.json"

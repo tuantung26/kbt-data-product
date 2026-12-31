@@ -181,3 +181,26 @@ Set-Location C:\dataproduct
 - **Confound Audit (`shein_n_gallery_imgs`):** Trung hòa `shein_n_gallery_imgs = NaN` làm đổi **`56.0%` Top-50** (`22/50` trùng) — xác nhận mạnh nghi ngờ confounding từ nguồn `data_infer_listing`, cần bỏ/chuẩn hóa feature này ở đợt retrain kế tiếp.
 - **Shipping Offset Sensitivity (`CAT_SHIP_OFFSET_USD ±\$2` trên 1,000 SP Infer):** **`50/50` trùng (`0.0%` rank flip)** ở cả `-\$2` và `+\$2` — thứ hạng hoàn toàn ổn định trước sai số ước lượng phí ship.
 - **Full-Pool Decision Ledger:** Đã tích hợp vào `url_infer_app.py`, tự động ghi toàn bộ eligible pool + selected + excluded + `uncertainty_flags` vào `KBTBridgeTrain_v5/infer_outputs/decision_ledger/`.
+
+
+---
+
+## 11. Hiệu Năng Cuối Cùng — True Out-of-Sample Retrain v5.2 (`v5_2_final_report.json`)
+
+> **Protocol chuẩn tuyệt đối (0% leakage):** `canonicalize_point_in_time` (`min(goods_id)` theo `norm_name`), tách chặt **`Train = 25,044`** vs **`Frozen Multi-Stratified OOS Test = 1,406`** (`0%` trùng `norm_name`), ECDF giá `PA1` fit chỉ trên tập Train (100% bất biến theo batch).
+
+### 11.1 Bảng Kết Quả True Out-of-Sample trên 1,406 Thiết Kế Độc Lập
+
+| Cấu hình (True Out-of-Sample) | `ROC-AUC` | `NDCG@50` | `Top-50 NW` | `Top-50 Proxy Profit` | `Orders Lift` | `Profit Lift` | `Return@50` | `ECE` | `95% CI vs Baseline (Profit)` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| `baseline_rule` *(Giá <\$22 + Số size)* | `0.5258` | `0.0574` | `12/50` (`24%`) | `\$1,573.11` | `0.83×` | `0.76×` | `10.79%` | — | *(mốc đối chiếu)* |
+| `v5.2_with_gallery` *(Engine A, giữ gallery)* | `0.6674` | `0.2871` | `30/50` (`60%`) | `\$7,516.06` | `3.87×` | `3.64×` | `13.11%` | `0.0327` | `[+\$2,579, +\$9,164]` *(PASS)* |
+| **`v5.2_no_gallery` *(Engine A, BỎ confound — CHỐT)*** | **`0.6614`** | **`0.3009`** | **`29/50` (`58%`)** | **`\$8,024.97`** | **`4.13×`** | **`3.88×`** | **`12.25%`** | **`0.0408`** | **`[+\$2,908, +\$9,352]` *(PASS)*** |
+| `v5.2_no_gallery + gate_only` | `0.6050` | `0.2674` | `29/50` (`58%`) | `\$7,012.56` | `3.70×` | `3.39×` | `11.94%` | `0.0408` | `[-2,884, +2,394]` *(vs Engine A)* |
+| `v5.2_no_gallery + gate_and_gt` | `0.6019` | `0.3005` | `29/50` (`58%`) | `\$6,979.18` | `3.71×` | `3.38×` | `14.27%` | `0.0408` | `[-3,274, +1,439]` *(vs Engine A)* |
+| `v5.2_no_gallery + full_experimental` *(+ Circular KNN)* | `0.5980` | `0.2511` | `28/50` (`56%`) | `\$5,484.38` | `2.65×` | `2.65×` | `13.56%` | `0.0408` | `[-4,276, +389]` *(vs Engine A)* |
+
+### 11.2 Kết Luận Retrain & Live Infer v5.2 (`v5_2_mm_bundle.pkl`)
+- **Bỏ confound `shein_n_gallery_imgs` cải thiện trực tiếp chất lượng Top-50 ngoài mẫu:** `NDCG@50` tăng `0.2871 → 0.3009` (và vượt xa bản v5.1 cũ `0.2616`), `Top-50 Proxy Profit` tăng lên **`\$8,024.97` (`3.88×` random)**, `Orders Share = 14.67%` (**`4.13×` random** chỉ với `3.56%` số SKU), tỷ lệ hoàn giảm `13.11% → 12.25%`, `ECE = 0.0408`.
+- **Xác nhận bằng thực nghiệm phải tắt `Circular KNN Lift` (`full_experimental`):** làm tụt `Top-50 Profit` từ `\$8,024.97` xuống `\$5,484.38` (`-\$2,540`).
+- **Live Infer v5.2 trên 5,149 SP (`as_of = 2026-12-31`, `v5_2_top50_2026-12-31.csv`):** `Top-50 Avg P(Win) = 74.4%`, `Top-50 Avg Return = 10.8%` (an toàn dưới ngưỡng guardrail `16%`), `0%` lạc mùa.

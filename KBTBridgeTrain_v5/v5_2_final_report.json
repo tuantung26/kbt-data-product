@@ -1,0 +1,321 @@
+{
+  "version": "v5.2_true_oos_retrain",
+  "created_at_utc": "2026-12-31T06:56:15.736500+00:00",
+  "elapsed_sec": 1305.5,
+  "config_profile": "dropship_listing_v1",
+  "config_sha256": "82883159f8aac9b3",
+  "train_n": 25044,
+  "frozen_oos_test_n": 1406,
+  "true_oos_frozen_results": {
+    "baseline_rule": {
+      "n": 1406,
+      "roc_auc": 0.5258,
+      "ndcg_at_50": 0.0574,
+      "top50_nw_count": 12,
+      "top50_nw_rate": 0.24,
+      "top50_proxy_profit_usd": 1573.11,
+      "top50_avg_return_rate": 0.1079,
+      "top50_off_season_rate": 0.0,
+      "top50_nw_lift_vs_random": 1.04,
+      "top50_orders_share_pct": 2.96,
+      "top50_orders_lift": 0.83,
+      "top50_profit_share_pct": 2.71,
+      "top50_profit_lift": 0.76
+    },
+    "v52_with_gallery_engine_a": {
+      "n": 1406,
+      "roc_auc": 0.6674,
+      "ndcg_at_50": 0.2871,
+      "top50_nw_count": 30,
+      "top50_nw_rate": 0.6,
+      "top50_proxy_profit_usd": 7516.06,
+      "top50_avg_return_rate": 0.1311,
+      "top50_off_season_rate": 0.0,
+      "top50_nw_lift_vs_random": 2.6,
+      "top50_orders_share_pct": 13.76,
+      "top50_orders_lift": 3.87,
+      "top50_profit_share_pct": 12.93,
+      "top50_profit_lift": 3.64,
+      "ece_10bin": 0.0327,
+      "brier_score": 0.1643,
+      "paired_vs_baseline": {
+        "delta_profit_mean": 5349.34,
+        "delta_profit_ci95": [
+          2578.79,
+          9164.2
+        ],
+        "delta_ndcg_mean": 0.2415,
+        "delta_ndcg_ci95": [
+          0.1253,
+          0.3733
+        ],
+        "ci_excludes_zero_profit": true
+      }
+    },
+    "v52_no_gallery_engine_a": {
+      "n": 1406,
+      "roc_auc": 0.6614,
+      "ndcg_at_50": 0.3009,
+      "top50_nw_count": 29,
+      "top50_nw_rate": 0.58,
+      "top50_proxy_profit_usd": 8024.97,
+      "top50_avg_return_rate": 0.1225,
+      "top50_off_season_rate": 0.0,
+      "top50_nw_lift_vs_random": 2.52,
+      "top50_orders_share_pct": 14.67,
+      "top50_orders_lift": 4.13,
+      "top50_profit_share_pct": 13.81,
+      "top50_profit_lift": 3.88,
+      "ece_10bin": 0.0408,
+      "brier_score": 0.1663,
+      "paired_vs_baseline": {
+        "delta_profit_mean": 5747.7,
+        "delta_profit_ci95": [
+          2907.7,
+          9352.05
+        ],
+        "delta_ndcg_mean": 0.2564,
+        "delta_ndcg_ci95": [
+          0.1457,
+          0.3856
+        ],
+        "ci_excludes_zero_profit": true
+      },
+      "paired_vs_with_gallery": {
+        "delta_profit_mean": 398.36,
+        "delta_profit_ci95": [
+          -1165.6,
+          2017.52
+        ],
+        "delta_ndcg_mean": 0.0149,
+        "delta_ndcg_ci95": [
+          -0.074,
+          0.108
+        ],
+        "ci_excludes_zero_profit": false
+      }
+    },
+    "v52_no_gallery_gate_only": {
+      "n": 1406,
+      "roc_auc": 0.605,
+      "ndcg_at_50": 0.2674,
+      "top50_nw_count": 29,
+      "top50_nw_rate": 0.58,
+      "top50_proxy_profit_usd": 7012.56,
+      "top50_avg_return_rate": 0.1194,
+      "top50_off_season_rate": 0.0,
+      "top50_nw_lift_vs_random": 2.52,
+      "top50_orders_share_pct": 13.15,
+      "top50_orders_lift": 3.7,
+      "top50_profit_share_pct": 12.07,
+      "top50_profit_lift": 3.39,
+      "ece_10bin": 0.0408,
+      "brier_score": 0.1663,
+      "paired_vs_engine_a": {
+        "delta_profit_mean": -461.19,
+        "delta_profit_ci95": [
+          -2883.8,
+          2394.33
+        ],
+        "delta_ndcg_mean": -0.0227,
+        "delta_ndcg_ci95": [
+          -0.1565,
+          0.0897
+        ],
+        "ci_excludes_zero_profit": false
+      }
+    },
+    "v52_no_gallery_gate_and_gt": {
+      "n": 1406,
+      "roc_auc": 0.6019,
+      "ndcg_at_50": 0.3005,
+      "top50_nw_count": 29,
+      "top50_nw_rate": 0.58,
+      "top50_proxy_profit_usd": 6979.18,
+      "top50_avg_return_rate": 0.1427,
+      "top50_off_season_rate": 0.0,
+      "top50_nw_lift_vs_random": 2.52,
+      "top50_orders_share_pct": 13.18,
+      "top50_orders_lift": 3.71,
+      "top50_profit_share_pct": 12.01,
+      "top50_profit_lift": 3.38,
+      "ece_10bin": 0.0408,
+      "brier_score": 0.1663,
+      "paired_vs_engine_a": {
+        "delta_profit_mean": -825.88,
+        "delta_profit_ci95": [
+          -3274.47,
+          1439.05
+        ],
+        "delta_ndcg_mean": -0.0158,
+        "delta_ndcg_ci95": [
+          -0.1507,
+          0.0951
+        ],
+        "ci_excludes_zero_profit": false
+      }
+    },
+    "v52_no_gallery_full_experimental": {
+      "n": 1406,
+      "roc_auc": 0.598,
+      "ndcg_at_50": 0.2511,
+      "top50_nw_count": 28,
+      "top50_nw_rate": 0.56,
+      "top50_proxy_profit_usd": 5484.38,
+      "top50_avg_return_rate": 0.1356,
+      "top50_off_season_rate": 0.0,
+      "top50_nw_lift_vs_random": 2.43,
+      "top50_orders_share_pct": 9.41,
+      "top50_orders_lift": 2.65,
+      "top50_profit_share_pct": 9.44,
+      "top50_profit_lift": 2.65,
+      "ece_10bin": 0.0408,
+      "brier_score": 0.1663,
+      "paired_vs_engine_a": {
+        "delta_profit_mean": -1425.08,
+        "delta_profit_ci95": [
+          -4276.08,
+          388.61
+        ],
+        "delta_ndcg_mean": -0.0406,
+        "delta_ndcg_ci95": [
+          -0.1749,
+          0.0621
+        ],
+        "ci_excludes_zero_profit": false
+      }
+    }
+  },
+  "prod_top_features_no_gallery": [
+    [
+      "emb_knn_nw",
+      5.77
+    ],
+    [
+      "shein_n_sizes",
+      4.96
+    ],
+    [
+      "emb_knn_max_sim",
+      4.93
+    ],
+    [
+      "emb_knn_top5_sim",
+      4.51
+    ],
+    [
+      "ridge_tfidf_nw",
+      3.25
+    ],
+    [
+      "ridge_emb_nw",
+      2.98
+    ],
+    [
+      "svd_6",
+      2.86
+    ],
+    [
+      "vis_resolution_mp",
+      2.55
+    ],
+    [
+      "svd_0",
+      2.35
+    ],
+    [
+      "txt_knn_nw",
+      2.08
+    ],
+    [
+      "emb_knn_prof",
+      2.04
+    ],
+    [
+      "svd_25",
+      1.9
+    ],
+    [
+      "svd_5",
+      1.82
+    ],
+    [
+      "title_len",
+      1.78
+    ],
+    [
+      "svd_22",
+      1.78
+    ]
+  ],
+  "live_infer_v52": {
+    "as_of": "2026-12-31",
+    "pool_total": 5149,
+    "pool_clean": 4558,
+    "top50_csv": "C:\\dataproduct\\KBTBridgeTrain_v5\\infer_outputs\\v5_2_top50_2026-12-31.csv",
+    "top50_avg_pwin_pct": 74.4,
+    "top50_avg_pret_pct": 10.8,
+    "top50_cat_dist": {
+      "Nội y / đồ ngủ": 24,
+      "Áo": 17,
+      "Váy liền": 2,
+      "Bodysuit": 2,
+      "Khác": 2,
+      "Bộ đồ (set)": 1,
+      "Jumpsuit / romper": 1,
+      "Quần": 1
+    },
+    "top5_preview": [
+      {
+        "rank": 1,
+        "goods_id": "511086805",
+        "cat": "Váy liền",
+        "title": "Trelyra Women's Solid Color Asymmetrical Shoulder Fashion Sexy Kn",
+        "price": 7.92,
+        "pwin_pct": 80.0,
+        "pret_pct": 18.1,
+        "score": 1.25
+      },
+      {
+        "rank": 2,
+        "goods_id": "169333655",
+        "cat": "Áo",
+        "title": "Firerie Women's Elegant High Neck Sleeveless Sweater Vest Sweater",
+        "price": 7.64,
+        "pwin_pct": 80.0,
+        "pret_pct": 14.6,
+        "score": 1.25
+      },
+      {
+        "rank": 3,
+        "goods_id": "393823363",
+        "cat": "Áo",
+        "title": "Siren Gaze Women's Beige Summer Casual Brunch Off-Shoulder Short-",
+        "price": 12.09,
+        "pwin_pct": 65.7,
+        "pret_pct": 12.4,
+        "score": 1.25
+      },
+      {
+        "rank": 4,
+        "goods_id": "519312412",
+        "cat": "Áo",
+        "title": "SHEIN Franclia Women's French Elegant Sexy Romantic Short Sleeve ",
+        "price": 9.39,
+        "pwin_pct": 92.0,
+        "pret_pct": 12.4,
+        "score": 1.25
+      },
+      {
+        "rank": 5,
+        "goods_id": "537477910",
+        "cat": "Áo",
+        "title": "Firerie Elegant High Neck Loose Casual Versatile Sleeveless Knit ",
+        "price": 8.83,
+        "pwin_pct": 80.0,
+        "pret_pct": 14.8,
+        "score": 1.25
+      }
+    ]
+  }
+}

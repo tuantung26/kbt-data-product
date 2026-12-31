@@ -652,3 +652,129 @@ CI không bao gồm zero cũng chưa đủ nếu effect nhỏ hoặc do selectio
 Các câu trả lời đã chốt được scope, horizon và dữ liệu hiện có. Tuy nhiên câu hỏi về **owner của data contract, model registry, evaluation protocol và go-live sign-off** vẫn chưa được trả lời. Đây là một dependency quản trị, không nên để trống trong sprint P0. Cần chỉ định owner/backup, tiêu chí phê duyệt và người có quyền rollback trước khi gọi pipeline là production-ready.
 
 **Kết luận phản hồi:** phần lớn các đề xuất là hợp lý và có thể dùng làm kế hoạch Sprint P0. Các điều chỉnh bắt buộc là: không gọi relative ranking là absolute cold-start demand; không chọn representative bằng `earliest first_order_date` nếu chưa chứng minh point-in-time; tính maturity theo từng fold thay vì global `max_order_date`; không gọi gate là safe trước ablation; coi portfolio hiện tại là heuristic; và tách rõ pilot nội bộ khỏi claim validated/go-live.
+
+## 14. Kiểm định độc lập đối với src v5.2 (commit `46c247d`)
+
+Báo cáo này kiểm định code mới bằng **chạy thực tế**, không chỉ đọc. Đã chạy `KBTBridgeTrain_v5/tests/test_v5_contracts.py` (4/4 PASS) và tái lập các phép tính trên artifact.
+
+### 14.1 Những gì đã làm tốt
+
+- `config_registry.json` có profile có tên, version, hash và `governance` với 4 owner placeholder — đúng hướng.
+- `scoring_core.score_candidates()` là hàm chấm điểm thuần deterministic dùng chung, có mode rõ ràng (`engine_a_only` / `gate_only` / `gate_and_gt` / `full_experimental`).
+- Batch/permutation invariance **thực sự đạt**: `max_diff < 1e-5` giữa batch 40, subset 12 đảo thứ tự và batch 1 dòng, trên cả 4 mode.
+- Point-in-time GT guard hoạt động: `gt_skipped_lookahead=True` khi `as_of` trước snapshot trend.
+- `canonicalize_point_in_time` không dùng `orders`/`first_order_date` để chọn representative — đúng nguyên tắc, test khẳng định điều này.
+- `compute_fold_maturity_30d` tính theo fold, độc lập `max_order_date` — đúng yêu cầu ở Mục 13.4.
+- Manifest master đã đóng băng (`snapshot_id`, SHA256, row/column count, null semantics, source hashes) và hash config khớp chính xác với file hiện tại.
+- Decision Ledger ghi full pool (eligible / selected / excluded / uncertainty flags) với atomic replace.
+- Việc hạ nhiệt claim ở README/result_report là đúng hướng và đúng tinh thần Mục 13.
+
+### 14.2 Lỗi đã xác nhận (P0 — chặn nghiệm thu)
+
+#### (1) Ablation v5.2 đánh giá trên tập đã nằm trong tập train của production bundle — train-on-test
+
+**Bằng chứng:**
+- `train_kbt_v5_temporal.py:820` — bundle production train trên **toàn bộ** canonical (`sort_values(["orders",...]).drop_duplicates("nn")`, tức rep theo max-orders), **không loại frozen test**.
+- Đo trực tiếp: **1500/1500** `frozen_split_test_1500_ids.csv` nằm trong tập train của `v5_1_mm_temporal_bundle.pkl`.
+- `run_ablation_v52.py:163-176` dùng đúng bundle đó để score `frozen_ids` → **1406/1406** entity của tập đánh giá có `nn` cluster nằm trong tập train của bundle; 1400/1406 là đúng bản ghi đại diện đã train.
+
+**Hệ quả:** toàn bộ số liệu ablation v5.2 trong `eval_manifest.json` là **in-sample**. Giá trị `roc_auc 0.7846`, `NDCG@50 0.3008`, `Proxy Profit@50 $7,536` cho `engine_a_only` **không phải out-of-sample** và không so sánh được với `0.7404`/`0.6763` của các report cũ. Bảng 10.1 trong `result_report.md` hiện đang trình bày chúng như bằng chứng.
+
+**Sửa:** ablation phải retrain Engine A **trên phần train của frozen split** (`frozen_split_train_ids.csv`, 26.983 entity) rồi score test 1.500, đúng như `eval_frozen_1500_stratified_temporal.py` đã làm. Chỉ dùng bundle production cho mục đích *serving*, không dùng làm evaluator.
+
+#### (2) Kết luận "shipping offset ±$2 → 0.0% rank flip" là sai do chọn mẫu không có giá
+
+**Bằng chứng:**
+- `data/camoucat_crawl/data_infer.csv`: chỉ **479/5149** dòng có giá hợp lệ, và chúng nằm ở dòng **2393–3235**. Dòng 0–999 (mẫu `.head(1000)` mà `run_ablation_v52.py:303` lấy) có **0** giá hợp lệ.
+- Với `ref_price_usd` NaN, `compute_est_fulfill_usd` fill `10.0` → `ship_offset_delta` không đổi được gì.
+- Tái lập trên 479 dòng có giá: `max|Δscore| = 0.140`, `top50 overlap = 49/50`.
+
+**Hệ quả:** claim trong `result_report.md` §10.2 là **không có cơ sở**. Đúng ra phải là `1/50 trùng (2% flip)`.
+
+**Sửa:** lấy mẫu có giá hợp lệ (hoặc toàn bộ 5.149 có giá fallback) và báo cáo lại; đồng thời ghi rõ giới hạn "chỉ 9,3% pool có giá USD".
+
+#### (3) Canonicalization vẫn là toàn cục, không point-in-time theo fold
+
+**Bằng chứng:** `run_ablation_v52.py:106` canonicalize **toàn bộ 31.134 dòng** (min `goods_id`) *trước*, rồi mới lọc theo cửa sổ tháng ở dòng 250. Đo tương phản với canonicalize riêng trong từng fold:
+
+| Fold | Dòng trong cửa sổ | Giữ lại (canonical toàn cục) | Canonical riêng fold | Mất |
+|---|---|---|---|---|
+| T9 | 3.884 | 3.632 | 3.719 | **87** |
+| T10 | 5.814 | 5.322 | 5.428 | **106** |
+| T11 | 4.879 | 4.465 | 4.585 | **120** |
+
+Có **601** `nn` cluster trải trên nhiều tháng; 961 cluster có >1 dòng.
+
+**Sửa:** canonicalize **trong từng fold**, sau khi lọc cửa sổ và trước khi split. Đây đúng là điều đã thống nhất ở Mục 13.5 nhưng code chưa thực hiện.
+
+#### (4) Định nghĩa nhãn khác nhau giữa train và đánh giá
+
+**Bằng chứng:**
+- Train (`Agent/build_master_31k_dataset.py:414`): `y_net_winner = (orders>=3) & (net_orders>=2) & (effective_refund_rate_pct<28)`.
+- Đánh giá (`run_ablation_v52.py:171`): `y_nw = (orders>=3) & (net_profit_total_usd>0)`.
+- Lệch trên **1.191/28.138** canonical (4,2%); trên tập frozen đánh giá lệch **64** dòng (nw 260 theo master vs 324 theo eval).
+
+**Hệ quả:** model được train trên nhãn A nhưng được chấm bằng nhãn B. AUC/NDCG đo khác với thứ model học. Đây là lỗi target definition, không phải lỗi metric.
+
+**Sửa:** đóng băng một `target_version` duy nhất (đã có field này trong config/manifest nhưng **không dùng** trong `run_ablation_v52.py`), dùng cho cả train và eval, và ghi `target_version` vào từng khối metric.
+
+#### (5) Nhãn "30d" trong temporal fold thực chất là lifetime
+
+**Bằng chứng:** comment `run_ablation_v52.py:258` ghi *"Proxy 30d profit: orders in [first_order, first_order + 30d]"*, nhưng code dùng `net_profit_total_usd`; theo `build_master_31k_dataset.py:412-413` đó là `net_orders × margin_usd` — **tổng vòng đời SKU** (`orders` mean 2,84 nhưng max 1.113; `orders_30d` mean chỉ 0,49).
+
+**Hệ quả:** với `as_of` = đầu tháng, nhãn chứa kết quả của các tháng sau. Temporal fold đang đo **cohort ranking**, không phải năng lực dự báo point-in-time. Đây là lý do delta NDCG âm có thể không phản ánh năng lực temporal.
+
+**Sửa:** hoặc dùng `orders_30d`/`orders_first_30d` với `margin_usd` làm proxy, hoặc ghi rõ "lifetime-profit cohort ranking" trong tên và mô tả. Không được gọi là "30d" khi không phải.
+
+#### (6) "Replay point-in-time Google Trends 52w" chưa tồn tại về mặt dữ liệu
+
+**Bằng chứng:** `Agent/seasonal_trend_packs.json` có `as_of = 2026-12-28` và **một** snapshot; `keyword_signals` (26 mục) chỉ chứa metric tổng hợp (`gt_recent_4w`, `gt_yoy_ratio`, `gt_multiscale_burst`, `slope_4w`, `lifecycle`…), **không có chuỗi 52 tuần** để cắt theo `as_of`.
+
+**Hệ quả:** trong cả 3 fold T9/T10/T11, `gt_skipped_lookahead = true` → **GT chưa bao giờ được đánh giá temporal**. Giá trị tốt nhất trong bảng ablation (`gate_and_gt`, NDCG `0.5006`) đến từ frozen set tại `as_of=2026-12-30` — tức **một ngày duy nhất**, trên tập in-sample.
+
+**Sửa:** hoặc thu thập snapshot trend lịch sử (theo tuần) để replay thật, hoặc sửa mọi câu chữ để nói "point-in-time guard đã chặn GT trên các fold quá khứ; chưa replay được" và **loại `gate_and_gt` khỏi bảng quyết định** cho tới khi có dữ liệu.
+
+### 14.3 Vấn đề mức P1
+
+**(7) Gate có thể đang loại hàng TỐT hơn mức trung bình.** Trong `gate_audit`, `false_veto_rate = 24,48%` được trình bày nhưng không so với base rate. Tôi đo: base rate toàn pool **23,04%**; NW rate **trong nhóm bị veto = 24,48%**, **nhóm được giữ = 22,50%**; mean proxy profit vetoed **$43,37** vs kept **$40,56**. Gate có lợi thật về mục tiêu mụa (off-season 34%→0%, refund 8,16%→6,70%), nhưng opportunity cost ghi nhận là **$16.886** proxy profit, lớn hơn nhiều so với tổng Top-50 profit (~$7.536). Kết luận "giữ làm guardrail" trong `result_report.md` §10.1 **chưa được chứng minh**; cần trình bày trade-off này.
+
+**(8) AUC không so sánh được giữa các mode.** Trong `gate_only`, **170/1.406** dòng có `h_cut=0` → `final_score` = 0 tuyệt đối, tạo 170 điểm bằng nhau. `roc_auc_score` xử lý tie theo trung bình rank, nên cú giảm AUC `0.7846 → 0.6679` giữa `engine_a_only` và `gate_only` phần lớn là **hiệu ứng gộp điểm**, chứ không phải suy giảm năng lực xếp hạng. Báo cáo nên dùng NDCG/hit-rate làm chính, AUC chỉ kèm chú thích về ties.
+
+**(9) `price_ref_stats` không được khóa trong bundle.** `scoring_core.predict_engine_a_invariant` tìm `art_a["price_ref_stats"]` nhưng bundle hiện **không có** key này (đã kiểm tra). Live app phải refit từ `kbt_master_31k.parquet` lúc khởi động (`url_infer_app.py:146-149`). Hệ quả: giá trị tham chiếu giá **không được version/pin theo model**, và live có thể lệch offline nếu master thay đổi. Trùng hợp là hiện chưa lệch (median/mean theo category gần như trùng), nhưng điều này phủ định nhãn "contract-locked".
+
+**(10) 90,7% pool infer không có giá USD → feature giá suy biến.** `compute_est_fulfill_usd` với `is_infer=True` fill `ref_price_usd` NaN bằng `10.0`, nên **4.670/5.149** dòng có `est_fulfill_usd` giống hệt nhau trong từng category. `price_pct_in_cat`, `price_z_in_cat` trở thành hằng số → feature giá không mang tín hiệu gì ở live inference. Cờ `MISSING_USD_PRICE` đã có nhưng chỉ là cảnh báo, không phải xử lý. Cần: dùng `price_raw_crawled`/`fx_factor` để recover thêm giá, hoặc coi price là **missing-at-random** và đánh giá riêng subgroup thiếu giá.
+
+**(11) `eval_manifest.json` ghi `code_commit` cũ.** Manifest ghi `15cd19c` trong khi commit chứa thay đổi là `46c247d` (run diễn ra trước khi commit). `git_commit_short()` lấy HEAD tại thời điểm chạy nên không sai logic, nhưng manifest phải được regenerate sau commit để truy vết đúng.
+
+**(12) Bootstrap top-k cho phép trùng lặp.** `paired_bootstrap_ci` resample **with replacement** rồi lấy top-k trên mẫu resample → một item có thể chiếm nhiều slot trong top-k, làm phình cả `delta_profit` và `delta_ndcg`. Ngoài ra chỉ dùng seed 42, không có repeated seeds. Đề xuất: bootstrap ở cấp entity rồi đánh giá top-k trên tập gốc (giữ mỗi entity một lần), hoặc dùng block bootstrap theo `nn`; và chạy nhiều seed.
+
+### 14.4 Điểm cần lưu ý về mô tả
+
+- `time_method.md` và `train_kbt_v5_temporal.py` vẫn để `LEAD_TIME_DAYS = 18`, `HARD_CUTOFF_DAYS = 14` trong `constants` của bundle. Bundle `v5_1_mm_temporal_bundle.pkl` được load lại bởi `scoring_core` nhưng **các hằng số này không được dùng** (config registry mới là nguồn). Nên ghi rõ trong manifest rằng `constants` trong bundle là **legacy/deprecated**, tránh người khác tưởng còn hiệu lực.
+- `result_report.md` §10.2 nên bổ sung cột "CI có chứa 0" cho **từng** chỉ số, vì hiện `gate_and_gt` có NDCG CI `[-0.0561, 0.3822]` (chứa 0) nhưng profit CI `[-2078, +3685]` (chứa 0) — cả hai đều chưa có bằng chứng vượt, dù bảng đánh dấu "v5.2 Live Default".
+
+### 14.5 Ưu tiên sửa sau khi kịch bản v5.2
+
+| # | Việc | Mức | Ảnh hưởng |
+|---|---|---|---|
+| 1 | Retrain evaluator trên train-split (26.983) thay vì dùng production bundle để đánh giá | P0 | Làm lại toàn bộ bảng ablation |
+| 2 | Đóng băng `target_version` dùng chung train/eval | P0 | Sửa AUC/NDCG/profit |
+| 3 | Canonicalize theo fold, sau khi lọc cửa sổ | P0 | +87/+106/+120 candidate mỗi fold |
+| 4 | Đổi nhãn temporal thành 30d thật hoặc đổi tên | P0 | Định nghĩa lại claim |
+| 5 | Bỏ `gate_and_gt` khỏi bảng quyết định cho tới khi có trend history | P0 | Không còn số liệu tốt nhất không kiểm chứng |
+| 6 | Sửa mẫu shipping sensitivity (lấy dòng có giá) | P1 | Sửa claim "0% flip" |
+| 7 | Báo trade-off coverage/false-veto/opportunity-cost của gate | P1 | Quyết định giữ gate |
+| 8 | Đưa `price_ref_stats` vào bundle + hash | P1 | Contract-lock thật |
+| 9 | Bootstrap entity-level + repeated seeds | P1 | Độ tin cậy CI |
+| 10 | Ghi rõ `constants` legacy; regenerate manifest sau commit | P2 | Truy vết |
+| 11 | Audit giá missing trên live (90,7% pool) | P1 | Train/serve gap |
+| 12 | Gắn `uncertainty_flags` vào quyết định (abstain/review) | P1 | Vận hành |
+
+### 14.6 Kết luận kiểm định
+
+Commit `46c247d` là một bước đi đúng hướng và đáng kể: đã có config registry có version, hàm chấm điểm deterministic dùng chung, contract tests thật sự PASS, manifest đóng băng, decision ledger, và việc hạ nhiệt claim trong tài liệu.
+
+Tuy nhiên **artifact đánh giá chưa đủ điều kiện dùng làm bằng chứng quyết định**, vì ba vấn đề độc lập cùng xảy ra trên tập đánh giá: (1) bundle đã train trên chính các ID được đánh giá, (2) nhãn đánh giá khác nhãn train, và (3) canonicalization diễn ra ngoài phạm vi fold. Ba lỗi này **cùng hướng** làm cho số liệu trông tốt hơn thực tế, nên chúng cộng dồn chứ không triệt tiêu lẫn nhau.
+
+Việc cần làm tiếp theo không phải tune thêm, mà là **làm cho artifact trung thực**: retrain evaluator đúng split, đóng băng nhãn, canonicalize theo fold, và bỏ các claim mà dữ liệu hiện chưa hỗ trợ (GT replay 52w, ship 0% flip). Sau đó chạy lại ablation và cập nhật `result_report.md`/`README.md` từ artifact mới.
+
