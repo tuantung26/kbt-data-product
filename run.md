@@ -34,10 +34,17 @@ Set-Location C:\dataproduct
 
 ---
 
-## 3. Dashboard Phân Tích Dữ Liệu Lớn 31K (`dashboard_31k\index.html`)
+## 3. Dashboard Phân Tích Dữ Liệu Lớn 31K & UI Tổng Hợp Insight
 
-6 Tab tương tác: Tổng quan & Pareto, 13 Danh mục & Giá Fulfill, Top 100 Bán Chạy, Top 50 Bẫy Hoàn, Benchmark Holdout, và Xu hướng 7/30/90 ngày + Biểu đồ đơn theo tháng:
+- **UI Phân Tích Tổng Hợp Insight (Vùng Chết / Vùng Vàng / Bẫy Hoàn / Mùa Vụ / Feature v5.1 / Bias & Do-Don't):**
+```powershell
+Set-Location C:\dataproduct
+& 'C:\dataproduct\.venv\Scripts\python.exe' -u -X utf8 .\dashboard_insights\mine_data_insights.py
+& 'C:\dataproduct\.venv\Scripts\python.exe' -u -X utf8 .\dashboard_insights\build_insights_ui.py
+Start-Process C:\dataproduct\dashboard_insights\index.html
+```
 
+- **Dashboard Phân Tích 31K (`dashboard_31k\index.html`):**
 ```powershell
 Set-Location C:\dataproduct
 & 'C:\dataproduct\.venv\Scripts\python.exe' -u -X utf8 .\dashboard_31k\build_31k_dashboard.py
