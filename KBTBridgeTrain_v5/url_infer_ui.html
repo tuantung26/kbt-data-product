@@ -3,79 +3,237 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KBT-TrendPulse v5.1 — URL Infer &amp; Optional Layer 3 AI Agent Team</title>
+  <title>KBT TrendPulse v5.2 — URL Infer &amp; AI Agent Team</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            kbt: {
+              deep: '#084c61',
+              teal: '#0d7e96',
+              cyan: '#17a8be',
+              mist: '#e6f5f8',
+              ice: '#f2fafc',
+              orange: '#ff6b00',
+              orangeLight: '#ff8a2b',
+              ink: '#0b3545',
+              muted: '#4d707d',
+            }
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    body { background: #090d1a; color: #e2e8f0; font-family: system-ui, -apple-system, sans-serif; }
-    .card { background: #11182c; border: 1px solid #233152; }
-    .inp { background: #090d1a; border: 1px solid #2b3c63; color: #e2e8f0; }
-    .inp:focus { outline: none; border-color: #6366f1; }
+    body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(23, 168, 190, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(255, 107, 0, 0.10) 0%, transparent 38%),
+        linear-gradient(180deg, #f3fafc 0%, #e4f4f7 52%, #f7fcfd 100%);
+      color: #0b3545;
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid #cce6ec;
+      box-shadow: 0 10px 30px -10px rgba(8, 76, 97, 0.10);
+    }
+    .prod-card {
+      background: #ffffff;
+      border: 1px solid #d5ebf0;
+      box-shadow: 0 6px 20px -8px rgba(8, 76, 97, 0.08);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .prod-card:hover {
+      transform: translateY(-3px);
+      border-color: #6bc4d3;
+      box-shadow: 0 16px 32px -12px rgba(8, 76, 97, 0.18);
+    }
+    .kbt-inp {
+      background: #f6fbfc;
+      border: 1.5px solid #c7e2e9;
+      color: #0b3545;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .kbt-inp:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: #0d7e96;
+      box-shadow: 0 0 0 3px rgba(23, 168, 190, 0.18);
+    }
+    .btn-teal {
+      background: linear-gradient(135deg, #08556b 0%, #0e86a0 55%, #19a9bf 100%);
+      box-shadow: 0 6px 16px -4px rgba(13, 126, 150, 0.42);
+      transition: filter 0.15s ease, transform 0.12s ease;
+    }
+    .btn-teal:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-teal:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-orange {
+      background: linear-gradient(135deg, #ff5e00 0%, #ff7b14 60%, #ff952e 100%);
+      box-shadow: 0 6px 16px -4px rgba(255, 107, 0, 0.40);
+      transition: filter 0.15s ease, transform 0.12s ease;
+    }
+    .btn-orange:hover:not(:disabled) { filter: brightness(1.05); transform: translateY(-1px); }
+    .btn-orange:disabled { opacity: 0.6; cursor: not-allowed; }
+    .tab-pill {
+      background: #ffffff;
+      border: 1px solid #cce5eb;
+      color: #365d6b;
+      transition: all 0.15s ease;
+    }
+    .tab-pill:hover { border-color: #17a8be; color: #084c61; }
+    .tab-pill.active-teal {
+      background: linear-gradient(135deg, #08556b, #0e86a0);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 4px 12px -2px rgba(13, 126, 150, 0.35);
+    }
+    .tab-pill.active-orange {
+      background: linear-gradient(135deg, #ff5e00, #ff8520);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 4px 12px -2px rgba(255, 107, 0, 0.35);
+    }
+    .tab-pill.active-rose {
+      background: #e11d48;
+      border-color: transparent;
+      color: #ffffff;
+    }
   </style>
 </head>
-<body class="antialiased min-h-screen">
-  <div class="max-w-7xl mx-auto px-4 py-5 space-y-4">
+<body class="antialiased">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-5">
 
-    <!-- Step 1: URL + Top-K Input Panel -->
-    <header class="card rounded-2xl p-5 space-y-4">
-      <div class="flex flex-wrap items-start justify-between gap-2">
+    <!-- Top Brand Header -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl btn-teal flex items-center justify-center text-white font-extrabold text-sm tracking-tight shadow-md">
+          KBT
+        </div>
         <div>
-          <div class="flex items-center gap-2 mb-1">
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-indigo-600 text-white">URL → Top-K</span>
-            <span class="px-2 py-0.5 rounded-full text-xs font-mono bg-slate-800 border border-slate-700 text-emerald-400">v5.1 Multimodal · Lead-Time = 0</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-kbt-ink">KBT TrendPulse <span class="text-kbt-teal">v5.2</span></h1>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gradient-to-r from-[#ff5e00] to-[#ff8c24] text-white shadow-sm">URL → Top-K</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/90 border border-[#bfe1e8] text-kbt-deep">Clean v5.2 · Lead-Time = 0</span>
           </div>
-          <h1 class="text-xl font-bold text-white">Quy Trình Infer Từ URL SHEIN + Lọc Tầng 3 AI Agent Team (Tùy Chọn)</h1>
-          <p class="text-xs text-slate-400 mt-0.5">Nhập link danh mục/tìm kiếm SHEIN US + chọn Top-K để chạy Tầng 1+2. Chỉ bấm nút Tầng 3 khi muốn AI Agent Team phản biện lọc sâu thêm.</p>
+          <p class="text-xs text-kbt-muted mt-0.5">Chấm điểm &amp; lọc Top-K sản phẩm từ link SHEIN US bằng Multimodal AI — tùy chọn lọc sâu thêm bằng Hội đồng AI Agent (Tầng 3).</p>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 text-xs pt-2 border-t border-slate-800">
+      <!-- 2-Step Visual Indicator -->
+      <div class="hidden md:flex items-center gap-2 text-xs font-semibold">
+        <span class="px-3 py-1.5 rounded-xl bg-white/90 border border-[#bde0e8] text-kbt-deep shadow-sm">1. Cào &amp; Chấm điểm (Tầng 1+2)</span>
+        <span class="text-kbt-orange font-extrabold text-sm">›</span>
+        <span class="px-3 py-1.5 rounded-xl bg-[#fff4eb] border border-[#ffd2ad] text-[#d95300]">2. AI Agent Team (Tùy chọn)</span>
+      </div>
+    </div>
+
+    <!-- Step 1: Control Panel -->
+    <section class="glass-card rounded-2xl p-5 space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 text-xs">
         <div class="lg:col-span-6">
-          <label class="block text-slate-400 mb-1">URL danh mục / tìm kiếm SHEIN US</label>
-          <input id="shein-url" type="text" placeholder="https://us.shein.com/RecommendSelection/Women-Clothing-..." class="inp w-full px-3 py-2 rounded-lg font-mono text-xs" />
+          <label class="block font-semibold text-kbt-deep mb-1.5">URL danh mục / tìm kiếm SHEIN US</label>
+          <input id="shein-url" type="text" placeholder="https://us.shein.com/RecommendSelection/Women-Clothing-..." class="kbt-inp w-full px-3.5 py-2.5 rounded-xl font-mono text-xs" />
         </div>
         <div class="lg:col-span-1">
-          <label class="block text-slate-400 mb-1">Số trang</label>
-          <input id="pages" type="number" value="3" min="1" max="20" class="inp w-full px-2.5 py-2 rounded-lg font-mono" />
+          <label class="block font-semibold text-kbt-deep mb-1.5">Số trang</label>
+          <input id="pages" type="number" value="3" min="1" max="20" class="kbt-inp w-full px-3 py-2.5 rounded-xl font-mono text-center" />
         </div>
         <div class="lg:col-span-1">
-          <label class="block text-slate-400 mb-1">Top-K</label>
-          <input id="top-k" type="number" value="50" min="5" max="200" class="inp w-full px-2.5 py-2 rounded-lg font-mono" />
+          <label class="block font-semibold text-kbt-deep mb-1.5">Top-K</label>
+          <input id="top-k" type="number" value="50" min="5" max="200" class="kbt-inp w-full px-3 py-2.5 rounded-xl font-mono text-center" />
         </div>
         <div class="lg:col-span-2">
-          <label class="block text-slate-400 mb-1">Ngày list = Ngày bán</label>
-          <input id="as-of" type="date" value="2026-12-30" class="inp w-full px-2.5 py-2 rounded-lg font-mono" />
+          <label class="block font-semibold text-kbt-deep mb-1.5">Ngày list = Ngày bán</label>
+          <input id="as-of" type="date" value="2026-12-31" class="kbt-inp w-full px-3 py-2.5 rounded-xl font-mono" />
         </div>
-        <div class="lg:col-span-2 flex items-start pt-5">
-          <button onclick="startL2()" id="btn-l2" class="w-full py-2 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold">1. Chạy Tầng 1+2</button>
+        <div class="lg:col-span-2 flex items-end">
+          <button onclick="startL2()" id="btn-l2" class="btn-teal w-full py-2.5 px-4 rounded-xl text-white font-bold text-xs tracking-wide">
+            1. Chạy Tầng 1+2
+          </button>
         </div>
       </div>
 
       <!-- Status & Optional Layer 3 Action Bar -->
-      <div id="status-bar" class="hidden pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
-        <div class="space-y-0.5">
-          <div id="stage-txt" class="font-medium text-emerald-400"></div>
-          <div id="l3-stage-txt" class="text-amber-300 hidden"></div>
+      <div id="status-bar" class="hidden pt-4 border-t border-[#d8edf2] flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="space-y-1">
+          <div id="stage-txt" class="font-semibold text-kbt-teal flex items-center gap-2"></div>
+          <div id="l3-stage-txt" class="text-[#d95300] font-medium hidden"></div>
         </div>
-        <div id="l3-controls" class="hidden flex flex-wrap items-center gap-2">
-          <span class="text-slate-400">Giữ lại sau Tầng 3:</span>
-          <input id="keep-n" type="number" value="20" min="5" max="100" class="inp w-16 px-2 py-1.5 rounded-lg font-mono text-center" />
-          <button onclick="startL3()" id="btn-l3" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold">2. Lọc tiếp bằng AI Agent Team (Tầng 3)</button>
-          <button onclick="exportCSV('l2')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">Xuất CSV Tầng 2</button>
-          <button onclick="exportCSV('l3')" id="btn-exp-l3" class="hidden px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold">Xuất CSV Chốt Tầng 3</button>
+        <div id="l3-controls" class="hidden flex flex-wrap items-center gap-2.5">
+          <div class="flex items-center gap-1.5 bg-[#fff5ed] border border-[#ffd6b3] px-2.5 py-1 rounded-xl">
+            <span class="text-[#9a3f00] font-semibold">Giữ lại Tầng 3:</span>
+            <input id="keep-n" type="number" value="20" min="5" max="100" class="bg-white border border-[#ffc28c] text-kbt-ink w-14 px-1.5 py-1 rounded-lg font-mono font-bold text-center focus:outline-none focus:border-kbt-orange" />
+          </div>
+          <button onclick="startL3()" id="btn-l3" class="btn-orange px-4 py-2 rounded-xl text-white font-bold">
+            2. Lọc tiếp bằng AI Agent Team (Tầng 3)
+          </button>
+          <button onclick="exportCSV('l2')" class="px-3.5 py-2 rounded-xl bg-white hover:bg-[#edf8fa] border border-[#bfe1e8] text-kbt-deep font-semibold transition">
+            Xuất CSV Tầng 2
+          </button>
+          <button onclick="exportCSV('l3')" id="btn-exp-l3" class="hidden px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-sm transition">
+            Xuất CSV Chốt Tầng 3
+          </button>
         </div>
       </div>
-    </header>
+    </section>
 
-    <!-- View Mode Filter (shown after Layer 3 completes) -->
-    <div id="l3-tabs" class="hidden flex flex-wrap items-center gap-2 text-xs">
-      <button onclick="setView('l3_kept')" id="tab-kept" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold">Đã duyệt Tầng 3</button>
-      <button onclick="setView('l3_veto')" id="tab-veto" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-rose-300">Bị AI VETO</button>
-      <button onclick="setView('l3_drop')" id="tab-drop" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300">Loại Cutoff</button>
-      <button onclick="setView('l2_all')" id="tab-l2" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-indigo-300">Xem lại toàn bộ Top-K Tầng 2</button>
+    <!-- Live KPI Summary Strip (shown when results exist) -->
+    <section id="kpi-strip" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+      <div class="glass-card rounded-2xl p-3.5">
+        <div class="text-kbt-muted font-medium">Pool đầu vào / Sạch</div>
+        <div id="kpi-pool" class="text-lg font-extrabold font-mono text-kbt-ink mt-0.5">—</div>
+      </div>
+      <div class="glass-card rounded-2xl p-3.5">
+        <div class="text-kbt-muted font-medium">Đang hiển thị</div>
+        <div id="kpi-shown" class="text-lg font-extrabold font-mono text-kbt-teal mt-0.5">—</div>
+      </div>
+      <div class="glass-card rounded-2xl p-3.5">
+        <div class="text-kbt-muted font-medium">Avg P(Win) Top-K</div>
+        <div id="kpi-pwin" class="text-lg font-extrabold font-mono text-emerald-600 mt-0.5">—</div>
+      </div>
+      <div class="glass-card rounded-2xl p-3.5">
+        <div class="text-kbt-muted font-medium">Avg Tỷ lệ hoàn kỳ vọng</div>
+        <div id="kpi-pret" class="text-lg font-extrabold font-mono text-kbt-orange mt-0.5">—</div>
+      </div>
+    </section>
+
+    <!-- View Mode Filter Tabs (shown after Layer 3 completes) -->
+    <div id="l3-tabs" class="hidden flex flex-wrap items-center gap-2 text-xs font-semibold">
+      <button onclick="setView('l3_kept')" id="tab-kept" class="tab-pill active-teal px-3.5 py-2 rounded-xl">Đã duyệt Tầng 3</button>
+      <button onclick="setView('l3_veto')" id="tab-veto" class="tab-pill px-3.5 py-2 rounded-xl">Bị AI VETO</button>
+      <button onclick="setView('l3_drop')" id="tab-drop" class="tab-pill px-3.5 py-2 rounded-xl">Loại Cutoff</button>
+      <button onclick="setView('l2_all')" id="tab-l2" class="tab-pill px-3.5 py-2 rounded-xl">Xem lại toàn bộ Top-K Tầng 2</button>
     </div>
 
+    <!-- Empty State Guide (before first run) -->
+    <section id="empty-state" class="glass-card rounded-2xl p-8 text-center space-y-3">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#e3f5f8] text-kbt-teal border border-[#bde2ea] text-2xl font-extrabold">
+        ✦
+      </div>
+      <h2 class="text-base font-bold text-kbt-ink">Sẵn sàng chấm điểm sản phẩm SHEIN US</h2>
+      <p class="text-xs text-kbt-muted max-w-xl mx-auto leading-relaxed">
+        Dán một đường link danh mục hoặc tìm kiếm từ <span class="font-mono font-semibold text-kbt-deep">us.shein.com</span> ở ô phía trên, chọn số trang cần cào và Top-K muốn lấy. Hệ thống sẽ tự động cào dữ liệu, mã hóa ảnh/text bằng <span class="font-semibold text-kbt-deep">Marqo-FashionSigLIP 768-d</span> và xếp hạng bằng model <span class="font-semibold text-kbt-deep">v5.2 Clean</span>.
+      </p>
+      <div class="flex flex-wrap justify-center gap-2 pt-1 text-[11px] font-medium text-kbt-muted">
+        <span class="px-3 py-1 rounded-full bg-white border border-[#cde6ec]">Giá USD sạch (tự bỏ giá sai tiền tệ)</span>
+        <span class="px-3 py-1 rounded-full bg-white border border-[#cde6ec]">Tự lưu Full-Pool Decision Ledger</span>
+        <span class="px-3 py-1 rounded-full bg-[#fff5ed] border border-[#ffd6b3] text-[#c24d00]">Tầng 3 AI Agent chỉ chạy khi bấm nút</span>
+      </div>
+    </section>
+
     <!-- Results Grid -->
-    <main id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5"></main>
+    <main id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></main>
   </div>
 
   <script>
@@ -85,23 +243,34 @@
     let viewMode = "l2_all";
     let pollTimer = null;
 
+    function updateTabStyles() {
+      const tabs = ["tab-kept", "tab-veto", "tab-drop", "tab-l2"];
+      tabs.forEach(t => $(t).className = "tab-pill px-3.5 py-2 rounded-xl");
+      if (viewMode === "l3_kept") $("tab-kept").className = "tab-pill active-teal px-3.5 py-2 rounded-xl";
+      else if (viewMode === "l3_veto") $("tab-veto").className = "tab-pill active-rose px-3.5 py-2 rounded-xl";
+      else if (viewMode === "l3_drop") $("tab-drop").className = "tab-pill active-orange px-3.5 py-2 rounded-xl";
+      else $("tab-l2").className = "tab-pill active-teal px-3.5 py-2 rounded-xl";
+    }
+
     async function startL2() {
       const url = $("shein-url").value.trim();
       if (!url) {
         $("status-bar").classList.remove("hidden");
-        $("stage-txt").className = "font-medium text-rose-400";
-        $("stage-txt").textContent = "Vui lòng nhập URL SHEIN trước khi chạy.";
+        $("stage-txt").className = "font-semibold text-rose-600";
+        $("stage-txt").textContent = "Vui lòng nhập URL SHEIN US trước khi chạy.";
         $("shein-url").focus();
         return;
       }
       $("btn-l2").disabled = true;
       $("btn-l2").textContent = "Đang chạy...";
+      $("empty-state").classList.add("hidden");
       $("status-bar").classList.remove("hidden");
+      $("kpi-strip").classList.add("hidden");
       $("l3-controls").classList.add("hidden");
       $("l3-tabs").classList.add("hidden");
       $("l3-stage-txt").classList.add("hidden");
-      $("stage-txt").className = "font-medium text-emerald-400";
-      $("stage-txt").textContent = "Đang khởi tạo tiến trình...";
+      $("stage-txt").className = "font-semibold text-kbt-teal";
+      $("stage-txt").textContent = "Đang khởi tạo tiến trình cào & chấm điểm...";
       $("grid").innerHTML = "";
 
       const r = await fetch("/api/run_url_infer", {
@@ -111,7 +280,7 @@
           url,
           pages: Number($("pages").value || 3),
           top_k: Number($("top-k").value || 50),
-          as_of: $("as-of").value || "2026-12-30",
+          as_of: $("as-of").value || "2026-12-31",
           use_existing: false,
         }),
       });
@@ -126,7 +295,7 @@
       $("btn-l3").disabled = true;
       $("btn-l3").textContent = "AI Team đang phản biện...";
       $("l3-stage-txt").classList.remove("hidden");
-      $("l3-stage-txt").textContent = "Đang gọi 3 AI Agent (A1 Viral · A2 Skeptic · A3 Chair)...";
+      $("l3-stage-txt").textContent = "Đang gọi Hội đồng 3 AI Agent (A1 Viral · A2 Risk Skeptic · A3 Portfolio Chair)...";
       await fetch("/api/run_layer3_debate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -146,7 +315,15 @@
       if (j.status === "done") {
         $("btn-l2").disabled = false;
         $("btn-l2").textContent = "1. Chạy Tầng 1+2";
+        $("stage-txt").className = "font-semibold text-emerald-700";
         $("l3-controls").classList.remove("hidden");
+        $("kpi-strip").classList.remove("hidden");
+
+        const l2 = j.l2_result || {};
+        $("kpi-pool").textContent = `${(l2.pool_total || 0).toLocaleString()} / ${(l2.pool_clean || 0).toLocaleString()}`;
+        $("kpi-pwin").textContent = `${l2.avg_pwin ?? 0}%`;
+        $("kpi-pret").textContent = `${l2.avg_pret ?? 0}%`;
+
         if (j.l3_status === "running") {
           $("l3-stage-txt").classList.remove("hidden");
           $("l3-stage-txt").textContent = j.l3_stage;
@@ -163,6 +340,7 @@
           $("tab-veto").textContent = `Bị AI VETO (${l3.vetoed_count})`;
           $("tab-drop").textContent = `Loại Cutoff (${l3.dropped_count})`;
           if (viewMode === "l2_all") viewMode = "l3_kept";
+          updateTabStyles();
         } else if (j.l3_status === "error") {
           $("btn-l3").disabled = false;
           $("btn-l3").textContent = "2. Lọc tiếp bằng AI Agent Team (Tầng 3)";
@@ -172,14 +350,21 @@
       } else if (j.status === "error") {
         $("btn-l2").disabled = false;
         $("btn-l2").textContent = "1. Chạy Tầng 1+2";
-        $("stage-txt").className = "font-medium text-rose-400";
+        $("stage-txt").className = "font-semibold text-rose-600";
       } else {
         pollTimer = setTimeout(pollJob, 1500);
       }
     }
 
-    function setView(m) { viewMode = m; renderGrid(); }
-    function exportCSV(st) { if (currentJobId) window.location.href = `/api/export/${currentJobId}?stage=${st}`; }
+    function setView(m) {
+      viewMode = m;
+      updateTabStyles();
+      renderGrid();
+    }
+
+    function exportCSV(st) {
+      if (currentJobId) window.location.href = `/api/export/${currentJobId}?stage=${st}`;
+    }
 
     function renderGrid() {
       if (!currentJob || !currentJob.l2_result) return;
@@ -189,33 +374,64 @@
         else if (viewMode === "l3_veto") items = currentJob.l3_result.vetoed;
         else if (viewMode === "l3_drop") items = currentJob.l3_result.dropped;
       }
+      $("kpi-shown").textContent = `${items.length} SP`;
+
       const vBadge = {
         APPROVE_SCALE: "bg-emerald-600 text-white",
-        APPROVE_TEST: "bg-sky-600 text-white",
-        TEST_WITH_SIZE_GUARD: "bg-amber-500 text-slate-950",
+        APPROVE_TEST: "bg-kbt-teal text-white",
+        TEST_WITH_SIZE_GUARD: "bg-kbt-orange text-white",
         VETO: "bg-rose-600 text-white",
-        DROPPED_CUTOFF: "bg-slate-700 text-slate-300",
+        DROPPED_CUTOFF: "bg-slate-500 text-white",
       };
+      const bBadge = {
+        "Rising Seasonal": "bg-kbt-orange text-white",
+        "Breakout Micro-Trend": "bg-sky-600 text-white",
+        "Evergreen Core": "bg-kbt-deep text-white",
+      };
+
       $("grid").innerHTML = items.map(x => `
-        <article class="card rounded-xl overflow-hidden flex flex-col">
-          <div class="relative aspect-[3/4] bg-slate-900 overflow-hidden">
-            ${x.img_url ? `<img src="${x.img_url}" loading="lazy" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-xs text-slate-500">No img</div>`}
-            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-xs font-mono font-bold bg-slate-950/90 text-white border border-slate-700">#${x.l3_rank || x.rank}</span>
-            <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[11px] font-bold ${x.verdict ? (vBadge[x.verdict] || 'bg-indigo-600 text-white') : 'bg-indigo-600 text-white'}">${x.verdict || x.bucket}</span>
-            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md text-xs font-mono font-bold bg-slate-950/85 ${x.price != null ? 'text-emerald-300' : 'text-slate-400'}">${x.price != null ? `$${x.price.toFixed(2)}` : 'Chưa có giá USD'}</span>
+        <article class="prod-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="relative aspect-[3/4] bg-[#eaf5f8] overflow-hidden">
+            ${x.img_url
+              ? `<img src="${x.img_url}" loading="lazy" class="w-full h-full object-cover" />`
+              : `<div class="w-full h-full flex items-center justify-center text-xs font-medium text-kbt-muted">Không có ảnh</div>`}
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-kbt-ink/90 text-white shadow-sm">#${x.l3_rank || x.rank}</span>
+            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-lg text-[11px] font-bold shadow-sm ${x.verdict ? (vBadge[x.verdict] || 'bg-kbt-teal text-white') : (bBadge[x.bucket] || 'bg-kbt-teal text-white')}">${x.verdict || x.bucket}</span>
+            <span class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-lg text-xs font-mono font-bold shadow-sm ${x.price != null ? 'bg-white/95 text-kbt-deep border border-[#cde6ec]' : 'bg-white/90 text-slate-500'}">${x.price != null ? `$${x.price.toFixed(2)}` : 'Chưa có giá USD'}</span>
           </div>
-          <div class="p-3 space-y-2 flex-1 flex flex-col justify-between text-xs">
+          <div class="p-3.5 space-y-2.5 flex-1 flex flex-col justify-between text-xs">
             <div class="space-y-1">
-              <div class="flex justify-between text-slate-400 font-mono text-[11px]"><span>${x.cat}</span><span>${x.goods_id}</span></div>
-              <a href="${x.url}" target="_blank" class="font-medium text-slate-100 hover:text-indigo-400 line-clamp-2">${x.title}</a>
+              <div class="flex justify-between text-kbt-muted font-mono text-[11px]">
+                <span class="font-semibold text-kbt-teal">${x.cat}</span>
+                <span>${x.goods_id}</span>
+              </div>
+              <a href="${x.url}" target="_blank" class="font-semibold text-kbt-ink hover:text-kbt-orange line-clamp-2 leading-snug transition">${x.title}</a>
             </div>
-            <div class="grid grid-cols-3 gap-1 pt-2 border-t border-slate-800 font-mono text-[11px]">
-              <div><div class="text-slate-400">${x.consensus_score != null ? 'Consensus' : 'Final'}</div><div class="font-bold text-indigo-400">${x.consensus_score != null ? x.consensus_score : x.final_score.toFixed(3)}</div></div>
-              <div><div class="text-slate-400">P(Win)</div><div class="font-bold text-emerald-400">${(x.pwin_cal*100).toFixed(1)}%</div></div>
-              <div><div class="text-slate-400">Lift · Hoàn</div><div>${x.seasonal_lift.toFixed(2)}× · ${(x.pret*100).toFixed(0)}%</div></div>
+
+            <div class="space-y-2">
+              <div class="grid grid-cols-3 gap-1.5 p-2 rounded-xl bg-[#f3fafc] border border-[#dceef3] font-mono text-[11px]">
+                <div>
+                  <div class="text-[10px] text-kbt-muted font-sans">${x.consensus_score != null ? 'Consensus' : 'Score'}</div>
+                  <div class="font-bold text-kbt-deep">${x.consensus_score != null ? x.consensus_score : x.final_score.toFixed(3)}</div>
+                </div>
+                <div>
+                  <div class="text-[10px] text-kbt-muted font-sans">P(Win)</div>
+                  <div class="font-bold text-emerald-600">${(x.pwin_cal*100).toFixed(1)}%</div>
+                </div>
+                <div>
+                  <div class="text-[10px] text-kbt-muted font-sans">Lift · Hoàn</div>
+                  <div class="font-semibold text-kbt-ink">${x.seasonal_lift.toFixed(2)}× · ${(x.pret*100).toFixed(0)}%</div>
+                </div>
+              </div>
+
+              ${(x.uncertainty_flags && x.uncertainty_flags.length)
+                ? `<div class="flex flex-wrap gap-1">${x.uncertainty_flags.map(fl => `<span class="px-2 py-0.5 rounded-md bg-rose-50 border border-rose-200 text-rose-700 text-[10px] font-mono font-semibold">${fl}</span>`).join("")}</div>`
+                : ""}
+
+              ${x.reason_vi
+                ? `<div class="p-2.5 rounded-xl bg-[#fff6ee] border border-[#ffd8b8] text-[11px] text-[#7c3500] leading-relaxed"><b class="text-[#d95300]">AI Team (A1:${x.a1_viral} · A2:${x.a2_risk_delta} · A3:${x.a3_port_delta}):</b> ${x.reason_vi}</div>`
+                : (x.top_gt_kw ? `<div class="text-[11px] font-medium text-[#c24d00] bg-[#fff7f0] border border-[#ffe0c4] px-2.5 py-1 rounded-lg truncate">Trend US: ${x.top_gt_kw} (${x.top_gt_sim.toFixed(2)})</div>` : "")}
             </div>
-            ${(x.uncertainty_flags && x.uncertainty_flags.length) ? `<div class="flex flex-wrap gap-1">${x.uncertainty_flags.map(fl => `<span class="px-1.5 py-0.5 rounded bg-rose-950/80 border border-rose-700/60 text-rose-300 text-[10px] font-mono">${fl}</span>`).join("")}</div>` : ""}
-            ${x.reason_vi ? `<div class="p-2 rounded-lg bg-slate-900/90 border border-slate-800 text-[11px] text-amber-200/90"><b>AI Team (A1:${x.a1_viral} · A2:${x.a2_risk_delta} · A3:${x.a3_port_delta}):</b> ${x.reason_vi}</div>` : (x.top_gt_kw ? `<div class="text-[11px] text-amber-300/80 truncate">Trend: ${x.top_gt_kw} (${x.top_gt_sim.toFixed(2)})</div>` : "")}
           </div>
         </article>
       `).join("");
